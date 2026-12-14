@@ -1,0 +1,611 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const component = Object.values(
+  import.meta.glob("./beneficiaries-client.tsx", { eager: true }),
+)[0] as typeof import("./beneficiaries-client") | undefined;
+const BeneficiariesClient = component?.BeneficiariesClient ?? (() => null);
+
+const unitId = "6ba7b810-9dad-41d1-80b4-00c04fd430c8";
+const firstPersonId = "6ba7b811-9dad-41d1-80b4-00c04fd430c8";
+const secondPersonId = "6ba7b812-9dad-41d1-80b4-00c04fd430c8";
+const authorizedUnits = {
+  ok: true,
+  units: [{ id: unitId, name: "Unidade A", code: null, status: "active" }],
+};
+const person = {
+  id: firstPersonId,
+  fullName: "Pessoa Sintética",
+  socialName: null,
+};
+
+let container: HTMLDivElement;
+let root: Root;
+
+function response(body: unknown, status = 200) {
+  return Response.json(body, { status });
+}
+
+async function renderClient() {
+  await act(async () => root.render(createElement(BeneficiariesClient)));
+}
+
+function setInputValue(input: HTMLInputElement, value: string) {
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("BeneficiariesClient", () => {
+  it("loads only authorized units and the selected unit's identity list", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      "/api/units",
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      `/api/units/${unitId}/beneficiaries?page=1`,
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(container.textContent).toContain("Unidade A");
+    expect(container.textContent).toContain("Pessoa Sintética");
+    expect(
+      container.querySelector<HTMLButtonElement>('button[type="submit"]')
+        ?.disabled,
+    ).toBe(false);
+  });
+
+  it("shows no data or registration form when unit authorization returns 403", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      response({ ok: false }, 403),
+    );
+
+    await renderClient();
+
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
+    expect(container.querySelector("form")).toBeNull();
+  });
+
+  it("keeps registration disabled and hides records when list authorization returns 403", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(response({ ok: false }, 403));
+
+    await renderClient();
+
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
+    expect(
+      container.querySelector<HTMLInputElement>('input[autocomplete="name"]')
+        ?.disabled,
+    ).toBe(true);
+    expect(
+      container.querySelector<HTMLButtonElement>('button[type="submit"]')
+        ?.disabled,
+    ).toBe(true);
+  });
+
+  it("posts only the allowed identity fields then refreshes the list", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          beneficiaries: [{ ...person, socialName: "Nome Social Sintético" }],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+
+    const fullName = container.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    const socialName = container.querySelectorAll<HTMLInputElement>("input")[1];
+    const setValue = (input: HTMLInputElement, value: string) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    if (!fullName || !socialName) throw new Error("Identity inputs not found");
+    setValue(fullName, "Novo Cadastro Sintético");
+    setValue(socialName, "Nome Social Sintético");
+
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+    });
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      `/api/units/${unitId}/beneficiaries`,
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          fullName: "Novo Cadastro Sintético",
+          socialName: "Nome Social Sintético",
+        }),
+      }),
+    );
+    expect(container.textContent).toContain("Cadastro enviado.");
+    expect(container.textContent).toContain("Nome Social Sintético");
+  });
+
+  it("loads subsequent pages and does not duplicate records", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: 2 }),
+      )
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          beneficiaries: [
+            person,
+            {
+              id: secondPersonId,
+              fullName: "Outra Pessoa Sintética",
+              socialName: null,
+            },
+          ],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const more = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Carregar mais",
+    );
+    await act(async () => more?.click());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      `/api/units/${unitId}/beneficiaries?page=2`,
+      expect.objectContaining({ method: "GET" }),
+    );
+    const rows = Array.from(container.querySelectorAll("li"));
+    expect(
+      rows.filter((row) => row.textContent === "Pessoa Sintética"),
+    ).toHaveLength(1);
+    expect(container.textContent).toContain("Outra Pessoa Sintética");
+  });
+
+  it("requires three local characters before sending a search request", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    if (!searchInput) throw new Error("Search input not found");
+    setInputValue(searchInput, "An");
+    await act(async () =>
+      container
+        .querySelector<HTMLFormElement>(
+          '[aria-label="Pesquisar beneficiários"]',
+        )
+        ?.requestSubmit(),
+    );
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(container.textContent).toContain("entre 3 e 100 caracteres");
+    expect(container.textContent).toContain("Pessoa Sintética");
+  });
+
+  it("blocks queries above 100 Unicode code points before making a request", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+    expect(searchInput.hasAttribute("maxLength")).toBe(false);
+    setInputValue(searchInput, "a".repeat(101));
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(container.textContent).toContain("entre 3 e 100 caracteres");
+  });
+
+  it("accepts exactly 100 multibyte code points", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+    const query = "🙂".repeat(100);
+    setInputValue(searchInput, query);
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    const requestUrl = new URL(
+      String(fetchMock.mock.calls[2][0]),
+      "https://local.test",
+    );
+    expect(Array.from(requestUrl.searchParams.get("q") ?? "")).toHaveLength(
+      100,
+    );
+  });
+
+  it("submits q, keeps it on pagination, and clears back to the general list", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: 2 }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+    setInputValue(searchInput, "Ana Silva");
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      `/api/units/${unitId}/beneficiaries?page=1&q=Ana+Silva`,
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(container.textContent).toContain("Pessoa Sintética");
+
+    const more = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Carregar mais",
+    );
+    await act(async () => more?.click());
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      4,
+      `/api/units/${unitId}/beneficiaries?page=2&q=Ana+Silva`,
+      expect.objectContaining({ method: "GET" }),
+    );
+
+    const clear = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Limpar pesquisa",
+    );
+    await act(async () => clear?.click());
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      5,
+      `/api/units/${unitId}/beneficiaries?page=1`,
+      expect.objectContaining({ method: "GET" }),
+    );
+    expect(container.textContent).toContain("Nenhum cadastro disponível.");
+    expect(container.textContent).not.toContain("0 resultados");
+  });
+
+  it("shows a search empty-state without a result count", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+    setInputValue(searchInput, "Maria");
+    await act(async () => searchForm.requestSubmit());
+
+    expect(container.textContent).toContain(
+      "Nenhum beneficiário encontrado para esta busca.",
+    );
+    expect(container.textContent).not.toMatch(
+      /\b\d+\s+(resultado|beneficiário)/i,
+    );
+  });
+
+  it("clears previously displayed records when a search is denied", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 403));
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+    setInputValue(searchInput, "Pessoa");
+    await act(async () => searchForm.requestSubmit());
+
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
+  });
+
+  it("hides edit controls unless the list response grants update permission", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+
+    expect(
+      Array.from(container.querySelectorAll("button")).some((button) =>
+        button.textContent?.startsWith("Editar "),
+      ),
+    ).toBe(false);
+  });
+
+  it("updates only identity fields when the server grants permission", async () => {
+    const updatedPerson = {
+      ...person,
+      fullName: "Pessoa Atualizada",
+      socialName: "Nome Social Atualizado",
+    };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [updatedPerson],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    const nameInput = editForm?.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    const socialInput =
+      editForm?.querySelectorAll<HTMLInputElement>("input")[1];
+    if (!editForm || !nameInput || !socialInput)
+      throw new Error("Edit form not found");
+    setInputValue(nameInput, updatedPerson.fullName);
+    setInputValue(socialInput, updatedPerson.socialName);
+    await act(async () => editForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
+      expect.objectContaining({
+        method: "PATCH",
+        body: JSON.stringify({
+          fullName: updatedPerson.fullName,
+          socialName: updatedPerson.socialName,
+        }),
+      }),
+    );
+    expect(container.textContent).toContain("Dados atualizados.");
+    expect(container.textContent).toContain(updatedPerson.fullName);
+    expect(container.textContent).toContain(updatedPerson.socialName);
+    expect(container.textContent).not.toContain(person.fullName);
+  });
+
+  it("sends null when clearing a beneficiary social name", async () => {
+    const existingPerson = { ...person, socialName: "Nome Social Antigo" };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [existingPerson],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...existingPerson, socialName: null }],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    const socialInput =
+      editForm?.querySelectorAll<HTMLInputElement>("input")[1];
+    if (!editForm || !socialInput)
+      throw new Error("Edit social name input not found");
+    setInputValue(socialInput, "");
+    await act(async () => editForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
+      expect.objectContaining({
+        method: "PATCH",
+        body: JSON.stringify({
+          fullName: existingPerson.fullName,
+          socialName: null,
+        }),
+      }),
+    );
+    expect(container.textContent).toContain("Dados atualizados.");
+    expect(container.textContent).not.toContain("Nome Social Antigo");
+  });
+
+  it("clears displayed identity and fails closed when an update is denied", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 403));
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    await act(async () => editForm?.requestSubmit());
+
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
+    expect(container.textContent).not.toContain("Dados atualizados.");
+    expect(
+      Array.from(container.querySelectorAll("button")).some((button) =>
+        button.textContent?.startsWith("Editar "),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not show success when PATCH returns an invalid success body", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }));
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    await act(async () => editForm?.requestSubmit());
+
+    expect(container.textContent).toContain("Não foi possível atualizar.");
+    expect(container.textContent).not.toContain("Dados atualizados.");
+    expect(
+      container.querySelector<HTMLInputElement>(
+        '[aria-label="Editar Pessoa Sintética"] input[autocomplete="name"]',
+      )?.value,
+    ).toBe("Pessoa Sintética");
+  });
+});

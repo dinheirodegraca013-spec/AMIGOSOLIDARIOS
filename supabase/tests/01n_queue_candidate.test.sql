@@ -1,0 +1,24 @@
+BEGIN;
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT plan(17);
+
+SELECT has_table('public','queue_cases','M06 queue case table exists');
+SELECT has_table('public','queue_passages','M06 passage table exists');
+SELECT has_table('public','queue_passage_events','M06 immutable event table exists');
+SELECT ok((SELECT bool_and(relrowsecurity AND relforcerowsecurity) FROM pg_class WHERE oid IN ('public.queue_cases'::regclass,'public.queue_passages'::regclass,'public.queue_passage_events'::regclass)), 'all queue tables enable and force RLS');
+SELECT is((SELECT count(*)::integer FROM pg_policies WHERE schemaname='public' AND tablename IN ('queue_cases','queue_passages','queue_passage_events')),0,'queue candidate adds no policies');
+SELECT ok(NOT has_table_privilege('anon','public.queue_cases','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('authenticated','public.queue_cases','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('service_role','public.queue_cases','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('anon','public.queue_passages','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('authenticated','public.queue_passages','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('service_role','public.queue_passages','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('anon','public.queue_passage_events','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('authenticated','public.queue_passage_events','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege('service_role','public.queue_passage_events','SELECT,INSERT,UPDATE,DELETE,TRUNCATE'),'API roles have no queue table privileges');
+SELECT is((SELECT count(*)::integer FROM public.permissions WHERE code IN ('queue.entries.read','queue.entries.manage')),2,'only two candidate capabilities are cataloged');
+SELECT is((SELECT count(*)::integer FROM public.role_permissions WHERE permission_code IN ('queue.entries.read','queue.entries.manage')),0,'no queue capability is assigned to a role');
+SELECT is((SELECT count(*)::integer FROM public.user_roles),0,'no user role assignments are added');
+SELECT is((SELECT count(*)::integer FROM public.queue_cases),0,'migration seeds no queue cases');
+SELECT ok(EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='public.queue_passages'::regclass AND conname='queue_passages_status_check') AND EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='public.queue_passage_events'::regclass AND conname='queue_passage_events_transfer_service_check'),'status and transfer event shape are constrained');
+SELECT ok(EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.queue_passages'::regclass AND tgname='queue_passages_guard_write' AND NOT tgisinternal) AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.queue_passage_events'::regclass AND tgname='queue_events_block_mutation' AND NOT tgisinternal),'passage writes and event history are guarded');
+SELECT ok((SELECT count(*)=3 FROM pg_trigger WHERE tgrelid IN ('public.queue_cases'::regclass,'public.queue_passages'::regclass,'public.queue_passage_events'::regclass) AND tgname LIKE '%block_truncate'),'physical truncation is blocked on queue history tables');
+SELECT ok(NOT EXISTS(SELECT 1 FROM pg_class c CROSS JOIN LATERAL aclexplode(COALESCE(c.relacl,acldefault('r',c.relowner))) a WHERE c.oid IN ('public.queue_cases'::regclass,'public.queue_passages'::regclass,'public.queue_passage_events'::regclass) AND a.grantee=0),'PUBLIC has no queue table privileges');
+SELECT ok(NOT has_function_privilege('anon','private.sigs_guard_queue_passage_write()','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_guard_queue_passage_write()','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_guard_queue_passage_write()','EXECUTE'),'queue trigger helper is not callable by API roles');
+SELECT ok(to_regprocedure('private.sigs_queue_create(uuid,uuid,uuid,uuid)') IS NOT NULL AND to_regprocedure('private.sigs_queue_transition(uuid,integer,text,uuid)') IS NOT NULL,'atomic create and transition procedures are present');
+SELECT ok(NOT has_function_privilege('anon','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('anon','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE'),'atomic procedures remain inaccessible to API roles pending approval');
+
+SELECT * FROM finish();
+ROLLBACK;

@@ -1,0 +1,1 @@
+-- No seed data is approved yet. Add only synthetic fixtures after the relevant M01 gates are approved.

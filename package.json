@@ -1,0 +1,38 @@
+{
+  "name": "amigos-solidarios-sigs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs next.config.ts vitest.config.mts package.json biome.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && node --test scripts/e2e/local-auth-origin-guard.test.mjs",
+    "test:e2e:local-auth": "node scripts/e2e/local-auth-mfa.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "happy-dom": "21.0.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "optionalDependencies": {
+    "@emnapi/runtime": "1.11.3"
+  }
+}
