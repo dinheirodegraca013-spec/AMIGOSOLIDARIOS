@@ -1,3 +1,14 @@
+## Snapshot operacional — 2026-12-14T14:29:31Z
+
+- Draft PR #1; código remoto atual: 974839849450f75132c5370975b38aa321eb1421. main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
+- CI run ID 49307635485 (run #57) terminou FAILURE às 14:21:38Z: app e Gitleaks passaram; pgTAP falhou em 01h/01i (schema atual com 11 campos, testes esperavam 9), 01r (CEP de fixture não canônica) e 01x (ator sintético ausente).
+- Quatro correções somente em testes estão locais; planos/assertions mantidos. Revisão independente não encontrou enfraquecimento da auditoria. git diff --check PASS. Novo CI pendente; CLI/Docker não existem localmente.
+- CI histórico #55 no commit 232be5c segue SUCCESS e inclui 01j com 22 assertions. Não confundir com CI atual falho.
+- Vitest 946/946, guard Node 15/15, typecheck/build e Biome focal passaram no checkpoint. Lint completo Windows limitado por CRLF preexistente.
+- Pico observado nesta operação: 5 subagentes simultâneos; zero ativos às 14:29:31Z. Runtime anuncia 101 slots incluindo o principal; 100 subagentes não foram testados.
+- F01–F08 ainda não coletam/persistem todos os campos pessoais. M03 write, RBAC/RLS e endpoints permanecem fechados; protocolo legível candidato não homologado. Readiness DEV: última medição HTTP 503 às 12:32:41Z, sem revalidação.
+- Sem migration hospedada, acesso institucional, merge, mudança em main ou Production.
+
 # SIGS — acompanhamento externo
 
 Atualizado: 2026-12-14T13:46:14Z (checagem remota).

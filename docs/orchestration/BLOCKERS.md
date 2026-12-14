@@ -1,3 +1,11 @@
+## Atualização — 2026-12-14T14:29:31Z
+
+- CI run ID 49307635485 (#57) falhou às 14:21:38Z apenas no job DB/pgTAP. App e Gitleaks passaram.
+- Causas: expectativas obsoletas em 01h/01i (9 vs 11 colunas), fixture CEP não canônica em 01r e claim do ator ausente em 01x.
+- Correções locais concluídas nos quatro testes, sem alterar migration/grants/RLS e sem reduzir assertions. git diff --check PASS; novo CI depende de checkpoint.
+- CI #55 SUCCESS em 232be5c segue histórico e inclui 01j 22/22; não é o CI corrente.
+- Escrita de PII, RBAC/RLS, M08, readiness DEV e Production permanecem bloqueados/pendentes.
+
 # Bloqueios e pendências atuais
 
 Atualizado: 2026-12-14T13:46:14Z.

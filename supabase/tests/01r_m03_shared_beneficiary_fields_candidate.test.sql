@@ -107,7 +107,7 @@ SELECT
   'CNS-SINTETICO-001',
   'Endereço sintético 001',
   'Bairro sintético 001',
-  'CEP-SINTETICO-001',
+  '12345678',
   '5511999999999'
 FROM public.units AS unit
 WHERE unit.name = 'F01-F08 unidade sintética'
@@ -120,7 +120,7 @@ SELECT is(
      AND sus_card_number = 'CNS-SINTETICO-001'
      AND address = 'Endereço sintético 001'
      AND neighborhood = 'Bairro sintético 001'
-     AND postal_code = 'CEP-SINTETICO-001'
+     AND postal_code = '12345678'
      AND phone = '5511999999999'),
   1,
   'synthetic shared fields persist on one central identity'

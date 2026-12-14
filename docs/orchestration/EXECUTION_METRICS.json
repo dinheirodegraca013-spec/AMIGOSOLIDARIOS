@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:46:14Z",
+  "updated_at": "2026-12-14T14:33:57Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,25 +7,26 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "f69666150f4424589e7ab07e70a310d5801d32e2",
+      "head_sha": "974839849450f75132c5370975b38aa321eb1421",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 99,
-      "observed_at": "2026-12-14T13:46:14Z",
-      "latest_code_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "observed_at": "2026-12-14T14:33:57Z",
+      "latest_code_sha": "974839849450f75132c5370975b38aa321eb1421",
       "note": "HEAD remoto atual é ledger-only; latest code 232be5c tem CI #55 verde."
     },
     "ci": {
       "current": {
-        "run": 55,
-        "state": "SUCCESS",
-        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
+        "run": 57,
+        "run_id": 49307635485,
+        "state": "FAILURE_DATABASE",
+        "commit": "974839849450f75132c5370975b38aa321eb1421",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
+        "observed_at": "2026-12-14T14:21:38Z",
         "jobs": {
-          "application": "success",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
-          "gitleaks": "success"
-        },
-        "observed_at": "2026-12-14T13:45:47Z"
+          "application": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
+          "gitleaks": "SUCCESS"
+        }
       },
       "historical": [
         {
@@ -89,9 +90,22 @@
           "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
           "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611",
           "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
+        },
+        {
+          "run": 57,
+          "run_id": 49307635485,
+          "state": "FAILURE_DATABASE",
+          "commit": "974839849450f75132c5370975b38aa321eb1421",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
+          "observed_at": "2026-12-14T14:21:38Z",
+          "jobs": {
+            "application": "SUCCESS",
+            "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
+            "gitleaks": "SUCCESS"
+          }
         }
       ],
-      "pending": "Nenhuma execução de código pendente; ledger seguinte é [skip ci].",
+      "pending": "Novo CI integral pendente após publicar as quatro correções locais.",
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -102,16 +116,17 @@
       },
       "pending_checkpoint": null,
       "latest_completed": {
-        "run": 55,
-        "state": "SUCCESS",
-        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
+        "run": 57,
+        "run_id": 49307635485,
+        "state": "FAILURE_DATABASE",
+        "commit": "974839849450f75132c5370975b38aa321eb1421",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
+        "observed_at": "2026-12-14T14:21:38Z",
         "jobs": {
-          "application": "success",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
-          "gitleaks": "success"
-        },
-        "observed_at": "2026-12-14T13:45:47Z"
+          "application": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
+          "gitleaks": "SUCCESS"
+        }
       }
     },
     "preview": {
@@ -166,6 +181,13 @@
       "typecheck": "pass CI #55",
       "build": "pass CI #55",
       "pgTap": "pass CI #55; 01r e 01j"
+    },
+    "latest_green_ci": {
+      "run": 55,
+      "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "state": "SUCCESS",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
+      "observed_at": "2026-12-14T13:45:47Z"
     }
   },
   "unavailable": [

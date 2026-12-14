@@ -1,12 +1,12 @@
 # Orquestração do SIGS
 
-Atualizado: 2026-12-14 06:15 UTC.
+Atualizado: 2026-12-14 14:33 UTC.
 
 ## Escopo e estado
 
 SIGS 2.1 com adendo 2.2 proposto: 37 módulos, 280 questionamentos, 100 regras e 18 marcos. Q251–Q280, RN081–RN100 e M36/M37 continuam propostas até homologação.
 
-O Draft PR #1 tem 46 arquivos, head 30750bc4e45d8258877383f022011de0bcc3d7da e base main 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a. O CI run #11 falhou; correções permanecem locais. O Preview amigosolidariosofc está READY, target=null; health 200 e readiness 503 por publicSignupPolicy=enabled. A migration M06 está na branch remota do PR; não há confirmação de aplicação hospedada.
+O Draft PR #1 está no código candidato 974839849450f75132c5370975b38aa321eb1421; main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a. CI run ID 49307635485 (run #57) falhou no job pgTAP; quatro correções de testes estão locais, com novo CI pendente. O Preview amigosolidariosofc está READY, target=null; health 200 e readiness 503 por publicSignupPolicy=enabled. A migration M06 está na branch remota do PR; não há confirmação de aplicação hospedada.
 
 ## Regras
 

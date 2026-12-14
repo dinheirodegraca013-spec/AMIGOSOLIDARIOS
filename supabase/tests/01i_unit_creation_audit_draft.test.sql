@@ -96,8 +96,8 @@ SELECT is(
    FROM information_schema.columns
    WHERE table_schema = 'private'
      AND table_name = 'sigs_security_audit_events'),
-  9,
-  'the audit event shape contains only typed fields and before/after snapshots, with no general payload'
+  11,
+  'the audit event shape contains only typed fields, restricted before/after snapshots, unit scope, and allowlisted changed field names'
 );
 
 SELECT set_config('request.jwt.claim.sub', '', true);

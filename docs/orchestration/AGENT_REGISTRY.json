@@ -67,9 +67,33 @@
       "task": "review M07/M08/M09-M11 contracts",
       "status": "COMPLETED",
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
+    },
+    {
+      "id": "ci_audit_tests",
+      "task": "alinhar 01h/01i ao schema",
+      "status": "COMPLETED",
+      "result": "Expectativa exata de 11 campos; nenhuma asserção de segurança removida."
+    },
+    {
+      "id": "ci_01r",
+      "task": "corrigir fixture CEP",
+      "status": "COMPLETED",
+      "result": "12345678; plano 32 mantido."
+    },
+    {
+      "id": "ci_01x",
+      "task": "corrigir claim do ator",
+      "status": "COMPLETED",
+      "result": "Ator JWT sintético definido antes de INSERT unidade; migration/ACL/RLS intactos."
+    },
+    {
+      "id": "review_ci_security",
+      "task": "revisão independente das correções",
+      "status": "COMPLETED",
+      "result": "Confirmou causas e segurança mantida; diff-check PASS."
     }
   ],
-  "updated_at": "2026-12-14T13:46:14Z",
+  "updated_at": "2026-12-14T14:33:57Z",
   "agents": [
     {
       "id": "root",
@@ -162,13 +186,13 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T13:46:14Z",
+    "observed_at": "2026-12-14T14:33:57Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 4,
-    "capacity_source": "Runtime informa máximo 100 subagentes; 101 slots incluem o agente principal; quatro agentes simultâneos foram observados nesta onda.",
-    "note": "Todos os subagentes concluíram; zero ativos."
+    "peak_concurrent_subagents_this_wave": 5,
+    "capacity_source": "Runtime anuncia 101 slots incluindo o agente raiz (100 subagentes). Pico realmente observado nesta operação: 5 simultâneos; máximo 100 não testado.",
+    "note": "Zero subagentes ativos às 14:29:31Z."
   }
 }

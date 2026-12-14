@@ -1,3 +1,7 @@
+## Atualização operacional — 2026-12-14T14:29:31Z
+
+CI run ID 49307635485 (#57) para o commit 974839849450f75132c5370975b38aa321eb1421 terminou FAILED no job DB/pgTAP às 14:21:38Z. As quatro causas foram identificadas e os arquivos de teste corrigidos localmente; novo CI ainda não foi executado e não há prazo confiável. O checkpoint só poderá ser aceito após CI integral verde. CI #55 no commit 232be5c é histórico, não valida este commit.
+
 # Estimativa de conclusão
 
 Atualizado: 2026-12-14T12:15:00Z.

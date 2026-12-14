@@ -1,3 +1,12 @@
+## Handoff — 2026-12-14T14:29:31Z
+
+- Branch Draft PR #1: HEAD remoto de código 974839849450f75132c5370975b38aa321eb1421; main 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a intacta.
+- CI atual: run ID 49307635485 (#57) FAILURE às 14:21:38Z; app e Gitleaks SUCCESS; pgTAP FAILURE em 01h/01i/01r/01x.
+- Correções locais test-only: 01h/01i esperam os 11 campos do schema; 01r usa CEP sintético 12345678; 01x define claim JWT antes da criação da unidade. Planos e controles preservados.
+- Próximo passo: publicar somente diff revisado e aguardar CI integral. pgTAP indisponível localmente (CLI/Docker ausentes).
+- CI #55 SUCCESS em 232be5c é evidência histórica, incluindo 01j 22 assertions.
+- Nenhuma migration hospedada, concessão, merge ou mudança de Production.
+
 # Handoff SIGS
 
 Atualizado: 2026-12-14T13:46:14Z.
