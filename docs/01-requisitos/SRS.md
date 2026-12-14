@@ -1,4 +1,4 @@
-# SRS — SIGS 2.1
+# SRS — SIGS 2.1 + adendo 2.2
 
 **Estado:** rascunho para homologação da Etapa 00. Requisitos e permissões sem decisão permanecem TODO e negados por padrão.
 
@@ -22,16 +22,22 @@ Aplicação web interna em português do Brasil, responsiva para desktop, tablet
 | FR-010 | Relatórios definem período, fonte, filtros, inclusões/exclusões e proteção contra reidentificação. |
 | FR-011 | Grants entre unidades são condição de compartilhamento, não permissão de papel: leitura exige também a capacidade explícita `beneficiary.admin_timeline.read`, atribuída ao destinatário e homologada. O acesso limita-se à linha do tempo administrativa do beneficiário/unidades/período definidos; não concede acesso clínico ou a outros módulos. Quando o Diretor for destinatário, o Super Admin aprova sem ver conteúdo nem texto livre; códigos controlados de motivo/finalidade são proposta técnica pendente de homologação. |
 | FR-012 | Dados de desenvolvimento são fictícios; dados reais dependem de autorização e governança institucional. |
+| FR-013 | A recepção pesquisa a identidade central antes de iniciar um formulário. Os métodos de busca ficam sujeitos à autorização por campo, escopo e finalidade; CPF e telefone não podem ser usados para enumeração. |
+| FR-014 | As solicitações F01–F08 se vinculam a um único cadastro central de beneficiário e ao serviço correspondente; abrir nova solicitação não duplica a pessoa. |
+| FR-015 | O sistema prevê formulários específicos versionados por serviço e solicita somente campos aplicáveis ainda ausentes, quando sua necessidade e autorização estiverem homologadas. O schema e a UI não podem habilitar coleta antes desse gate. |
+| FR-016 | Data/hora, autoria e unidade de registro são geradas no servidor; versões novas de formulário não alteram o significado dos registros antigos. |
+| FR-017 | Campos clínicos e identificadores de saúde são segregados e negados por padrão. Acesso depende de finalidade, perfil profissional, habilitação e vínculo assistencial explicitamente aprovados. |
+| FR-018 | M36 (Currículos e Empregabilidade) e M37 (Equipamentos Hospitalares e Assistivos) são propostas de expansão; funções complementares, documentos e indicadores permanecem candidatos até homologação própria. |
 
 ## 2.1 Requisitos candidatos derivados das perguntas de gestão
 
-Cada pergunta da matriz Q001–Q250 tem um requisito candidato correspondente `FR-Q001`–`FR-Q250` (vínculo 1:1). Q001–Q215 derivam das categorias/faixas explicitadas no §11 do SIGS 2.0 e também organizadas no §11 do SIGS 2.1; Q151–Q215 têm detalhamento de domínio adicional em M16–M18 do SIGS 2.0. As fontes não fornecem enunciados literais pergunta a pergunta, portanto as redações Q001–Q215 foram elaboradas internamente. Q216–Q250 são propostas adicionais da equipe. O SIGS 2.1 não contém enunciados Q001–Q250: o §11 registra categorias/faixas e o §26 lista artefatos de engenharia. Nenhuma redação é transcrição literal. A homologação do baseline, fórmulas e escopos segue pendente. A declaração comum desses requisitos é: **o SIGS deve oferecer aos perfis autorizados uma forma verificável de responder à pergunta associada, por relatório, consulta ou análise humana documentada, usando fonte, método, período, filtros, escopo e proteções de privacidade aprovados para aquela pergunta.** A pergunta na coluna `Question` da matriz especifica o resultado informacional individual.
+Cada pergunta da matriz Q001–Q280 tem um requisito candidato correspondente `FR-Q001`–`FR-Q280` (vínculo 1:1). Q001–Q215 derivam das categorias/faixas explicitadas no §11 do SIGS 2.0 e também organizadas no §11 do SIGS 2.1; Q151–Q215 têm detalhamento de domínio adicional em M16–M18 do SIGS 2.0. As fontes não fornecem enunciados literais pergunta a pergunta, portanto as redações Q001–Q215 foram elaboradas internamente. Q216–Q250 são propostas adicionais da equipe. Q251–Q280 são propostas do solicitante apresentadas em 14/12/2026 e aguardam homologação de fontes, fórmulas, escopo e privacidade. Nenhuma redação Q001–Q250 é transcrição literal. A homologação do baseline e das métricas continua pendente. A declaração comum desses requisitos é: **o SIGS deve oferecer aos perfis autorizados uma forma verificável de responder à pergunta associada, por relatório, consulta ou análise humana documentada, usando fonte, método, período, filtros, escopo e proteções de privacidade aprovados para aquela pergunta.** A pergunta na coluna `Question` da matriz especifica o resultado informacional individual.
 
-Esses IDs tornam a rastreabilidade explícita, mas não aprovam a coleta nem a métrica: o estado do requisito acompanha `QuestionStatus`. Q001–Q215 são candidatos derivados do escopo e aguardam homologação; Q216–Q250 são propostas e aguardam aprovação. Até a fórmula/fonte, campos, papéis, escopo, critério e teste da linha serem homologados, a função correspondente não pode ser ativada nem tratada como requisito concluído. Questões qualitativas exigem fonte e análise humana; não podem virar decisão automatizada.
+Esses IDs tornam a rastreabilidade explícita, mas não aprovam a coleta nem a métrica: o estado do requisito acompanha `QuestionStatus`. Q001–Q215 são candidatos derivados do escopo; Q216–Q250 são propostas; Q251–Q280 são propostas do solicitante em 14/12/2026. Todos aguardam homologação. Até fórmula/fonte, campos, papéis, escopo, critério e teste da linha serem homologados, a função correspondente não pode ser ativada nem tratada como requisito concluído. Questões qualitativas exigem fonte e análise humana; não podem virar decisão automatizada.
 
 ## 3. Requisitos por módulo
 
-O inventário abaixo representa funções do SIGS 2.1, faseadas pelo roadmap. O catálogo de funções completo, transcrito do documento mestre para evitar perda de requisitos, está em `CATALOGO_FUNCIONALIDADES.md`. Cada módulo deve ser detalhado em casos de uso, campos, estados, atores e aceite antes de sua parte.
+O inventário abaixo representa os 35 módulos SIGS 2.1 e dois módulos propostos no adendo 2.2. Os oito formulários recebidos da equipe integram os fluxos existentes das Partes 02–05; não criam marcos adicionais. O catálogo completo está em `CATALOGO_FUNCIONALIDADES.md`. Cada módulo deve ser detalhado em casos de uso, campos, estados, atores e aceite antes de sua parte.
 
 | Módulo | Funções previstas | Entrega |
 |---|---|---|
@@ -70,6 +76,21 @@ O inventário abaixo representa funções do SIGS 2.1, faseadas pelo roadmap. O 
 | M33 Automações | Parte 08: notificações internas no SIGS para fluxos homologados; Parte 15: integrações e comunicação externa autorizadas | Partes 08 e 15 |
 | M34 BI | Parte 08: indicadores operacionais básicos agregados e aprovados; Parte 16: capacidade, metas, relatórios personalizados e impacto agregado | Partes 08 e 16 |
 | M35 IA gerencial | Consultas e relatórios sobre fonte autorizada, com revisão humana | Parte 17 |
+| M36 Currículos e Empregabilidade (proposto) | Candidato, currículo privado, qualificação, encaminhamento autorizado e resultado confirmado; não compartilhar com empresas sem autorização/finalidade aprovada | Fases correspondentes a serviços sociais/educação, após aprovação do módulo |
+| M37 Equipamentos Hospitalares e Assistivos (proposto) | Solicitação e possível controle patrimonial/disponibilidade; empréstimo, reserva, devolução, higienização e manutenção são complementos candidatos | Fases assistenciais/estoque correspondentes, após aprovação do módulo |
+
+### Formulários F01–F08 e fases de dependência
+
+Requisitos de campo recebidos pela equipe em 03/12/2026: F01 atendimento institucional (data automática, indicação, nome, endereço, bairro, nascimento, telefone); F02 atendimento profissional (data automática, indicação, nome, RG, CPF, nascimento, Cartão SUS, endereço, bairro, CEP, telefone); F03 Currículo (data automática, indicação, nome, endereço, bairro, nascimento, telefone); F04 Psicologia presencial, F05 Fisioterapia presencial, F06 Psicologia Home Care e F07 Fisioterapia Home Care (data automática, indicação, nome, RG, CPF, nascimento, Cartão SUS, endereço, bairro, CEP, telefone e profissional designado); F08 Equipamentos hospitalares (data automática, indicação, nome, endereço, telefone e equipamento solicitado). Campos sensíveis só podem ser coletados após aprovação da necessidade, finalidade, base legal, retenção, acesso e salvaguardas clínicas.
+
+| Parte existente | Responsabilidade relacionada aos formulários |
+|---|---|
+| 02 | Catálogo/configuração dos serviços e definição versionada de campos por serviço, somente após homologação |
+| 03 | Identidade central do beneficiário, pesquisa autorizada e informação estruturada de indicação, sem cadastros paralelos |
+| 04 | Interface da recepção, seleção de formulário e reutilização do cadastro existente |
+| 05 | Solicitação/protocolo vinculado à pessoa e serviço, com encaminhamento e histórico conforme permissões aprovadas |
+
+As expansões M36/M37 e os campos complementares propostos não têm aceite automático. Os 18 marcos do roadmap permanecem inalterados.
 
 ## 4. Requisitos não funcionais
 
@@ -86,4 +107,4 @@ Interfaces incluem navegador web, Supabase Auth, PostgreSQL/RLS, APIs/RPC, Stora
 
 ## 6. Segurança e estados de requisito
 
-Use estados TODO/DOING/TESTING/PASS/BLOCKED somente com evidência. Requisitos críticos de autorização, segregação clínica, integridade e auditoria sem teste positivo/negativo bloqueiam homologação. A matriz Q001–Q250 rastreia perguntas de gestão; ela não substitui os IDs FR acima nem dá autorização para coletar dados.
+Use estados TODO/DOING/TESTING/PASS/BLOCKED somente com evidência. Requisitos críticos de autorização, segregação clínica, integridade e auditoria sem teste positivo/negativo bloqueiam homologação. A matriz Q001–Q280 rastreia perguntas de gestão; ela não substitui os IDs FR acima nem dá autorização para coletar dados. As 20 RN081–RN100 propostas no adendo não se tornam regras aprovadas até homologação institucional.

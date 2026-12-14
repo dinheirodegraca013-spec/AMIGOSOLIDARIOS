@@ -10,9 +10,9 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "branch": "codex/sigs-foundation-preview",
+    "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
     "local_head": "a9c172fc30908cad0f423ab75f885bc6ea33a157",
-    "remote_head": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
+    "remote_head": "checkpoint atualizado no Draft PR #1",
     "main_modified": false
   },
   "deployment": {
@@ -35,7 +35,7 @@
     "M06": "candidate_in_progress",
     "M07": "candidate_local",
     "M08": "candidate_local",
-    "scope_22": "documentação de escopo 2.2 local revisada; checkpoint branch/Draft PR em preparação"
+    "scope_22": "documentação de escopo 2.2 e código candidato M05–M08 publicados para revisão no Draft PR #1"
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
@@ -49,10 +49,9 @@
     "base_branch": "main",
     "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "status": "draft",
-    "checkpoint_file_count": 5,
-    "includes_m05_m08_code": false,
+    "includes_m05_m08_code": true,
     "main_updated": false,
-    "production_deployed": false
-  },
-  "updated_at_utc": "2026-12-14T05:42:00Z"
+    "production_deployed": false,
+    "hosted_migrations_applied": false
+  }
 }

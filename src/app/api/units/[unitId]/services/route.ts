@@ -120,62 +120,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
       return authResponse(403, { ok: false }, response);
     }
 
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-
     if (departmentId) {
-      const { data: department, error: departmentError } = await client
-        .from("departments")
-        .select("id")
-        .eq("id", departmentId)
-        .eq("unit_id", unitId)
-        .eq("status", "active")
-        .maybeSingle();
-      if (departmentError) return authResponse(503, { ok: false }, response);
-      if (!department) return authResponse(404, { ok: false }, response);
-
-      const { data: associations, error: associationError } = await client
-        .from("service_departments")
-        .select("service_id")
-        .eq("unit_id", unitId)
-        .eq("department_id", departmentId)
-        .is("ended_at", null);
-      if (associationError) return authResponse(503, { ok: false }, response);
-      if (
-        !Array.isArray(associations) ||
-        !associations.every(
-          (row) =>
-            typeof row?.service_id === "string" &&
-            uuidPattern.test(row.service_id),
-        )
-      ) {
-        return authResponse(503, { ok: false }, response);
-      }
-      const serviceIds = [
-        ...new Set(associations.map((row) => row.service_id)),
-      ];
-      if (serviceIds.length === 0) {
-        return authResponse(
-          200,
-          { ok: true, canRead, canManage, services: [] },
-          response,
-        );
-      }
-
-      const { data, error } = await client
-        .from("services")
-        .select("id,name,status,version")
-        .eq("unit_id", unitId)
-        .eq("status", "active")
-        .in("id", serviceIds)
-        .order("name", { ascending: true })
-        .order("id", { ascending: true });
+      const { data, error } = await client.rpc("sigs_services_for_department", {
+        p_unit_id: unitId,
+        p_department_id: departmentId,
+      });
       if (error) return authResponse(503, { ok: false }, response);
       if (!Array.isArray(data) || !data.every(isServiceRow)) {
         return authResponse(503, { ok: false }, response);
@@ -186,6 +135,15 @@ export async function GET(request: NextRequest, context: RouteContext) {
         response,
       );
     }
+
+    const { data: unit, error: unitError } = await client
+      .from("units")
+      .select("id")
+      .eq("id", unitId)
+      .eq("status", "active")
+      .maybeSingle();
+    if (unitError) return authResponse(503, { ok: false }, response);
+    if (!unit) return authResponse(404, { ok: false }, response);
 
     let query = client
       .from("services")

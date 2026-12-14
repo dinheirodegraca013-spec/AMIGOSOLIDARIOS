@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
   select: vi.fn(),
   insert: vi.fn(),
   eq: vi.fn(),
@@ -60,7 +61,7 @@ const departmentId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const rows = [
   { id: serviceId, name: "Serviço ativo", status: "active", version: 1 },
 ];
-const routeClient = { from: mocks.from };
+const routeClient = { from: mocks.from, rpc: mocks.rpc };
 
 function request(method: "GET" | "POST", body?: unknown, department?: string) {
   return new NextRequest(
@@ -144,6 +145,7 @@ beforeEach(() => {
     if (table === "service_departments") return associationsQuery;
     return servicesQuery;
   });
+  mocks.rpc.mockReset().mockResolvedValue({ data: rows, error: null });
   mocks.createClient.mockReset().mockReturnValue(routeClient);
 });
 
@@ -252,18 +254,11 @@ describe("GET /api/units/[unitId]/services", () => {
     );
 
     expect(response.status).toBe(200);
-    expect(departmentsQuery.eq).toHaveBeenCalledWith("id", departmentId);
-    expect(departmentsQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
-    expect(departmentsQuery.eq).toHaveBeenCalledWith("status", "active");
-    expect(associationsQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
-    expect(associationsQuery.eq).toHaveBeenCalledWith(
-      "department_id",
-      departmentId,
-    );
-    expect(associationsQuery.is).toHaveBeenCalledWith("ended_at", null);
-    expect(servicesQuery.in).toHaveBeenCalledWith("id", [serviceId]);
-    expect(servicesQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
-    expect(servicesQuery.eq).toHaveBeenCalledWith("status", "active");
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_services_for_department", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
     expect(await response.json()).toEqual({
       ok: true,
       canRead: true,
@@ -276,13 +271,7 @@ describe("GET /api/units/[unitId]/services", () => {
     mocks.authorize
       .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
       .mockResolvedValueOnce(null);
-    associationsQuery = makeQuery({ data: [], error: null });
-    mocks.from.mockImplementation((table: string) => {
-      if (table === "units") return unitsQuery;
-      if (table === "departments") return departmentsQuery;
-      if (table === "service_departments") return associationsQuery;
-      return servicesQuery;
-    });
+    mocks.rpc.mockResolvedValueOnce({ data: [], error: null });
 
     const response = await GET(
       request("GET", undefined, departmentId),
@@ -290,7 +279,7 @@ describe("GET /api/units/[unitId]/services", () => {
     );
 
     expect(response.status).toBe(200);
-    expect(servicesQuery.order).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
     expect(await response.json()).toMatchObject({ ok: true, services: [] });
   });
 

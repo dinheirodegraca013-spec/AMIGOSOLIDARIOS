@@ -1,4 +1,4 @@
-# Regras de negócio — SIGS 2.1
+# Regras de negócio — SIGS 2.2 (adendo proposto)
 
 **Base de referência:** capítulo IX do documento mestre SIGS 2.1. **Estado:** redações revisadas para explicitar salvaguardas e decisões pendentes; não são transcrição literal nem homologação institucional. A numeração mantém a rastreabilidade com a fonte.
 
@@ -82,6 +82,31 @@
 - **RN078** — Relatórios agregados deverão evitar reidentificação.
 - **RN079** — A falta legítima de documentação não será considerada erro automático.
 - **RN080** — Nenhum indicador poderá apresentar dado fictício como real.
+
+## Regras RN081–RN100 — propostas do solicitante em 14/12/2026
+
+**Fonte:** proposta de ampliação de escopo enviada pelo solicitante em 14/12/2026. **Estado de todas as regras:** pendente de homologação institucional; não tratar como aprovadas, implementadas ou autorizadas para uso real. F01–F08 são os formulários recebidos da equipe em 03/12/2026, enquanto estas regras e os módulos M36/M37 são propostas complementares.
+
+- **RN081** — Cada serviço possuirá formulário específico e versionado.
+- **RN082** — Dados existentes deverão ser reaproveitados.
+- **RN083** — A data de registro será gerada automaticamente.
+- **RN084** — A origem da solicitação será registrada separadamente da origem cadastral.
+- **RN085** — Uma pessoa poderá possuir múltiplas solicitações simultâneas.
+- **RN086** — Campos obrigatórios dependerão do serviço solicitado.
+- **RN087** — Campos clínicos serão exibidos somente para perfis autorizados.
+- **RN088** — O profissional designado deverá possuir vínculo funcional ativo.
+- **RN089** — Alterações de profissional preservarão o histórico.
+- **RN090** — Solicitações de atendimento institucional possuirão protocolo próprio.
+- **RN091** — Currículos serão armazenados em ambiente privado.
+- **RN092** — Encaminhamentos profissionais possuirão finalidade autorizada.
+- **RN093** — Contratação somente será contabilizada mediante confirmação.
+- **RN094** — Equipamentos reutilizáveis possuirão identificadores individuais.
+- **RN095** — Equipamentos indisponíveis não poderão ser reservados.
+- **RN096** — Empréstimos possuirão responsável e registro de entrega.
+- **RN097** — Devoluções deverão registrar as condições do equipamento.
+- **RN098** — Equipamentos que necessitem de higienização ou manutenção não estarão disponíveis.
+- **RN099** — A indicação não será critério de preferência política ou concessão de benefícios.
+- **RN100** — Alterações nos formulários deverão preservar registros históricos.
 
 ## Controle
 

@@ -81,3 +81,17 @@ Os itens D00-01 a D00-22 permanecem **ABERTOS** até haver evidência verificáv
 **Nova tentativa de criação — 2026-12-02:** após o solicitante informar que liberaria a cota, a criação gratuita de `amigosolidarios-dev` em `us-east-2` foi tentada novamente e a Supabase recusou por limite de 2 projetos Free ativos. `list_projects` logo depois ainda mostrou somente `ephujmowttoqckmlizpm` (Production), sem revelar o segundo recurso contabilizado. Nenhum projeto, pausa ou upgrade foi efetuado; D00-24 permanece pendente até a cota ser corrigida/liberada na organização.
 
 **Rechecagem read-only — 2026-12-03:** a organização `amigosolidarios` segue listada; `list_projects` retorna somente `ephujmowttoqckmlizpm` (`ACTIVE_HEALTHY`). Nenhum projeto DEV aparece. A consulta não expõe a cota total/compartilhada nem comprova que foi liberada; nenhuma criação ou mudança de plano foi tentada nesta rodada. D00-24 segue pendente.
+
+## Adendo de escopo SIGS 2.2 — decisões em aberto
+
+Os formulários F01–F08 abaixo foram comunicados pela equipe do Projeto Social Amigos Solidários em 03/12/2026. A inclusão no baseline é requisito recebido, não autorização para coletar ou processar dados reais. M36, M37, campos complementares, perguntas Q251–Q280 e regras RN081–RN100 são propostas do solicitante e aguardam homologação.
+
+| ID | Decisão/entrega pendente | Responsável/aprovador a designar | Efeito enquanto aberta |
+|---|---|---|---|
+| D00-25 | Homologar a versão 2.2 do baseline: F01–F08 como requisitos recebidos; M36/M37, Q251–Q280 e RN081–RN100 como propostas; manter 18 marcos principais e aprovar ordem/dependências | Patrocinador institucional e donos dos serviços / representante legal designado | Contagem e planejamento 2.2 são candidatos; nenhuma função ampliada é declarada aceita |
+| D00-26 | Homologar campos obrigatórios/condicionais por serviço, minimização, finalidade, acesso, proveniência, retenção e reaproveitamento seguro; avaliar RG, CPF, Cartão SUS e informações de saúde por finalidade | Responsáveis dos serviços e privacidade/jurídico / direção institucional | Campos sensíveis continuam indisponíveis; não coletar por conveniência nem inferir necessidade |
+| D00-27 | Homologar M36: dados mínimos, etapas do fluxo de empregabilidade, armazenamento privado, autoridade e evidência de compartilhamento com empresas, confirmação de contratação e retenção | Responsável de empregabilidade e privacidade / direção institucional | Currículos e anexos não podem ser compartilhados; métricas Q261–Q270 não são ativadas |
+| D00-28 | Homologar M37: inventário, propriedade, estados, reserva, doação/empréstimo, entrega, devolução, higienização, manutenção, baixa, papéis e auditoria | Responsável por patrimônio/equipamentos / direção institucional | Não definir disponibilidade, reservar ou atribuir equipamentos sem fluxo aprovado |
+| D00-29 | Homologar vocabulário de indicação/origem, necessidade de identificar instituição/terceiro, propósito, acesso e fórmula de Q251–Q280; proibir uso como condição, ranking político ou perfilização | Donos de processo e privacidade / direção institucional | Indicadores ficam sem cálculo; indicação não afeta elegibilidade, prioridade ou benefício |
+
+As perguntas Q251–Q280 e RN081–RN100 têm rastreabilidade candidata em `PLANO_DE_TESTES.md`; precisam de critérios mensuráveis, permissões, fonte de dados e evidência aprovados em D00-02/03/14/16/18 e D00-25–29 antes de qualquer PASS.

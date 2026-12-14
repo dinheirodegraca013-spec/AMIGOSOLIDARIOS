@@ -1,6 +1,6 @@
 # SIGS — painel de acompanhamento
 
-**Atualização:** 2026-12-14 05:40 UTC · **Ambiente:** local, dados sintéticos · **Branch local:** codex/sigs-foundation-preview · **HEAD:** 9c172f · **GitHub main:** 9c9dbf9
+**Atualização:** 2026-12-14 05:40 UTC · **Ambiente:** local, dados sintéticos · **Branch local:** codex/sigs-foundation-preview · **HEAD:** 9c172f · **GitHub main:** 9c9dbf9
 
 ## Estado atual
 
@@ -9,7 +9,7 @@
 - **Rastreabilidade:** 280 perguntas únicas; Q251–Q280 têm origem corrigida e 30 casos de teste TODO.
 - **M05/M07/M08:** candidatos locais com testes focados reportados como aprovados; sem acesso operacional/homologação.
 - **M06:** 32 testes Vitest focados e typecheck passaram. pgTAP não executado: stack local/Docker indisponível.
-- **GitHub:** checkpoint em preparação por branch/Draft PR, partindo do SHA remoto verificado. Ainda não publicado nesta atualização. O main não foi alterado.
+- **GitHub:** PR Draft #1 atualizado com checkpoint de escopo 2.2 e candidatos M05–M08; base `main` permanece inalterada.
 - **Notion:** painel de andamento atualizado com escopo, evidências, pendências e cadência de sincronização.
 - **Produção:** não homologada; nenhum serviço hospedado foi alterado nesta rodada.
 
@@ -26,9 +26,3 @@ Durante execução ativa: status/tarefas a cada 15 minutos; progresso por equipe
 - Autenticação/MFA em Preview autenticado, backup/restauração e testes de operação.
 
 Não há percentual global de conclusão verificável; código candidato e testes locais não significam homologação ou prontidão para produção.
-
-
-## Registro do checkpoint GitHub
-
-Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1
-Branch: `codex/sigs-2.2-checkpoint-2026-12-14`; base `main` SHA `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`. Este checkpoint documental não inclui o código candidato M05–M08, que permanece no checkout local. Não houve merge, migration hospedada ou deployment Production.
