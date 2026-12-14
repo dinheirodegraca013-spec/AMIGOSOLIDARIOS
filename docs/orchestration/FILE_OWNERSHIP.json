@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-12-14T06:15:37Z",
+  "snapshot_scope": "logical package ownership; only active runtime workers listed as active",
+  "owners": [
+    {
+      "owner": "root",
+      "status": "active_integrator",
+      "paths": [
+        "docs/orchestration/**",
+        "src/app/api/units/[unitId]/queue/**",
+        "src/app/api/units/[unitId]/services/route.ts",
+        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
+        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
+      ]
+    },
+    {
+      "owner": "ci_race_failure",
+      "status": "completed_contributor",
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "note": "Correção local concluída; novo CI remoto pendente"
+    },
+    {
+      "owner": "m05_reception_candidate",
+      "status": "completed_contributor",
+      "paths": [
+        "src/app/api/units/[unitId]/reception/**",
+        "src/app/workspace/units/[unitId]/reception/**",
+        "supabase/migrations/20261214100000_m05_reception_candidate.sql"
+      ]
+    },
+    {
+      "owner": "m07_requests_candidate",
+      "status": "completed_contributor",
+      "paths": [
+        "src/app/api/units/[unitId]/requests/**",
+        "src/app/workspace/units/[unitId]/requests/**",
+        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
+      ]
+    },
+    {
+      "owner": "m08_referrals_candidate",
+      "status": "completed_contributor",
+      "paths": [
+        "src/app/api/units/[unitId]/referrals/**",
+        "src/app/workspace/units/[unitId]/referrals/**",
+        "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
+      ]
+    }
+  ],
+  "shared_review_required": [
+    "package.json",
+    "lockfiles",
+    "middleware.ts",
+    "shared authz helpers",
+    "RLS/grant definitions",
+    "migration order"
+  ],
+  "rule": "ownership is organizational metadata, not acceptance evidence; confirm conflicts before editing"
+}

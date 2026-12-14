@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(18);
+SELECT plan(17);
 SELECT has_table('public','requests','M07 request candidate table exists');
 SELECT has_table('public','request_events','M07 append-only event candidate exists');
 SELECT has_column('public','requests','unit_id','request carries explicit unit scope');

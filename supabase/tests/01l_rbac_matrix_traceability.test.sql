@@ -36,8 +36,8 @@ SELECT ok(
 
 SELECT is(
   (SELECT count(*)::integer FROM public.permissions),
-  27,
-  'the candidate permission catalog contains only the currently recognized capability codes'
+  31,
+  'the candidate permission catalog contains the currently recognized M01-M07 capability codes'
 );
 
 SELECT is(
@@ -54,7 +54,9 @@ SELECT is(
     'institution.departments.status.update', 'institution.units.metadata.create',
     'institution.units.metadata.read', 'institution.units.metadata.update',
     'institution.units.status.update', 'notification.own_read',
-    'ombudsman.case_handler', 'queue.entries.manage', 'queue.entries.read', 'task.self_read_update'
+    'ombudsman.case_handler', 'queue.entries.manage', 'queue.entries.read',
+    'reception.visits.manage', 'reception.visits.read',
+    'requests.records.manage', 'requests.records.read', 'task.self_read_update'
   ]::text[],
   'permission codes match the currently recognized catalog exactly'
 );

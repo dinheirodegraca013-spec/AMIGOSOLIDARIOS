@@ -1,0 +1,9 @@
+{
+  "updated_at":"2026-12-14T06:15:37Z",
+  "nodes":["CI-001","M01/M02 gates","M03/M04","M05","M06","M07","M08","formal tests","institutional homologation","Production release"],
+  "edges":[["CI-001","M05-M08 technical acceptance"],["M01/M02 gates","M03/M04"],["M01/M02 gates","M05"],["M01/M02 gates","M07"],["M07","M08"],["M05-M08 technical acceptance","formal tests"],["formal tests","institutional homologation"],["institutional homologation","Production release"]],
+  "critical_path":["fix CI failures","rerun CI","validate M06 database tests","close M01/M02 gates","complete M03/M04 and M05-M08 acceptance","formal test suite","institutional homologation","separate Production approval"],
+  "parallel_now":["integrate local CI fixes","review CI failure causes","prepare synthetic acceptance fixtures"],
+  "status":"Draft PR exists; CI failed; Production remains gated",
+  "note":"M36/M37 and RN081-RN100 remain proposals pending institutional homologation"
+}

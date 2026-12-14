@@ -1,67 +1,54 @@
 {
-  "updated_at": "2026-12-14T06:20:00Z",
+  "updated_at": "2026-12-14T06:15:37Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
-    "baseline": "2.1 com adendo 2.2 em atualização",
-    "modules_claimed": 37,
-    "questions_claimed": 280,
-    "business_rules_claimed": 100,
+    "baseline": "2.1 + adendo 2.2 proposto",
+    "modules": 37,
+    "questions": 280,
+    "business_rules": 100,
     "milestones": 18
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "local_head": "a9c172fc30908cad0f423ab75f885bc6ea33a157",
-    "remote_head": "5ba1e55dc5946424e04c36d046101134486933bf",
+    "local_branch": "codex/sigs-foundation-preview",
+    "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+    "checkpoint_head": "30750bc4e45d8258877383f022011de0bcc3d7da",
+    "checkpoint_files": 46,
+    "pull_request": 1,
+    "pull_request_state": "open_draft",
+    "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false
   },
-  "deployment": {
-    "production": "no changes this run",
-    "readiness": "last verified 503 due intentional production gates; revalidate before claims"
+  "ci": {
+    "run": 11,
+    "state": "failed",
+    "failed": [
+      "01u tests 9-12",
+      "stale expectations in 01c, 01l, 01s"
+    ],
+    "fixes": "local; awaiting new run"
   },
-  "environment": {
-    "development": "local synthetic fixtures",
-    "hosted_supabase_migrations": "none this run",
-    "managed_local_stack": "not running"
+  "preview": {
+    "project": "amigosolidariosofc",
+    "state": "READY",
+    "target": null,
+    "api_health": 200,
+    "api_ready": 503,
+    "reason": "publicSignupPolicy=enabled"
+  },
+  "migrations": {
+    "m06_in_remote_draft_pr": true,
+    "supabase_hosted_application": "not established"
   },
   "agents": {
-    "active_subagents": 1,
+    "active_subagents_observed": 2,
     "root_active": true,
-    "max_subagents": 100,
-    "per_agent_timing_and_cost": "unavailable"
-  },
-  "deliverables": {
-    "M05": "candidate_local",
-    "M06": "candidate_in_progress",
-    "M07": "candidate_local",
-    "M08": "candidate_local",
-    "scope_22": "documentação de escopo 2.2 e código candidato M05–M08 publicados para revisão no Draft PR #1"
+    "timing_and_cost": "unavailable",
+    "note": "Snapshot at 2026-12-14T06:15Z: root plus github_checkpoint_manager and public_checkpoint_review active; ci_race_failure completed."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
     "institutional_homologation": "not_complete",
     "production_readiness": "not_complete"
-  },
-  "github_checkpoint": {
-    "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "pr_number": 1,
-    "pr_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-    "base_branch": "main",
-    "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-    "status": "draft",
-    "includes_m05_m08_code": true,
-    "main_updated": false,
-    "production_deployed": false,
-    "hosted_migrations_applied": false,
-    "commit": "5ba1e55dc5946424e04c36d046101134486933bf",
-    "checkpoint_file_count": 43,
-    "excluded_files": [
-      "docs/00-governanca/BACKLOG.md",
-      "docs/01-requisitos/matriz-rastreabilidade-Q001-Q250.csv",
-      "docs/05-qualidade/PLANO_DE_TESTES.md",
-      "docs/04-seguranca/MAPA_RBAC_RECURSOS_ACOES.md",
-      "docs/04-seguranca/MATRIZ_RBAC.md"
-    ],
-    "note": "Outros ledgers permanecem no checkout local; itens não classificados não foram enviados."
   }
 }

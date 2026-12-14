@@ -38,10 +38,10 @@ SELECT ok(NOT has_table_privilege('anon','public.queue_passages','SELECT')
   AND NOT has_table_privilege('authenticated','public.service_departments','SELECT')
   AND NOT has_table_privilege('service_role','public.service_departments','SELECT'),
   'RPC implementation does not require exposing underlying tables');
-SELECT throws_ok('SELECT * FROM public.sigs_queue_list(NULL,NULL)', '42501', 'queue list denies missing AAL2 actor');
-SELECT throws_ok('SELECT public.sigs_queue_case_detail(NULL,NULL,NULL)', '42501', 'case detail denies missing AAL2 actor');
-SELECT throws_ok('SELECT * FROM public.sigs_services_for_department(NULL,NULL)', '42501', 'department selector denies missing AAL2 actor');
-SELECT throws_ok('SELECT public.sigs_queue_transition_case(NULL,NULL,NULL,NULL,NULL,NULL)', '42501', 'transition denies missing AAL2 actor');
+SELECT throws_ok('SELECT * FROM public.sigs_queue_list(NULL,NULL)', '42501', 'AAL2 actor required.', 'queue list denies missing AAL2 actor');
+SELECT throws_ok('SELECT public.sigs_queue_case_detail(NULL,NULL,NULL)', '42501', 'AAL2 actor required.', 'case detail denies missing AAL2 actor');
+SELECT throws_ok('SELECT * FROM public.sigs_services_for_department(NULL,NULL)', '42501', 'AAL2 actor required.', 'department selector denies missing AAL2 actor');
+SELECT throws_ok('SELECT public.sigs_queue_transition_case(NULL,NULL,NULL,NULL,NULL,NULL)', '42501', 'AAL2 actor required.', 'transition denies missing AAL2 actor');
 
 SELECT * FROM finish();
 ROLLBACK;

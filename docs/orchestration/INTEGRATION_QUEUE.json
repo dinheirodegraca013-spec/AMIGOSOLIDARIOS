@@ -1,0 +1,11 @@
+{
+  "updated_at":"2026-12-14T06:15:37Z",
+  "items":[
+    {"id":"INT-001","branch":"codex/sigs-2.2-checkpoint-2026-12-14","scope":"scope 2.2, governance, candidates M05-M08 including M06 migration","status":"REMOTE_DRAFT_CI_FAILED","head_sha":"30750bc4e45d8258877383f022011de0bcc3d7da","changed_files":46,"checks":["CI run #11 failed","Vercel Preview READY target=null","/api/health 200","/api/ready 503: publicSignupPolicy=enabled"],"pending":["integrate local CI fixes","rerun workflow","validate M06 pgTAP"],"pr":"https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1","production":"main unchanged; do not promote"},
+    {"id":"INT-002","branch":"codex/contact-channels-api","scope":"historical M02 channels worktree","status":"historical_snapshot_not_revalidated"},
+    {"id":"INT-003","branch":"codex/m01-department-*","scope":"historical M01 departments worktrees","status":"historical_snapshot_not_revalidated"},
+    {"id":"INT-004","branch":"codex/m02-*","scope":"historical M02 worktrees","status":"historical_snapshot_not_revalidated"},
+    {"id":"INT-005","branch":"codex/m06-*","scope":"historical M06 worktrees","status":"historical_snapshot_not_revalidated"}
+  ],
+  "merge_policy":"no force push; candidate remains Draft; no main or Production update in this checkpoint"
+}

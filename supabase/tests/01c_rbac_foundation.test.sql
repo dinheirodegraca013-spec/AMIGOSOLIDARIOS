@@ -52,9 +52,10 @@ SELECT is(
     'institution.units.metadata.read', 'institution.units.metadata.update',
     'institution.units.status.update',
     'notification.own_read', 'ombudsman.case_handler', 'queue.entries.manage',
-    'queue.entries.read', 'task.self_read_update'
+    'queue.entries.read', 'reception.visits.manage', 'reception.visits.read',
+    'requests.records.manage', 'requests.records.read', 'task.self_read_update'
   ]::text[],
-  'resource-specific capabilities and unhomologated catalog and department candidates are cataloged'
+  'the base and M01-M07 candidate capability codes are cataloged without granting access'
 );
 SELECT is(
   (SELECT count(*)::integer FROM public.permissions WHERE code = 'config.read_active'),

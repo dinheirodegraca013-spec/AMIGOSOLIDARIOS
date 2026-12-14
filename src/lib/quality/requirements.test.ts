@@ -97,9 +97,9 @@ describe("document traceability validation", () => {
   it("keeps all baseline question and test IDs continuous and the summary accurate", () => {
     expect(validateRequirementDocuments(questions, testPlan)).toEqual({
       errors: [],
-      questionCount: 250,
-      testCount: 739,
-      statuses: { TODO: 671, PASS: 68, BLOQUEADO: 0 },
+      questionCount: 280,
+      testCount: 789,
+      statuses: { TODO: 721, PASS: 68, BLOQUEADO: 0 },
     });
 
     const matrixRows = questions
@@ -356,7 +356,7 @@ describe("document traceability validation", () => {
     ).toEqual([]);
   });
 
-  it("links every nontransversal business rule to a question", () => {
+  it("keeps every missing rule-to-question link as an explicit SIGS 2.2 gate", () => {
     const definedRuleIds = new Set(
       [...businessRules.matchAll(/\bRN\d{3}\b/g)].map(([id]) => id),
     );
@@ -367,18 +367,37 @@ describe("document traceability validation", () => {
       .filter((id) => !matrixRuleIds.has(id))
       .sort();
 
-    expect(definedRuleIds.size).toBe(80);
-    expect(unlinkedRules).toEqual(["RN051"]);
+    expect(definedRuleIds.size).toBe(100);
+    expect(unlinkedRules).toEqual([
+      "RN051",
+      "RN081",
+      "RN082",
+      "RN084",
+      "RN085",
+      "RN086",
+      "RN087",
+      "RN088",
+      "RN089",
+      "RN092",
+      "RN095",
+      "RN096",
+      "RN097",
+      "RN099",
+      "RN100",
+    ]);
     expect(matrixGuide).toContain(
       "## Regras transversais sem pergunta gerencial própria",
     );
     expect(matrixGuide).toContain("`RN051` (SIGS exclusivamente interno)");
+    expect(matrixGuide).toContain(
+      "Gate de rastreabilidade SIGS 2.2: `RN081`, `RN082`, `RN084`–`RN089`, `RN092`, `RN095`–`RN097`, `RN099` e `RN100` ainda não têm vínculo RN→Q aprovado na matriz.",
+    );
   });
 
   it("keeps all 20 RBAC profile codes represented in the permission map", () => {
-    const profiles = [...rbacMatrix.matchAll(/^\| `([A-Z_]+)`[^|]*\|/gm)].map(
-      ([, profile]) => profile,
-    );
+    const profiles = [
+      ...rbacMatrix.matchAll(/^\s+`([A-Z_]+)`(?:\s+\([^)]*\))?\s{2,}/gm),
+    ].map(([, profile]) => profile);
 
     expect(profiles).toHaveLength(20);
     expect(new Set(profiles).size).toBe(20);
@@ -395,7 +414,7 @@ describe("document traceability validation", () => {
       .filter((line) => /^\| M\d{2}\b/.test(line));
     const councilRow = rbacMatrix
       .split(/\r?\n/)
-      .find((line) => /^\| `COUNCIL_MEMBER`/.test(line));
+      .find((line) => /^\s+`COUNCIL_MEMBER`\s+\(vereador\)\s{2,}/.test(line));
 
     expect(
       moduleRows.filter((line) => line.includes("COUNCIL_MEMBER")),
@@ -462,6 +481,21 @@ describe("document traceability validation", () => {
       ["X14", "Q206–Q215", "Eficiência externa"],
       ["X15", "Q216–Q230", "Proposta da equipe (sem categoria no SIGS 2.0)"],
       ["X16", "Q231–Q250", "Proposta da equipe (sem categoria no SIGS 2.0)"],
+      [
+        "X17",
+        "Q251–Q260",
+        "Proposta do solicitante (sem categoria no SIGS 2.0)",
+      ],
+      [
+        "X18",
+        "Q261–Q270",
+        "Proposta do solicitante (sem categoria no SIGS 2.0)",
+      ],
+      [
+        "X19",
+        "Q271–Q280",
+        "Proposta do solicitante (sem categoria no SIGS 2.0)",
+      ],
     ];
     const actualSourceCategories = matrixGuide
       .split(/\r?\n/)
@@ -504,7 +538,9 @@ describe("document traceability validation", () => {
       [...questions.matchAll(/\bM\d{2}\b/g)].map(([id]) => id),
     );
     const catalogModules = new Set(
-      [...featureCatalog.matchAll(/^## (M\d{2}) —/gm)].map(([, id]) => id),
+      [
+        ...featureCatalog.matchAll(/^(?:##|###) (M\d{2}) —|^\*\*(M\d{2}) —/gm),
+      ].map(([, headingId, boldId]) => headingId ?? boldId),
     );
     const matrixParts = new Set(
       [
@@ -524,9 +560,9 @@ describe("document traceability validation", () => {
   });
 
   it("keeps the canonical module inventory aligned across catalog, SRS, and roadmap", () => {
-    const catalogModules = [...featureCatalog.matchAll(/^## (M\d{2}) —/gm)].map(
-      ([, id]) => id,
-    );
+    const catalogModules = [
+      ...featureCatalog.matchAll(/^(?:##|###) (M\d{2}) —|^\*\*(M\d{2}) —/gm),
+    ].map(([, headingId, boldId]) => headingId ?? boldId);
     const srsModules = [...systemRequirements.matchAll(/^\| (M\d{2}) /gm)].map(
       ([, id]) => id,
     );
@@ -534,7 +570,7 @@ describe("document traceability validation", () => {
       [...roadmap.matchAll(/\b(M\d{2})\b/g)].map(([, id]) => id),
     );
 
-    expect(catalogModules).toHaveLength(35);
+    expect(catalogModules).toHaveLength(37);
     expect([...new Set(catalogModules)].sort()).toEqual(srsModules.sort());
     expect(catalogModules.filter((id) => !roadmapModules.has(id))).toEqual([]);
   });
@@ -673,7 +709,7 @@ describe("document traceability validation", () => {
 
   it("detects a stale summary when test statuses change", () => {
     const stalePlan = testPlan.replace(
-      "671 TODO e 68 PASS",
+      "721 TODO e 68 PASS",
       "455 TODO e 45 PASS",
     );
 
@@ -693,10 +729,10 @@ describe("document traceability validation", () => {
 
   it("rejects repeated counts inside the state summary", () => {
     const contradictoryPlans = [
-      testPlan.replace("671 TODO e 68 PASS", "468 TODO e 20 PASS; 999 TODO"),
-      testPlan.replace("671 TODO e 68 PASS", "468 TODO e 20 PASS; 999 PASS"),
+      testPlan.replace("721 TODO e 68 PASS", "468 TODO e 20 PASS; 999 TODO"),
+      testPlan.replace("721 TODO e 68 PASS", "468 TODO e 20 PASS; 999 PASS"),
       testPlan.replace(
-        "671 TODO e 68 PASS",
+        "721 TODO e 68 PASS",
         "456 TODO e 20 PASS, 0 bloqueados, 1 bloqueado",
       ),
     ];
@@ -734,7 +770,7 @@ describe("document traceability validation", () => {
     expect(
       validateRequirementDocuments(duplicateQuestion, testPlan).errors,
     ).toContain(
-      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q250.",
+      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q280.",
     );
   });
 
@@ -745,7 +781,7 @@ describe("document traceability validation", () => {
     expect(
       validateRequirementDocuments(quotedQuestionId, testPlan).errors,
     ).not.toContain(
-      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q250.",
+      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q280.",
     );
   });
 
@@ -807,7 +843,7 @@ describe("document traceability validation", () => {
     expect(
       validateRequirementDocuments(misclassifiedQuestions, testPlan).errors,
     ).toContain(
-      "QuestionStatus deve refletir a faixa: Q001–Q215 baseline e Q216–Q250 proposta.",
+      "QuestionStatus deve refletir as faixas: Q001–Q215 baseline, Q216–Q250 proposta da equipe e Q251–Q280 proposta do solicitante.",
     );
   });
 
@@ -917,7 +953,7 @@ describe("document traceability validation", () => {
       expect(
         validateRequirementDocuments(questions, outOfRangePlan).errors,
       ).toContain(
-        "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC524.",
+        "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC574.",
       );
     }
   });
@@ -1084,7 +1120,7 @@ describe("document traceability validation", () => {
     expect(
       validateRequirementDocuments(questions, invalidPlan).errors,
     ).toContain(
-      "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC524.",
+      "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC574.",
     );
   });
 });

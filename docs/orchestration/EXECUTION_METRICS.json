@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-14T06:15:37Z",
+  "verified": {
+    "active_subagents": 2,
+    "root_active": true,
+    "github": {
+      "pr": 1,
+      "state": "open_draft",
+      "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "changed_files": 46,
+      "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
+    },
+    "ci": {
+      "run": 11,
+      "state": "failed",
+      "failures": [
+        "01u tests 9-12",
+        "stale expectations in 01c, 01l, 01s"
+      ],
+      "fixes": "local; new run pending"
+    },
+    "preview": {
+      "project": "amigosolidariosofc",
+      "state": "READY",
+      "target": null,
+      "api_health": 200,
+      "api_ready": 503,
+      "reason": "publicSignupPolicy=enabled"
+    },
+    "m06_migration": "in remote Draft PR branch; hosted Supabase application not established"
+  },
+  "unavailable": [
+    "Plus usage limits",
+    "credits by model/agent",
+    "per-agent wall time",
+    "historical throughput",
+    "CPU/RAM attribution",
+    "remaining effort"
+  ],
+  "estimated": {
+    "delivery_velocity": null,
+    "remaining_agent_hours": null,
+    "completion_date": null,
+    "reason": "no reliable approved throughput measurement"
+  },
+  "do_not_infer": [
+    "global completion percentage",
+    "100 active agents",
+    "institutional acceptance from local tests",
+    "Production from Preview READY",
+    "hosted migration from GitHub file presence"
+  ]
+}

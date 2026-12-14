@@ -1,0 +1,163 @@
+{
+  "updated_at": "2026-12-14T06:15:37Z",
+  "statuses": [
+    "BACKLOG",
+    "READY",
+    "IN_PROGRESS",
+    "BLOCKED",
+    "REVIEW",
+    "TESTING",
+    "INTEGRATION",
+    "TECHNICALLY_ACCEPTED",
+    "HOMOLOGATED"
+  ],
+  "tasks": [
+    {
+      "id": "CI-001",
+      "module": "CI",
+      "requirement": "workflow verifies candidate checkpoint",
+      "priority": "P0",
+      "owner": "ci_race_failure",
+      "status": "REVIEW",
+      "depends_on": [],
+      "files": [],
+      "acceptance": "fix failures without weakening controls",
+      "evidence": "Correção local em .github/workflows/ci.yml; bash -n, fixtures do guard e diff-check passaram. Novo CI remoto pendente.",
+      "commit": null,
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "Validação local passou; run remoto #11 continua falho até reexecução"
+    },
+    {
+      "id": "GITHUB-001",
+      "module": "governance",
+      "requirement": "sanitized external checkpoint",
+      "priority": "P0",
+      "owner": "root",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "CI-001"
+      ],
+      "files": [
+        "docs/orchestration/**",
+        "scope 2.2",
+        "candidate M05-M08"
+      ],
+      "acceptance": "maintain accurate Draft PR; do not promote main",
+      "evidence": "PR #1 open Draft, 46 files, head 30750bc4e45d8258877383f022011de0bcc3d7da",
+      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "run #11 failed; local fixes not published"
+    },
+    {
+      "id": "M06-001",
+      "module": "M06 queue",
+      "requirement": "scoped queue RPCs",
+      "priority": "P0",
+      "owner": "root",
+      "status": "TESTING",
+      "depends_on": [
+        "M01/M02 gates"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/queue/**",
+        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
+        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
+      ],
+      "acceptance": "scoped behavior and SQL tests pass with grants closed",
+      "evidence": "migration is in remote Draft PR; 01u tests 9-12 fail in run #11",
+      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "pgTAP CI failure; rerun pending"
+    },
+    {
+      "id": "M05-001",
+      "module": "M05 reception",
+      "requirement": "candidate reception flow",
+      "priority": "P1",
+      "owner": "m05_reception_candidate",
+      "status": "REVIEW",
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/reception/**",
+        "src/app/workspace/units/[unitId]/reception/**",
+        "supabase/migrations/20261214100000_m05_reception_candidate.sql"
+      ],
+      "acceptance": "candidate closed pending approval",
+      "evidence": "in PR #1; shared CI failed",
+      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "current CI not green"
+    },
+    {
+      "id": "M07-001",
+      "module": "M07 requests",
+      "requirement": "candidate request/protocol flow",
+      "priority": "P1",
+      "owner": "m07_requests_candidate",
+      "status": "REVIEW",
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/requests/**",
+        "src/app/workspace/units/[unitId]/requests/**",
+        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
+      ],
+      "acceptance": "candidate closed pending approval",
+      "evidence": "in PR #1; run #11 reports stale expectations in 01s",
+      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "local fix pending new CI"
+    },
+    {
+      "id": "M08-001",
+      "module": "M08 referrals",
+      "requirement": "candidate referral flow",
+      "priority": "P1",
+      "owner": "m08_referrals_candidate",
+      "status": "REVIEW",
+      "depends_on": [
+        "M07-001",
+        "M01",
+        "M02"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/referrals/**",
+        "src/app/workspace/units/[unitId]/referrals/**",
+        "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
+      ],
+      "acceptance": "candidate closed pending approval",
+      "evidence": "in PR #1; shared CI failed",
+      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "current CI not green"
+    },
+    {
+      "id": "GATES-001",
+      "module": "institutional acceptance",
+      "requirement": "M01/M02 and formal tests",
+      "priority": "P0",
+      "owner": null,
+      "status": "BLOCKED",
+      "depends_on": [
+        "D00-14/15/16/18",
+        "homologator",
+        "approved fixtures"
+      ],
+      "files": [
+        "docs/05-qualidade/PLANO_DE_TESTES.md"
+      ],
+      "acceptance": "reproducible tests and institutional sign-off",
+      "evidence": "TC073-TC084 and institutional approval pending",
+      "commit": null,
+      "pr": null,
+      "tests": "blocked by decisions and approver"
+    }
+  ]
+}
