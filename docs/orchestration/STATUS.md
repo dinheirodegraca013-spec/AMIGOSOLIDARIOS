@@ -28,6 +28,7 @@ Durante execução ativa: status/tarefas a cada 15 minutos; progresso por equipe
 Não há percentual global de conclusão verificável; código candidato e testes locais não significam homologação ou prontidão para produção.
 
 
-## Checkpoint documental
+## Registro do checkpoint GitHub
 
-Este snapshot será publicado no branch `codex/sigs-2.2-checkpoint-2026-12-14`, baseado no main SHA `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`, e revisado por Draft PR. Este checkpoint contém documentação; os candidatos de código M05–M08 continuam locais para publicação posterior. Nenhuma migration hospedada, configuração remota ou Production foi alterada.
+Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1
+Branch: `codex/sigs-2.2-checkpoint-2026-12-14`; base `main` SHA `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`. Este checkpoint documental não inclui o código candidato M05–M08, que permanece no checkout local. Não houve merge, migration hospedada ou deployment Production.

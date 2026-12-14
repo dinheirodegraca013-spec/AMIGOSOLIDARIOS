@@ -1,0 +1,58 @@
+{
+  "updated_at": "2026-12-14T05:40:55Z",
+  "project": "SIGS — Amigos Solidários",
+  "scope": {
+    "baseline": "2.1 com adendo 2.2 em atualização",
+    "modules_claimed": 37,
+    "questions_claimed": 280,
+    "business_rules_claimed": 100,
+    "milestones": 18
+  },
+  "repository": {
+    "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
+    "branch": "codex/sigs-foundation-preview",
+    "local_head": "a9c172fc30908cad0f423ab75f885bc6ea33a157",
+    "remote_head": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
+    "main_modified": false
+  },
+  "deployment": {
+    "production": "no changes this run",
+    "readiness": "last verified 503 due intentional production gates; revalidate before claims"
+  },
+  "environment": {
+    "development": "local synthetic fixtures",
+    "hosted_supabase_migrations": "none this run",
+    "managed_local_stack": "not running"
+  },
+  "agents": {
+    "active_subagents": 1,
+    "root_active": true,
+    "max_subagents": 100,
+    "per_agent_timing_and_cost": "unavailable"
+  },
+  "deliverables": {
+    "M05": "candidate_local",
+    "M06": "candidate_in_progress",
+    "M07": "candidate_local",
+    "M08": "candidate_local",
+    "scope_22": "documentação de escopo 2.2 local revisada; checkpoint branch/Draft PR em preparação"
+  },
+  "gates": {
+    "RBAC_RLS": "closed_pending_institutional_approval",
+    "institutional_homologation": "not_complete",
+    "production_readiness": "not_complete"
+  },
+  "github_checkpoint": {
+    "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+    "pr_number": 1,
+    "pr_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+    "base_branch": "main",
+    "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
+    "status": "draft",
+    "checkpoint_file_count": 5,
+    "includes_m05_m08_code": false,
+    "main_updated": false,
+    "production_deployed": false
+  },
+  "updated_at_utc": "2026-12-14T05:42:00Z"
+}
