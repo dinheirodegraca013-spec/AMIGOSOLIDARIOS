@@ -19,6 +19,43 @@ ALTER TABLE public.beneficiaries
   ADD COLUMN postal_code text,
   ADD COLUMN phone text;
 
+CREATE OR REPLACE FUNCTION private.is_valid_cpf_candidate(value text)
+RETURNS boolean
+LANGUAGE plpgsql
+IMMUTABLE
+STRICT
+PARALLEL SAFE
+SET search_path = ''
+AS $$
+DECLARE
+  total integer;
+  first_digit integer;
+  second_digit integer;
+  position integer;
+BEGIN
+  IF value !~ '^[0-9]{11}$' OR value ~ '^([0-9])\1{10}$' THEN
+    RETURN false;
+  END IF;
+
+  total := 0;
+  FOR position IN 1..9 LOOP
+    total := total + substring(value FROM position FOR 1)::integer * (11 - position);
+  END LOOP;
+  first_digit := (total * 10) % 11;
+  IF first_digit = 10 THEN first_digit := 0; END IF;
+
+  total := 0;
+  FOR position IN 1..10 LOOP
+    total := total + substring(value FROM position FOR 1)::integer * (12 - position);
+  END LOOP;
+  second_digit := (total * 10) % 11;
+  IF second_digit = 10 THEN second_digit := 0; END IF;
+
+  RETURN substring(value FROM 10 FOR 1)::integer = first_digit
+    AND substring(value FROM 11 FOR 1)::integer = second_digit;
+END;
+$$;
+
 ALTER TABLE public.beneficiaries
   ADD CONSTRAINT beneficiaries_rg_nonblank_check
     CHECK (rg IS NULL OR (
@@ -27,10 +64,7 @@ ALTER TABLE public.beneficiaries
       AND rg !~ '^[[:space:]]|[[:space:]]$'
     )),
   ADD CONSTRAINT beneficiaries_cpf_nonblank_check
-    CHECK (cpf IS NULL OR (
-      cpf ~ '^[0-9]{11}$'
-      AND cpf !~ '^([0-9])\1{10}$'
-    )),
+    CHECK (cpf IS NULL OR private.is_valid_cpf_candidate(cpf)),
   ADD CONSTRAINT beneficiaries_sus_card_number_nonblank_check
     CHECK (sus_card_number IS NULL OR (
       sus_card_number = btrim(sus_card_number)
@@ -67,7 +101,7 @@ COMMENT ON COLUMN public.beneficiaries.birth_date IS
 COMMENT ON COLUMN public.beneficiaries.rg IS
   'Candidate external identifier; collection, validation, retention and field-level access remain subject to D00-03/16 and institutional LGPD review. No uniqueness or search rule is inferred.';
 COMMENT ON COLUMN public.beneficiaries.cpf IS
-  'Candidate restricted personal identifier; when an approved path exists, storage is digits-only with 11 digits and repeated-digit values rejected. D00-03/16 and institutional LGPD review may veto collection. No uniqueness, search or authorization is inferred.';
+  'Candidate restricted personal identifier; when an approved path exists, storage is digits-only with 11 digits, valid check digits, and repeated-digit values rejected. D00-03/16 and institutional LGPD review may veto collection. No uniqueness, search or authorization is inferred.';
 COMMENT ON COLUMN public.beneficiaries.sus_card_number IS
   'Candidate health identifier; collection is blocked until an approved health purpose, retention and professional/field access are defined under D00-03/06/16 and LGPD review. No uniqueness or search rule is inferred.';
 COMMENT ON COLUMN public.beneficiaries.address IS
@@ -81,4 +115,9 @@ COMMENT ON COLUMN public.beneficiaries.phone IS
 
 -- Keep all access closed even if future database defaults change.
 REVOKE ALL PRIVILEGES ON TABLE public.beneficiaries
+  FROM PUBLIC, anon, authenticated, service_role;
+
+COMMENT ON FUNCTION private.is_valid_cpf_candidate(text) IS
+  'Pure candidate validation for canonical CPF format and check digits. Does not collect, authorize, or expose CPF data.';
+REVOKE ALL PRIVILEGES ON FUNCTION private.is_valid_cpf_candidate(text)
   FROM PUBLIC, anon, authenticated, service_role;

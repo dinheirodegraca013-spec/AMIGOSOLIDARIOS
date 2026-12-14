@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(29);
+SELECT plan(32);
 
 SELECT has_table('public', 'beneficiaries', 'F01-F08 share the central beneficiary table');
 SELECT has_column('public', 'beneficiaries', 'id', 'the central identity has a stable UUID');
@@ -42,6 +42,21 @@ SELECT ok(
   AND NOT has_table_privilege('authenticated', 'public.beneficiaries', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE')
   AND NOT has_table_privilege('service_role', 'public.beneficiaries', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE'),
   'API roles retain no table privileges'
+);
+SELECT ok(
+  NOT EXISTS (
+    SELECT 1 FROM pg_proc AS routine
+    CROSS JOIN LATERAL aclexplode(
+      COALESCE(routine.proacl, acldefault('f', routine.proowner))
+    ) AS privilege
+    WHERE routine.oid = 'private.is_valid_cpf_candidate(text)'::regprocedure
+      AND privilege.grantee = 0
+      AND privilege.privilege_type = 'EXECUTE'
+  )
+  AND NOT has_function_privilege('anon', 'private.is_valid_cpf_candidate(text)', 'EXECUTE')
+  AND NOT has_function_privilege('authenticated', 'private.is_valid_cpf_candidate(text)', 'EXECUTE')
+  AND NOT has_function_privilege('service_role', 'private.is_valid_cpf_candidate(text)', 'EXECUTE'),
+  'the CPF validator grants no direct execution to API roles or PUBLIC'
 );
 SELECT ok(
   NOT EXISTS (
@@ -128,6 +143,14 @@ SELECT throws_ok(
 SELECT throws_ok(
   format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '11111111111', :'beneficiary_id'),
   '23514', NULL, 'repeated-digit CPF is rejected'
+);
+SELECT throws_ok(
+  format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '52998224724', :'beneficiary_id'),
+  '23514', NULL, 'CPF with an invalid check digit is rejected'
+);
+SELECT throws_ok(
+  format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '12345678901', :'beneficiary_id'),
+  '23514', NULL, 'well-formed CPF digits with invalid checksum are rejected'
 );
 SELECT throws_ok(
   format('UPDATE public.beneficiaries SET sus_card_number = %L WHERE id = %L', '   ', :'beneficiary_id'),
