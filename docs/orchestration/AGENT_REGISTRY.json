@@ -359,7 +359,7 @@
       "observed_at": "2026-12-14T16:05:41Z"
     }
   ],
-  "updated_at": "2026-12-14T16:53:55Z",
+  "updated_at": "2026-12-14T17:14:31Z",
   "agents": [
     {
       "id": "root",
@@ -518,5 +518,100 @@
     ],
     "second_wave_30": "not_started",
     "reason": "Depois da revisão M03, não restaram 30 tarefas independentes de código seguras neste checkpoint; nenhuma capacidade foi contabilizada como ativa sem evidência."
+  },
+  "current_wave_followup": {
+    "observed_at": "2026-12-14T17:14:31Z",
+    "dispatched_tasks": 20,
+    "completed_tasks": 20,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "second_wave_30": "not_started",
+    "unavailable": [
+      "pico simultâneo exato",
+      "tempos individuais"
+    ],
+    "tasks": [
+      {
+        "id": "ci_startup_diagnosis",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "workflow_diagnostics",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_followthrough",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "independent_local_work",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "publication_integrity_audit",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "ci_diag_implementation",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_concurrency_test",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_api_acceptance",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m02_local_catalogs",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m07_idempotency_contract",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "publication_preflight",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m06_fail_closed_tests",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "forms_no_pii_acceptance",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "readiness_local_contract",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m09_gate_preparation",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "auth_local_regression",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "scope_traceability_22",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "preview_readiness_verification",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "unit_lifecycle_tests",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "default_deny_matrix_tests",
+        "status": "COMPLETED"
+      }
+    ],
+    "note": "Onda de 20 tarefas com revisões/entregas locais; não inferir 20 simultâneos. A onda de 30 não foi iniciada sem 30 tarefas independentes úteis."
   }
 }

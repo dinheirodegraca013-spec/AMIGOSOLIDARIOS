@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:00:24Z",
+  "updated_at": "2026-12-14T17:14:31Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,12 +7,12 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "head_sha": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 15,
-      "observed_at": "2026-12-14T16:53:55Z",
+      "observed_at": "2026-12-14T17:14:31Z",
       "latest_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "note": "Draft PR #2; base 15967aa; main intacta.",
+      "note": "Draft PR #2; HEAD remoto verificado em 72c1dd1 antes do novo checkpoint local; main intacta.",
       "code_files": 9,
       "documentation_files": 6
     },
@@ -172,18 +172,17 @@
       },
       "pending_checkpoint": null,
       "latest_completed": {
-        "run": 73,
-        "run_id": 49328920523,
-        "state": "SUCCESS",
-        "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-        "observed_at": "2026-12-14T16:05:41Z",
+        "run": 75,
+        "run_id": 49339373437,
+        "state": "FAILURE_DATABASE_STARTUP",
+        "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+        "observed_at": "2026-12-14T16:53:55Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
           "gitleaks": "SUCCESS"
         },
-        "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+        "attempts": 2
       },
       "duplicate_push_run": {
         "run": 60,
@@ -222,12 +221,13 @@
     "readiness": "DEV /api/ready HTTP 503 verificado em 2026-12-14T12:32:41Z; publicSignupPolicy=enabled; não relaxar o gate.",
     "safety": "Sem acesso institucional, grants/policies, migration hospedada, produção ou alteração de main.",
     "local_full_verification": {
-      "vitest": "975/975, 78 arquivos",
-      "node": "19/19",
-      "lint": "Biome PASS",
-      "diff_check": "PASS",
-      "publication_integrity": "PASS; readback remoto byte a byte antes e depois da atualização da branch",
-      "build": "CI #73 PASS"
+      "vitest": "1001/1001 em 79 arquivos",
+      "node": "28/28",
+      "lint": "Biome PASS — 189 arquivos",
+      "typecheck": "PASS",
+      "diff_check": "PASS com tratamento de CRLF preexistente nas docs",
+      "integrity": "13/13 Node tests",
+      "m03_sql_race": "sintaxe PASS; runtime pendente de CI"
     },
     "local_progress": {
       "M03": "Normalizer CPF/telefone e constraint candidata com checksum passaram CI #55; 01r 32 assertions. Revisão independente passou. Persistência operacional de identificadores permanece bloqueada.",
@@ -319,6 +319,14 @@
       "observed_at": "2026-12-14T17:00:24Z",
       "production_changed": false,
       "api_ready": "not revalidated"
+    },
+    "acceleration_09_followup": {
+      "delegated_tasks": 20,
+      "completed_tasks": 20,
+      "active_subagents": 0,
+      "peak_concurrent_agents": null,
+      "second_wave_30": "not_started",
+      "note": "Contagem de tarefas concluídas verificável; pico simultâneo não mensurado."
     }
   },
   "unavailable": [

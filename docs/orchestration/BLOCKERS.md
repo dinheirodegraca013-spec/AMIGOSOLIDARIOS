@@ -22,6 +22,14 @@
 - CI #55 SUCCESS em 232be5c segue histórico e inclui 01j 22/22; não é o CI corrente.
 - Escrita de PII, RBAC/RLS, M08, readiness DEV e Production permanecem bloqueados/pendentes.
 
+# Atualização de bloqueios — Aceleração 09 continuação — 2026-12-14T17:14:31Z
+
+- **CI banco:** run #75 continua falho na inicialização Supabase. O log original foi descartado pelo workflow, então sua causa exata não pode ser recuperada. Um resumo sanitizado por categorias está integrado localmente; a próxima execução deve revelar a classe sem expor segredos. Banco/pgTAP, Auth/MFA e corrida 01B ainda não foram validados no código candidato mais novo.
+- **M03 simultaneidade:** harness de duas sessões foi criado e ligado ao workflow; apenas `bash -n` foi executado localmente. A corrida SQL aguarda stack local/CI.
+- **Readiness DEV:** consulta pública recente confirmou HTTP 503, `publicSignupPolicy=enabled`. Não foi alterada a configuração hospedada. Requer ação administrativa aprovada e revalidação depois.
+- **Homologação e acesso:** F01–F08 continuam prévia sem persistência; grants/RLS, acessos institucionais, migrations hospedadas, main e Production permanecem fechados.
+- **Próxima ação técnica:** publicar checkpoint íntegro sem force push e observar o novo CI. Se a inicialização voltar a falhar, usar somente a categoria sanitizada para escolher a correção; não imprimir log bruto.
+
 # Bloqueios e pendências atuais
 
 Atualizado: 2026-12-14T13:46:14Z.

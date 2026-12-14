@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:53:55Z",
+  "updated_at": "2026-12-14T17:14:31Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -651,6 +651,89 @@
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
       "blocker": "A workflow deliberadamente oculta todo o log de supabase start e o runner local não tem Docker/Supabase CLI/psql/pg_prove; causa da falha não determinada.",
       "next_step": "Recuperar diagnóstico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
+    },
+    {
+      "id": "CI-STARTUP-DIAGNOSTIC-002",
+      "module": "CI",
+      "requirement": "diagnóstico seguro da falha de inicialização Supabase em CI",
+      "priority": "P0",
+      "owner": "root",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/summarize-supabase-start-failure.mjs",
+        "scripts/ci/summarize-supabase-start-failure.test.mjs"
+      ],
+      "acceptance": "em falha publica somente categorias allowlisted, código e metadados; nunca log bruto; CI futuro identifica categoria",
+      "evidence": "8 testes do helper passam; teste sintético prova ausência de Bearer, JWT, credenciais URL, ANSI e payload arbitrário; run #75 precedente ainda sem causa exata",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "npm run test:integrity incluído; CI pendente"
+    },
+    {
+      "id": "M03-PROFILE-RACE-001",
+      "module": "M03",
+      "requirement": "provar atualização otimista simultânea em duas sessões com auditoria mínima",
+      "priority": "P0",
+      "owner": "m03_concurrency_test",
+      "status": "BLOCKED",
+      "depends_on": [
+        "CI-STARTUP-DIAGNOSTIC-002"
+      ],
+      "files": [
+        "scripts/e2e/03-m03-profile-update-race.sh",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance": "uma escrita v1→v2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
+      "evidence": "bash -n passou; não executado sem PostgreSQL local; passo integrado no workflow e aguarda CI",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "execução SQL pendente no próximo CI"
+    },
+    {
+      "id": "GOV-CHECKPOINT-INTEGRITY-002",
+      "module": "governance",
+      "requirement": "comparar branch/base e bytes locais/remotos antes e depois da publicação",
+      "priority": "P0",
+      "owner": "publication_preflight",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/ci/checkpoint-integrity.mjs",
+        "scripts/ci/checkpoint-integrity.test.mjs",
+        "package.json"
+      ],
+      "acceptance": "abort on branch advance, byte/hash/OID divergence, UTF-8 invalid, truncation, or file mutation; verify remote after update",
+      "evidence": "13/13 integrity tests pass incluindo 4 testes do novo wrapper",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "npm run test:integrity 13/13"
+    },
+    {
+      "id": "SIGS-ACC09-FOLLOWUP-TESTS",
+      "module": "M01-M07",
+      "requirement": "regressões locais de gates, conflito M03, formulários, requests, fila, auth e readiness",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TESTING",
+      "depends_on": [],
+      "files": [
+        "src/app/api/auth/mfa/challenge/route.test.ts",
+        "src/app/api/ready/route.test.ts",
+        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
+        "src/app/api/units/[unitId]/categories/route.test.ts",
+        "src/app/api/units/[unitId]/requests/route.test.ts",
+        "src/app/api/units/[unitId]/queue/fail-closed.test.ts",
+        "src/lib/authz/department-scope.test.ts",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
+        "supabase/tests/01b_organization_units.test.sql"
+      ],
+      "acceptance": "local regression passes without opening permissions, duplicate PII, or changing production",
+      "evidence": "Vitest 1001/1001; node 28/28; lint/typecheck pass. New pgTAP assertions not executed pending CI",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "full local npm test PASS; next CI required for pgTAP"
     }
   ]
 }

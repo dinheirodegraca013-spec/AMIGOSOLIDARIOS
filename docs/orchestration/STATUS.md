@@ -1,3 +1,13 @@
+## Operação SIGS — Aceleração 09, continuação — 2026-12-14T17:14:31Z
+
+- Trabalho local preparado sobre o Draft PR #2, branch `codex/sigs-acceleration-09-2026-12-14`, cujo último HEAD remoto verificado era `72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db`. Este novo checkpoint ainda não foi publicado.
+- CI #75 permanece a última execução remota: aplicação e Gitleaks passaram; a stack Supabase falhou ao iniciar, então migrations/pgTAP/Auth/MFA/01B não rodaram. A causa desta falha segue indisponível; o próximo CI emitirá somente categorias allowlisted, sem log bruto.
+- Integrado harness de duas sessões para M03 e etapa correspondente no workflow. `bash -n` passou; a corrida real e o pgTAP aguardam o CI, pois o ambiente local não tem PostgreSQL/Supabase CLI/Docker.
+- Adicionado preflight de publicação que faz fetch antes/depois, verifica SHA de base/ref remoto e compara tamanho, SHA-256, OID Git e bytes. Testes de integridade: 13/13, incluindo branch avançada, truncamento, Unicode/CRLF e arquivo alterado durante a leitura.
+- Regressão local: Vitest 1001/1001 (79 arquivos), Node 28/28, Biome PASS (189 arquivos), typecheck PASS e diff-check PASS com CRLF preexistente tratado. M01/M02/M03/M05/M06, Auth, readiness e F01–F08 ganharam testes adicionais; não foram abertas permissões.
+- F01–F08 seguem sem envio/persistência operacional; M09–M11 e decisões institucionais continuam pendentes. Preview anterior READY, mas `/api/ready` retorna 503 enquanto `publicSignupPolicy=enabled`. Nenhuma mudança em Production, main, Supabase hospedado, grants ou RLS.
+- 20 tarefas delegadas concluídas nesta continuação; o pico simultâneo não foi medido. A onda de 30 não foi aberta sem 30 tarefas independentes úteis sob os gates atuais.
+
 ## Operação SIGS — Aceleração 09 — 2026-12-14T16:53:55Z
 
 - Draft PR #2: [39ecd91](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2), branch `codex/sigs-acceleration-09-2026-12-14`, base `15967aa`. `main` permanece intacta.

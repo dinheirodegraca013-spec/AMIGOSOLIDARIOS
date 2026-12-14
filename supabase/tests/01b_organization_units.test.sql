@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(82);
+SELECT plan(85);
 
 CREATE TEMP TABLE whitespace_constraint_failures (
   field_name text NOT NULL,
@@ -500,6 +500,35 @@ SELECT lives_ok(
     SELECT 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01', id, 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'
     FROM public.units WHERE name = 'Unidade de teste A'$$,
   'reactivating a unit permits a new assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'),
+  2,
+  'reactivation preserves the ended period and creates a separate assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'
+     AND assignment.ended_at IS NOT NULL),
+  1,
+  'reactivation does not reopen the original assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'
+     AND assignment.ended_at IS NULL),
+  1,
+  'reactivation leaves exactly one new active assignment period'
 );
 DO $clear_assignment_end_actor$
 BEGIN

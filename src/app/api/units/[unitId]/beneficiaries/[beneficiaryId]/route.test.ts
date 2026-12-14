@@ -794,6 +794,30 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     });
   });
 
+  it("returns a generic precondition failure for a stale version without exposing or claiming a write", async () => {
+    mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
+
+    const response = await PATCH(
+      patchRequest(
+        profilePatchBody({ fullName: "Nome Sintético Concorrente" }),
+        origin,
+        "application/json",
+        '"1"',
+      ),
+      context(),
+    );
+    const body = await response.text();
+
+    expect(response.status).toBe(412);
+    expect(body).toBe('{"ok":false}');
+    expect(body).not.toContain("Nome Sintético Concorrente");
+    expect(response.headers.get("ETag")).toBeNull();
+    expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
+      full_name: "Nome Sintético Concorrente",
+    });
+    expect(mocks.eq).toHaveBeenCalledWith("profile_version", 1);
+  });
+
   it("does not claim success when the scoped row is absent or the database rejects the update", async () => {
     mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
     const absent = await PATCH(

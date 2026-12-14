@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:00:24Z",
+  "updated_at": "2026-12-14T17:14:31Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -44,7 +44,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "optimistic_concurrency_candidate_local_tests_pass_ci_database_not_validated",
-      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados."
+      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados. Testes atuais de conflito HTTP/UI e corrida local adicionados; Vitest integral 1001/1001, mas migration e concorrência SQL ainda aguardam CI."
     },
     {
       "id": "M04",
@@ -292,5 +292,24 @@
   "rules_inventory": {
     "rn001_rn080": "baseline; map each rule to implementation and test",
     "rn081_rn100": "adendo proposals awaiting approval"
+  },
+  "latest_local_checkpoint": {
+    "observed_at": "2026-12-14T17:14:31Z",
+    "branch": "codex/sigs-acceleration-09-2026-12-14",
+    "remote_head_before_changes": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
+    "local_validation": {
+      "vitest": "1001/1001",
+      "node": "28/28",
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "publication_integrity": "13/13"
+    },
+    "ci_latest": {
+      "run": 75,
+      "state": "FAILURE_DATABASE_STARTUP",
+      "database_tests": "not run",
+      "sanitized_diagnostics": "added for next run"
+    },
+    "gates": "RBAC/RLS/grants, institutional acceptance and Production unchanged"
   }
 }

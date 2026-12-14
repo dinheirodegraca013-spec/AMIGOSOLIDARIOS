@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:00:24Z",
+  "updated_at": "2026-12-14T17:14:31Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -10,9 +10,9 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/sigs-foundation-preview",
+    "local_branch": "codex/sigs-acceleration-09-2026-12-14",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
-    "checkpoint_head": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "checkpoint_head": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
     "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
@@ -37,18 +37,19 @@
     },
     "pending": null,
     "latest_completed": {
-      "run": 73,
-      "run_id": 49328920523,
-      "state": "SUCCESS",
-      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-      "observed_at": "2026-12-14T16:05:41Z",
+      "run": 75,
+      "run_id": 49339373437,
+      "state": "FAILURE_DATABASE_STARTUP",
+      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+      "observed_at": "2026-12-14T16:53:55Z",
+      "attempts": 2,
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
         "gitleaks": "SUCCESS"
       },
-      "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+      "summary": "CI #75 segue como última execução remota; aplicação/Gitleaks passaram, banco falhou ao iniciar stack. Foi integrado diagnóstico sanitizado para próximo CI; causa desta execução segue indisponível."
     },
     "duplicate_push_run": {
       "run": 60,
@@ -131,13 +132,13 @@
       "note": "Dezesseis tarefas delegadas terminaram; não há medição confiável do pico simultâneo nem evidência de 15 ou 30 agentes ativos."
     },
     "wave_2026_12_14_acceleration_09_followup": {
-      "dispatched_tasks": 15,
-      "completed_tasks": 15,
-      "active_tasks": 0,
+      "dispatched_tasks": 20,
+      "completed_tasks": 20,
+      "active_tasks_in_this_wave": 0,
       "peak_simultaneous_agents": null,
-      "observed_at": "2026-12-14T16:53:55Z",
+      "observed_at": "2026-12-14T17:14:31Z",
       "second_wave_30": "not_started",
-      "note": "15 revisões independentes de M03/transferência concluídas; pico simultâneo não foi medido. A onda de 30 não foi aberta sem 30 pacotes independentes úteis."
+      "note": "20 tarefas de revisão e implementação/testes locais concluídas nesta continuação; pico simultâneo não medido. Não abrir onda de 30 sem pacotes independentes úteis no escopo com gates fechados."
     }
   },
   "gates": {
@@ -161,14 +162,19 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "vitest": "975/975, 78 arquivos",
-    "node": "19/19",
-    "lint": "Biome PASS",
-    "diff_check": "PASS",
-    "publication_integrity": "PASS; readback remoto byte a byte antes e depois da atualização da branch",
-    "build": "CI #73 PASS"
+    "vitest": "1001/1001 (79 arquivos)",
+    "node": "28/28",
+    "lint": "Biome PASS (189 arquivos)",
+    "typecheck": "PASS",
+    "diff_check": "PASS com core.whitespace=cr-at-eol",
+    "publication_integrity": "13/13; readback e avanço de branch testados",
+    "m03_race": "bash -n PASS; corrida SQL aguarda CI",
+    "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
+    "build": "CI #75 aplicação builds Preview/Production SUCCESS, no commit anterior 39ecd91"
   },
-  "active_work": [],
+  "active_work": [
+    "checkpoint local em validação; publicação remota pendente"
+  ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
     "run": 75,
@@ -198,21 +204,24 @@
       "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
+    "summary": "CI #75 segue como última execução remota; aplicação/Gitleaks passaram, banco falhou ao iniciar stack. Foi integrado diagnóstico sanitizado para próximo CI; causa desta execução segue indisponível."
   },
-  "pending_ci": null,
+  "pending_ci": "Próximo CI após publicação: validar início Supabase, migrations/pgTAP, Auth/MFA, 01B e nova corrida M03",
   "execution_split": {
     "historical_ci": "CI #69 SUCCESS no código 1986636; inclui 01j com 22 assertions. CI #21 é baseline histórica 21102b.",
     "current_ci": "CI #75 falhou duas vezes ao iniciar a stack Supabase local no commit 39ecd91; aplicação e Gitleaks passaram, migrations/pgTAP/Auth/MFA/01B não executaram.",
     "pending_ci": "Sem execução pendente; diagnóstico da inicialização da stack necessário."
   },
   "local_full_verification": {
-    "vitest": "975/975, 78 arquivos",
-    "node": "19/19",
-    "lint": "Biome PASS",
-    "diff_check": "PASS",
-    "publication_integrity": "PASS; readback remoto byte a byte antes e depois da atualização da branch",
-    "build": "CI #73 PASS"
+    "vitest": "1001/1001 (79 arquivos)",
+    "node": "28/28",
+    "lint": "Biome PASS (189 arquivos)",
+    "typecheck": "PASS",
+    "diff_check": "PASS com core.whitespace=cr-at-eol",
+    "publication_integrity": "13/13; readback e avanço de branch testados",
+    "m03_race": "bash -n PASS; corrida SQL aguarda CI",
+    "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
+    "build": "CI #75 aplicação builds Preview/Production SUCCESS, no commit anterior 39ecd91"
   },
   "latest_green": {
     "run": 73,

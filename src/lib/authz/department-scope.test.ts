@@ -180,6 +180,18 @@ describe("department scope", () => {
     ).toBe(false);
   });
 
+  it("does not infer membership in another unit from the active unit assignment", async () => {
+    const otherUnitId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+
+    expect(
+      await isUserInDepartmentWithClient(
+        makeClient(),
+        otherUnitId,
+        departmentId,
+      ),
+    ).toBe(false);
+  });
+
   it("uses the scoped server client in its convenience wrapper", async () => {
     expect(await isCurrentUserInDepartment(unitId, departmentId)).toBe(true);
     expect(mocks.createClient).toHaveBeenCalledOnce();

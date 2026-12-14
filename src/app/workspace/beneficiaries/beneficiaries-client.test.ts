@@ -548,8 +548,9 @@ describe("BeneficiariesClient", () => {
     expect(container.textContent).not.toContain("Nome Social Antigo");
   });
 
-  it("reports a stale profile version without claiming the edit succeeded", async () => {
-    vi.spyOn(globalThis, "fetch")
+  it("refreshes a stale edit without saving and reopens with the latest profile version", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(response(authorizedUnits))
       .mockResolvedValueOnce(
         response({
@@ -565,6 +566,15 @@ describe("BeneficiariesClient", () => {
           ok: true,
           canUpdate: true,
           beneficiaries: [{ ...person, profileVersion: 4 }],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 5 }],
           nextPage: null,
         }),
       );
@@ -595,6 +605,29 @@ describe("BeneficiariesClient", () => {
         (button) => button.textContent === "Editar Pessoa Sintética",
       ),
     ).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+
+    const refreshedEditButton = Array.from(
+      container.querySelectorAll("button"),
+    ).find((button) => button.textContent === "Editar Pessoa Sintética");
+    await act(async () => refreshedEditButton?.click());
+    const refreshedEditForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    if (!refreshedEditForm) throw new Error("Refreshed edit form not found");
+
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    await act(async () => refreshedEditForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      5,
+      `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
+      expect.objectContaining({
+        method: "PATCH",
+        headers: expect.objectContaining({ "if-match": '"4"' }),
+      }),
+    );
+    expect(container.textContent).toContain("Dados atualizados.");
   });
 
   it("clears displayed identity and fails closed when an update is denied", async () => {

@@ -6,12 +6,13 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs next.config.ts vitest.config.mts package.json biome.json",
+    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/checkpoint-integrity.mjs scripts/ci/checkpoint-integrity.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs next.config.ts vitest.config.mts package.json biome.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run && node --test scripts/e2e/local-auth-origin-guard.test.mjs scripts/ci/verify-git-publication.test.mjs",
+    "test": "vitest run && node --test scripts/e2e/local-auth-origin-guard.test.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/checkpoint-integrity.test.mjs",
     "test:e2e:local-auth": "node scripts/e2e/local-auth-mfa.mjs",
-    "test:integrity": "node --test scripts/ci/verify-git-publication.test.mjs",
-    "verify:publication": "node scripts/ci/verify-git-publication.mjs"
+    "test:integrity": "node --test scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/checkpoint-integrity.test.mjs",
+    "verify:publication": "node scripts/ci/verify-git-publication.mjs",
+    "preflight:checkpoint": "node scripts/ci/checkpoint-integrity.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
