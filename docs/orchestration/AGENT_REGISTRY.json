@@ -63,7 +63,7 @@
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T13:29:37Z",
+  "updated_at": "2026-12-14T13:35:17Z",
   "agents": [
     {
       "id": "root",
@@ -147,13 +147,13 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T13:29:37Z",
+    "observed_at": "2026-12-14T13:35:17Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": 4,
-    "capacity_source": "Runtime expõe até 100 subagentes (101 slots contando o agente principal); quatro foram usados em paralelo nesta onda. Máximo anunciado não equivale a uso ativo.",
-    "note": "Todos os quatro subagentes desta onda concluíram; zero ativos no momento do registro."
+    "capacity_source": "Runtime expõe até 100 subagentes e 101 slots contando o principal; quatro agentes foram utilizados em paralelo nesta onda.",
+    "note": "Quatro subagentes concluídos; zero ativos no snapshot."
   }
 }

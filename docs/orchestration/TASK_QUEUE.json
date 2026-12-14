@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:29:37Z",
+  "updated_at": "2026-12-14T13:35:17Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -460,10 +460,10 @@
         "src/lib/beneficiaries/identity-input.test.ts"
       ],
       "acceptance": "testes focados e formatador aprovados; CI do commit corrente verde antes de aceite técnico",
-      "evidence": "41/41 focais passaram; Biome e diff-check passaram; publicado em f1fe583e380fe75e89b692baa94771795f7e0d51.",
-      "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "evidence": "41/41 focais; Biome/diff-check passam; fix EOF publicado; CI #53 pendente.",
+      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI remoto ainda não listado na consulta de 2026-12-14T13:29:37Z."
+      "tests": "CI #49 apenas lint EOF falhou; DB/pgTAP/Auth/MFA/01B/Gitleaks passaram."
     },
     {
       "id": "CI-CURRENT-002",
@@ -480,10 +480,10 @@
         "src/lib/beneficiaries/identity-input.test.ts"
       ],
       "acceptance": "todos os jobs aplicacionais, DB/pgTAP/Auth/01B e Gitleaks concluídos com sucesso no commit f1fe583",
-      "evidence": "CI #47 continua sendo último verde; #45 validou 01j; a consulta do novo commit ainda não retornou run.",
-      "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "evidence": "CI #49 falhou somente EOF Biome em f1fe583; corrigido em c0aac9f; CI #53 pendente.",
+      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "pendente de execução/indexação GitHub Actions."
+      "tests": "CI #53 pending: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
     }
   ]
 }
