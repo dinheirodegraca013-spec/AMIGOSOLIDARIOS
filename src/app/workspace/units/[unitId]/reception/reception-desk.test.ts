@@ -2,6 +2,7 @@
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, type Mock, vi } from "vitest";
+import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
 
 const component = Object.values(
   import.meta.glob("./reception-desk.tsx", { eager: true }),
@@ -51,6 +52,11 @@ beforeEach(() => {
           ],
           nextPage: null,
         });
+      if (url.endsWith("/requests") && init?.method === "POST")
+        return Response.json(
+          { ok: true, requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" },
+          { status: 201 },
+        );
       if (init?.method === "POST")
         return Response.json({ ok: true, id: visitId }, { status: 201 });
       if (init?.method === "PATCH") {
@@ -65,6 +71,25 @@ async function settle(delay = 0) {
 }
 async function render() {
   await act(async () => root.render(createElement(ReceptionDesk, { unitId })));
+  await settle();
+}
+async function selectBeneficiary() {
+  const input = container.querySelector(
+    "#beneficiary-search",
+  ) as HTMLInputElement;
+  setValue(input, "Nome");
+  await settle(300);
+  const select = container.querySelector(
+    "#beneficiary-choice",
+  ) as HTMLSelectElement;
+  setValue(select, beneficiaryId);
+  await settle();
+}
+async function selectOfficialForm(formId: string) {
+  const select = container.querySelector(
+    "#official-form-choice",
+  ) as HTMLSelectElement;
+  setValue(select, formId);
   await settle();
 }
 function setValue(
@@ -132,5 +157,98 @@ it("searches an existing beneficiary and posts only the selected id for check-in
       method: "POST",
       body: JSON.stringify({ beneficiaryId }),
     }),
+  );
+});
+
+it("renders each official form from the shared field registry", async () => {
+  await render();
+  expect(container.querySelector("#official-form-choice")).toBeNull();
+  await selectBeneficiary();
+  const form = container.querySelector(
+    '[aria-labelledby="official-form-heading"]',
+  ) as HTMLElement;
+  expect(
+    [...form.querySelectorAll("option")].map((item) => item.value),
+  ).toEqual(["", ...receptionFormDefinitions.map((item) => item.id)]);
+
+  for (const definition of receptionFormDefinitions) {
+    await selectOfficialForm(definition.id);
+    const renderedFields = [...form.querySelectorAll("form label")].map(
+      (label) => label.textContent?.trim() ?? "",
+    );
+    const expectedFields = definition.fields
+      .filter(
+        (field) =>
+          field.visibleByDefault &&
+          !field.serverGenerated &&
+          !field.requiresApprovedAccess,
+      )
+      .map((field) => field.label);
+    expect(renderedFields).toEqual(expectedFields);
+    const renderedText = form.textContent ?? "";
+    for (const field of definition.fields.filter(
+      (item) => item.requiresApprovedAccess,
+    )) {
+      expect(renderedFields).not.toContain(field.label);
+    }
+    expect(renderedText).toContain(definition.name);
+    if (definition.fields.some((field) => field.serverGenerated)) {
+      expect(renderedText).toContain("Data do cadastro: gerada pelo servidor");
+      expect(Boolean(form.querySelector('input[type="date"]'))).toBe(
+        definition.fields.some((field) => field.id === "birthDate"),
+      );
+    }
+  }
+});
+
+it("searches by exact identifier without changing it into a name search", async () => {
+  await render();
+  const mode = container.querySelector(
+    "#beneficiary-search-mode",
+  ) as HTMLSelectElement;
+  setValue(mode, "phone");
+  const input = container.querySelector(
+    "#beneficiary-search",
+  ) as HTMLInputElement;
+  setValue(input, "11999999999");
+  await settle(300);
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/beneficiaries?mode=phone&q=11999999999`,
+    { cache: "no-store" },
+  );
+});
+
+it("creates an F08 request using only the selected central identity and equipment", async () => {
+  await render();
+  await selectBeneficiary();
+  await selectOfficialForm("F08");
+  const equipment = container.querySelector(
+    "#F08-equipmentRequested",
+  ) as HTMLInputElement;
+  setValue(equipment, "Andador (item sintético)");
+  const form = container.querySelector(
+    '[aria-labelledby="official-form-heading"] form',
+  ) as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/requests`,
+    expect.objectContaining({
+      method: "POST",
+      body: JSON.stringify({
+        beneficiaryId,
+        formId: "F08",
+        formVersion: 1,
+        referral: null,
+        equipmentRequested: "Andador (item sintético)",
+      }),
+    }),
+  );
+  expect(container.textContent).toContain("Solicitação registrada.");
+  expect(container.textContent).toContain(
+    "O número de protocolo legível ainda não é emitido.",
   );
 });

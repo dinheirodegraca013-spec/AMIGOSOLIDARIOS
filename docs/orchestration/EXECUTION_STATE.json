@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:18:12Z",
+  "updated_at": "2026-12-14T11:50:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -47,5 +47,21 @@
     "RBAC_RLS": "closed_pending_institutional_approval",
     "institutional_homologation": "not_complete",
     "production_readiness": "not_complete"
+  },
+  "active_subagents": 0,
+  "latest_verified_ci": {
+    "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+    "run": 21,
+    "state": "success",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
+  },
+  "active_work": [],
+  "latest_local_verification": {
+    "vitest": "877/877",
+    "node": "15/15",
+    "typecheck": "pass",
+    "lint": "pass",
+    "build": "pass",
+    "pgTap": "awaiting remote CI"
   }
 }

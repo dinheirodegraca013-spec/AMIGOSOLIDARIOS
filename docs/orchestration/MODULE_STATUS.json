@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:18:12Z",
+  "updated_at": "2026-12-14T11:50:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,10 +12,12 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "head_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+    "code_ci_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+    "docs_head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
     "ci_run": 21,
     "ci_state": "success",
-    "preview_state": "READY",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
+    "preview_state": "READY preview; readiness 503",
     "production": "not changed"
   },
   "modules": [
@@ -38,42 +40,42 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "identidade básica candidata; dados e gates pendentes"
+      "evidence": "Busca name/cpf/phone/id local; 53/53 focal e Biome passaram. Escritas precisam normalizar CPF/telefone."
     },
     {
       "id": "M04",
       "name": "Origens e indicações",
-      "status": "PLANNED",
+      "status": "BLOCKED",
       "code_state": "not_verified",
-      "evidence": "evento depende de decisão institucional"
+      "evidence": "Persistência aguarda D00-02/03/16; proposta e critérios TC096 preparados, sem gravação."
     },
     {
       "id": "M05",
       "name": "Recepção",
-      "status": "TESTED",
+      "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "CI remoto #21 aprovado (aplicação + migrations/pgTAP); PR #1 Draft; aceite institucional e acessos pendentes."
+      "evidence": "F01-F08 versionados; UI pesquisa e envia ao M07, 5/5 focais; cadastro/campos do formulário não são persistidos e protocolo legível não existe."
     },
     {
       "id": "M06",
       "name": "Filas de atendimento",
-      "status": "TESTED",
+      "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "CI remoto #21 aprovado (aplicação + migrations/pgTAP); PR #1 Draft; aceite institucional e acessos pendentes."
+      "evidence": "Leitura associação serviço-setor via RPC; rota 4/4 e typecheck/Biome passaram; pgTAP local não executado; grants fechados."
     },
     {
       "id": "M07",
       "name": "Solicitações e protocolos",
-      "status": "TESTED",
+      "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "CI remoto #21 aprovado (aplicação + migrations/pgTAP); PR #1 Draft; aceite institucional e acessos pendentes."
+      "evidence": "POST candidato F01-F08; API 11/11/typecheck/Biome passaram; pgTAP 33 planejado, não executado; sem grants."
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
-      "status": "TESTED",
+      "status": "BLOCKED",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "CI remoto #21 aprovado (aplicação + migrations/pgTAP); PR #1 Draft; aceite institucional e acessos pendentes."
+      "evidence": "Validação payload 9/9; API permanece 403 até aprovação de RBAC, estados e contrato M07."
     },
     {
       "id": "M09",

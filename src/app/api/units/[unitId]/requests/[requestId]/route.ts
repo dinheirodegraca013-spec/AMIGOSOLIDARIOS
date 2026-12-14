@@ -14,6 +14,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     request.nextUrl.searchParams.size !== 0
   )
     return authResponse(400, { ok: false });
-  const checked = await authorizeRequests(request, raw.toLowerCase());
-  return checked.denied;
+  const checked = await authorizeRequests(request, raw.toLowerCase(), "read");
+  if ("denied" in checked) return checked.denied;
+  return authResponse(403, { ok: false }, checked.response);
 }

@@ -99,51 +99,32 @@ export async function GET(request: NextRequest, context: Context) {
     if (!canRead && !canManage)
       return authResponse(403, { ok: false }, response);
 
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-    const { data: service, error: serviceError } = await client
-      .from("services")
-      .select("id,status")
-      .eq("id", ids.serviceId)
-      .eq("unit_id", ids.unitId)
-      .maybeSingle();
-    if (serviceError) return authResponse(503, { ok: false }, response);
-    if (!service || (!canManage && service.status !== "active"))
-      return authResponse(404, { ok: false }, response);
-    const { data: departments, error: departmentError } = await client
-      .from("departments")
-      .select("id,name")
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .order("name", { ascending: true })
-      .order("id", { ascending: true });
+    const { data, error } = await client.rpc(
+      "sigs_service_department_catalog",
+      {
+        p_unit_id: ids.unitId,
+        p_service_id: ids.serviceId,
+        p_include_inactive: canManage,
+      },
+    );
     if (
-      departmentError ||
+      error ||
+      typeof data !== "object" ||
+      data === null ||
+      Array.isArray(data)
+    )
+      return authResponse(503, { ok: false }, response);
+    const catalog = data as Record<string, unknown>;
+    const departments = catalog.departments;
+    const associations = catalog.associations;
+    if (
       !Array.isArray(departments) ||
       !departments.every(
         (row) =>
           typeof row?.id === "string" &&
           uuidPattern.test(row.id) &&
           typeof row?.name === "string",
-      )
-    )
-      return authResponse(503, { ok: false }, response);
-    const { data: associations, error: associationError } = await client
-      .from("service_departments")
-      .select("id,department_id,assigned_at,version")
-      .eq("unit_id", ids.unitId)
-      .eq("service_id", ids.serviceId)
-      .is("ended_at", null)
-      .order("assigned_at", { ascending: true })
-      .order("id", { ascending: true });
-    if (
-      associationError ||
+      ) ||
       !Array.isArray(associations) ||
       !associations.every(isRow)
     )

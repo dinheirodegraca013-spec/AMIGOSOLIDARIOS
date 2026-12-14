@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(16);
+SELECT plan(20);
 
 SELECT is(
   (SELECT description FROM public.permissions
@@ -141,7 +141,31 @@ SELECT ok(
     FROM private.sigs_security_audit_events
     WHERE event_code = 'institution.unit.updated'
       AND target_id = 'faca1d00-0000-4000-8000-000000000022'::uuid),
-  'the event contains actor and target only with fixed code/result and database time'
+  'the event contains actor, target, fixed code/result, and database time'
+);
+SELECT is(
+  (SELECT audit_before
+   FROM private.sigs_security_audit_events
+   WHERE event_code = 'institution.unit.updated'
+     AND target_id = 'faca1d00-0000-4000-8000-000000000022'::uuid),
+  jsonb_build_object(
+    'name', 'Unidade sintética antes da atualização',
+    'code', 'pgtap-update-audit-unit-01',
+    'status', 'active'
+  ),
+  'the audit snapshot records only the three allowed previous values'
+);
+SELECT is(
+  (SELECT audit_after
+   FROM private.sigs_security_audit_events
+   WHERE event_code = 'institution.unit.updated'
+     AND target_id = 'faca1d00-0000-4000-8000-000000000022'::uuid),
+  jsonb_build_object(
+    'name', 'Unidade sintética atualizada',
+    'code', 'pgtap-update-audit-unit-02',
+    'status', 'inactive'
+  ),
+  'the audit snapshot records only the three allowed new values'
 );
 SELECT is(
   (SELECT count(*)::integer FROM public.user_unit_assignments
@@ -173,6 +197,29 @@ SELECT is(
    WHERE event_code = 'institution.unit.updated'),
   (SELECT event_count FROM unit_update_audit_event_count_before),
   'a rejected update does not add a success audit event'
+);
+
+SELECT set_config(
+  'request.jwt.claim.sub',
+  'faca1d00-0000-4000-8000-000000000021',
+  true
+); -- gitleaks:allow: synthetic actor UUID for pgTAP only
+ALTER TABLE private.sigs_security_audit_events
+  ADD CONSTRAINT pgtap_force_unit_update_audit_insert_failure
+  CHECK (event_code <> 'institution.unit.updated') NOT VALID;
+SELECT throws_ok(
+  $$UPDATE public.units SET name = 'Atualização revertida'
+    WHERE id = 'faca1d00-0000-4000-8000-000000000022'$$,
+  '23514', NULL,
+  'an audit insert failure aborts the unit update'
+);
+ALTER TABLE private.sigs_security_audit_events
+  DROP CONSTRAINT pgtap_force_unit_update_audit_insert_failure;
+SELECT is(
+  (SELECT name FROM public.units
+   WHERE id = 'faca1d00-0000-4000-8000-000000000022'::uuid),
+  'Unidade sintética atualizada',
+  'an audit insert failure rolls back the unit metadata change'
 );
 
 ROLLBACK;

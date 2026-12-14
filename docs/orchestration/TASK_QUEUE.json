@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:18:12Z",
+  "updated_at": "2026-12-14T11:50:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -53,7 +53,7 @@
       "module": "M06 queue",
       "requirement": "scoped queue RPCs",
       "priority": "P0",
-      "owner": "root",
+      "owner": "m06_secure_read",
       "status": "REVIEW",
       "depends_on": [
         "M01/M02 gates"
@@ -64,7 +64,7 @@
         "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
       ],
       "acceptance": "scoped behavior and SQL tests pass with grants closed",
-      "evidence": "01u scoped queue RPC tests passaram no CI #21; candidato segue fechado até homologação institucional",
+      "evidence": "GET association uses scoped RPC; route 4/4, typecheck/Biome/diff passed; pgTAP added, not run locally.",
       "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "CI #21 database/pgTAP SUCCESS"
@@ -87,7 +87,7 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; acesso operacional não homologado",
+      "evidence": "UI M05 busca via M03 e envia ao POST M07; testes UI 5/5. Campos pessoais da prévia ainda não são persistidos; protocolo legível pendente.",
       "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "CI #21 aplicação e banco SUCCESS"
@@ -110,7 +110,7 @@
         "supabase/migrations/20261214110000_m07_requests_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; aceite institucional pendente",
+      "evidence": "POST candidate F01-F08 and atomic RPC locally implemented; API 11/11, typecheck/Biome passed; pgTAP 33 assertions not run locally; grants/policies closed.",
       "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "CI #21 aplicação e banco SUCCESS"
@@ -120,8 +120,8 @@
       "module": "M08 referrals",
       "requirement": "candidate referral flow",
       "priority": "P1",
-      "owner": "m08_referrals_candidate",
-      "status": "REVIEW",
+      "owner": "m08_referrals_endpoint",
+      "status": "BLOCKED",
       "depends_on": [
         "M07-001",
         "M01",
@@ -133,7 +133,7 @@
         "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; aceite institucional pendente",
+      "evidence": "Payload validation candidate 9/9, typecheck/Biome passed; API remains 403 until RBAC, authority, states and M07 contract approved.",
       "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "CI #21 aplicação e banco SUCCESS"
@@ -158,6 +158,93 @@
       "commit": null,
       "pr": null,
       "tests": "blocked by decisions and approver"
+    },
+    {
+      "id": "M03-SEARCH",
+      "module": "M03 CRM",
+      "requirement": "exact search by name, CPF, phone and internal ID",
+      "priority": "P0",
+      "owner": "m03_existing_code",
+      "status": "REVIEW",
+      "depends_on": [
+        "M01/M02 gates"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/beneficiaries/route.ts",
+        "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
+      ],
+      "acceptance": "exact normalized search, unit scope, minimal response, no enumeration",
+      "evidence": "53/53 focal tests and Biome passed; exact CPF/phone; writes must normalize values.",
+      "commit": "local only",
+      "pr": null,
+      "tests": "Vitest focal 53/53"
+    },
+    {
+      "id": "M04-INDICATION",
+      "module": "M04",
+      "requirement": "separate indication/origin events",
+      "priority": "P1",
+      "owner": "root",
+      "status": "BLOCKED",
+      "depends_on": [
+        "D00-02",
+        "D00-03",
+        "D00-16"
+      ],
+      "files": [
+        "docs/00-governanca/REGISTRO_DECISOES_PENDENTES.md",
+        "docs/05-qualidade/PLANO_DE_TESTES.md"
+      ],
+      "acceptance": "approve purpose, event taxonomy, access/retention; TC096 proves scope and no third-party identity",
+      "evidence": "proposal prepared; no code/data writes; access remains closed",
+      "commit": "local only",
+      "pr": null,
+      "tests": "blocked on institutional decisions"
+    },
+    {
+      "id": "M06-READ-RPC",
+      "module": "M06 queue",
+      "requirement": "use private scoped RPCs for queue/service reads",
+      "priority": "P0",
+      "owner": "m06_secure_read",
+      "status": "IN_PROGRESS",
+      "depends_on": [
+        "M01/M02 gates"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/queue/**",
+        "src/app/api/units/[unitId]/services/**",
+        "supabase/migrations/**",
+        "supabase/tests/**"
+      ],
+      "acceptance": "scoped read RPCs, API/pgTAP pass, grants remain closed",
+      "evidence": "contract review found direct queries conflicting with private-RPC design; implementation underway",
+      "commit": "local only",
+      "pr": null,
+      "tests": "pending"
+    },
+    {
+      "id": "M08-ENDPOINT",
+      "module": "M08 referrals",
+      "requirement": "create/list referrals scoped to active unit",
+      "priority": "P1",
+      "owner": "m08_referrals_endpoint",
+      "status": "IN_PROGRESS",
+      "depends_on": [
+        "M07-001",
+        "M01",
+        "M02"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/referrals/**",
+        "supabase/migrations/**",
+        "supabase/tests/**"
+      ],
+      "acceptance": "authenticated, scoped, audited, no grants/policies opened",
+      "evidence": "implementation underway; code checkpoint pending",
+      "commit": "local only",
+      "pr": null,
+      "tests": "pending"
     }
   ]
 }

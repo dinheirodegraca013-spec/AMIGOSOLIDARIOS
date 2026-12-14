@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:18:12Z",
+  "updated_at": "2026-12-14T11:50:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,7 +7,7 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+      "head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
       "changed_files": 72,
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
     },
@@ -16,7 +16,8 @@
       "state": "success",
       "failures": [],
       "fixes": "CI #21 passou integralmente no checkpoint remoto.",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
+      "code_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a"
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -26,7 +27,27 @@
       "api_ready": 503,
       "reason": "publicSignupPolicy=enabled; último snapshot não revalidado"
     },
-    "m06_migration": "in remote Draft PR branch; hosted Supabase application not established"
+    "m06_migration": "in remote Draft PR branch; hosted Supabase application not established",
+    "readiness": "DEV /api/ready last recorded 503; Auth gate not changed",
+    "safety": "No institutional access, grants/policies, hosted migrations, or Production changes",
+    "active_agents": [],
+    "local_full_verification": {
+      "vitest": "877/877",
+      "node": "15/15",
+      "typecheck": "pass",
+      "lint": "pass",
+      "build": "pass",
+      "diff_check": "pass",
+      "pgTap": "not run in local environment; pending CI"
+    },
+    "local_progress": {
+      "M03": "53/53 focal + Biome passed",
+      "M05": "UI search/submit integration 5/5; central profile fields still not persisted; readable protocol pending",
+      "M06": "scoped service-department RPC; 4/4 route, typecheck/Biome; pgTAP pending CI",
+      "M07": "POST 11/11; typecheck/Biome; pgTAP pending CI",
+      "M08": "payload validation 9/9; API remains blocked",
+      "M04": "blocked by D00-02/03/16"
+    }
   },
   "unavailable": [
     "Plus usage limits",

@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
   allowRead: vi.fn(),
   allowedPost: vi.fn(),
   allowedTransport: vi.fn(),
@@ -44,7 +45,7 @@ const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const serviceId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 const deptId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const assocId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
-const client = { from: mocks.from };
+const client = { from: mocks.from, rpc: mocks.rpc };
 
 function query(result: unknown) {
   const q: Record<string, unknown> = {};
@@ -122,6 +123,20 @@ beforeEach(() => {
       error: null,
     });
   });
+  mocks.rpc.mockReset().mockResolvedValue({
+    data: {
+      departments: [{ id: deptId, name: "Assistência" }],
+      associations: [
+        {
+          id: assocId,
+          department_id: deptId,
+          assigned_at: "2026-12-13T00:00:00Z",
+          version: 1,
+        },
+      ],
+    },
+    error: null,
+  });
 });
 
 describe("service department associations API", () => {
@@ -132,7 +147,12 @@ describe("service department associations API", () => {
       permissionCode: "config.services.departments.manage",
       scope: { type: "unit", unitId },
     });
-    expect(mocks.from).toHaveBeenCalledWith("service_departments");
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_service_department_catalog", {
+      p_unit_id: unitId,
+      p_service_id: serviceId,
+      p_include_inactive: false,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
     const body = await response.json();
     expect(body).toMatchObject({
       ok: true,
@@ -140,6 +160,13 @@ describe("service department associations API", () => {
       canManageDepartments: false,
       associations: [{ id: assocId, department_id: deptId, version: 1 }],
     });
+  });
+
+  it("fails closed when the scoped catalog RPC is unavailable", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: "42501" } });
+    const response = await GET(getRequest(), context());
+    expect(response.status).toBe(503);
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("fails closed before unit or catalog reads when the explicit write capability is absent", async () => {

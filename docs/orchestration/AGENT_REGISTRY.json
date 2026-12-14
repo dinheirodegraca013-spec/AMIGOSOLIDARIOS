@@ -1,42 +1,67 @@
 {
-  "updated_at": "2026-12-14T11:18:12Z",
   "capacity": {
+    "source": "runtime capability reported",
     "total_slots": 101,
     "root_included": true,
-    "max_subagents": 100,
-    "source": "runtime capability"
+    "max_subagents": 100
   },
-  "snapshot": {
-    "active_subagents": 0,
-    "root_active": true,
-    "historical_total": null,
-    "waiting": null,
-    "blocked": null,
-    "idle": null,
-    "observed_at": "2026-12-14T11:18Z"
-  },
-  "agents": [
-    {
-      "branch": "codex/sigs-foundation-preview",
-      "task": "orquestrar integração, checkpoint e caminho crítico",
-      "status": "IN_PROGRESS",
-      "started_at": "not exposed",
-      "id": "root"
-    }
+  "unavailable": [
+    "tempo individual",
+    "créditos e limites",
+    "histórico completo de agentes",
+    "filas internas",
+    "throughput"
   ],
   "recent_completed": [
     {
-      "task": "corrigir guard concorrência 01B",
-      "status": "COMPLETED",
-      "result": "CI #21 passou",
-      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
-      "id": "ci_race_failure"
+      "id": "m03_existing_code",
+      "result": "53/53 focal + Biome; local only",
+      "task": "M03 exact beneficiary search",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "m05_reception_submit_flow",
+      "result": "5/5 focal; local only; fields/profile persistence remain incomplete",
+      "task": "M05 UI search and submit integration",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "m06_secure_read",
+      "result": "route 4/4, typecheck/Biome; pgTAP pending CI",
+      "task": "M06 scoped service-department read RPC",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "m07_requests_candidate",
+      "result": "API 11/11, typecheck/Biome; pgTAP pending CI",
+      "task": "M07 atomic request POST F01-F08",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "m08_referrals_endpoint",
+      "result": "9/9; endpoint still blocked",
+      "task": "M08 input validation candidate",
+      "status": "COMPLETED"
     }
   ],
-  "unavailable": [
-    "tempo individual",
-    "créditos",
-    "histórico completo de tarefas e agentes",
-    "filas internas"
-  ]
+  "updated_at": "2026-12-14T11:52:00Z",
+  "agents": [
+    {
+      "task": "integrar e publicar checkpoint validado em Draft PR",
+      "id": "root",
+      "branch": "codex/sigs-foundation-preview",
+      "specialty": "orchestration/integration",
+      "started_at": "not exposed",
+      "status": "IN_PROGRESS"
+    }
+  ],
+  "snapshot": {
+    "idle": null,
+    "blocked": null,
+    "observed_at": "2026-12-14T11:52:00Z",
+    "historical_total": null,
+    "waiting": null,
+    "root_active": true,
+    "active_subagents": 0
+  }
 }

@@ -1,9 +1,65 @@
 {
-  "updated_at":"2026-12-14T06:15:37Z",
-  "nodes":["CI-001","M01/M02 gates","M03/M04","M05","M06","M07","M08","formal tests","institutional homologation","Production release"],
-  "edges":[["CI-001","M05-M08 technical acceptance"],["M01/M02 gates","M03/M04"],["M01/M02 gates","M05"],["M01/M02 gates","M07"],["M07","M08"],["M05-M08 technical acceptance","formal tests"],["formal tests","institutional homologation"],["institutional homologation","Production release"]],
-  "critical_path":["fix CI failures","rerun CI","validate M06 database tests","close M01/M02 gates","complete M03/M04 and M05-M08 acceptance","formal test suite","institutional homologation","separate Production approval"],
-  "parallel_now":["integrate local CI fixes","review CI failure causes","prepare synthetic acceptance fixtures"],
-  "status":"Draft PR exists; CI failed; Production remains gated",
-  "note":"M36/M37 and RN081-RN100 remain proposals pending institutional homologation"
+  "updated_at": "2026-12-14T11:52:00Z",
+  "nodes": [
+    "CI-001",
+    "M01/M02 gates",
+    "M03/M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "formal tests",
+    "institutional homologation",
+    "Production release"
+  ],
+  "edges": [
+    [
+      "CI-001",
+      "M05-M08 technical acceptance"
+    ],
+    [
+      "M01/M02 gates",
+      "M03/M04"
+    ],
+    [
+      "M01/M02 gates",
+      "M05"
+    ],
+    [
+      "M01/M02 gates",
+      "M07"
+    ],
+    [
+      "M07",
+      "M08"
+    ],
+    [
+      "M05-M08 technical acceptance",
+      "formal tests"
+    ],
+    [
+      "formal tests",
+      "institutional homologation"
+    ],
+    [
+      "institutional homologation",
+      "Production release"
+    ]
+  ],
+  "critical_path": [
+    "publish sanitized candidate checkpoint",
+    "remote CI pgTAP/secret scan",
+    "complete M03/M05/M07 persistence and integration",
+    "close M01/M02 decisions and acceptance",
+    "formal tests TC073-TC084",
+    "institutional homologation",
+    "separate Production authorization"
+  ],
+  "parallel_now": [
+    "M05 UI-to-M07 integration validation",
+    "prepare M09-M11 only within approved gates",
+    "record M04 decision proposal"
+  ],
+  "status": "CI baseline approved; latest local code verified, public checkpoint pending; M01/M02 institutional gates remain closed",
+  "note": "M36/M37 and RN081-RN100 remain proposals pending institutional homologation"
 }

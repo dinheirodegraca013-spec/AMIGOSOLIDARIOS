@@ -68,10 +68,11 @@ function request(
   });
 }
 
-function listRequest(page?: string, q?: string) {
+function listRequest(page?: string, q?: string, mode?: string) {
   const url = new URL(`/api/units/${unitId}/beneficiaries`, origin);
   if (page !== undefined) url.searchParams.set("page", page);
   if (q !== undefined) url.searchParams.set("q", q);
+  if (mode !== undefined) url.searchParams.set("mode", mode);
   return new NextRequest(url, {
     method: "GET",
     headers: {
@@ -216,6 +217,105 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
       );
     },
   );
+
+  it.each([
+    ["cpf", "529.982.247-25", "cpf", "52998224725"],
+    ["phone", "+55 (41) 99876-5432", "phone", "5541998765432"],
+    ["id", "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA", "id", unitId],
+  ])(
+    "uses exact normalized %s lookup within the unit and returns no identifiers",
+    async (mode, query, column, normalized) => {
+      mocks.range.mockResolvedValueOnce({
+        data: [
+          {
+            id: unitId,
+            full_name: "Pessoa Sintética",
+            social_name: null,
+            cpf: "52998224725",
+            phone: "5541998765432",
+          },
+        ],
+        error: null,
+      });
+
+      const response = await GET(listRequest("1", query, mode), context());
+
+      expect(response.status).toBe(200);
+      expect(mocks.hasAal2).toHaveBeenCalledExactlyOnceWith(routeClient);
+      expect(mocks.authorize).toHaveBeenCalledWith(routeClient, {
+        permissionCode: "beneficiary.identity.read",
+        scope: { type: "unit", unitId },
+      });
+      expect(mocks.eq).toHaveBeenNthCalledWith(1, "origin_unit_id", unitId);
+      expect(mocks.eq).toHaveBeenNthCalledWith(2, column, normalized);
+      expect(mocks.ilike).not.toHaveBeenCalled();
+      expect(mocks.range).toHaveBeenCalledExactlyOnceWith(0, 0);
+      expect(mocks.select).toHaveBeenCalledExactlyOnceWith(
+        "id,full_name,social_name",
+      );
+      const body = await response.json();
+      expect(body).toEqual({
+        ok: true,
+        canUpdate: true,
+        beneficiaries: [
+          { id: unitId, fullName: "Pessoa Sintética", socialName: null },
+        ],
+        nextPage: null,
+      });
+      const serialized = JSON.stringify(body);
+      expect(serialized).not.toContain("52998224725");
+      expect(serialized).not.toContain("5541998765432");
+    },
+  );
+
+  it.each([
+    ["unknown mode", "abc", "email"],
+    ["malformed CPF", "529-982-247-25", "cpf"],
+    ["partial CPF", "98224725", "cpf"],
+    ["invalid CPF checksum", "123.456.789-01", "cpf"],
+    ["malformed phone", "(41) CALL-ME", "phone"],
+    ["short phone", "1234567", "phone"],
+    ["malformed UUID", "not-a-uuid", "id"],
+  ])("rejects %s before authorization or query", async (_label, q, mode) => {
+    const response = await GET(listRequest("1", q, mode), context());
+
+    expect(response.status).toBe(400);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it.each(["cpf", "phone", "id"])(
+    "requires an exact query for %s mode",
+    async (mode) => {
+      const response = await GET(listRequest("1", undefined, mode), context());
+
+      expect(response.status).toBe(400);
+      expect(mocks.authorize).not.toHaveBeenCalled();
+      expect(mocks.from).not.toHaveBeenCalled();
+    },
+  );
+
+  it("rejects repeated mode parameters before authorization", async () => {
+    const repeated = listRequest("1", "abc", "name");
+    repeated.nextUrl.searchParams.append("mode", "cpf");
+
+    const response = await GET(repeated, context());
+
+    expect(response.status).toBe(400);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("rejects pagination in exact identifier modes to prevent enumeration", async () => {
+    const response = await GET(
+      listRequest("2", "529.982.247-25", "cpf"),
+      context(),
+    );
+
+    expect(response.status).toBe(400);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
 
   it("denies before querying when unit read permission is absent", async () => {
     mocks.authorize.mockResolvedValueOnce(null);

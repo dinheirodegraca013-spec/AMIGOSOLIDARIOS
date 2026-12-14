@@ -1,26 +1,25 @@
-# SIGS — acompanhamento externo
+# SIGS - acompanhamento externo
 
-Atualizado: 2026-12-14T11:18:12Z
+Atualizado: 2026-12-14T11:50:00Z
 
-Repositório: dinheirodegraca013-spec/AMIGOSOLIDARIOS  
-Branch: `codex/sigs-2.2-checkpoint-2026-12-14`  
-Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1  
-Head verificado: `21102b591fa8af0af482fd256a6e81a27aeca4a` (72 arquivos)  
-`main`: `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`, inalterada.
+Repositório: dinheirodegraca013-spec/AMIGOSOLIDARIOS
+Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1
+Head remoto antes do próximo checkpoint: a606bd18fe042ac7dde6633aaa0c87e5655b86de; main inalterada.
 
-## Evidência mais recente
+## CI e validação
 
-CI remoto #21: **SUCCESS** — aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e varredura de segredos. [Execução](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625).
+CI remoto #21: SUCCESS no commit 21102b591fa8af0af482fd256a6e81a27aeca4a (aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e secret scan). https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625. As alterações locais após essa baseline aguardam publicação e novo CI.
 
-As correções de `secure-rpc.test.ts` e os testes candidatos M05–M08 estão validados por esse CI. O Draft PR não equivale a merge nem homologação.
+Validação local no código atual: **877/877 Vitest**, **15/15 Node**, typecheck, lint, build Next.js e git diff --check passaram. pgTAP local não foi executado; os novos casos vão depender do CI remoto.
 
-## Em andamento e gates
+## Implementação M01-M08
 
-- M01–M08: candidatos técnicos em integração/revisão; M05–M08 passaram no CI #21. Nenhum acesso institucional foi liberado.
-- M09–M11: preparação condicionada aos gates anteriores; não contabilizados como implementados.
-- Readiness DEV: último registro `/api/ready` 503 associado a `publicSignupPolicy=enabled`; ainda não revalidado. O deployment Vercel registrado estava READY com `target=null`; isso não significa produção.
-- RBAC/RLS, papéis, dados sensíveis e homologação institucional continuam bloqueados até aprovação apropriada.
-- Supabase hospedado, Vercel Production e `main` não foram alterados.
-- Snapshot de execução: 0 subagentes ativos observados; duração, consumo e throughput não disponíveis.
+- M03 busca por nome/CPF/telefone/ID implementada, 53/53 testes focados; escrita futura deve persistir CPF/telefone em formato canônico.
+- M05 F01-F08 versionados; UI pesquisa e envia ao M07 (5/5 focais). Campos complementares da prévia ainda não são persistidos; cadastro central e protocolo legível pendentes.
+- M06 leitura serviço-setor via RPC escopada, 4/4 rota; migrations pgTAP aguardam CI. Grants continuam fechados.
+- M07 POST F01-F08 e RPC atômica, 11/11 API; pgTAP aguarda CI; sem grants/policies.
+- M08 validação de payload, 9/9; endpoint ainda 403 até homologação RBAC/estados/contrato M07.
+- M04 não grava indicação até D00-02/03/16.
+- 0 subagentes ativos neste momento.
 
-Próxima prioridade: revalidar/corrigir readiness DEV sem habilitar cadastro público, continuar integração e testes M01–M08 e preparar M09–M11 sem ultrapassar os gates. Não há percentual ou data final sustentados por medição.
+Readiness DEV: último registro 503; Auth hospedado não foi alterado. Nenhum acesso institucional, grants/policies, migration Supabase hospedada, main ou Production foram alterados. M09-M11 permanecem planejamento/preparação, sem aceite técnico.

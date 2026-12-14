@@ -42,11 +42,51 @@ function isBeneficiaryIdentityRow(
   );
 }
 
-type IdentityQuery = { page: number; q: string | null };
+type IdentitySearchMode = "name" | "cpf" | "phone" | "id";
+type ParsedIdentityQuery = {
+  page: number;
+  mode: IdentitySearchMode;
+  q: string | null;
+};
 
-function readIdentityQuery(request: NextRequest): IdentityQuery | null {
+function normalizeCpf(value: string): string | null {
+  const trimmed = value.trim();
+  if (!/^(?:\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/.test(trimmed)) return null;
+  const digits = trimmed.replaceAll(/\D/g, "");
+  if (/^(\d)\1{10}$/.test(digits)) return null;
+
+  const checkDigit = (length: number, initialWeight: number) => {
+    let sum = 0;
+    for (let index = 0; index < length; index += 1) {
+      sum += Number(digits[index]) * (initialWeight - index);
+    }
+    const remainder = (sum * 10) % 11;
+    return remainder === 10 ? 0 : remainder;
+  };
+
+  if (
+    checkDigit(9, 10) !== Number(digits[9]) ||
+    checkDigit(10, 11) !== Number(digits[10])
+  ) {
+    return null;
+  }
+  return digits;
+}
+
+function normalizePhone(value: string): string | null {
+  const trimmed = value.trim();
+  if (!/^\+?[\d().\-\s]+$/.test(trimmed)) return null;
+  const digits = trimmed.replaceAll(/\D/g, "");
+  return digits.length >= 8 && digits.length <= 15 ? digits : null;
+}
+
+function readIdentityQuery(request: NextRequest): ParsedIdentityQuery | null {
   const params = request.nextUrl.searchParams;
-  if ([...params.keys()].some((key) => key !== "page" && key !== "q"))
+  if (
+    [...params.keys()].some(
+      (key) => key !== "page" && key !== "q" && key !== "mode",
+    )
+  )
     return null;
 
   const pageValues = params.getAll("page");
@@ -56,20 +96,51 @@ function readIdentityQuery(request: NextRequest): IdentityQuery | null {
   const page = pageValue === undefined ? 1 : Number(pageValue);
   if (!Number.isSafeInteger(page) || page > maximumIdentityPage) return null;
 
-  const queryValues = params.getAll("q");
-  if (queryValues.length > 1) return null;
-  if (queryValues.length === 0) return { page, q: null };
-  const rawQuery = queryValues[0];
-  if (/\p{Cc}/u.test(rawQuery)) return null;
-  const q = rawQuery.trim();
-  const length = Array.from(q).length;
+  const modeValues = params.getAll("mode");
+  if (modeValues.length > 1) return null;
+  const rawMode = modeValues[0] ?? "name";
   if (
-    length < minimumIdentitySearchLength ||
-    length > maximumIdentitySearchLength
+    rawMode !== "name" &&
+    rawMode !== "cpf" &&
+    rawMode !== "phone" &&
+    rawMode !== "id"
   ) {
     return null;
   }
-  return { page, q };
+  const mode: IdentitySearchMode = rawMode;
+
+  const queryValues = params.getAll("q");
+  if (queryValues.length > 1) return null;
+  if (queryValues.length === 0) {
+    return mode === "name" ? { page, mode, q: null } : null;
+  }
+  const rawQuery = queryValues[0];
+  if (/\p{Cc}/u.test(rawQuery)) return null;
+  const q = rawQuery.trim();
+  if (q.length === 0) return null;
+
+  if (mode !== "name" && page !== 1) return null;
+  if (mode === "name") {
+    const length = Array.from(q).length;
+    if (
+      length < minimumIdentitySearchLength ||
+      length > maximumIdentitySearchLength
+    ) {
+      return null;
+    }
+    return { page, mode, q };
+  }
+
+  if (mode === "cpf") {
+    const normalized = normalizeCpf(q);
+    return normalized ? { page, mode, q: normalized } : null;
+  }
+  if (mode === "phone") {
+    const normalized = normalizePhone(q);
+    return normalized ? { page, mode, q: normalized } : null;
+  }
+  if (!uuidPattern.test(q)) return null;
+  return { page, mode, q: q.toLowerCase() };
 }
 
 function quotePostgrestValue(value: string): string {
@@ -94,7 +165,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     }
     const identityQuery = readIdentityQuery(request);
     if (identityQuery === null) return authResponse(400, { ok: false });
-    const { page, q } = identityQuery;
+    const { page, mode, q } = identityQuery;
     const unitId = requestedUnitId.toLowerCase();
 
     response = new NextResponse();
@@ -120,15 +191,24 @@ export async function GET(request: NextRequest, context: RouteContext) {
       canUpdate = false;
     }
 
-    const first = (page - 1) * identityPageSize;
-    const last = first + identityFetchSize - 1;
+    const pageSize = mode === "name" ? identityPageSize : 1;
+    const fetchSize = mode === "name" ? identityFetchSize : 1;
+    const first = (page - 1) * pageSize;
+    const last = first + fetchSize - 1;
     let query = client
       .from("beneficiaries")
       .select("id,full_name,social_name")
       .eq("origin_unit_id", unitId);
-    // Search stays on full_name; OR filters are avoided because they add
-    // PostgREST filter grammar around user-controlled input.
-    if (q !== null) query = query.ilike("full_name", makeLiteralNamePattern(q));
+    if (q !== null) {
+      if (mode === "name") {
+        // OR filters are avoided because they add PostgREST filter grammar.
+        query = query.ilike("full_name", makeLiteralNamePattern(q));
+      } else {
+        // CPF/phone lookup is canonical digits-only; future write paths must
+        // persist that same representation. This route never partially searches IDs.
+        query = query.eq(mode, q);
+      }
+    }
     const { data, error } = await query
       .order("full_name", { ascending: true })
       .order("id", { ascending: true })
@@ -149,14 +229,16 @@ export async function GET(request: NextRequest, context: RouteContext) {
         ok: true,
         canUpdate,
         beneficiaries: data
-          .slice(0, identityPageSize)
+          .slice(0, pageSize)
           .map(({ id, full_name, social_name }) => ({
             id,
             fullName: full_name,
             socialName: social_name,
           })),
         nextPage:
-          data.length > identityPageSize && page < maximumIdentityPage
+          mode === "name" &&
+          data.length > identityPageSize &&
+          page < maximumIdentityPage
             ? page + 1
             : null,
       },
