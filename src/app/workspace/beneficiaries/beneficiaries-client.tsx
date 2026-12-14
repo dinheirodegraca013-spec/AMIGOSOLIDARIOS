@@ -27,9 +27,13 @@ export function BeneficiariesClient() {
   const [nextPage, setNextPage] = useState<number | null>(null);
   const [canUpdate, setCanUpdate] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editProfileVersion, setEditProfileVersion] = useState<number | null>(
+    null,
+  );
   const [editFullName, setEditFullName] = useState("");
   const [editSocialName, setEditSocialName] = useState("");
   const [editSaving, setEditSaving] = useState(false);
+  const [editConflict, setEditConflict] = useState(false);
   const [listState, setListState] = useState<LoadState>("loading");
   const [fullName, setFullName] = useState("");
   const [socialName, setSocialName] = useState("");
@@ -170,16 +174,20 @@ export function BeneficiariesClient() {
   function beginEdit(person: BeneficiaryIdentity) {
     if (!canUpdate || listState !== "ready") return;
     setEditingId(person.id);
+    setEditProfileVersion(person.profileVersion ?? 1);
     setEditFullName(person.fullName);
     setEditSocialName(person.socialName ?? "");
+    setEditConflict(false);
     setNotice("");
   }
 
   function cancelEdit() {
     if (editSavingRef.current) return;
     setEditingId(null);
+    setEditProfileVersion(null);
     setEditFullName("");
     setEditSocialName("");
+    setEditConflict(false);
   }
 
   async function updateBeneficiary(event: React.FormEvent<HTMLFormElement>) {
@@ -187,6 +195,7 @@ export function BeneficiariesClient() {
     if (
       !canUpdate ||
       !editingId ||
+      editProfileVersion === null ||
       !units.some((unit) => unit.id === unitId) ||
       unitState !== "ready" ||
       listState !== "ready" ||
@@ -205,7 +214,10 @@ export function BeneficiariesClient() {
           method: "PATCH",
           credentials: "same-origin",
           cache: "no-store",
-          headers: { "content-type": "application/json" },
+          headers: {
+            "content-type": "application/json",
+            "if-match": `"${editProfileVersion}"`,
+          },
           body: JSON.stringify({
             fullName: editFullName,
             socialName: editSocialName.trim() ? editSocialName : null,
@@ -219,6 +231,10 @@ export function BeneficiariesClient() {
         setEditingId(null);
         setListState("denied");
         setNotice("Acesso não autorizado. Nenhum dado foi exibido.");
+        return;
+      }
+      if (response.status === 412) {
+        setEditConflict(true);
         return;
       }
       const result = await readJson(response);
@@ -236,8 +252,10 @@ export function BeneficiariesClient() {
       }
 
       setEditingId(null);
+      setEditProfileVersion(null);
       setEditFullName("");
       setEditSocialName("");
+      setEditConflict(false);
       setNotice("Dados atualizados.");
       await loadPeople(unitId, 1, false, activeSearch);
     } catch {
@@ -535,6 +553,26 @@ export function BeneficiariesClient() {
                               ? "Salvando alterações…"
                               : "Salvar alterações"}
                           </button>
+                          {editConflict ? (
+                            <button
+                              className="min-h-11 rounded-lg border border-amber-700 px-4 py-2 font-medium text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                              type="button"
+                              onClick={async () => {
+                                const selectedUnitId = unitId;
+                                const query = activeSearch;
+                                cancelEdit();
+                                await loadPeople(
+                                  selectedUnitId,
+                                  1,
+                                  false,
+                                  query,
+                                );
+                              }}
+                              disabled={editSaving}
+                            >
+                              Atualizar lista
+                            </button>
+                          ) : null}
                           <button
                             className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                             type="button"
@@ -544,6 +582,16 @@ export function BeneficiariesClient() {
                             Cancelar
                           </button>
                         </div>
+                        {editConflict ? (
+                          <p
+                            role="status"
+                            aria-live="polite"
+                            className="text-sm text-amber-900"
+                          >
+                            Este cadastro mudou desde a abertura da edição.
+                            Atualize a lista e abra a edição novamente.
+                          </p>
+                        ) : null}
                       </form>
                     ) : (
                       <>

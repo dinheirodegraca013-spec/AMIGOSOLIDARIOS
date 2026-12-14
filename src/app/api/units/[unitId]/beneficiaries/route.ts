@@ -34,6 +34,7 @@ type BeneficiaryIdentityRow = {
   id: string;
   full_name: string;
   social_name: string | null;
+  profile_version: number;
 };
 
 function isBeneficiaryIdentityRow(
@@ -46,7 +47,10 @@ function isBeneficiaryIdentityRow(
     typeof row.id === "string" &&
     uuidPattern.test(row.id) &&
     typeof row.full_name === "string" &&
-    (row.social_name === null || typeof row.social_name === "string")
+    (row.social_name === null || typeof row.social_name === "string") &&
+    typeof row.profile_version === "number" &&
+    Number.isSafeInteger(row.profile_version) &&
+    row.profile_version > 0
   );
 }
 
@@ -180,7 +184,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const last = first + fetchSize - 1;
     let query = client
       .from("beneficiaries")
-      .select("id,full_name,social_name")
+      .select("id,full_name,social_name,profile_version")
       .eq("origin_unit_id", unitId);
     if (q !== null) {
       if (mode === "name") {
@@ -213,10 +217,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
         canUpdate,
         beneficiaries: data
           .slice(0, pageSize)
-          .map(({ id, full_name, social_name }) => ({
+          .map(({ id, full_name, social_name, profile_version }) => ({
             id,
             fullName: full_name,
             socialName: social_name,
+            profileVersion: profile_version,
           })),
         nextPage:
           mode === "name" &&

@@ -479,6 +479,10 @@ describe("BeneficiariesClient", () => {
       `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
       expect.objectContaining({
         method: "PATCH",
+        headers: expect.objectContaining({
+          "content-type": "application/json",
+          "if-match": '"1"',
+        }),
         body: JSON.stringify({
           fullName: updatedPerson.fullName,
           socialName: updatedPerson.socialName,
@@ -542,6 +546,55 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Dados atualizados.");
     expect(container.textContent).not.toContain("Nome Social Antigo");
+  });
+
+  it("reports a stale profile version without claiming the edit succeeded", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 3 }],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 412))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 4 }],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    await act(async () => editForm?.requestSubmit());
+
+    expect(container.textContent).toContain(
+      "Este cadastro mudou desde a abertura da edição",
+    );
+    expect(container.textContent).not.toContain("Dados atualizados.");
+    const refreshButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Atualizar lista",
+    );
+    await act(async () => refreshButton?.click());
+    expect(container.textContent).not.toContain(
+      "Este cadastro mudou desde a abertura da edição",
+    );
+    expect(
+      Array.from(container.querySelectorAll("button")).some(
+        (button) => button.textContent === "Editar Pessoa Sintética",
+      ),
+    ).toBe(true);
   });
 
   it("clears displayed identity and fails closed when an update is denied", async () => {
