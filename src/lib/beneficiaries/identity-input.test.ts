@@ -13,12 +13,17 @@ describe("normalizeCpfDigits", () => {
     },
   );
 
-  it.each(["123.456.789-01", "11111111111", "529-982-247-25", "123"])(
-    "rejects invalid CPF input: %s",
-    (value) => {
-      expect(normalizeCpfDigits(value)).toBeNull();
-    },
-  );
+  it.each([
+    "123.456.789-01",
+    "11111111111",
+    "529-982-247-25",
+    "52998224724",
+    "529.982.247 25",
+    "５２９９８２２４７２５",
+    "123",
+  ])("rejects invalid CPF input: %s", (value) => {
+    expect(normalizeCpfDigits(value)).toBeNull();
+  });
 });
 
 describe("normalizePhoneDigits", () => {
@@ -31,12 +36,17 @@ describe("normalizePhoneDigits", () => {
     expect(normalizePhoneDigits(value)).toBe(expected);
   });
 
-  it.each(["1234567", "(11) CALL-ME", "", "++12345678", "1".repeat(16)])(
-    "rejects invalid phone input: %s",
-    (value) => {
-      expect(normalizePhoneDigits(value)).toBeNull();
-    },
-  );
+  it.each([
+    "1234567",
+    "(11) CALL-ME",
+    "(11) 99999-9999 ext. 2",
+    "",
+    "++12345678",
+    "１２３４５６７８",
+    "1".repeat(16),
+  ])("rejects invalid phone input: %s", (value) => {
+    expect(normalizePhoneDigits(value)).toBeNull();
+  });
 });
 
 describe("parseBeneficiaryIdentityInput", () => {
@@ -120,3 +130,4 @@ describe("parseBeneficiaryIdentityInput", () => {
     expect(getterCalled).toBe(false);
   });
 });
+
