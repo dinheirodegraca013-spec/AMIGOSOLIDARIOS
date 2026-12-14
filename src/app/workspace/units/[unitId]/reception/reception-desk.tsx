@@ -6,7 +6,6 @@ import {
   type ReceptionFormId,
   receptionFormDefinitions,
 } from "../../../../../lib/reception/form-definitions";
-import { formatCandidateProtocolCode } from "../../../../../lib/requests/protocol-code";
 
 type Beneficiary = { id: string; fullName: string; socialName: string | null };
 type SearchMode = "name" | "cpf" | "phone" | "id";
@@ -72,7 +71,6 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
   const [formId, setFormId] = useState<ReceptionFormId | "">("");
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formStatus, setFormStatus] = useState("");
-  const [requestStatus, setRequestStatus] = useState("");
   const [visits, setVisits] = useState<Visit[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -181,69 +179,9 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
 
   async function createRequest(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selectedId || !selectedForm) {
-      setFormStatus(
-        "Selecione um beneficiário existente e um formulário oficial.",
-      );
-      return;
-    }
-    if (!beneficiaries.some((person) => person.id === selectedId)) {
-      setFormStatus(
-        "Selecione novamente um beneficiário da busca desta unidade.",
-      );
-      return;
-    }
-    if (
-      selectedForm.id === "F08" &&
-      !(formValues.equipmentRequested ?? "").trim()
-    ) {
-      setFormStatus("Informe o equipamento solicitado.");
-      return;
-    }
-    setBusy(true);
-    setError("");
-    setRequestStatus("");
-    try {
-      const response = await fetch(`/api/units/${unitId}/requests`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          beneficiaryId: selectedId,
-          formId: selectedForm.id,
-          formVersion: selectedForm.version,
-          referral: (formValues.referral ?? "").trim() || null,
-          ...(selectedForm.id === "F08"
-            ? { equipmentRequested: formValues.equipmentRequested.trim() }
-            : {}),
-        }),
-      });
-      const payload: unknown = await response.json().catch(() => null);
-      if (!response.ok || !object(payload) || payload.ok !== true) {
-        throw new Error("Solicitação não autorizada ou indisponível.");
-      }
-      const requestId =
-        typeof payload.requestId === "string" &&
-        uuidPattern.test(payload.requestId)
-          ? payload.requestId.toLowerCase()
-          : null;
-      const protocolCode =
-        requestId &&
-        typeof payload.protocolCode === "string" &&
-        payload.protocolCode === formatCandidateProtocolCode(requestId) &&
-        payload.protocolCodeStatus === "provisional"
-          ? payload.protocolCode
-          : null;
-      if (!protocolCode) throw new Error("Solicitação não confirmada.");
-      setRequestStatus(
-        `Solicitação registrada. Referência técnica provisória: ${protocolCode}. Não é protocolo oficial; o formato aguarda homologação institucional.`,
-      );
-      setFormStatus("");
-      setFormValues({});
-    } catch {
-      setError("Solicitação não autorizada ou indisponível.");
-    } finally {
-      setBusy(false);
-    }
+    setFormStatus(
+      "Prévia somente: o envio e o armazenamento deste formulário estão bloqueados até a homologação institucional.",
+    );
   }
 
   async function checkOut(visitId: string) {
@@ -339,7 +277,6 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
               setFormId("");
               setFormValues({});
               setFormStatus("");
-              setRequestStatus("");
             }}
             required
           >
@@ -372,6 +309,13 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
             duplicados na solicitação e ficam indisponíveis até existir um fluxo
             central de alteração com auditoria aprovada. A data é gerada pelo
             servidor; CPF, RG e Cartão SUS seguem bloqueados.
+          </p>
+          <p
+            className="mt-2 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+            role="note"
+          >
+            Prévia candidata. Nenhuma solicitação será enviada ou armazenada até
+            a homologação institucional.
           </p>
           <label
             className="mt-4 block text-sm font-medium"
@@ -469,13 +413,9 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
               <button
                 className="rounded border border-slate-400 px-4 py-2 disabled:opacity-50"
                 type="submit"
-                disabled={
-                  busy ||
-                  (selectedForm.id === "F08" &&
-                    !(formValues.equipmentRequested ?? "").trim())
-                }
+                disabled
               >
-                Criar solicitação
+                Envio bloqueado até homologação
               </button>
               {formStatus ? (
                 <p role="status" className="text-sm text-slate-700">
@@ -483,11 +423,6 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
                 </p>
               ) : null}
             </form>
-          ) : null}
-          {requestStatus ? (
-            <p role="status" className="mt-3 text-sm text-green-800">
-              {requestStatus}
-            </p>
           ) : null}
         </section>
       ) : null}
@@ -539,3 +474,4 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
     </main>
   );
 }
+

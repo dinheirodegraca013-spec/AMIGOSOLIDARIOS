@@ -224,14 +224,17 @@ it("searches by exact identifier without changing it into a name search", async 
   );
 });
 
-it("creates an F08 request using only the selected central identity and equipment", async () => {
+it("keeps F01-F08 as a preview and blocks request submission until homologation", async () => {
   await render();
   await selectBeneficiary();
   await selectOfficialForm("F08");
-  const equipment = container.querySelector(
-    "#F08-equipmentRequested",
-  ) as HTMLInputElement;
-  setValue(equipment, "Andador (item sintético)");
+  expect(container.textContent).toContain(
+    "Nenhuma solicitação será enviada ou armazenada até a homologação institucional.",
+  );
+  const submitButton = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent?.includes("Envio bloqueado"),
+  );
+  expect(submitButton?.disabled).toBe(true);
   const form = container.querySelector(
     '[aria-labelledby="official-form-heading"] form',
   ) as HTMLFormElement;
@@ -240,67 +243,16 @@ it("creates an F08 request using only the selected central identity and equipmen
       new Event("submit", { bubbles: true, cancelable: true }),
     ),
   );
-  expect(fetchMock).toHaveBeenCalledWith(
+  expect(fetchMock).not.toHaveBeenCalledWith(
     `/api/units/${unitId}/requests`,
-    expect.objectContaining({
-      method: "POST",
-      body: JSON.stringify({
-        beneficiaryId,
-        formId: "F08",
-        formVersion: 1,
-        referral: null,
-        equipmentRequested: "Andador (item sintético)",
-      }),
-    }),
+    expect.anything(),
   );
-  expect(container.textContent).toContain("Solicitação registrada.");
   expect(container.textContent).toContain(
-    "Referência técnica provisória: REQ-DDDDDDDDDDDD4DDD8DDDDDDDDDDDDDDD.",
-  );
-  expect(container.textContent).toContain("Não é protocolo oficial");
-  expect(container.textContent).toContain(
-    "o formato aguarda homologação institucional.",
-  );
-  expect(container.textContent).not.toContain(
-    "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "o envio e o armazenamento deste formulário estão bloqueados",
   );
 });
 
-it("does not display a protocol when request creation fails", async () => {
-  await render();
-  await selectBeneficiary();
-  await selectOfficialForm("F01");
-  fetchMock.mockImplementation(async (input, init) => {
-    if (String(input).endsWith("/requests") && init?.method === "POST")
-      return Response.json(
-        {
-          ok: false,
-          protocolCode: "REQ-SHOULDNEVERDISPLAY",
-          requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
-        },
-        { status: 503 },
-      );
-    return Response.json({ ok: true, visits: currentVisits });
-  });
-  const form = container.querySelector(
-    '[aria-labelledby="official-form-heading"] form',
-  ) as HTMLFormElement;
-  await act(async () =>
-    form.dispatchEvent(
-      new Event("submit", { bubbles: true, cancelable: true }),
-    ),
-  );
-
-  expect(container.textContent).toContain(
-    "Solicitação não autorizada ou indisponível.",
-  );
-  expect(container.textContent).not.toContain("REQ-SHOULDNEVERDISPLAY");
-  expect(container.textContent).not.toContain(
-    "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
-  );
-});
-
-it("keeps central F01 fields out of request data and submits only indication", async () => {
+it("does not send referral or personal fields from F01 preview", async () => {
   await render();
   await selectBeneficiary();
   await selectOfficialForm("F01");
@@ -317,17 +269,9 @@ it("keeps central F01 fields out of request data and submits only indication", a
       new Event("submit", { bubbles: true, cancelable: true }),
     ),
   );
-  expect(fetchMock).toHaveBeenCalledWith(
+  expect(fetchMock).not.toHaveBeenCalledWith(
     `/api/units/${unitId}/requests`,
-    expect.objectContaining({
-      method: "POST",
-      body: JSON.stringify({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: "Procura espontânea",
-      }),
-    }),
+    expect.anything(),
   );
 });
 
@@ -356,3 +300,4 @@ it.each(["F02", "F03", "F04", "F05", "F06", "F07"])(
     );
   },
 );
+
