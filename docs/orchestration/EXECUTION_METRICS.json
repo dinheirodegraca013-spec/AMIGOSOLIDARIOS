@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:06:30Z",
+  "updated_at": "2026-12-14T13:09:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,10 +7,12 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "head_sha": "e51f87a7e1bc1c245bdba3c2dac9d60312008968",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 99,
-      "observed_at": "2026-12-14T13:06:30Z"
+      "observed_at": "2026-12-14T13:09:00Z",
+      "latest_code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "note": "HEAD da branch observado antes dos commits de sincronização do ledger; nenhuma mudança de código após 7ecc."
     },
     "ci": {
       "current": {
@@ -89,7 +91,7 @@
           "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
         }
       ],
-      "pending": "Nenhum para o HEAD atual; #47 e a repetição #46 concluíram com SUCCESS.",
+      "pending": "Nenhuma execução pendente para o código 7ecc; commit documental com [skip ci].",
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -139,7 +141,7 @@
     },
     "execution_split": {
       "historical_ci": "CI #21/#29/#31/#37/#39/#45 SUCCESS; #33/#35/#41/#43 falharam em lint/sintaxe e foram corrigidos.",
-      "current_ci": "#47 SUCCESS e #46 SUCCESS no mesmo HEAD 7eccf351eb69e011b610610be34a375aaa3405a4.",
+      "current_ci": "#47 SUCCESS e #46 SUCCESS para o commit de código 7ecc; commits e51/1573 apenas sincronizaram documentação e não incluíram código.",
       "pending_ci": "Nenhuma execução pendente para o HEAD atual."
     },
     "local_focused_validation": {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:06:30Z",
+  "updated_at": "2026-12-14T13:09:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -43,8 +43,8 @@
         "candidate M05-M08"
       ],
       "acceptance": "maintain accurate Draft PR; do not promote main",
-      "evidence": "Draft PR #1 HEAD 7eccf351eb69e011b610610be34a375aaa3405a4; CI #47 SUCCESS; registros sincronizados neste checkpoint.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "evidence": "PR #1 aberto Draft; commit de código 7eccf351eb69e011b610610be34a375aaa3405a4 com CI #47 SUCCESS; ledger sincronizado em commit documental e51f87a7e1bc1c245bdba3c2dac9d60312008968.",
+      "commit": "e51f87a7e1bc1c245bdba3c2dac9d60312008968",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
     },

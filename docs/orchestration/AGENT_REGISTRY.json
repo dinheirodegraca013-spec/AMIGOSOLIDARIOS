@@ -39,7 +39,7 @@
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T13:06:30Z",
+  "updated_at": "2026-12-14T13:09:00Z",
   "agents": [
     {
       "id": "root",
@@ -83,11 +83,11 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T13:06:30Z",
+    "observed_at": "2026-12-14T13:09:00Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "capacity_source": "runtime reports capacity for up to 100 subagents; snapshot observes zero subagents active, all four workers in this wave completed. Maximum is not active use.",
-    "note": "Individual duration, private queues, historical peak and throughput are not exposed."
+    "note": "Snapshot capturado após conclusão da onda; commits posteriores apenas sincronizam ledgers."
   }
 }
