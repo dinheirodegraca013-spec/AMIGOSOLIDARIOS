@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:48:33Z",
+  "updated_at": "2026-12-14T15:15:58Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,27 +7,27 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "head_sha": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 99,
-      "observed_at": "2026-12-14T14:44:13Z",
+      "changed_files": 105,
+      "observed_at": "2026-12-14T15:15:58Z",
       "latest_code_sha": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "note": "HEAD remoto atual é ledger-only; latest code 232be5c tem CI #55 verde."
+      "note": "Código atual é candidato em Draft PR; main e Production intactas."
     },
     "ci": {
       "current": {
-        "run": 61,
-        "run_id": 49311826378,
+        "run": 69,
+        "run_id": 49318657126,
         "state": "SUCCESS",
-        "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-        "observed_at": "2026-12-14T14:44:13Z",
+        "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+        "observed_at": "2026-12-14T15:15:58Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
           "gitleaks": "SUCCESS"
         },
-        "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+        "summary": "01j 22 assertions; pgTAP, Auth/MFA, 01B, application and Gitleaks passed."
       },
       "historical": [
         {
@@ -136,6 +136,27 @@
           "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311100124",
           "observed_at": "2026-12-14T14:39:00Z",
           "note": "01x publicado com blob truncado e UTF-8 inválido; origem na transferência Base64; arquivo local válido. Corrigido em dbccd01."
+        },
+        {
+          "run": 67,
+          "state": "SUCCESS",
+          "commit": "4c9ce8b8296b27756c7d95cf1a407d8e9e1ad411",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49317561941",
+          "note": "UI F01–F08 gate, complete local DB/Auth/01B/Gitleaks."
+        },
+        {
+          "run": 63,
+          "state": "CANCELLED_AFTER_LINT_FAILURE",
+          "commit": "78b52dbbbfcfcca19082dd0d4b506f50dfed4076",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49316569663",
+          "note": "Biome end-of-file carriage return; DB job cancelled."
+        },
+        {
+          "run": 65,
+          "state": "CANCELLED_AFTER_LINT_FAILURE",
+          "commit": "52b303f40efc9466cbc0754dc0e9f054c9e0ebe6",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49317019172",
+          "note": "same transfer/EOF issue; corrected in later commit."
         }
       ],
       "pending": null,
@@ -149,18 +170,18 @@
       },
       "pending_checkpoint": null,
       "latest_completed": {
-        "run": 61,
-        "run_id": 49311826378,
+        "run": 69,
+        "run_id": 49318657126,
         "state": "SUCCESS",
-        "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-        "observed_at": "2026-12-14T14:44:13Z",
+        "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+        "observed_at": "2026-12-14T15:15:58Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
           "gitleaks": "SUCCESS"
         },
-        "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+        "summary": "01j 22 assertions; pgTAP, Auth/MFA, 01B, application and Gitleaks passed."
       },
       "duplicate_push_run": {
         "run": 60,
@@ -170,6 +191,13 @@
         "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311809165",
         "observed_at": "2026-12-14T14:44:13Z",
         "summary": "Execução de evento push do mesmo commit; todos os jobs passaram."
+      },
+      "latest_green": {
+        "run": 69,
+        "run_id": 49318657126,
+        "state": "SUCCESS",
+        "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
       }
     },
     "preview": {
@@ -256,7 +284,7 @@
     "delivery_velocity": null,
     "remaining_agent_hours": null,
     "completion_date": null,
-    "reason": "no reliable approved throughput measurement"
+    "reason": "No reliable verified throughput/remaining effort; institutional gates and 37-module scope prevent honest date estimate."
   },
   "do_not_infer": [
     "global completion percentage",

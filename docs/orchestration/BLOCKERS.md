@@ -1,3 +1,12 @@
+## Atualização — 2026-12-14T15:15:58Z
+
+- Draft PR #1, código 19866368f22d86760218f6a19daa8ab3b04a9f5a; CI #69 SUCCESS (run 49318657126). CI #67 também SUCCESS. Execução completa no [CI #69](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126).
+- 01j passou: 22 assertions e controles de auditoria preservados. F01–F08 têm teste de submissão bloqueada em todos os oito formulários (20/20 local e CI #69).
+- Escrita dos campos F01–F08 permanece bloqueada até aprovação de finalidade, auditoria/histórico, retenção e permissões. O status do formulário não equivale a um bloqueio global de busca/check-in/check-out, que possuem rotas e gates separados.
+- CPF/telefone seguem normalizados como candidatos; protocolo legível segue sem homologação; M08 continua fail-closed; M09–M11 seguem em preparação.
+- Readiness DEV: última medição registrada 503 por cadastro público habilitado; não revalidada. Nenhuma migration hospedada, mudança de grants/RLS, acesso institucional, main ou Production.
+- Os workflows #63 e #65 foram cancelados após falha de lint de fim de arquivo; a correção por bytes exatos foi confirmada em #67/#69. Não misturar essas tentativas ao resultado verde atual.
+
 ## Estado do CI — 2026-12-14T14:44:13Z
 
 - Falhas dos runs #57 e #59 corrigidas. CI #61 e #60 passaram integralmente; pgTAP 691 assertions em 32 arquivos. Evidências: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378 e https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311809165.

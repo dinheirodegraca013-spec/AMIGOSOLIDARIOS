@@ -1,3 +1,12 @@
+## Handoff atualizado — 2026-12-14T15:15:58Z
+
+- Commit de código sincronizado no Draft PR #1: 19866368f22d86760218f6a19daa8ab3b04a9f5a.
+- CI #69 SUCCESS: aplicação/testes/lint, pgTAP/migrations, Auth/MFA, corrida 01B e Gitleaks. O teste 01j (22 assertions) permanece íntegro.
+- F01–F08: UI em prévia; envio bloqueado e teste parametrizado dos oito formulários. Vitest focal 20/20 e Biome PASS; CI #69 aprovou.
+- Limitação funcional: campos centrais ainda não são coletados/persistidos no fluxo dos formulários; requer autorização e integração auditável. Busca e presença seguem fluxos separados.
+- Snapshot multiagente: três subagentes simultâneos nesta onda; zero ativos. Capacidade máxima 100 anunciada, não testada.
+- PR permanece Draft. Sem migrações hospedadas, grants, alterações em main, acesso institucional ou Production.
+
 ## Handoff — 2026-12-14T14:44:13Z
 
 - Checkpoint de código publicado: dbccd01a554d761a09e5ee67a980c8a35beb2d52, criado às 14:40:33Z; PR #1 Draft, main intacta.

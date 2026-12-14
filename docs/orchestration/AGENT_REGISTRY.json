@@ -103,9 +103,39 @@
       "task": "verificar codificação SQL",
       "status": "COMPLETED",
       "result": "82 arquivos SQL válidos em UTF-8 localmente; falha 01x isolada ao blob remoto anterior."
+    },
+    {
+      "id": "forms_ui_candidate",
+      "task": "bloquear submissão de F01–F08 até homologação",
+      "status": "COMPLETED",
+      "result": "Prévia preservada; botão desabilitado e handler não chama API de requests. Teste focal 12/12, typecheck, Biome e diff-check passaram antes da parametrização.",
+      "branch": "shared workspace; integrado ao PR #1",
+      "started_at": "unavailable",
+      "specialty": "frontend/forms",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "m03_persistence_review",
+      "task": "revisão somente leitura da persistência M03",
+      "status": "COMPLETED",
+      "result": "Normalização CPF/telefone e PATCH auditável existem como candidatos; F01–F08 ainda não é fluxo end-to-end. Campos sensíveis e escrita seguem gated.",
+      "branch": "shared workspace; sem alterações",
+      "started_at": "unavailable",
+      "specialty": "M03 persistence/security",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "forms_matrix_review",
+      "task": "revisar e testar matriz F01–F08",
+      "status": "COMPLETED",
+      "result": "Acrescentou teste parametrizado para os oito formulários: botão desabilitado e submit programático sem chamada à API. Vitest 20/20, Biome PASS e CI #69 SUCCESS.",
+      "branch": "shared workspace; commit 19866368f22d86760218f6a19daa8ab3b04a9f5a",
+      "started_at": "unavailable",
+      "specialty": "forms QA",
+      "observed_at": "2026-12-14T15:15:58Z"
     }
   ],
-  "updated_at": "2026-12-14T14:48:33Z",
+  "updated_at": "2026-12-14T15:15:58Z",
   "agents": [
     {
       "id": "root",
@@ -195,16 +225,46 @@
       "started_at": "not exposed",
       "specialty": "M03 PostgreSQL/pgTAP",
       "result": "Função SQL checksum CPF + 32 assertions pgTAP; CI #55 SUCCESS; sem grants/acesso operacional."
+    },
+    {
+      "id": "forms_ui_candidate",
+      "task": "bloquear submissão de F01–F08 até homologação",
+      "status": "COMPLETED",
+      "result": "Prévia preservada; botão desabilitado e handler não chama API de requests. Teste focal 12/12, typecheck, Biome e diff-check passaram antes da parametrização.",
+      "branch": "shared workspace; integrado ao PR #1",
+      "started_at": "unavailable",
+      "specialty": "frontend/forms",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "m03_persistence_review",
+      "task": "revisão somente leitura da persistência M03",
+      "status": "COMPLETED",
+      "result": "Normalização CPF/telefone e PATCH auditável existem como candidatos; F01–F08 ainda não é fluxo end-to-end. Campos sensíveis e escrita seguem gated.",
+      "branch": "shared workspace; sem alterações",
+      "started_at": "unavailable",
+      "specialty": "M03 persistence/security",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "forms_matrix_review",
+      "task": "revisar e testar matriz F01–F08",
+      "status": "COMPLETED",
+      "result": "Acrescentou teste parametrizado para os oito formulários: botão desabilitado e submit programático sem chamada à API. Vitest 20/20, Biome PASS e CI #69 SUCCESS.",
+      "branch": "shared workspace; commit 19866368f22d86760218f6a19daa8ab3b04a9f5a",
+      "started_at": "unavailable",
+      "specialty": "forms QA",
+      "observed_at": "2026-12-14T15:15:58Z"
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T14:44:13Z",
+    "observed_at": "2026-12-14T15:15:58Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 5,
-    "capacity_source": "Runtime anuncia 101 slots incluindo o agente raiz (100 subagentes). Pico realmente observado nesta operação: 5 simultâneos; máximo 100 não testado.",
-    "note": "Zero ativos às 14:44:13Z; pico de cinco subagentes simultâneos observado nesta operação; capacidade anunciada de 100 não foi testada."
+    "peak_concurrent_subagents_this_wave": 3,
+    "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
+    "note": "Nesta onda: três subagentes em paralelo, todos concluídos; nenhum ativo no snapshot. Máximo produtivo observado nesta onda foi 3, não 100."
   }
 }

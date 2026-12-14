@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:48:33Z",
+  "updated_at": "2026-12-14T15:15:58Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,12 +12,12 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_sha": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-    "ci_run": 61,
+    "code_sha": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+    "ci_run": 69,
     "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-    "verified_at": "2026-12-14T14:44:13Z",
-    "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+    "verified_at": "2026-12-14T15:15:58Z",
+    "preview_state": "READY registrado anteriormente; readiness última medição HTTP 503 por cadastro público habilitado (não revalidada)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
@@ -30,7 +30,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "pgTAP 01j (22 assertions) passou historicamente em #55 e novamente no CI #61; auditoria mantém allowlist e rollback, grants fechados."
+      "evidence": "CI #69 SUCCESS; 01j passou com 22 assertions, snapshots limitados e rollback auditável; grants permanecem fechados."
     },
     {
       "id": "M02",
@@ -44,7 +44,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "CPF/telefone normalizados e checksum SQL candidato. CI #61 passou pgTAP em 32 arquivos/691 assertions, incluindo 01r (plano 32) e 01x (plano 21). Escrita operacional segue fechada."
+      "evidence": "Normalização CPF/telefone e checksum SQL são candidatos testados; CI #69 passou pgTAP/01j. Escrita e acesso operacional seguem fechados."
     },
     {
       "id": "M04",
@@ -57,8 +57,8 @@
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "privacy_corrected_forms_incomplete",
-      "evidence": "F01–F08 vinculados à identidade central; testes de contrato locais e CI #61 passaram. Coleta/persistência de campos pessoais segue bloqueada até homologação."
+      "code_state": "forms_preview_fail_closed; central_field_persistence_pending",
+      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos."
     },
     {
       "id": "M06",
@@ -72,7 +72,7 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "atomic_request_candidate_tested_protocol_blocked",
-      "evidence": "Protocolo técnico segue candidato e não homologado; API/UI não expõem formato oficial."
+      "evidence": "Formatter de código legível segue candidato; interface não o publica como protocolo oficial até homologação."
     },
     {
       "id": "M08",

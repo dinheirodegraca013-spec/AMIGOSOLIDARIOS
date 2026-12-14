@@ -1,3 +1,14 @@
+## Snapshot verificado — 2026-12-14T15:15:58Z
+
+- Draft PR #1 permanece aberto; código atual 19866368f22d86760218f6a19daa8ab3b04a9f5a na branch `codex/sigs-2.2-checkpoint-2026-12-14` (105 arquivos). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+- CI #69 / run 49318657126: **SUCCESS** neste commit. Aplicação/testes/lint, migrations/pgTAP, Auth/MFA, corrida 01B e Gitleaks passaram. 01j passou com seu plano de 22 assertions; a auditoria manteve snapshots restritos e rollback.
+- CI #67 também passou integralmente no commit `4c9ce8b8296b27756c7d95cf1a407d8e9e1ad411`. CI #63 e #65 foram cancelados após lint de fim de arquivo; não contam como validação completa. CI #21 em `21102b5` é baseline histórica, não a execução atual.
+- F01–F08 continuam em prévia: envio do formulário desabilitado e handler sem chamada de criação; teste parametrizado cobre os oito IDs. Vitest local 20/20 e Biome passaram; CI #69 passou.
+- O bloqueio aplica-se ao envio dos formulários. Busca de beneficiários e check-in/check-out são fluxos separados, com suas próprias rotas e gates; esta atualização não os declara desligados.
+- M03 possui normalização candidata de CPF/telefone e testes, mas coleta/persistência operacional segue bloqueada. Protocolo legível segue não homologado. M08 permanece fail-closed; M09–M11 seguem preparação/planejamento.
+- Nenhuma migration hospedada, grant/RLS aberto, homologação institucional, alteração de `main` ou Production. Readiness DEV continua na última medição HTTP 503 por cadastro público habilitado, sem revalidação.
+- Nesta onda, 3 subagentes simultâneos foram usados e concluíram; zero ativos observados. O runtime anuncia até 100, mas esse máximo não foi testado.
+
 ## Snapshot operacional — 2026-12-14T14:44:13Z
 
 - Código corrigido publicado no Draft PR #1: dbccd01a554d761a09e5ee67a980c8a35beb2d52 (14:40:33Z); main continua em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.

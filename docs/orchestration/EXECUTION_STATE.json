@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:48:33Z",
+  "updated_at": "2026-12-14T15:15:58Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "checkpoint_head": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
     "checkpoint_files": 105,
     "pull_request": 1,
     "pull_request_state": "open_draft",
@@ -21,27 +21,27 @@
   },
   "ci": {
     "latest_green": {
-      "run": 61,
-      "run_id": 49311826378,
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "run": 69,
+      "run_id": 49318657126,
+      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
       "state": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-      "summary": "691 assertions pgTAP em 32 arquivos; app, Gitleaks e demais jobs SUCCESS."
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+      "summary": "Aplicação, migrations/pgTAP, Auth/MFA, corrida 01B e Gitleaks SUCCESS; 01j passou."
     },
     "pending": null,
     "latest_completed": {
-      "run": 61,
-      "run_id": 49311826378,
+      "run": 69,
+      "run_id": 49318657126,
       "state": "SUCCESS",
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-      "observed_at": "2026-12-14T14:44:13Z",
+      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+      "observed_at": "2026-12-14T15:15:58Z",
       "jobs": {
         "application": "SUCCESS",
         "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
         "gitleaks": "SUCCESS"
       },
-      "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+      "summary": "01j (22 assertions), suite pgTAP, Auth/MFA e 01B passaram."
     },
     "duplicate_push_run": {
       "run": 60,
@@ -51,7 +51,25 @@
       "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311809165",
       "observed_at": "2026-12-14T14:44:13Z",
       "summary": "Execução de evento push do mesmo commit; todos os jobs passaram."
-    }
+    },
+    "historical_failures_or_cancellations": [
+      {
+        "run": 63,
+        "run_id": 49316569663,
+        "state": "CANCELLED_AFTER_LINT_FAILURE",
+        "commit": "78b52dbbbfcfcca19082dd0d4b506f50dfed4076",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49316569663",
+        "note": "Biome encontrou carriage return extra no fim dos dois arquivos F01–F08; job de banco foi cancelado ao avançar o checkpoint."
+      },
+      {
+        "run": 65,
+        "run_id": 49317019172,
+        "state": "CANCELLED_AFTER_LINT_FAILURE",
+        "commit": "52b303f40efc9466cbc0754dc0e9f054c9e0ebe6",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49317019172",
+        "note": "mesma divergência de bytes/fim de arquivo; corrigida por publicação Base64 byte a byte em 4c9ce8b."
+      }
+    ]
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -81,11 +99,12 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 61,
-    "run_id": 49311826378,
-    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "run": 69,
+    "run_id": 49318657126,
+    "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
     "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+    "summary": "Aplicação, migrations/pgTAP, Auth/MFA, corrida 01B e Gitleaks SUCCESS; 01j passou."
   },
   "latest_local_verification": {
     "vitest": "946/946, 77 arquivos (checkpoint anterior; app inalterado)",
@@ -98,34 +117,34 @@
     "secret_scan": "CI #61 PASS"
   },
   "active_work": [],
-  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
+  "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 61,
-    "run_id": 49311826378,
+    "run": 69,
+    "run_id": 49318657126,
     "state": "SUCCESS",
-    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-    "observed_at": "2026-12-14T14:44:13Z",
+    "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+    "observed_at": "2026-12-14T15:15:58Z",
     "jobs": {
       "application": "SUCCESS",
       "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
       "gitleaks": "SUCCESS"
     },
-    "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+    "summary": "01j (22 assertions), suite pgTAP, Auth/MFA e 01B passaram."
   },
   "latest_ci_result": {
-    "run": 61,
-    "run_id": 49311826378,
+    "run": 69,
+    "run_id": 49318657126,
     "state": "SUCCESS",
-    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
-    "observed_at": "2026-12-14T14:44:13Z",
+    "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
+    "observed_at": "2026-12-14T15:15:58Z",
     "jobs": {
       "application": "SUCCESS",
       "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
       "gitleaks": "SUCCESS"
     },
-    "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+    "summary": "01j (22 assertions), suite pgTAP, Auth/MFA e 01B passaram."
   },
   "pending_ci": null
 }
