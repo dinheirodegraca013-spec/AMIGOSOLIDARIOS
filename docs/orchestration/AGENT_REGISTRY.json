@@ -26,24 +26,36 @@
       "id": "review_audit_fix"
     }
   ],
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "publicar correção focal de pgTAP",
+      "task": "update CI ledgers and integrate candidate work",
       "branch": "codex/sigs-foundation-preview",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
+    },
+    {
+      "id": "m05_form_flow",
+      "status": "IN_PROGRESS",
+      "task": "complete F01–F08 fields/protocol",
+      "branch": "shared workspace; no isolated branch",
+      "started_at": "runtime timestamp unavailable",
+      "specialty": "M05 reception"
     }
   ],
   "snapshot": {
-    "idle": null,
-    "blocked": null,
-    "observed_at": "2026-12-14T12:15:00Z",
+    "idle": 0,
+    "blocked": 0,
+    "observed_at": "2026-12-14T12:12:34Z",
     "historical_total": null,
     "waiting": null,
     "root_active": true,
-    "active_subagents": 0
+    "active_subagents": 0,
+    "active_count": 1,
+    "active": [
+      "m05_form_flow — F01–F08 fields and protocol"
+    ]
   }
 }

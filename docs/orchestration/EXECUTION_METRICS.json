@@ -1,26 +1,27 @@
 {
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "verified": {
-    "active_subagents": 0,
+    "active_subagents": 1,
     "root_active": true,
     "github": {
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
+      "head_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
       "changed_files": 72,
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
     },
     "ci": {
-      "run": 27,
-      "state": "partial_failure",
+      "run": 29,
+      "state": "SUCCESS",
       "failures": [],
-      "fixes": "CI #21 passou integralmente no checkpoint remoto.",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
-      "code_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
-      "failure": "Test-only 01j subquery returned multiple audit events; fixed locally",
-      "run_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49281785553",
-      "fix_status": "local fix reviewed; remote revalidation pending"
+      "code_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
+      "jobs": {
+        "application": "success",
+        "database_pgtap_auth_mfa_01b": "success",
+        "secret_scan": "success"
+      }
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -28,10 +29,10 @@
       "target": null,
       "api_health": 200,
       "api_ready": 503,
-      "reason": "publicSignupPolicy=enabled; último snapshot não revalidado"
+      "reason": "publicSignupPolicy=enabled; revalidado 2026-12-14T12:10:49Z"
     },
     "m06_migration": "in remote Draft PR branch; hosted Supabase application not established",
-    "readiness": "DEV /api/ready last recorded 503; Auth gate not changed",
+    "readiness": "DEV /api/ready HTTP 503; cadastro público habilitado, Auth/REST acessíveis; requer admin Supabase DEV.",
     "safety": "No institutional access, grants/policies, hosted migrations, or Production changes",
     "local_full_verification": {
       "vitest": "877/877",
@@ -50,7 +51,9 @@
       "M08": "payload validation 9/9; API remains blocked",
       "M04": "blocked by D00-02/03/16"
     },
-    "active_agents": [],
+    "active_agents": [
+      "m05_form_flow: M05/F01-F08 campos e protocolo (em andamento)"
+    ],
     "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found"
   },
   "unavailable": [

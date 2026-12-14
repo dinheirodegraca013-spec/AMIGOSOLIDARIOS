@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -75,7 +75,7 @@
       "requirement": "candidate reception flow",
       "priority": "P1",
       "owner": "m05_reception_candidate",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "depends_on": [
         "M01",
         "M02",
@@ -87,10 +87,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "UI M05 busca via M03 e envia ao POST M07; testes UI 5/5. Campos pessoais da prévia ainda não são persistidos; protocolo legível pendente.",
-      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+      "evidence": "CI #29 SUCCESS valida candidato atual. Faltam persistência completa dos dados do formulário e protocolo legível; fluxo não homologado.",
+      "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #21 aplicação e banco SUCCESS"
+      "tests": "CI #29 app+DB/pgTAP+secret scan SUCCESS."
     },
     {
       "id": "M07-001",
@@ -249,10 +249,10 @@
     {
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "owner": "fix_audit_snapshot_ci",
-      "evidence": "CI #27 isolated a test-only 01j multi-row subquery. Assertion now filters audit_after.code = JSON null; 22 assertions retained; diff-check passes. Remote pgTAP pending.",
+      "evidence": "CI #29 SUCCESS validou migration e teste 01j após filtro pelo evento code JSON null; 22 assertions.",
       "requirement": "fix snapshot constraint regression from migration 01F",
-      "status": "REVIEW",
-      "commit": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
+      "status": "TECHNICALLY_ACCEPTED",
+      "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
       "id": "CI-002",
       "acceptance": "allow nullable unit code only while restricting snapshots to name/code/status; existing and new pgTAP pass",
       "priority": "P0",
@@ -265,7 +265,26 @@
         "supabase/tests/01h_sigs_security_audit_draft.test.sql",
         "supabase/tests/01i_unit_creation_audit_draft.test.sql"
       ],
-      "tests": "pending local CI rerun"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685"
+    },
+    {
+      "id": "READINESS-DEV",
+      "module": "M01 / DEV readiness",
+      "requirement": "readiness reports secure DEV Auth configuration",
+      "priority": "P0",
+      "owner": "root",
+      "status": "BLOCKED",
+      "depends_on": [
+        "Supabase DEV admin: disable public signup"
+      ],
+      "files": [
+        "src/app/api/ready/route.ts"
+      ],
+      "acceptance": "/api/ready returns 200 only after hosted DEV config has signup disabled and other checks pass",
+      "evidence": "Preview verified 503; Auth/REST reachable, publicSignupPolicy=enabled, syntheticAuthAllowlist=configured.",
+      "commit": null,
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "Vercel Preview /api/ready, 2026-12-14T12:10:49Z"
     }
   ]
 }

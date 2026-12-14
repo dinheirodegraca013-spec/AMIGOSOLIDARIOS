@@ -1,10 +1,8 @@
 # Handoff SIGS
 
-Atualizado: 2026-12-14T12:15:00Z.
+Atualizado: 2026-12-14T12:12:34Z.
 
-- PR #1 Draft; head ce76182a8d506c96a522cf22ea50c80e6edfabbf.
-- CI #21 no 21102b5 SUCCESS.
-- CI #27: app/Gitleaks SUCCESS; pgTAP corrigiu a constraint mas 01j asserção duplicada falhou; filtro local agora seleciona evento code=null e diff-check passou. Rerun CI aguarda checkpoint.
-- Validação local app: 877 Vitest, 15 Node, typecheck, lint, build. Sem stack para pgTAP local.
-- M05 campos e protocolo incompletos; M08 fail-closed; readiness último 503.
-- Nenhuma migration hospedada, acesso institucional, grant, main ou Production alterados.
+- Draft PR #1, head 80b3adb90695c7619cc0e1509327a7fbbd80c0e0; `main` permanece intacta.
+- CI #29 SUCCESS em app, banco/pgTAP/Auth/MFA/01B e Gitleaks. [Evidência](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685). Baseline #21 preservada.
+- Readiness DEV HTTP 503 por `publicSignupPolicy=enabled`; correção exige administrador do Supabase DEV.
+- Foco atual: M05 completar campos F01–F08 e protocolo. Acesso institucional, grants/RLS, Supabase hospedado e Production permanecem fechados.

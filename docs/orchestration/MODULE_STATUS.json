@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -14,12 +14,12 @@
     "pr": 1,
     "code_ci_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a",
     "docs_head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
-    "ci_run": 27,
-    "ci_state": "partial_failure_test_assertion",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
+    "ci_run": 29,
+    "ci_state": "SUCCESS",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
     "preview_state": "READY preview; readiness 503",
     "production": "not changed",
-    "code_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf"
+    "code_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0"
   },
   "modules": [
     {
@@ -27,7 +27,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "Snapshot constraint allows nullable code and requires restricted before/after; CI #27 validated migration then stopped at duplicate-row assertion 01j; test fix local awaiting CI."
+      "evidence": "CI #29 passou migrations/pgTAP. Preview /api/ready HTTP 503: Supabase DEV publicSignupPolicy=enabled. Endpoint bloqueia corretamente; gate externo pendente."
     },
     {
       "id": "M02",
@@ -55,28 +55,28 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "F01-F08 versionados; UI pesquisa e envia ao M07, 5/5 focais; cadastro/campos do formulário não são persistidos e protocolo legível não existe."
+      "evidence": "F01-F08 versionados; busca e submissão candidata via M07. CI #29 app+DB/pgTAP+secret scan passou no commit 80b3adb. Ainda falta persistência integral dos campos e protocolo legível; implementação em andamento."
     },
     {
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "Leitura associação serviço-setor via RPC; rota 4/4 e typecheck/Biome passaram; pgTAP local não executado; grants fechados."
+      "evidence": "Leitura associação serviço-setor via RPC; rota 4/4 e typecheck/Biome passaram; pgTAP local não executado; grants fechados. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
     },
     {
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "POST candidato F01-F08; API 11/11/typecheck/Biome passaram; pgTAP 33 planejado, não executado; sem grants."
+      "evidence": "POST candidato F01-F08; API 11/11/typecheck/Biome passaram; pgTAP 33 planejado, não executado; sem grants. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
       "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "Validação payload 9/9; API permanece 403 até aprovação de RBAC, estados e contrato M07."
+      "evidence": "Validação payload 9/9; API permanece 403 até aprovação de RBAC, estados e contrato M07. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
     },
     {
       "id": "M09",

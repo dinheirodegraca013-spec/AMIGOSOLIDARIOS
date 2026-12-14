@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "items": [
     {
       "production": "main and Production untouched",
-      "head_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
+      "head_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
       "scope": "baseline + escopo SIGS 2.2 + M01-M08 candidates + ledgers",
       "checks": [
         "CI #27 app PASS",
         "CI #27 secret scan PASS",
         "CI #27 pgTAP stopped only at 01j duplicate-row assertion",
-        "01j now filters exact null-code event; diff-check PASS"
+        "01j now filters exact null-code event; diff-check PASS",
+        "CI #29 SUCCESS: app, DB/pgTAP/Auth/MFA/01B and Gitleaks"
       ],
       "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "status": "FIX_READY_CI_PENDING",
+      "status": "CI_SUCCESS_PENDING_LEDGER_CHECKPOINT",
       "pending": [
-        "publish corrected 01j and ledgers",
-        "rerun full CI and verify all pgTAP"
+        "continue M05 integration and update after focused validation"
       ],
       "id": "INT-001",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",

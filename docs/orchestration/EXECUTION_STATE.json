@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:15:00Z",
+  "updated_at": "2026-12-14T12:12:34Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+    "checkpoint_head": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
     "checkpoint_files": 72,
     "pull_request": 1,
     "pull_request_state": "open_draft",
@@ -38,7 +38,7 @@
     "supabase_hosted_application": "not established"
   },
   "agents": {
-    "active_subagents_observed": 0,
+    "active_subagents_observed": 1,
     "root_active": true,
     "timing_and_cost": "unavailable",
     "note": "Snapshot 2026-12-14T11:18Z: nenhum subagente ativo observado; tarefas concluídas/encerradas. Métricas históricas indisponíveis."
@@ -48,12 +48,12 @@
     "institutional_homologation": "not_complete",
     "production_readiness": "not_complete"
   },
-  "active_subagents": 0,
+  "active_subagents": 1,
   "latest_verified_ci": {
-    "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
-    "run": 21,
-    "state": "success",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
+    "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
+    "run": 29,
+    "state": "SUCCESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685"
   },
   "latest_local_verification": {
     "vitest": "877/877",
@@ -61,18 +61,19 @@
     "typecheck": "pass",
     "lint": "pass",
     "build": "pass",
-    "pgTap": "awaiting remote CI"
+    "pgTap": "CI #29 SUCCESS on candidate commit"
   },
-  "active_work": [],
+  "active_work": [
+    "M05/F01-F08 fields and readable protocol — implementation in progress"
+  ],
   "latest_ci_result": {
-    "commit": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
-    "run": 27,
-    "state": "partial_failure",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49281785553",
+    "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
+    "run": 29,
+    "state": "SUCCESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
     "application": "success",
-    "database": "failure - test 01j query",
-    "secret_scan": "success",
-    "fix": "filter by audit_after->code JSON null; diff-check passed; pgTAP pending"
+    "database": "success — migrations, pgTAP, Auth/MFA/recovery, 01B race",
+    "secret_scan": "success"
   },
   "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable"
 }
