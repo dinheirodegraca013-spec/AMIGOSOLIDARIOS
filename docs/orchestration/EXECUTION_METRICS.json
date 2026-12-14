@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-14T12:39:43Z",
+  "updated_at": "2026-12-14T13:06:30Z",
   "verified": {
-    "active_subagents": 2,
+    "active_subagents": 0,
     "root_active": true,
     "github": {
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "63522577653d1a6afba99738f75372bd687901a9",
+      "head_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 100,
-      "observed_at": "2026-12-14T12:39:43Z"
+      "changed_files": 99,
+      "observed_at": "2026-12-14T13:06:30Z"
     },
     "ci": {
       "current": {
-        "run": 37,
+        "run": 47,
         "state": "SUCCESS",
-        "commit": "63522577653d1a6afba99738f75372bd687901a9",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941",
+        "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096",
         "jobs": {
           "application": "success",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
           "gitleaks": "success"
         },
-        "observed_at": "2026-12-14T12:39:43Z"
+        "observed_at": "2026-12-14T13:06:30Z"
       },
       "historical": [
         {
@@ -55,9 +55,49 @@
           "run": 35,
           "state": "FAILURE_LINT_ONLY",
           "note": "Biome trailing EOF blank lines; corrigido depois"
+        },
+        {
+          "run": 37,
+          "state": "SUCCESS",
+          "commit": "63522577653d1a6afba99738f75372bd687901a9",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941",
+          "note": "todos os jobs aprovados"
+        },
+        {
+          "run": 39,
+          "state": "SUCCESS",
+          "commit": "57ef50ce4dcce838eb817007d9596aa7e7597ceb",
+          "note": "checkpoint documental"
+        },
+        {
+          "run": 41,
+          "state": "FAILURE",
+          "commit": "c61760d8c4d8b12d15e3f12534b195e96549a47d",
+          "note": "falha de Biome e sintaxe pgTAP 01s; corrigida nos commits seguintes"
+        },
+        {
+          "run": 43,
+          "state": "FAILURE_LINT_ONLY",
+          "commit": "75630f854bc1d0bcec5b4958410d5057059f18e9",
+          "note": "whitespace final; corrigido em 2a23119"
+        },
+        {
+          "run": 45,
+          "state": "SUCCESS",
+          "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611",
+          "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
         }
       ],
-      "pending": "Nenhum no head remoto 6352257; alterações locais M03/M05 aguardam testes, checkpoint e CI."
+      "pending": "Nenhum para o HEAD atual; #47 e a repetição #46 concluíram com SUCCESS.",
+      "repeated_same_head": {
+        "run": 46,
+        "state": "SUCCESS",
+        "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608",
+        "note": "execução repetida do evento de push; todos os jobs passaram",
+        "observed_at": "2026-12-14T13:06:30Z"
+      }
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -72,27 +112,24 @@
     "readiness": "DEV /api/ready HTTP 503 verificado em 2026-12-14T12:32:41Z; publicSignupPolicy=enabled; não relaxar o gate.",
     "safety": "Sem acesso institucional, grants/policies, migration hospedada, produção ou alteração de main.",
     "local_full_verification": {
-      "vitest": "877/877",
-      "node": "15/15",
+      "vitest": "não repetido neste checkpoint",
+      "node": "não repetido neste checkpoint",
       "typecheck": "pass",
       "lint": "pass",
-      "build": "pass",
+      "build": "não repetido neste checkpoint",
       "diff_check": "pass",
-      "pgTap": "not run in local environment; pending CI"
+      "pgTap": "CI #47 e #46 SUCCESS; localmente não executado"
     },
     "local_progress": {
-      "M03": "normalização CPF/telefone está publicada em 6352257; gate fail-closed para essas buscas foi implementado localmente, não publicado; cadastro de campos adicionais fechado.",
-      "M05": "formulários F01-F08 versionados; API remota aceita apenas payload definido, mas revisão detectou persistência candidata de campos por solicitação; correção local para remover duplicação e bloquear dados aguarda teste/CI. Protocolo legível ainda isolado, não exibido.",
-      "M06": "RPC de leitura escopada candidata; pgTAP passou no CI #37; grants permanecem fechados.",
-      "M07": "criação atômica candidata e pgTAP validado no CI #37; não homologado, sem grants.",
+      "M03": "CPF/telefone normalizados para busca; busca por CPF/telefone permanece bloqueada até D00. Migração candidata de forma canônica e teste 01r publicados no 7ecc; CI #47/#46 SUCCESS. API não grava esses campos.",
+      "M05": "F01-F08 versionados e fluxo candidato. Correção de privacidade/anti-duplicação passou no CI #45; os campos cadastrais não são coletados nem persistidos até aprovação do caminho central auditável. Protocolo legível segue oculto.",
+      "M06": "RPCs candidatas validam papel aprovado ligado à atribuição ativa; testes 01u–01w passaram em #47/#46. Grants fechados e sem homologação.",
+      "M07": "Criação atômica candidata e pgTAP passaram em CI #45; teste de protocolo impede exposição de formato não homologado no commit 7ecc.",
       "M08": "endpoint 403 fail-closed; sem acesso.",
       "M09_M11": "documentação candidata, sem implementação/aceite.",
       "M04": "bloqueado por D00-02/03/16."
     },
-    "active_agents": [
-      "m05_form_flow: bloqueio de duplicação de campos cadastrais em requests.form_data; correção local em andamento",
-      "forms_contract_tests: endurecimento de testes M07/M08; aguarda conclusão M05"
-    ],
+    "active_agents": [],
     "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found",
     "local_verification": {
       "last_targeted": "70/70 em 5 arquivos de teste antes das correções locais em andamento; deve ser repetido após integração.",
@@ -101,9 +138,17 @@
       "remote_ci": "#37 SUCCESS no head 6352257."
     },
     "execution_split": {
-      "historical_ci": "#21 baseline green; #29 01j fix green; #31 docs green; #33/#35 lint failures corrected; #37 all jobs green at 6352257.",
-      "current_ci": "#37 SUCCESS at 63522577653d1a6afba99738f75372bd687901a9.",
-      "pending_ci": "M03 CPF/phone search gate and M05 anti-duplication edits local only; require focused tests and a new remote CI."
+      "historical_ci": "CI #21/#29/#31/#37/#39/#45 SUCCESS; #33/#35/#41/#43 falharam em lint/sintaxe e foram corrigidos.",
+      "current_ci": "#47 SUCCESS e #46 SUCCESS no mesmo HEAD 7eccf351eb69e011b610610be34a375aaa3405a4.",
+      "pending_ci": "Nenhuma execução pendente para o HEAD atual."
+    },
+    "local_focused_validation": {
+      "observed_at": "2026-12-14T13:01:37Z",
+      "vitest": "159/159 em 10 arquivos",
+      "lint": "pass; 180 arquivos",
+      "typecheck": "pass",
+      "diff_check": "pass",
+      "scope": "M03/M05/M06/M07 formulários/filas; não é execução da suíte completa"
     }
   },
   "unavailable": [

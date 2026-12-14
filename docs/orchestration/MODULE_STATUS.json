@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:39:43Z",
+  "updated_at": "2026-12-14T13:06:30Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,12 +12,12 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_sha": "63522577653d1a6afba99738f75372bd687901a9",
-    "ci_run": 37,
+    "code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
+    "ci_run": 47,
     "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941",
-    "verified_at": "2026-12-14T12:39:43Z",
-    "preview_state": "READY preview; readiness HTTP 503",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096",
+    "verified_at": "2026-12-14T13:06:30Z",
+    "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed"
   },
   "modules": [
@@ -26,7 +26,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "01j pgTAP correction validated in CI #29 and full CI #37; audit snapshots remain limited and grants closed. DEV readiness HTTP 503 from publicSignupPolicy=enabled."
+      "evidence": "01j passou nos CI #29 (22 assertions) e #45/#47; controles de auditoria mantidos, grants fechados. M01 ainda depende dos gates/homologação."
     },
     {
       "id": "M02",
@@ -39,8 +39,8 @@
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate",
-      "evidence": "CPF/phone normalization and exact search published at 6352257. Additional fail-closed D00 gate added locally (53/53, Biome, diff-check) but not published; additional profile persistence remains blocked."
+      "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
+      "evidence": "Busca CPF/telefone fail-closed até D00; migration candidata e 01r aprovadas em CI #47/#46. Sem escrita de CPF/telefone na API; Parte 03 depende de M02/02E e homologação."
     },
     {
       "id": "M04",
@@ -53,29 +53,29 @@
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_privacy_fix_pending",
-      "evidence": "CI #37 validates remote candidate but privacy review found potential per-request duplication. Local correction removes form_data and blocks profile fields until central audit path; focused tests and new CI pending. Protocol formatter remains isolated candidate."
+      "code_state": "privacy_corrected_forms_incomplete",
+      "evidence": "Correção anti-duplicação passou CI #45; suite integrada local 159/159. F01–F08 ainda não coletam/persistem os campos pessoais; aprovação do fluxo central auditável pendente. Protocolo legível não homologado nem exibido."
     },
     {
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "tested_candidate_not_homologated",
-      "evidence": "Scoped read RPCs validated in CI #37; no grants; M02/02E and institutional acceptance pending."
+      "code_state": "scoped_rpc_auth_gate_tested_not_homologated",
+      "evidence": "RPC exige role aprovado ligado à atribuição ativa; 01u–01w passaram CI #47/#46. Nenhum grant/RLS aberto; depende de M01/M02 e homologação."
     },
     {
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "tested_candidate_not_homologated",
-      "evidence": "Atomic request flow and form validation validated by CI #37; no grants and not homologated."
+      "code_state": "atomic_request_candidate_tested_protocol_blocked",
+      "evidence": "Fluxo e pgTAP passaram CI #45; teste que impede expor formato de protocolo não aprovado passou CI #47/#46. Módulo candidato, sem homologação/acesso."
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
       "code_state": "fail_closed_candidate",
-      "evidence": "API remains 403; RBAC, M01/M02 gates and institutional states/approvals pending. CI #37 does not mean module accepted."
+      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso."
     },
     {
       "id": "M09",

@@ -10,7 +10,8 @@
     "créditos e limites",
     "histórico completo de agentes",
     "filas internas",
-    "throughput"
+    "throughput",
+    "histórico global e pico total de agentes não verificáveis no runtime atual"
   ],
   "recent_completed": [
     {
@@ -38,39 +39,55 @@
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T12:39:43Z",
+  "updated_at": "2026-12-14T13:06:30Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "orchestrate M03/M05 fixes, validate CI and update ledgers",
-      "branch": "local workspace differs from published PR branch",
+      "task": "integrar os gates M03/M06, verificar CI e sincronizar registros",
+      "branch": "remote PR head 7eccf351eb69e011b610610be34a375aaa3405a4",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
     {
-      "id": "m05_form_flow",
-      "status": "IN_PROGRESS",
-      "task": "remove per-request personal data persistence and document auditability blocker",
-      "branch": "shared local workspace; no isolated branch",
-      "started_at": "runtime timestamp unavailable",
-      "specialty": "M05 privacy/backend"
+      "id": "m03_persistence_tests",
+      "status": "COMPLETED",
+      "task": "CPF/phone candidate DB constraints and pgTAP",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M03 persistence",
+      "result": "01r passed CI #47/#46; API writes remain blocked."
     },
     {
-      "id": "forms_contract_tests",
-      "status": "IN_PROGRESS",
-      "task": "strengthen M07 rejection and M08 fail-closed tests after M05 change",
-      "branch": "shared local workspace; no isolated branch",
-      "started_at": "runtime timestamp unavailable",
-      "specialty": "QA/forms"
+      "id": "forms_contract_review",
+      "status": "COMPLETED",
+      "task": "review F01–F08 registry/UI/API/contracts",
+      "branch": "shared workspace; no code changes",
+      "specialty": "forms/privacy QA",
+      "result": "30/30 focused tests; no safe code change; personal-field collection remains gated."
+    },
+    {
+      "id": "m07_protocol_integration",
+      "status": "COMPLETED",
+      "task": "prevent display of unapproved protocol",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M07 protocol",
+      "result": "Added UI regression assertion; 17 focused tests, Biome, diff-check; formatter not integrated."
+    },
+    {
+      "id": "m06_candidate_tests",
+      "status": "COMPLETED",
+      "task": "enforce approved role bound to active unit in M06 read RPCs",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M06 authorization/pgTAP",
+      "result": "01u–01w passed CI #47/#46; grants closed."
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T12:39:43Z",
-    "active_subagents": 2,
-    "root_included": false,
+    "observed_at": "2026-12-14T13:06:30Z",
+    "active_subagents": 0,
+    "root_included": true,
     "capacity_available": 100,
-    "capacity_source": "runtime reports 101 slots total including root; 2 subagents observed active at snapshot. Capacity is not active usage.",
-    "note": "Agent start/elapsed times and private worker queues are not exposed."
+    "capacity_source": "runtime reports capacity for up to 100 subagents; snapshot observes zero subagents active, all four workers in this wave completed. Maximum is not active use.",
+    "note": "Individual duration, private queues, historical peak and throughput are not exposed."
   }
 }

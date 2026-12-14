@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:39:43Z",
+  "updated_at": "2026-12-14T13:06:30Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -33,7 +33,7 @@
       "requirement": "sanitized external checkpoint",
       "priority": "P0",
       "owner": "root",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "CI-001"
       ],
@@ -43,10 +43,10 @@
         "candidate M05-M08"
       ],
       "acceptance": "maintain accurate Draft PR; do not promote main",
-      "evidence": "Draft PR #1, head 21102b591fa8af0af482fd256a6e81a27aeca4a; CI #21 SUCCESS",
-      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+      "evidence": "Draft PR #1 HEAD 7eccf351eb69e011b610610be34a375aaa3405a4; CI #47 SUCCESS; registros sincronizados neste checkpoint.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
     },
     {
       "id": "M06-001",
@@ -64,10 +64,10 @@
         "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
       ],
       "acceptance": "scoped behavior and SQL tests pass with grants closed",
-      "evidence": "CI #37 on 6352257 passed database migrations/pgTAP and app checks for scoped candidate RPCs; grants closed; institutional acceptance remains pending.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
+      "evidence": "01u–01w passaram no CI #47/#46 com papel aprovado vinculado à atribuição da unidade ativa; grants fechados, homologação institucional pendente.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096 ; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608"
     },
     {
       "id": "M05-001",
@@ -87,10 +87,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "F01-F08 candidate; review found request form_data could duplicate beneficiary profile data. Local corrective change removes profile data from requests and blocks until central audited update path approved; tests/CI pending.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
+      "evidence": "CI #45 validou correção anti-duplicação; F01–F08 ainda não coletam/persistem todos os campos. Bloqueado até aprovação do fluxo central auditável.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37 validates pre-correction remote candidate; focused post-correction test pending."
+      "tests": "CI #45 SUCCESS; 159/159 testes focados integrados localmente; critérios completos de homologação pendentes."
     },
     {
       "id": "M07-001",
@@ -110,10 +110,10 @@
         "supabase/migrations/20261214110000_m07_requests_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "CI #37 passed app and pgTAP for candidate atomic request flow; no grants; not homologated.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
+      "evidence": "CI #45 aprovou app e pgTAP para fluxo candidato atômico; acesso e homologação ainda fechados.",
+      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
     },
     {
       "id": "M08-001",
@@ -165,7 +165,7 @@
       "requirement": "exact search by name, CPF, phone and internal ID",
       "priority": "P0",
       "owner": "m03_existing_code",
-      "status": "IN_PROGRESS",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M01/M02 gates"
       ],
@@ -174,10 +174,10 @@
         "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
       ],
       "acceptance": "exact normalized search, unit scope, minimal response, no enumeration",
-      "evidence": "Published CPF/phone normalizers and exact searches in 6352257. A local fail-closed gate now blocks CPF/phone search until explicit institutional D00 approval; 53/53 focal tests, Biome, diff-check passed; unpublished.",
-      "commit": "local-only beyond 6352257",
+      "evidence": "Gate fail-closed para busca por CPF/telefone; CI #45 e testes focados aprovados. Modo requer D00 para liberação.",
+      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
       "pr": null,
-      "tests": "53/53 focal; typecheck blocked by concurrent reception-desk TS error."
+      "tests": "CI #45 SUCCESS; local 159/159 na suíte integrada."
     },
     {
       "id": "M04-INDICATION",
@@ -218,10 +218,10 @@
         "supabase/tests/**"
       ],
       "acceptance": "scoped read RPCs, API/pgTAP pass, grants remain closed",
-      "evidence": "CI #37 on 6352257 passed database migrations/pgTAP and app checks for scoped candidate RPCs; grants closed; institutional acceptance remains pending.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
+      "evidence": "As RPCs exigem papel aprovado ligado à unidade ativa; 01u–01w pgTAP passaram em CI #47/#46.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": null,
-      "tests": "CI #37: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
     },
     {
       "id": "M08-ENDPOINT",
@@ -299,10 +299,10 @@
         "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql"
       ],
       "acceptance": "all CI jobs green; before/after snapshots restricted and no grants opened",
-      "evidence": "Run #37 all jobs passed on 63522577653d1a6afba99738f75372bd687901a9; 01j correction previously passed at #29 with 22 assertions.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
+      "evidence": "CI #47 SUCCESS no commit 7eccf351eb69e011b610610be34a375aaa3405a4; migrations/pgTAP, application, Auth/MFA/recovery, 01B e Gitleaks.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
     },
     {
       "id": "M05-PRIVACY-001",
@@ -310,7 +310,7 @@
       "requirement": "do not duplicate beneficiary profile fields inside per-request form data; keep profile writes blocked until central audited flow approved",
       "priority": "P0",
       "owner": "m05_form_flow",
-      "status": "IN_PROGRESS",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M03 central profile audit/approval"
       ],
@@ -321,10 +321,10 @@
         "supabase/tests/01s_m07_requests_candidate.test.sql"
       ],
       "acceptance": "strict request-only payload; no profile PII persisted per request; tests reject formData; audit/RLS/grants remain closed",
-      "evidence": "Privacy review found existing candidate risk; corrective change local and in progress; no new audit event invented.",
-      "commit": "local-only; no commit",
+      "evidence": "CI #45 validou rejeição de campos pessoais por solicitação; revisão independente confirmou ausência de duplicação, sem grants ou auditoria improvisada.",
+      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "pending"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
     },
     {
       "id": "M03-PII-SEARCH-GATE",
@@ -332,7 +332,7 @@
       "requirement": "require explicit D00 approval before CPF/phone searches regardless of generic identity.read",
       "priority": "P0",
       "owner": "review_m03_persistence",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "D00-03/16 approval"
       ],
@@ -341,10 +341,95 @@
         "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
       ],
       "acceptance": "CPF/phone denied generically before client/auth/data reads until approved; name/ID continue; no enumeration",
-      "evidence": "implemented locally; 53/53 focal, Biome and diff-check pass; not published.",
-      "commit": "local-only; no commit",
+      "evidence": "CPF/telefone em busca bloqueados até aprovação D00; M03 route tests incluídos no CI #45.",
+      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Vitest 53/53; overall typecheck blocked by simultaneous M05 TS error."
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
+    },
+    {
+      "id": "M07-PROTOCOL",
+      "module": "M07",
+      "requirement": "não exibir código de protocolo enquanto formato não for aprovado",
+      "priority": "P1",
+      "owner": "m07_protocol_integration",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "aprovação institucional do formato"
+      ],
+      "files": [
+        "src/lib/requests/protocol-code.ts",
+        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
+      ],
+      "acceptance": "formato candidato não aparece antes de homologação",
+      "evidence": "Teste de regressão incluído no commit 7ecc; CI #47/#46 verde. Formatter segue isolado.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
+    },
+    {
+      "id": "M03-IDENTITY-DB",
+      "module": "M03",
+      "requirement": "validar formato canônico de CPF/telefone no schema candidato",
+      "priority": "P1",
+      "owner": "m03_persistence_tests",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "D00 de coleta e acesso"
+      ],
+      "files": [
+        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
+        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
+      ],
+      "acceptance": "constraints e testes pgTAP passam sem grants/RLS abertos; API não coleta campos sem aprovação",
+      "evidence": "01r passou no CI #47/#46; a migração é candidata e não foi aplicada ao Supabase hospedado.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
+    },
+    {
+      "id": "M06-AUTH-GATE",
+      "module": "M06",
+      "requirement": "RPC exige papel aprovado ligado à unidade ativa",
+      "priority": "P0",
+      "owner": "m06_candidate_tests",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "homologação M01/M02"
+      ],
+      "files": [
+        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
+        "supabase/migrations/20261215020000_m06_service_department_read_rpc.sql",
+        "supabase/migrations/20261215040000_m06_queue_department_picker_rpc.sql",
+        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql",
+        "supabase/tests/01v_m06_service_department_read_rpc.test.sql",
+        "supabase/tests/01w_m06_queue_department_picker_rpc.test.sql"
+      ],
+      "acceptance": "papel aprovado e vínculo ativo exato obrigatórios; casos positivos/negativos passam, grants fechados",
+      "evidence": "01u–01w passaram em CI #47/#46; nenhuma autorização foi concedida.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
+    },
+    {
+      "id": "F01-F08-COLLECTION",
+      "module": "M05",
+      "requirement": "capturar e persistir campos oficiais no beneficiário central com autorização e auditoria",
+      "priority": "P0",
+      "owner": null,
+      "status": "BLOCKED",
+      "depends_on": [
+        "aprovação institucional do fluxo cadastral central auditável"
+      ],
+      "files": [
+        "src/lib/reception/**",
+        "src/app/api/units/[unitId]/beneficiaries/**",
+        "src/app/api/units/[unitId]/requests/**"
+      ],
+      "acceptance": "campos por formulário salvos uma única vez no cadastro central, com autoria, finalidade, permissão, auditoria e testes",
+      "evidence": "F01–F08 seguem sem coleta/persistência dos campos pessoais até a aprovação do fluxo; sem dados pessoais em requests.form_data.",
+      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "pendente de decisão D00 e implementação após aprovação"
     }
   ]
 }
