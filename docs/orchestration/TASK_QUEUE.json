@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T15:15:58Z",
+  "updated_at": "2026-12-14T15:36:16Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -299,10 +299,10 @@
         "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql"
       ],
       "acceptance": "all CI jobs green; before/after snapshots restricted and no grants opened",
-      "evidence": "CI #47 SUCCESS no commit 7eccf351eb69e011b610610be34a375aaa3405a4; migrations/pgTAP, application, Auth/MFA/recovery, 01B e Gitleaks.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP e todas as migrations passaram, incluindo 01j com 22 assertions e controles de auditoria preservados.",
+      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
     },
     {
       "id": "M05-PRIVACY-001",
@@ -564,6 +564,48 @@
       "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
+    },
+    {
+      "id": "M06-WRITE-RPC",
+      "module": "M06",
+      "requirement": "criar e encerrar associação serviço-setor via RPC transacional e controle de versão",
+      "priority": "P0",
+      "owner": "m06_rpc_sql_review",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M01/M02 homologação institucional"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/services/[serviceId]/departments/route.ts",
+        "src/app/api/units/[unitId]/services/[serviceId]/departments/[associationId]/route.ts",
+        "supabase/migrations/20261215050000_m06_service_department_write_rpcs.sql",
+        "supabase/tests/01y_m06_service_department_write_rpcs.test.sql"
+      ],
+      "acceptance": "AAL2, permissão explícita aprovada/vigente, vínculo exato ativo, pais ativos, CAS/version e autoria DB; grants da API continuam revogados",
+      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP local 01o/01v/01y 50/50 e concorrência com duas sessões: updated + conflict; revisão independente sem achado crítico. Acesso e homologação continuam bloqueados.",
+      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
+    },
+    {
+      "id": "M03-PROFILE-PATCH-NORMALIZATION",
+      "module": "M03",
+      "requirement": "garantir normalização CPF/telefone no parser de patch cadastral por formulário",
+      "priority": "P1",
+      "owner": "cpf_phone_normalization",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "D00 autorização de coleta/acesso"
+      ],
+      "files": [
+        "src/lib/beneficiaries/profile-patch.test.ts",
+        "src/lib/beneficiaries/identity-input.test.ts"
+      ],
+      "acceptance": "CPF e telefone armazenados como dígitos canônicos no parser permitido para F02; CPF inválido e campos fora do formulário rejeitados; sem habilitar coleta",
+      "evidence": "52 testes focados e CI #71 SUCCESS; nenhum grant ou fluxo de coleta foi habilitado.",
+      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
     }
   ]
 }

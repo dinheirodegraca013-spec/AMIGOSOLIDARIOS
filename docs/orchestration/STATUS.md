@@ -1,3 +1,14 @@
+## Snapshot verificado — 2026-12-14T15:36:16Z
+
+- Draft PR #1 permanece aberto em `codex/sigs-2.2-checkpoint-2026-12-14`; código atual `41289d9e0ca31ba95e2154faf594d4f876b46122` (GitHub: 15:32:03Z). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+- CI atual #71 / run `49322911175`: **SUCCESS** neste commit. Aplicação, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram. [Execução #71](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175).
+- CI #69 / run `49318657126` é histórico no commit `1986636`; confirmou 01j com 22 assertions. Os snapshots continuam restritos a `name`, `code`, `status`; actor/tempo são do servidor; grants/policies continuam fechados; falha de auditoria reverte a alteração. A correção 01j não removeu controles.
+- M06: POST/PATCH de associação serviço–setor usam RPCs transacionais com AAL2, permissão específica, atribuição exata vigente, escopo ativo e controle de versão. PgTAP 01o/01v/01y local 50/50 e concorrência em duas sessões; CI #71 passou. A tabela e RPCs seguem inacessíveis às roles da API até homologação.
+- Verificação local: 975/975 Vitest com quatro workers; 15/15 testes Node; typecheck, Biome focal e diff-check passaram. A primeira suíte completa, com 78 workers, teve um timeout; repetida com quatro workers, passou. Build local não repetido; CI #71 validou aplicação.
+- M03: normalização CPF/telefone e novo teste do parser de patch passaram (52 testes focados). Escrita/uso operacional continua bloqueado. F01–F08 permanecem em prévia sem envio nem persistência completa; protocolo legível não homologado; M09–M11 em preparação.
+- Nesta rodada, cinco subagentes simultâneos foram observados; sete tarefas delegadas distintas concluíram; zero ativos no snapshot final. O runtime anuncia 100 slots de subagentes, mas esse máximo não foi testado.
+- Nenhuma migration hospedada, grant/RLS aberto, homologação institucional, alteração de `main` ou Production.
+
 ## Snapshot verificado — 2026-12-14T15:15:58Z
 
 - Draft PR #1 permanece aberto; código atual 19866368f22d86760218f6a19daa8ab3b04a9f5a na branch `codex/sigs-2.2-checkpoint-2026-12-14` (105 arquivos). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.

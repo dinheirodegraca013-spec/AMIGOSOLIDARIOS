@@ -133,9 +133,79 @@
       "started_at": "unavailable",
       "specialty": "forms QA",
       "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "audit_01j",
+      "task": "validar correção pgTAP 01j sem enfraquecer auditoria",
+      "status": "COMPLETED",
+      "result": "CI #69 22 assertions; snapshots restritos, grants revogados, policy zero e rollback preservados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "audit/pgTAP",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "cpf_phone_normalization",
+      "task": "regressão do parser de CPF/telefone por formulário",
+      "status": "COMPLETED",
+      "result": "52 testes focados e Biome; código de normalização existente preservado, sem abrir coleta.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M03 validation",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "ci_timeline_review",
+      "task": "distinguir CI histórico/atual e sincronizar checkpoint",
+      "status": "COMPLETED",
+      "result": "CI #71 SUCCESS no commit 41289d9; #69 histórico no commit 1986636; docs skip-ci separados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "GitHub CI",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "beneficiary_persistence",
+      "task": "revisar persistência central M03",
+      "status": "COMPLETED",
+      "result": "Identificou que a API direta não funciona com grants revogados; persistência institucional permanece bloqueada por gates D00.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "M03 privacy",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_rpc_sql_review",
+      "task": "implementar RPCs M06 de associação serviço-setor",
+      "status": "COMPLETED",
+      "result": "Migration + pgTAP; 50/50 em cluster PG18.6 temporário, concorrência validada com duas sessões.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M06 SQL",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_rpc_route_tests",
+      "task": "cobrir rotas API M06 de RPC",
+      "status": "COMPLETED",
+      "result": "17 testes focados, P0002→404, fail-closed, autorização e ausência de acesso direto; CI #71 SUCCESS.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M06 API tests",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_write_rpc_review",
+      "task": "revisão independente de segurança das RPCs M06",
+      "status": "COMPLETED",
+      "result": "Sem achado crítico; confirma grants revogados e escopos. Não verificou independentemente a sessão concorrente.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "M06 security review",
+      "observed_at": "2026-12-14T15:36:16Z"
     }
   ],
-  "updated_at": "2026-12-14T15:15:58Z",
+  "updated_at": "2026-12-14T15:36:16Z",
   "agents": [
     {
       "id": "root",
@@ -258,13 +328,13 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T15:15:58Z",
+    "observed_at": "2026-12-14T15:36:16Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 3,
+    "peak_concurrent_subagents_this_wave": 5,
     "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
-    "note": "Nesta onda: três subagentes em paralelo, todos concluídos; nenhum ativo no snapshot. Máximo produtivo observado nesta onda foi 3, não 100."
+    "note": "Cinco subagentes simultâneos observados; sete tarefas delegadas distintas concluídas nesta rodada; nenhum ativo no snapshot final."
   }
 }
