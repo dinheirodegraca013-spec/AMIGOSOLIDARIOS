@@ -32,11 +32,11 @@ SELECT has_column('public','requests','form_version','request records the submit
 SELECT has_column('public','requests','referral','indication belongs to the request');
 SELECT has_column('public','requests','equipment_requested','F08 equipment is request data');
 SELECT ok(to_regprocedure('public.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL
- AND to_regprocedure('private.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL
+ AND to_regprocedure('private.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL,
  'atomic create wrapper and private implementation exist');
 SELECT ok(NOT has_function_privilege('anon','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
  AND NOT has_function_privilege('authenticated','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
- AND NOT has_function_privilege('service_role','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
+ AND NOT has_function_privilege('service_role','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE'),
  'atomic create RPC remains unavailable to API roles');
 
 INSERT INTO auth.users(id) VALUES ('faca1d00-0000-4000-8000-000000000072'); -- gitleaks:allow: synthetic pgTAP actor
