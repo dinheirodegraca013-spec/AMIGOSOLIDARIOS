@@ -15,12 +15,6 @@
   ],
   "recent_completed": [
     {
-      "id": "identity_normalization_review",
-      "task": "review independente da constraint SQL CPF e ACL",
-      "status": "COMPLETED",
-      "result": "Algoritmo, search_path vazio, revogações e 32 assertions corretos; CI #55 passou."
-    },
-    {
       "id": "protocol_candidate_review",
       "task": "revisar protocolo M07 sem exposição prematura",
       "status": "COMPLETED",
@@ -203,15 +197,175 @@
       "started_at": "unavailable",
       "specialty": "M06 security review",
       "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "ci_checkpoint_4c9",
+      "task": "validar CI do commit 4c9ce8b",
+      "status": "COMPLETED",
+      "result": "CI #67 SUCCESS; job de aplicação, migrations/pgTAP/01B e Gitleaks aprovados; histórico apenas.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m03_audit_candidate",
+      "task": "revisar candidato de atualização cadastral M03",
+      "status": "COMPLETED",
+      "result": "Auditoria mínima sem snapshots PII; rollback/ACL fail-closed; identificou falta de controle otimista de concorrência; sem alteração.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "file_transfer_root_cause",
+      "task": "investigar truncamento e transferência",
+      "status": "COMPLETED",
+      "result": "CI #59 sofreu truncamento Base64/UTF-8 em 01x; upload integral validado em #61; recomendar hash e byte-length antes de mover ref.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "f01_f08_acceptance",
+      "task": "revisar formulários F01–F08",
+      "status": "COMPLETED",
+      "result": "Prévia sem coleta/envio; apresentou critérios de aceite sintéticos e fail-closed.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m09_m11_prep",
+      "task": "preparar dependências M09–M11",
+      "status": "COMPLETED",
+      "result": "Contratos candidatos existentes; TC135–TC183 TODO; dependências e preparação sintética reportadas.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m06_read_architecture",
+      "task": "revisar leituras M06 em worktree antigo",
+      "status": "COMPLETED",
+      "result": "Branch antiga tem acessos diretos que falham fechados; mocks não comprovam integração SQL.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "ci_race_integrity",
+      "task": "revisar guard de concorrência 01B",
+      "status": "COMPLETED",
+      "result": "CI fixa loopback 127.0.0.1:54322; corrida em duas sessões permanece no workflow.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m06_feature_contracts",
+      "task": "mapear contratos de fila M06",
+      "status": "COMPLETED",
+      "result": "Branch antiga possui leituras diretas incompatíveis com grants fechados; testes mock não provam DB.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m02_function_trace",
+      "task": "mapear 17 funções M02",
+      "status": "COMPLETED",
+      "result": "Serviços/canais/categorias candidatos; 02E e TC073–084 pendentes; gates mantidos.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "dev_readiness",
+      "task": "revisar readiness DEV",
+      "status": "COMPLETED",
+      "result": "503 devido a cadastro público habilitado na última medição; requer ação administrativa e revalidação.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "test_plan_gaps",
+      "task": "mapear TC085–117 e sequência",
+      "status": "COMPLETED",
+      "result": "Testes negativos/auditoria/rollback avançáveis localmente; aceite depende de decisão institucional.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "storage_upload_paths",
+      "task": "investigar meios de upload GitHub",
+      "status": "COMPLETED",
+      "result": "Base64 copiado como texto pode truncar; obter blob e fazer readback antes de atualizar ref.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "integrity_design_review",
+      "task": "revisar desenho de integridade",
+      "status": "COMPLETED",
+      "result": "Manifesto com tamanho/SHA256/OID, validação de bytes, fast-forward e roundtrip sugeridos.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m05_request_contract",
+      "task": "revisar M05/M07",
+      "status": "COMPLETED",
+      "result": "Formulários sem persistência operacional; payload rejeita PII duplicada, acessos fechados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "security_diff_audit",
+      "task": "auditar gates M03–M08 em worktree dirty",
+      "status": "COMPLETED",
+      "result": "Sem policies/grants encontrados; observou PATCH cadastral fail-closed sem trigger auditável naquele worktree.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "remote_blob_integrity",
+      "task": "validar leitura de blobs remotos",
+      "status": "COMPLETED",
+      "result": "fetch_file Base64 e OID do blob podem confirmar identidade antes de publicar referência.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
     }
   ],
-  "updated_at": "2026-12-14T15:36:16Z",
+  "updated_at": "2026-12-14T16:05:41Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "integrar checkpoint M03/F01–F08, atualizar evidências e acompanhar CI",
-      "branch": "PR #1; head f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "task": "preflight de publicação, checkpoint íntegro e CI #73",
+      "branch": "PR #1; head 070f307ea794b71f7ef8663569b43ee382b88c62",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
@@ -328,13 +482,15 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T15:36:16Z",
+    "observed_at": "2026-12-14T16:05:41Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 5,
+    "peak_concurrent_subagents_this_wave": null,
     "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
-    "note": "Cinco subagentes simultâneos observados; sete tarefas delegadas distintas concluídas nesta rodada; nenhum ativo no snapshot final."
+    "note": "16 tarefas de subagente concluídas. O pico simultâneo desta onda não foi medido; não afirmar 15 ou 30 ativos.",
+    "dispatched_tasks_this_wave": 16,
+    "completed_tasks_this_wave": 16
   }
 }

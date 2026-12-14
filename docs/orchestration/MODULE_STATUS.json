@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T15:36:16Z",
+  "updated_at": "2026-12-14T16:05:41Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,17 +12,17 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_sha": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-    "ci_run": 71,
+    "code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
+    "ci_run": 73,
     "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175",
-    "verified_at": "2026-12-14T15:36:16Z",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
+    "verified_at": "2026-12-14T16:05:41Z",
     "preview_state": "READY registrado anteriormente; readiness última medição HTTP 503 por cadastro público habilitado (não revalidada)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
     "previous_green_ci_run": 53,
-    "ci_run_id": 49322911175
+    "ci_run_id": 49328920523
   },
   "modules": [
     {

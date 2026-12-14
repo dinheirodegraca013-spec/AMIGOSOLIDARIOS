@@ -1,3 +1,15 @@
+## Checkpoint de publicação íntegra — 2026-12-14T16:05:41Z
+
+- Draft PR #1, branch `codex/sigs-2.2-checkpoint-2026-12-14`, atualizado no commit `070f307ea794b71f7ef8663569b43ee382b88c62`; `main` não foi alterada.
+- CI #73 / run `49328920523`: **SUCCESS**. Aplicação, testes, lint, typecheck, dependências, builds Preview/Production, headers/CSP, migrations/pgTAP e Gitleaks passaram. [Execução #73](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523).
+- Commit adiciona preflight de publicação: SHA-256/tamanho/OID Git, comparação entre arquivo e blob do commit, UTF-8 estrito, divergência da base remota e readback do ref remoto. Readback por GitHub foi comparado byte a byte antes de mover a branch e repetido depois.
+- Testes locais: 975/975 Vitest, 19/19 Node, Biome e `git diff --check` passaram; o teste de integridade cobre Unicode, CRLF, conteúdo longo, truncamento, UTF-8 inválido e branch remota.
+- CI #67 em `4c9ce8b` confirmado como SUCCESS histórico; não confundir com CI #73 atual.
+- A candidata M03 de atualização cadastral com auditoria mínima foi preservada no worktree existente. Não foi integrada por este checkpoint. O PATCH ainda precisa de controle otimista contra atualização concorrente; grants/RLS permanecem fechados.
+- F01–F08 continuam em prévia, sem coleta/envio/persistência operacional; M09–M11 seguem preparação e TC135–TC183 permanecem TODO. Readiness DEV não foi revalidada nesta rodada.
+- Foram delegadas 16 tarefas de revisão/preparação; o pico simultâneo não foi medido de forma confiável, então este checkpoint não afirma que 15 ou 30 agentes estavam ativos. O limite de slots não representa utilização real.
+- Nenhum acesso institucional, migration hospedada, grant/RLS, `main` ou Production foi liberado.
+
 ## Snapshot verificado — 2026-12-14T15:36:16Z
 
 - Draft PR #1 permanece aberto em `codex/sigs-2.2-checkpoint-2026-12-14`; código atual `41289d9e0ca31ba95e2154faf594d4f876b46122` (GitHub: 15:32:03Z). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.

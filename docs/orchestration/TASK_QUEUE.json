@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T15:36:16Z",
+  "updated_at": "2026-12-14T16:05:41Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -606,6 +606,25 @@
       "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
+    },
+    {
+      "id": "GOV-PUBLICATION-INTEGRITY-001",
+      "module": "GOV",
+      "requirement": "comparar bytes locais e remotos e bloquear ref update em caso de truncamento, corrupção, desvio de base ou UTF-8 inválido",
+      "priority": "P0",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/ci/verify-git-publication.mjs",
+        "scripts/ci/verify-git-publication.test.mjs",
+        "package.json"
+      ],
+      "acceptance": "OID Git, tamanho e SHA-256 locais; valida UTF-8; comparação do remote base; readback de blobs e commit em Base64 byte a byte antes de mover branch; verificação pós-atualização; sem force push",
+      "evidence": "4 testes de integridade, 975/975 Vitest, 19/19 Node, Biome e diff-check PASS; readback remoto exato; CI #73 SUCCESS",
+      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523"
     }
   ]
 }
