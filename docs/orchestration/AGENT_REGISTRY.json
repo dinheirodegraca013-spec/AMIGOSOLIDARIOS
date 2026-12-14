@@ -14,48 +14,63 @@
   ],
   "recent_completed": [
     {
-      "result": "01j filters code-null event; 22 assertions; diff-check passed; CI pending",
-      "task": "fix 01F and 01j assertions",
+      "id": "fix_audit_snapshot_ci",
+      "task": "fix pgTAP 01j query",
       "status": "COMPLETED",
-      "id": "fix_audit_snapshot_ci"
+      "result": "22 assertions; no weakening; CI #29 SUCCESS; full checkpoint also CI #37 SUCCESS."
     },
     {
-      "result": "restricted fields and privileges verified",
-      "task": "review snapshot constraint",
+      "id": "review_m03_persistence",
+      "task": "M03 privacy gate for CPF/phone search",
       "status": "COMPLETED",
-      "id": "review_audit_fix"
+      "result": "gate fail-closed local; 53/53 focal tests, Biome, diff-check; pending publication/CI."
+    },
+    {
+      "id": "review_form_protocol",
+      "task": "review forms/protocol integration",
+      "status": "COMPLETED",
+      "result": "protocol formatter isolated; no API integration; M07 strict payload reviewed."
+    },
+    {
+      "id": "review_m08_contract",
+      "task": "review M07/M08/M09-M11 contracts",
+      "status": "COMPLETED",
+      "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T12:12:34Z",
+  "updated_at": "2026-12-14T12:39:43Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "update CI ledgers and integrate candidate work",
-      "branch": "codex/sigs-foundation-preview",
+      "task": "orchestrate M03/M05 fixes, validate CI and update ledgers",
+      "branch": "local workspace differs from published PR branch",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
     {
       "id": "m05_form_flow",
       "status": "IN_PROGRESS",
-      "task": "complete F01–F08 fields/protocol",
-      "branch": "shared workspace; no isolated branch",
+      "task": "remove per-request personal data persistence and document auditability blocker",
+      "branch": "shared local workspace; no isolated branch",
       "started_at": "runtime timestamp unavailable",
-      "specialty": "M05 reception"
+      "specialty": "M05 privacy/backend"
+    },
+    {
+      "id": "forms_contract_tests",
+      "status": "IN_PROGRESS",
+      "task": "strengthen M07 rejection and M08 fail-closed tests after M05 change",
+      "branch": "shared local workspace; no isolated branch",
+      "started_at": "runtime timestamp unavailable",
+      "specialty": "QA/forms"
     }
   ],
   "snapshot": {
-    "idle": 0,
-    "blocked": 0,
-    "observed_at": "2026-12-14T12:12:34Z",
-    "historical_total": null,
-    "waiting": null,
-    "root_active": true,
-    "active_subagents": 0,
-    "active_count": 1,
-    "active": [
-      "m05_form_flow — F01–F08 fields and protocol"
-    ]
+    "observed_at": "2026-12-14T12:39:43Z",
+    "active_subagents": 2,
+    "root_included": false,
+    "capacity_available": 100,
+    "capacity_source": "runtime reports 101 slots total including root; 2 subagents observed active at snapshot. Capacity is not active usage.",
+    "note": "Agent start/elapsed times and private worker queues are not exposed."
   }
 }

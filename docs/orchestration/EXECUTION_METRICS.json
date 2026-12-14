@@ -1,27 +1,63 @@
 {
-  "updated_at": "2026-12-14T12:12:34Z",
+  "updated_at": "2026-12-14T12:39:43Z",
   "verified": {
-    "active_subagents": 1,
+    "active_subagents": 2,
     "root_active": true,
     "github": {
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
-      "changed_files": 72,
-      "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
+      "head_sha": "63522577653d1a6afba99738f75372bd687901a9",
+      "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
+      "changed_files": 100,
+      "observed_at": "2026-12-14T12:39:43Z"
     },
     "ci": {
-      "run": 29,
-      "state": "SUCCESS",
-      "failures": [],
-      "code_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
-      "jobs": {
-        "application": "success",
-        "database_pgtap_auth_mfa_01b": "success",
-        "secret_scan": "success"
-      }
+      "current": {
+        "run": 37,
+        "state": "SUCCESS",
+        "commit": "63522577653d1a6afba99738f75372bd687901a9",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941",
+        "jobs": {
+          "application": "success",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
+          "gitleaks": "success"
+        },
+        "observed_at": "2026-12-14T12:39:43Z"
+      },
+      "historical": [
+        {
+          "run": 21,
+          "state": "SUCCESS",
+          "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
+          "note": "baseline histórica"
+        },
+        {
+          "run": 29,
+          "state": "SUCCESS",
+          "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
+          "note": "correção pgTAP 01j; 22 assertions; controles de auditoria mantidos"
+        },
+        {
+          "run": 31,
+          "state": "SUCCESS",
+          "commit": "259f9d19bf401bc4a97dc20ffa8026bd234ddafb",
+          "note": "checkpoint documental"
+        },
+        {
+          "run": 33,
+          "state": "FAILURE_LINT_ONLY",
+          "note": "Biome trailing blank lines; corrigido depois"
+        },
+        {
+          "run": 35,
+          "state": "FAILURE_LINT_ONLY",
+          "note": "Biome trailing EOF blank lines; corrigido depois"
+        }
+      ],
+      "pending": "Nenhum no head remoto 6352257; alterações locais M03/M05 aguardam testes, checkpoint e CI."
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -29,11 +65,12 @@
       "target": null,
       "api_health": 200,
       "api_ready": 503,
-      "reason": "publicSignupPolicy=enabled; revalidado 2026-12-14T12:10:49Z"
+      "reason": "publicSignupPolicy=enabled",
+      "readiness_observed_at": "2026-12-14T12:32:41Z"
     },
     "m06_migration": "in remote Draft PR branch; hosted Supabase application not established",
-    "readiness": "DEV /api/ready HTTP 503; cadastro público habilitado, Auth/REST acessíveis; requer admin Supabase DEV.",
-    "safety": "No institutional access, grants/policies, hosted migrations, or Production changes",
+    "readiness": "DEV /api/ready HTTP 503 verificado em 2026-12-14T12:32:41Z; publicSignupPolicy=enabled; não relaxar o gate.",
+    "safety": "Sem acesso institucional, grants/policies, migration hospedada, produção ou alteração de main.",
     "local_full_verification": {
       "vitest": "877/877",
       "node": "15/15",
@@ -44,17 +81,30 @@
       "pgTap": "not run in local environment; pending CI"
     },
     "local_progress": {
-      "M03": "53/53 focal + Biome passed",
-      "M05": "UI search/submit integration 5/5; central profile fields still not persisted; readable protocol pending",
-      "M06": "scoped service-department RPC; 4/4 route, typecheck/Biome; pgTAP pending CI",
-      "M07": "POST 11/11; typecheck/Biome; pgTAP pending CI",
-      "M08": "payload validation 9/9; API remains blocked",
-      "M04": "blocked by D00-02/03/16"
+      "M03": "normalização CPF/telefone está publicada em 6352257; gate fail-closed para essas buscas foi implementado localmente, não publicado; cadastro de campos adicionais fechado.",
+      "M05": "formulários F01-F08 versionados; API remota aceita apenas payload definido, mas revisão detectou persistência candidata de campos por solicitação; correção local para remover duplicação e bloquear dados aguarda teste/CI. Protocolo legível ainda isolado, não exibido.",
+      "M06": "RPC de leitura escopada candidata; pgTAP passou no CI #37; grants permanecem fechados.",
+      "M07": "criação atômica candidata e pgTAP validado no CI #37; não homologado, sem grants.",
+      "M08": "endpoint 403 fail-closed; sem acesso.",
+      "M09_M11": "documentação candidata, sem implementação/aceite.",
+      "M04": "bloqueado por D00-02/03/16."
     },
     "active_agents": [
-      "m05_form_flow: M05/F01-F08 campos e protocolo (em andamento)"
+      "m05_form_flow: bloqueio de duplicação de campos cadastrais em requests.form_data; correção local em andamento",
+      "forms_contract_tests: endurecimento de testes M07/M08; aguarda conclusão M05"
     ],
-    "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found"
+    "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found",
+    "local_verification": {
+      "last_targeted": "70/70 em 5 arquivos de teste antes das correções locais em andamento; deve ser repetido após integração.",
+      "m03": "53/53; Biome e diff-check passaram na alteração local do gate CPF/telefone; typecheck total bloqueado por erro simultâneo em reception-desk.tsx:435.",
+      "m05": "correção privacy/data-persistence em progresso; testar depois da integração.",
+      "remote_ci": "#37 SUCCESS no head 6352257."
+    },
+    "execution_split": {
+      "historical_ci": "#21 baseline green; #29 01j fix green; #31 docs green; #33/#35 lint failures corrected; #37 all jobs green at 6352257.",
+      "current_ci": "#37 SUCCESS at 63522577653d1a6afba99738f75372bd687901a9.",
+      "pending_ci": "M03 CPF/phone search gate and M05 anti-duplication edits local only; require focused tests and a new remote CI."
+    }
   },
   "unavailable": [
     "Plus usage limits",

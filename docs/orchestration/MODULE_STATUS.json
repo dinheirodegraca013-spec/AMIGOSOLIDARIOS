@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:12:34Z",
+  "updated_at": "2026-12-14T12:39:43Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,14 +12,13 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_ci_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a",
-    "docs_head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
-    "ci_run": 29,
+    "code_sha": "63522577653d1a6afba99738f75372bd687901a9",
+    "ci_run": 37,
     "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685",
-    "preview_state": "READY preview; readiness 503",
-    "production": "not changed",
-    "code_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0"
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49286375941",
+    "verified_at": "2026-12-14T12:39:43Z",
+    "preview_state": "READY preview; readiness HTTP 503",
+    "production": "not changed"
   },
   "modules": [
     {
@@ -27,56 +26,56 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "CI #29 passou migrations/pgTAP. Preview /api/ready HTTP 503: Supabase DEV publicSignupPolicy=enabled. Endpoint bloqueia corretamente; gate externo pendente."
+      "evidence": "01j pgTAP correction validated in CI #29 and full CI #37; audit snapshots remain limited and grants closed. DEV readiness HTTP 503 from publicSignupPolicy=enabled."
     },
     {
       "id": "M02",
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "catálogos candidatos; aceite formal pendente"
+      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending."
     },
     {
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "Busca name/cpf/phone/id local; 53/53 focal e Biome passaram. Escritas precisam normalizar CPF/telefone."
+      "evidence": "CPF/phone normalization and exact search published at 6352257. Additional fail-closed D00 gate added locally (53/53, Biome, diff-check) but not published; additional profile persistence remains blocked."
     },
     {
       "id": "M04",
       "name": "Origens e indicações",
       "status": "BLOCKED",
       "code_state": "not_verified",
-      "evidence": "Persistência aguarda D00-02/03/16; proposta e critérios TC096 preparados, sem gravação."
+      "evidence": "Persistência bloqueada até D00-02/03/16; sem registro de origem."
     },
     {
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "F01-F08 versionados; busca e submissão candidata via M07. CI #29 app+DB/pgTAP+secret scan passou no commit 80b3adb. Ainda falta persistência integral dos campos e protocolo legível; implementação em andamento."
+      "code_state": "candidate_privacy_fix_pending",
+      "evidence": "CI #37 validates remote candidate but privacy review found potential per-request duplication. Local correction removes form_data and blocks profile fields until central audit path; focused tests and new CI pending. Protocol formatter remains isolated candidate."
     },
     {
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "Leitura associação serviço-setor via RPC; rota 4/4 e typecheck/Biome passaram; pgTAP local não executado; grants fechados. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
+      "code_state": "tested_candidate_not_homologated",
+      "evidence": "Scoped read RPCs validated in CI #37; no grants; M02/02E and institutional acceptance pending."
     },
     {
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "POST candidato F01-F08; API 11/11/typecheck/Biome passaram; pgTAP 33 planejado, não executado; sem grants. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
+      "code_state": "tested_candidate_not_homologated",
+      "evidence": "Atomic request flow and form validation validated by CI #37; no grants and not homologated."
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
-      "code_state": "candidate_in_draft_pr_ci_passed",
-      "evidence": "Validação payload 9/9; API permanece 403 até aprovação de RBAC, estados e contrato M07. CI #29 SUCCESS (app, migrations/pgTAP/Auth/MFA/01B e Gitleaks), commit 80b3adb."
+      "code_state": "fail_closed_candidate",
+      "evidence": "API remains 403; RBAC, M01/M02 gates and institutional states/approvals pending. CI #37 does not mean module accepted."
     },
     {
       "id": "M09",
