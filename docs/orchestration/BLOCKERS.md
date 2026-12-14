@@ -1,3 +1,10 @@
+## Estado do CI — 2026-12-14T14:44:13Z
+
+- Falhas dos runs #57 e #59 corrigidas. CI #61 e #60 passaram integralmente; pgTAP 691 assertions em 32 arquivos. Evidências: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378 e https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311809165.
+- 01j mantém 22 assertions; 01r tem 32; 01x tem 21. Auditoria, grants e RLS permanecem inalterados.
+- Bloqueios funcionais/institucionais: persistência integral dos campos F01–F08, matriz RBAC, M08, TC073–TC084 e readiness DEV.
+- Nenhuma migration hospedada ou Production alterada.
+
 ## Atualização — 2026-12-14T14:29:31Z
 
 - CI run ID 49307635485 (#57) falhou às 14:21:38Z apenas no job DB/pgTAP. App e Gitleaks passaram.

@@ -91,9 +91,21 @@
       "task": "revisão independente das correções",
       "status": "COMPLETED",
       "result": "Confirmou causas e segurança mantida; diff-check PASS."
+    },
+    {
+      "id": "fix_01x_utf8",
+      "task": "corrigir blob 01x truncado na publicação",
+      "status": "COMPLETED",
+      "result": "Blob íntegro conferido byte-a-byte via SHA; CI #61 passou plan(21)."
+    },
+    {
+      "id": "check_sql_utf8",
+      "task": "verificar codificação SQL",
+      "status": "COMPLETED",
+      "result": "82 arquivos SQL válidos em UTF-8 localmente; falha 01x isolada ao blob remoto anterior."
     }
   ],
-  "updated_at": "2026-12-14T14:33:57Z",
+  "updated_at": "2026-12-14T14:48:33Z",
   "agents": [
     {
       "id": "root",
@@ -186,13 +198,13 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T14:33:57Z",
+    "observed_at": "2026-12-14T14:44:13Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": 5,
     "capacity_source": "Runtime anuncia 101 slots incluindo o agente raiz (100 subagentes). Pico realmente observado nesta operação: 5 simultâneos; máximo 100 não testado.",
-    "note": "Zero subagentes ativos às 14:29:31Z."
+    "note": "Zero ativos às 14:44:13Z; pico de cinco subagentes simultâneos observado nesta operação; capacidade anunciada de 100 não foi testada."
   }
 }

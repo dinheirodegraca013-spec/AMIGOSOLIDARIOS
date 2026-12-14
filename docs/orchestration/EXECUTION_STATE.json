@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:33:57Z",
+  "updated_at": "2026-12-14T14:48:33Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,8 +12,8 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "974839849450f75132c5370975b38aa321eb1421",
-    "checkpoint_files": 72,
+    "checkpoint_head": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "checkpoint_files": 105,
     "pull_request": 1,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
@@ -21,24 +21,36 @@
   },
   "ci": {
     "latest_green": {
-      "run": 55,
-      "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "run": 61,
+      "run_id": 49311826378,
+      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
       "state": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
+      "summary": "691 assertions pgTAP em 32 arquivos; app, Gitleaks e demais jobs SUCCESS."
     },
-    "pending": "Novo CI integral pendente após publicar as quatro correções pgTAP locais.",
+    "pending": null,
     "latest_completed": {
-      "run": 57,
-      "run_id": 49307635485,
-      "state": "FAILURE_DATABASE",
-      "commit": "974839849450f75132c5370975b38aa321eb1421",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
-      "observed_at": "2026-12-14T14:21:38Z",
+      "run": 61,
+      "run_id": 49311826378,
+      "state": "SUCCESS",
+      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
+      "observed_at": "2026-12-14T14:44:13Z",
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
         "gitleaks": "SUCCESS"
-      }
+      },
+      "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+    },
+    "duplicate_push_run": {
+      "run": 60,
+      "run_id": 49311809165,
+      "state": "SUCCESS",
+      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311809165",
+      "observed_at": "2026-12-14T14:44:13Z",
+      "summary": "Execução de evento push do mesmo commit; todos os jobs passaram."
     }
   },
   "preview": {
@@ -60,7 +72,7 @@
     "total_slots": 101,
     "max_subagents": 100,
     "timing_and_cost": "indisponíveis",
-    "note": "Pico observado nesta operação: 5 subagentes simultâneos; zero ativos às 14:29:31Z. Runtime anuncia 101 slots incluindo agente principal; 100 subagentes não testados."
+    "note": "Pico observado nesta operação: cinco subagentes simultâneos; zero ativos às 14:44:13Z. Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes não testados."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
@@ -69,53 +81,51 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 55,
-    "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+    "run": 61,
+    "run_id": 49311826378,
+    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
     "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378"
   },
   "latest_local_verification": {
-    "vitest": "946/946, 77 arquivos",
+    "vitest": "946/946, 77 arquivos (checkpoint anterior; app inalterado)",
     "node_e2e_origin_guard": "15/15",
     "typecheck": "PASS",
     "build": "PASS",
     "biome_changed_ts": "PASS",
     "diff_check": "PASS",
-    "pgTap": "indisponível localmente (Supabase CLI/Docker ausentes); requer CI remoto"
+    "pgTap": "CI #61: 691 assertions em 32 arquivos PASS",
+    "secret_scan": "CI #61 PASS"
   },
-  "active_work": [
-    {
-      "id": "CI-CURRENT-004",
-      "status": "INTEGRATION",
-      "summary": "Publicar correções 01h/01i/01r/01x e aguardar CI integral."
-    }
-  ],
+  "active_work": [],
   "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
-  "latest_ci_result": {
-    "run": 57,
-    "run_id": 49307635485,
-    "state": "FAILURE_DATABASE",
-    "commit": "974839849450f75132c5370975b38aa321eb1421",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
-    "observed_at": "2026-12-14T14:21:38Z",
-    "jobs": {
-      "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
-      "gitleaks": "SUCCESS"
-    }
-  },
   "current_ci": {
-    "run": 57,
-    "run_id": 49307635485,
-    "state": "FAILURE_DATABASE",
-    "commit": "974839849450f75132c5370975b38aa321eb1421",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49307635485",
-    "observed_at": "2026-12-14T14:21:38Z",
+    "run": 61,
+    "run_id": 49311826378,
+    "state": "SUCCESS",
+    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
+    "observed_at": "2026-12-14T14:44:13Z",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
       "gitleaks": "SUCCESS"
-    }
+    },
+    "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
   },
-  "pending_ci": "Executar CI integral após checkpoint das correções pgTAP."
+  "latest_ci_result": {
+    "run": 61,
+    "run_id": 49311826378,
+    "state": "SUCCESS",
+    "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378",
+    "observed_at": "2026-12-14T14:44:13Z",
+    "jobs": {
+      "application": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    },
+    "summary": "pgTAP: 691 assertions em 32 arquivos; 01j e 01x aprovados."
+  },
+  "pending_ci": null
 }

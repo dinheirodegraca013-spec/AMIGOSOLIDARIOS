@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:33:57Z",
+  "updated_at": "2026-12-14T14:48:33Z",
   "items": [
     {
       "id": "INT-006",
@@ -26,16 +26,17 @@
       "code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
       "status": "CI_SUCCESS",
       "checks": [
-        "CI #53 SUCCESS: app/lint/typecheck/build",
-        "CI #53 SUCCESS: migrations/pgTAP/Auth/MFA/01B",
-        "CI #53 SUCCESS: Gitleaks",
-        "CI #49 lint-only failure recorded and fixed"
+        "CI #61: application SUCCESS",
+        "CI #61: DB/pgTAP/Auth/MFA/01B SUCCESS; 691 assertions/32 arquivos",
+        "CI #61: Gitleaks SUCCESS",
+        "CI #60 push: todos os jobs SUCCESS",
+        "01j (22), 01r (32), 01x (21) aprovados"
       ],
-      "pending": [
-        "SQL checksum CPF candidate remains local IN_PROGRESS; requires separate CI after checkpoint"
-      ],
+      "pending": [],
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "production": "main e Production inalteradas"
+      "production": "main e Production inalteradas",
+      "head_sha": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378"
     },
     {
       "id": "INT-004",

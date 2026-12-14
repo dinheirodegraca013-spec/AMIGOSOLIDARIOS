@@ -1,3 +1,14 @@
+## Snapshot operacional — 2026-12-14T14:44:13Z
+
+- Código corrigido publicado no Draft PR #1: dbccd01a554d761a09e5ee67a980c8a35beb2d52 (14:40:33Z); main continua em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
+- CI #61 / run ID 49311826378: SUCCESS. Aplicação/lint/typecheck/build, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram. pgTAP: 691 assertions em 32 arquivos; 01j (22), 01r (32) e 01x (21) passaram.
+- CI #60 / run ID 49311809165 também passou no evento push do mesmo commit.
+- #57 falhou por fixtures/expectativas; #59 falhou porque o blob 01x foi truncado na transferência Base64. A cópia local era válida; o blob foi reenviado integralmente em dbccd01 e validado no #61.
+- Vitest local 946/946, guard Node 15/15, typecheck/build e Biome focal passaram no checkpoint anterior; app não mudou nesta correção.
+- Nesta onda, cinco subagentes simultâneos observados; zero ativos às 14:44:13Z. Runtime anuncia 100 subagentes, não testados integralmente.
+- F01–F08 ainda sem coleta/persistência operacional integral. Escrita M03, RBAC/RLS e M08 seguem fechados; protocolo legível candidato depende de homologação.
+- Readiness DEV está sem revalidação desde a última medição HTTP 503. Sem migrations hospedadas, acesso institucional, merge, mudança em main ou Production.
+
 ## Snapshot operacional — 2026-12-14T14:29:31Z
 
 - Draft PR #1; código remoto atual: 974839849450f75132c5370975b38aa321eb1421. main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T14:33:57Z",
+  "updated_at": "2026-12-14T14:48:33Z",
   "root": {
     "path": ".",
     "branch": "codex/sigs-foundation-preview",
@@ -83,10 +83,10 @@
   "dirty_worktree_detail": "Historical worktree status snapshot; current dirty/clean state was not revalidated for this checkpoint. Machine-specific paths removed for public sharing.",
   "current_integration_worktree": {
     "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "remote_head": "974839849450f75132c5370975b38aa321eb1421",
-    "purpose": "integração isolada do checkpoint; quatro testes pgTAP e ledgers com alterações locais ainda não publicados",
-    "status": "dirty_pending_checkpoint",
+    "remote_head": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "purpose": "integração do checkpoint candidato, apenas local/DEV",
+    "status": "code state matches checkpoint dbccd01; latest ledger snapshot reflects CI #61",
     "path": "dedicated Codex worktree (outside repository)",
-    "observed_at": "2026-12-14T14:33:57Z"
+    "observed_at": "2026-12-14T14:44:13Z"
   }
 }
