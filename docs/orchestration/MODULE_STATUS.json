@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T20:59:00Z",
+  "updated_at": "2026-12-14T21:13:47Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -295,11 +295,11 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T20:59:00Z",
+    "observed_at": "2026-12-14T21:13:47Z",
     "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "local_head": "ecf9618",
     "remote_head_before_module_changes": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-    "state": "37 rotas demonstrativas existentes; checkpoint atual corrigiu diagnóstico Gitleaks/LF, sem novas telas. CI #99 app/Gitleaks PASS; Supabase startup falhou unclassified.",
+    "state": "M05 recebeu interface dedicada F01–F08 com seleção de cadastro demonstrativo, múltiplas solicitações e protocolo efêmero; demais módulos permanecem no protótipo genérico.",
     "local_validation": {
       "focused_vitest": "88/88 (5 arquivos)",
       "biome": "PASS (6 arquivos)",
@@ -318,6 +318,16 @@
       "deployment_id": "dpl_CZMdL3a3xXaC2Uy2PcFt1EN14gQu",
       "state": "BUILDING",
       "target": null
+    },
+    "frontend_m05": {
+      "state": "interactive_demo",
+      "local_tests": "45/45 focused; 1156 Vitest + 33 Node suite",
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS",
+      "api": "none",
+      "persistence": "none",
+      "institutional_access": "blocked"
     }
   }
 }

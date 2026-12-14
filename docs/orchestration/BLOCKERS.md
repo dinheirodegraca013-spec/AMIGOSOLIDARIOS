@@ -1,3 +1,10 @@
+## Atualização — fluxo dedicado de recepção M05 (2026-12-14T21:13:47Z)
+
+- M05 agora tem interface própria de demonstração: busca apenas exemplos fictícios, seleção obrigatória do cadastro antes do formulário, seleção entre F01–F08, campos cadastrais reaproveitados sem exibição/cópia, restrições clínicas sinalizadas e categoria do equipamento em F08.
+- A sessão permite gerar protocolos fictícios e múltiplas solicitações para o mesmo exemplo; os dados existem somente em memória e nenhum botão envia ao servidor.
+- Testes locais após a alteração: 45 testes focalizados; suíte completa 1.156 Vitest/94 arquivos + 33 testes Node; typecheck, lint (256 arquivos), diff-check e build Webpack passaram. O CI do checkpoint novo aguarda a atualização do branch.
+- Restante do front-end: outros módulos ainda compartilham o componente genérico; isto não representa conclusão visual/funcional dos 37 módulos. Nenhuma integração ou acesso institucional foi habilitado.
+
 ## Atualização — CI #99 concluído, causa Supabase ainda não classificada (2026-12-14T20:59:00Z)
 
 - Checkpoint de código: `d69c327e4c639835a1b804f52df211509519399d` no Draft PR #2. O script Gitleaks foi conferido por SHA local/remoto; LF, sanitização de diagnóstico presente.

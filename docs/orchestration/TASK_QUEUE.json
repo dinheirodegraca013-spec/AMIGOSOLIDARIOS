@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T20:59:00Z",
+  "updated_at": "2026-12-14T21:13:47Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -827,7 +827,7 @@
         "src/lib/prototype/**"
       ],
       "acceptance": "37 rotas disponíveis; controles demonstrativos funcionam sem persistência/API; inventário visual revisado",
-      "evidence": "Protótipo visual implementado antes deste checkpoint; este commit não adicionou telas. Cobertura e interações devem ser tratadas como demonstração, não módulo integrado.",
+      "evidence": "M05 recebeu tela dedicada F01–F08; demais módulos continuam usando a demonstração genérica. Local: 45 testes focados e suíte integrada 1156 Vitest + 33 Node; typecheck/lint/build PASS. Sem API/persistência.",
       "commit": "c5a6a54aeb777eb52c267e3a6b022c02061f64f5",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "verificações locais já registradas; CI #99 não valida o protótipo em navegação manual"
@@ -849,6 +849,25 @@
       "commit": "d69c327e4c639835a1b804f52df211509519399d",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
+    },
+    {
+      "id": "FE-M05-F01-F08-INTERACTIVE",
+      "module": "M05 reception",
+      "requirement": "pesquisa de cadastro central sintético, seleção, formulário F01-F08, múltiplas solicitações e protocolo de demonstração",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TESTING",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/m05-reception-demo.tsx",
+        "src/app/prototype/m05-reception-demo.test.ts",
+        "src/app/prototype/[moduleId]/page.tsx"
+      ],
+      "acceptance": "passos locais interativos, formulário selecionado, dados exclusivamente fictícios, sensíveis e profissionais bloqueados, protocolo efêmero, nenhuma API/persistência",
+      "evidence": "45 testes focalizados; suíte completa 1156 Vitest/94 arquivos + 33 Node; typecheck/lint/build Webpack PASS localmente; aguarda CI do checkpoint.",
+      "commit": "checkpoint atual",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "npm exec -- vitest run src/app/prototype/m05-reception-demo.test.ts src/app/prototype/prototype-module-view.test.ts src/lib/prototype/modules/prototype-modules.test.ts"
     }
   ]
 }

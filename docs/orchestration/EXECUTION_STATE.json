@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T20:59:00Z",
+  "updated_at": "2026-12-14T21:13:47Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -174,17 +174,17 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-14T19:17:08Z",
-    "focused_vitest": "88/88 (5 arquivos alterados)",
-    "biome": "PASS (6 arquivos alterados)",
+    "observed_at": "2026-12-14T21:13:47Z",
+    "prototype_tests": "45/45 focalizados",
+    "full_suite": "1156/1156 Vitest em 94 arquivos + 33/33 Node",
     "typecheck": "PASS",
-    "diff_check": "PASS com core.whitespace=cr-at-eol",
-    "database": "pgTAP e corrida real não executados; CI #81 falhou no startup da stack Supabase",
-    "full_suite": "último resultado registrado 1074/1074 Vitest + 31 Node, anterior às alterações desta rodada",
-    "publication": "alterações atuais ainda locais e não publicadas"
+    "lint": "PASS — 256 arquivos",
+    "diff_check": "PASS",
+    "webpack_build": "PASS — 69 rotas geradas, incluindo M05"
   },
   "active_work": [
-    "Investigar falha não classificada do startup Supabase; diagnóstico ampliado com --debug está local e aguarda publicação/CI."
+    "M05: interface dedicada de demonstração F01–F08 publicada neste checkpoint; permanece sem API e persistência.",
+    "Supabase local: startup ainda falha com diagnóstico unclassified; causa-raiz pendente."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
@@ -202,7 +202,7 @@
     "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
   },
   "latest_ci_result": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram.",
-  "pending_ci": null,
+  "pending_ci": "Execução de CI para o checkpoint M05: aguardando criação pelo GitHub Actions após o push.",
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",
@@ -245,5 +245,24 @@
     "observed_at": "2026-12-14T19:29:57Z",
     "production_changed": false,
     "api_ready": "latest READY Preview for 6734985 returns 503: public signup enabled"
+  },
+  "frontend_m05": {
+    "state": "dedicated_interactive_demo",
+    "forms": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "multiple_requests_per_synthetic_beneficiary": true,
+    "protocol": "DEMO-####, session-only",
+    "data": "synthetic only",
+    "api": "none",
+    "persistence": "none",
+    "sensitive_fields": "not collected; blocked notice"
   }
 }

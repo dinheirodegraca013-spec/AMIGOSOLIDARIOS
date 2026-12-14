@@ -1,0 +1,114 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { M05ReceptionDemo } from "./m05-reception-demo";
+
+let root: Root;
+let container: HTMLDivElement;
+
+function getInput(selector: string) {
+  const input = container.querySelector<HTMLInputElement>(selector);
+  if (!input) throw new Error(`Input ${selector} not found`);
+  return input;
+}
+
+function getButton(label: string) {
+  const button = [...container.querySelectorAll("button")].find((item) =>
+    item.textContent?.includes(label),
+  );
+  if (!button) throw new Error(`Button ${label} not found`);
+  return button;
+}
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M05ReceptionDemo)));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+describe("recepção demonstrativa M05", () => {
+  it("exige selecionar um cadastro demonstrativo antes de escolher formulário", () => {
+    expect(container.textContent).toContain("Pesquise e selecione primeiro");
+    expect(container.textContent).toContain("Pessoa demonstrativa A");
+    expect(
+      container.querySelectorAll(
+        '[aria-label="Resultados demonstrativos"] button',
+      ),
+    ).toHaveLength(2);
+  });
+
+  it("filtra cadastros sintéticos e permite criar mais de uma solicitação no mesmo cadastro", () => {
+    const search = getInput("#m05-search");
+    act(() => {
+      search.value = "DEMO-A";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const selectPerson = getButton("Pessoa demonstrativa A");
+    act(() =>
+      selectPerson.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const formF01 = getButton("Falar com Santiago");
+    act(() =>
+      formF01.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const indication = getInput("#m05-indication");
+    act(() => {
+      indication.value = "Indicação demonstrativa";
+      indication.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const create = getButton("Gerar protocolo demonstrativo");
+    act(() => create.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(container.textContent).toContain("DEMO-0001");
+    expect(container.textContent).toContain("Rascunho local · não enviado");
+    const formF03 = getButton("Currículos");
+    act(() =>
+      formF03.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const secondCreate = getButton("Gerar protocolo demonstrativo");
+    act(() =>
+      secondCreate.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("DEMO-0002");
+    const requestRows = container.querySelectorAll("tbody tr");
+    expect(requestRows).toHaveLength(2);
+    expect(requestRows[0]?.textContent).toContain("Pessoa demonstrativa A");
+    expect(requestRows[1]?.textContent).toContain("Pessoa demonstrativa A");
+  });
+
+  it("mostra avisos de campos sensíveis sem renderizar entradas para coletá-los", () => {
+    const person = getButton("Pessoa demonstrativa B");
+    act(() => person.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    const formF02 = getButton("Falar com Márcia");
+    act(() =>
+      formF02.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain(
+      "RG, CPF, Cartão SUS e CEP não são coletados",
+    );
+    expect(container.querySelector("#cpf")).toBeNull();
+    expect(container.querySelector("#rg")).toBeNull();
+  });
+
+  it("só permite gerar prévia F08 após selecionar categoria de equipamento", () => {
+    const person = getButton("Pessoa demonstrativa A");
+    act(() => person.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    const formF08 = getButton("Equipamentos hospitalares");
+    act(() =>
+      formF08.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(
+      container.querySelector<HTMLButtonElement>("button[type='submit']")
+        ?.disabled,
+    ).toBe(true);
+    expect(container.querySelector("#m05-equipment")).not.toBeNull();
+  });
+});

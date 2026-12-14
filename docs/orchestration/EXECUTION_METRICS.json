@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T20:59:00Z",
+  "updated_at": "2026-12-14T21:13:47Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -10,26 +10,18 @@
       "head_sha": "d69c327e4c639835a1b804f52df211509519399d",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 64,
-      "observed_at": "2026-12-14T20:59:00Z",
+      "observed_at": "2026-12-14T21:13:47Z",
       "latest_code_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-      "note": "Draft PR #2 atualizado; checkpoint d69c327 contém correção sanitizada de Gitleaks e LF.",
+      "note": "Novo checkpoint inclui tela dedicada de recepção M05; mantém PR #2 Draft.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 99,
-        "run_id": 49390837115,
-        "commit": "d69c327e4c639835a1b804f52df211509519399d",
-        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
-        "observed_at": "2026-12-14T20:59:00Z",
-        "jobs": {
-          "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
-          "gitleaks": "SUCCESS"
-        },
-        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
+        "run": "pending",
+        "state": "WAITING_TRIGGER",
+        "observed_at": "2026-12-14T21:13:47Z",
+        "summary": "Aguardando CI do novo checkpoint M05; CI #102 do commit anterior não valida essa alteração."
       },
       "historical": [
         {
@@ -352,6 +344,14 @@
         "typecheck": "PASS",
         "diff_check": "PASS"
       }
+    },
+    "local_m05_frontend": {
+      "prototype_tests": "45/45",
+      "full_suite": "1156 Vitest + 33 Node",
+      "typecheck": "PASS",
+      "lint": "PASS — 256 files",
+      "build": "PASS — webpack; 69 routes",
+      "observed_at": "2026-12-14T21:13:47Z"
     }
   },
   "unavailable": [
@@ -382,13 +382,13 @@
     "Gitleaks false positives como credenciais operacionais"
   ],
   "current_module_wave": {
-    "observed_at": "2026-12-14T20:59:00Z",
+    "observed_at": "2026-12-14T21:13:47Z",
     "assigned": 37,
     "completed": 37,
     "active": 0,
     "peak_simultaneous": null,
     "modules_with_candidate_changes": 18,
     "modules_without_safe_change": 19,
-    "note": "0 agentes ativos observados; pico simultâneo da onda anterior não foi medido."
+    "note": "37 agentes da onda anterior concluíram; nenhuma nova onda ativa durante este checkpoint. Front-end M05 foi implementado diretamente pelo orquestrador."
   }
 }
