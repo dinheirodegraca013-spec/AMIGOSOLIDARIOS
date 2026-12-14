@@ -49,15 +49,59 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
         String(data.get(field.id) ?? "").trim(),
       ]),
     );
+    const draftValues = Object.fromEntries(
+      module.columns.map((column) => [
+        column.id,
+        values[column.id] ||
+          (module.id === "M05" && column.id === "title"
+            ? values.beneficiaryId || "Cadastro demonstrativo"
+            : module.id === "M05" && column.id === "form"
+              ? selectedForm || "Formulário demonstrativo"
+              : column.id === "status"
+                ? "Rascunho local — não enviado"
+                : column.id.toLowerCase().includes("updated")
+                  ? "—"
+                  : "Rascunho demonstrativo"),
+      ]),
+    );
     setRecords((current) => [
       ...current,
-      { id: `demo-${current.length + 1}`, values },
+      { id: `demo-${current.length + 1}`, values: draftValues },
     ]);
     setDialogOpen(false);
     setNotice(
       "Rascunho criado somente nesta tela. Nada foi enviado ou salvo; ele desaparecerá ao sair.",
     );
     event.currentTarget.reset();
+  }
+
+  function runDemoAction(action: string) {
+    const unavailable =
+      /desativad|pendente|bloquead|aguardando|indisponível/i.test(action);
+    setNotice(
+      unavailable
+        ? `${action}: permanece indisponível; nenhuma operação foi executada.`
+        : `${action}: simulação local; nada foi enviado ao servidor ou persistido.`,
+    );
+    if (unavailable) return;
+
+    if (/buscar|pesquisar|consultar|filtrar/i.test(action)) {
+      const target =
+        module.screens.find(
+          (item, index) =>
+            index > 0 &&
+            /busca|pesquisa|consulta|lista|fila|cadastro/i.test(item),
+        ) ?? module.screens[1];
+      if (target) setScreen(target);
+    }
+
+    if (
+      /rascunho|formulário|prévia|cadastro|registrar|adicionar|criar/i.test(
+        action,
+      )
+    ) {
+      setDialogOpen(true);
+    }
   }
 
   return (
@@ -104,6 +148,26 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
           </div>
         ))}
       </div>
+      {module.actions.length > 0 && (
+        <section
+          aria-label="Ações da demonstração"
+          className="mt-5 rounded-2xl border border-slate-200 bg-white p-5"
+        >
+          <h2 className="font-semibold">Ações da demonstração</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {module.actions.map((action) => (
+              <button
+                className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50"
+                key={action}
+                onClick={() => runDemoAction(action)}
+                type="button"
+              >
+                {action}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <nav
         aria-label="Telas do módulo"
         className="mt-8 flex gap-2 overflow-x-auto border-b border-slate-200 pb-px"
