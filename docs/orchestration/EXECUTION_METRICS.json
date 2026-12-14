@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:53:55Z",
+  "updated_at": "2026-12-14T17:00:24Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -308,6 +308,17 @@
         "gitleaks": "SUCCESS"
       },
       "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
+    },
+    "vercel_preview": {
+      "project": "amigosolidariosofc",
+      "deployment_id": "dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce",
+      "url": "https://amigosolidariosofc-70k4m8hej-dinheirodegraca013-specs-projects.vercel.app",
+      "state": "READY",
+      "target": null,
+      "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "observed_at": "2026-12-14T17:00:24Z",
+      "production_changed": false,
+      "api_ready": "not revalidated"
     }
   },
   "unavailable": [

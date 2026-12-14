@@ -5,6 +5,7 @@
 - Integridade: 9 blobs foram criados sem referência; OIDs Git e conteúdo de cada readback coincidiram com os bytes locais antes de criar a branch. Após a publicação, os 9 arquivos foram novamente comparados com o GitHub.
 - Verificação local: 122 testes focados, typecheck, Biome focal, `git diff --check` e 4 testes do verificador de publicação passaram.
 - CI #75 / [run 49339373437](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437): **falhou duas vezes ao iniciar a stack Supabase local**. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e 01B não foram executados. A workflow oculta o log do CLI; causa exata indisponível. Sem Docker/Supabase CLI/psql/pg_prove localmente, o SQL continua sem validação.
+- Vercel `amigosolidariosofc`: deployment `dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce` ficou **READY** para o commit de código `39ecd91`; `target=null` (Preview). Nenhuma promoção para Production; API readiness não foi revalidada e a última medição segue 503.
 - CI #73 foi o último CI integral aprovado no commit-base `070f307`; CI #67 de `4c9ce8b` é histórico e não valida mudanças posteriores.
 - 15 tarefas independentes de revisão foram concluídas; não há medição confiável do pico simultâneo. A onda de 30 não foi aberta sem 30 tarefas independentes úteis.
 - M03 continua candidata e não homologada. Sem migrations hospedadas, grants/RLS, acesso institucional, mudança em Production ou merge.

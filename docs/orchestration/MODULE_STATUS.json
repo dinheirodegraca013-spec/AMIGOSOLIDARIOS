@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:53:55Z",
+  "updated_at": "2026-12-14T17:00:24Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -17,7 +17,7 @@
     "ci_state": "FAILURE_DATABASE_STARTUP",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
     "verified_at": "2026-12-14T16:53:55Z",
-    "preview_state": "READY registrado anteriormente; readiness última medição HTTP 503 por cadastro público habilitado (não revalidada)",
+    "preview_state": "Vercel amigosolidariosofc READY no commit de código 39ecd91 (target=null/Preview); API readiness não revalidada, última medição 503 por cadastro público habilitado",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",

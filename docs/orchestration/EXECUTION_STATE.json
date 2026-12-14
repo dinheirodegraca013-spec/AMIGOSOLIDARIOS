@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:53:55Z",
+  "updated_at": "2026-12-14T17:00:24Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -228,5 +228,16 @@
     },
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
-  "pending": null
+  "pending": null,
+  "latest_pr_preview": {
+    "project": "amigosolidariosofc",
+    "deployment_id": "dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce",
+    "url": "https://amigosolidariosofc-70k4m8hej-dinheirodegraca013-specs-projects.vercel.app",
+    "state": "READY",
+    "target": null,
+    "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "observed_at": "2026-12-14T17:00:24Z",
+    "production_changed": false,
+    "api_ready": "not revalidated"
+  }
 }
