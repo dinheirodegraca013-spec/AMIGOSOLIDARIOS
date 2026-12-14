@@ -631,4 +631,3 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(JSON.stringify(body)).not.toContain("table privileges");
   });
 });
-

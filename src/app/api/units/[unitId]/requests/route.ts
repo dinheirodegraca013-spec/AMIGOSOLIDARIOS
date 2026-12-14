@@ -127,4 +127,3 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return authResponse(503, { ok: false }, checked.response);
   }
 }
-

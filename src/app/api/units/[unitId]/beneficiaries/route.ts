@@ -288,4 +288,3 @@ export async function POST(request: NextRequest, context: RouteContext) {
       : authResponse(503, { ok: false });
   }
 }
-

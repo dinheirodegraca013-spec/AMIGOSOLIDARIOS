@@ -531,4 +531,3 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
     </main>
   );
 }
-

@@ -18,4 +18,3 @@ describe("M08 referrals candidate API", () => {
     await expect(response.json()).resolves.toEqual({ ok: false });
   });
 });
-
