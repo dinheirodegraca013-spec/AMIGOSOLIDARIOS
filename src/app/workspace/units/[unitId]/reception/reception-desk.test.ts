@@ -252,6 +252,34 @@ it("keeps F01-F08 as a preview and blocks request submission until homologation"
   );
 });
 
+it.each(["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08"])(
+  "keeps %s request submission disabled before homologation",
+  async (formId) => {
+    await render();
+    await selectBeneficiary();
+    await selectOfficialForm(formId);
+
+    const submitButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.includes("Envio bloqueado"),
+    );
+    expect(submitButton?.disabled).toBe(true);
+
+    const form = container.querySelector(
+      '[aria-labelledby="official-form-heading"] form',
+    ) as HTMLFormElement;
+    await act(async () =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    expect(fetchMock).not.toHaveBeenCalledWith(
+      `/api/units/${unitId}/requests`,
+      expect.anything(),
+    );
+  },
+);
+
 it("does not send referral or personal fields from F01 preview", async () => {
   await render();
   await selectBeneficiary();
