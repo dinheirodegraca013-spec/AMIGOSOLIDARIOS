@@ -5,9 +5,9 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
   aal2: vi.fn(),
   sameOrigin: vi.fn(),
-  inDepartment: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("../../../../../../lib/auth/http", async (importOriginal) => {
@@ -21,9 +21,6 @@ vi.mock("../../../../../../lib/auth/assurance", () => ({
 vi.mock("../../../../../../lib/authz/authorization-resolver", () => ({
   resolveCurrentUserAuthorizationWithClient: mocks.authorize,
 }));
-vi.mock("../../../../../../lib/authz/department-scope", () => ({
-  isUserInDepartmentWithClient: mocks.inDepartment,
-}));
 vi.mock("../../../../../../lib/supabase/server", () => ({
   createSupabaseRouteHandlerClient: mocks.createClient,
 }));
@@ -34,7 +31,7 @@ const origin = "http://127.0.0.1:3000";
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const userId = "11111111-1111-4111-8111-111111111111";
 const departmentId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
-const client = { auth: { getUser: vi.fn() }, from: mocks.from };
+const client = { auth: { getUser: vi.fn() }, from: mocks.from, rpc: mocks.rpc };
 const request = () =>
   new NextRequest(`${origin}/api/units/${unitId}/queue/departments`, {
     headers: {
@@ -50,9 +47,12 @@ beforeEach(() => {
     .mockResolvedValue({ serverResolved: true, subjectId: userId });
   mocks.createClient.mockReset().mockReturnValue(client);
   mocks.from.mockReset();
+  mocks.rpc.mockReset().mockResolvedValue({
+    data: [{ id: departmentId, name: "Recepção" }],
+    error: null,
+  });
   mocks.aal2.mockReset().mockResolvedValue(true);
   mocks.sameOrigin.mockReset().mockReturnValue(true);
-  mocks.inDepartment.mockReset().mockResolvedValue(true);
   client.auth.getUser
     .mockReset()
     .mockResolvedValue({ data: { user: { id: userId } }, error: null });
@@ -85,35 +85,7 @@ describe("GET /api/units/[unitId]/queue/departments", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 
-  it("returns only active departments confirmed by the exact membership helper", async () => {
-    const assignments = [
-      {
-        auth_user_id: userId,
-        unit_id: unitId,
-        department_id: departmentId,
-        unit_assignment_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-        valid_from: "2026-01-01T00:00:00Z",
-        valid_until: null,
-      },
-    ];
-    const departments = [
-      {
-        id: departmentId,
-        name: "Recepção",
-        created_at: "should not be returned",
-      },
-    ];
-    mocks.from.mockImplementation((table: string) => {
-      const result =
-        table === "user_department_assignments" ? assignments : departments;
-      const query: Record<string, unknown> = {};
-      for (const method of ["select", "eq", "lte", "or", "in", "order"])
-        query[method] = vi.fn(() => query);
-      // biome-ignore lint/suspicious/noThenProperty: Supabase query builders are thenable.
-      query.then = (resolve: (value: unknown) => unknown) =>
-        Promise.resolve({ data: result, error: null }).then(resolve);
-      return query;
-    });
+  it("reads department options through the private scoped RPC", async () => {
     const response = await GET(request(), {
       params: Promise.resolve({ unitId }),
     });
@@ -122,10 +94,23 @@ describe("GET /api/units/[unitId]/queue/departments", () => {
       ok: true,
       departments: [{ id: departmentId, name: "Recepção" }],
     });
-    expect(mocks.inDepartment).toHaveBeenCalledWith(
-      client,
-      unitId,
-      departmentId,
+    expect(client.rpc).toHaveBeenCalledWith(
+      "sigs_queue_departments_for_actor",
+      {
+        p_unit_id: unitId,
+      },
     );
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the scoped RPC fails", async () => {
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: new Error("denied") });
+    const response = await GET(request(), {
+      params: Promise.resolve({ unitId }),
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 });
+
