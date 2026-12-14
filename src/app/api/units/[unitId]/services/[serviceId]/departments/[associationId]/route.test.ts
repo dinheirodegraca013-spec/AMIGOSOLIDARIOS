@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
   allowedPost: vi.fn(),
   allowedTransport: vi.fn(),
   hasAal2: vi.fn(),
@@ -36,17 +37,7 @@ const origin = "http://127.0.0.1:3000";
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const serviceId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 const associationId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
-const client = { from: mocks.from };
-function query(result: unknown) {
-  const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "is", "update"])
-    q[method] = vi.fn(() => q);
-  q.maybeSingle = vi.fn().mockResolvedValue(result);
-  // biome-ignore lint/suspicious/noThenProperty: Supabase builders are thenable.
-  q.then = (resolve: (value: unknown) => unknown) =>
-    Promise.resolve(result).then(resolve);
-  return q;
-}
+const client = { from: mocks.from, rpc: mocks.rpc };
 function request(body: unknown) {
   return new NextRequest(
     `${origin}/api/units/${unitId}/services/${serviceId}/departments/${associationId}`,
@@ -74,15 +65,8 @@ beforeEach(() => {
     .mockReset()
     .mockResolvedValue({ subjectId: "11111111-1111-4111-8111-111111111111" });
   mocks.createClient.mockReset().mockReturnValue(client);
-  mocks.from
-    .mockReset()
-    .mockImplementation((table: string) =>
-      table === "units"
-        ? query({ data: { id: unitId }, error: null })
-        : table === "services"
-          ? query({ data: { id: serviceId }, error: null })
-          : query({ data: null, error: null }),
-    );
+  mocks.from.mockReset();
+  mocks.rpc.mockReset();
 });
 
 describe("PATCH service department association", () => {
@@ -96,31 +80,108 @@ describe("PATCH service department association", () => {
       expect((await PATCH(request(body), context)).status).toBe(400);
     }
     expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
-  it("returns conflict for an outdated association version", async () => {
-    let associationRead = 0;
-    mocks.from.mockImplementation((table: string) =>
-      table === "units"
-        ? query({ data: { id: unitId }, error: null })
-        : table === "services"
-          ? query({ data: { id: serviceId }, error: null })
-          : query({
-              data:
-                associationRead++ === 0
-                  ? null
-                  : { id: associationId, version: 2 },
-              error: null,
-            }),
-    );
+  it("requires AAL2 before resolving the write permission", async () => {
+    mocks.hasAal2.mockResolvedValue(false);
     const response = await PATCH(
       request({ action: "end", version: 1 }),
       context,
     );
-    expect(response.status).toBe(409);
-    expect(mocks.authorize).toHaveBeenCalledWith(client, {
+    expect(response.status).toBe(403);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("requires explicit permission to manage associations", async () => {
+    mocks.authorize.mockResolvedValue(null);
+    const response = await PATCH(
+      request({ action: "end", version: 1 }),
+      context,
+    );
+    expect(response.status).toBe(403);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("ends an association through the scoped, versioned RPC", async () => {
+    mocks.rpc.mockResolvedValue({
+      data: { status: "updated", association_id: associationId, version: 2 },
+      error: null,
+    });
+
+    const response = await PATCH(
+      request({ action: "end", version: 1 }),
+      context,
+    );
+
+    expect(mocks.authorize).toHaveBeenCalledExactlyOnceWith(client, {
       permissionCode: "config.services.departments.manage",
       scope: { type: "unit", unitId },
     });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_service_department_end",
+      {
+        p_unit_id: unitId,
+        p_service_id: serviceId,
+        p_association_id: associationId,
+        p_expected_version: 1,
+      },
+    );
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      ok: true,
+      associationId,
+      version: 2,
+    });
+  });
+
+  it.each([
+    {
+      outcome: {
+        status: "conflict",
+        association_id: associationId,
+        version: 2,
+      },
+      status: 409,
+      body: { ok: false, conflict: true },
+    },
+    {
+      outcome: { status: "not_found", association_id: null, version: null },
+      status: 404,
+      body: { ok: false },
+    },
+  ])(
+    "returns $status when the RPC reports $outcome.status",
+    async ({ outcome, status, body }) => {
+      mocks.rpc.mockResolvedValue({ data: outcome, error: null });
+
+      const response = await PATCH(
+        request({ action: "end", version: 1 }),
+        context,
+      );
+
+      expect(mocks.rpc).toHaveBeenCalledOnce();
+      expect(mocks.from).not.toHaveBeenCalled();
+      expect(response.status).toBe(status);
+      expect(await response.json()).toEqual(body);
+    },
+  );
+
+  it("fails closed when the end RPC denies execution", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: "42501" } });
+
+    const response = await PATCH(
+      request({ action: "end", version: 1 }),
+      context,
+    );
+
+    expect(mocks.rpc).toHaveBeenCalledOnce();
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false });
   });
 });

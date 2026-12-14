@@ -61,56 +61,30 @@ export async function PATCH(request: NextRequest, context: Context) {
       scope: { type: "unit", unitId },
     });
     if (!principal) return authResponse(403, { ok: false }, response);
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-    const { data: service, error: serviceError } = await client
-      .from("services")
-      .select("id")
-      .eq("id", serviceId)
-      .eq("unit_id", unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (serviceError) return authResponse(503, { ok: false }, response);
-    if (!service) return authResponse(404, { ok: false }, response);
-    const { data, error } = await client
-      .from("service_departments")
-      .update({
-        ended_at: new Date().toISOString(),
-        ended_by: principal.subjectId,
-        version: version + 1,
-      })
-      .eq("id", associationId)
-      .eq("unit_id", unitId)
-      .eq("service_id", serviceId)
-      .eq("version", version)
-      .is("ended_at", null)
-      .select("id,version")
-      .maybeSingle();
+    const { data, error } = await client.rpc("sigs_service_department_end", {
+      p_unit_id: unitId,
+      p_service_id: serviceId,
+      p_association_id: associationId,
+      p_expected_version: version,
+    });
     if (error) return authResponse(503, { ok: false }, response);
-    if (!data) {
-      const { data: current, error: readError } = await client
-        .from("service_departments")
-        .select("id,version")
-        .eq("id", associationId)
-        .eq("unit_id", unitId)
-        .eq("service_id", serviceId)
-        .maybeSingle();
-      if (readError) return authResponse(503, { ok: false }, response);
-      return current
-        ? authResponse(409, { ok: false, conflict: true }, response)
-        : authResponse(404, { ok: false }, response);
-    }
-    if (data.id.toLowerCase() !== associationId || data.version !== version + 1)
+    if (typeof data !== "object" || data === null || Array.isArray(data))
+      return authResponse(503, { ok: false }, response);
+    const outcome = data as Record<string, unknown>;
+    if (outcome.status === "not_found")
+      return authResponse(404, { ok: false }, response);
+    if (outcome.status === "conflict")
+      return authResponse(409, { ok: false, conflict: true }, response);
+    if (
+      outcome.status !== "updated" ||
+      typeof outcome.association_id !== "string" ||
+      outcome.association_id.toLowerCase() !== associationId ||
+      outcome.version !== version + 1
+    )
       return authResponse(503, { ok: false }, response);
     return authResponse(
       200,
-      { ok: true, associationId, version: data.version },
+      { ok: true, associationId, version: outcome.version },
       response,
     );
   } catch {

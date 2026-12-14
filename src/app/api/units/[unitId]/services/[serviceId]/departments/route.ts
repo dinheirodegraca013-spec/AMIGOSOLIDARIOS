@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { hasCurrentAal2Session } from "../../../../../../../lib/auth/assurance";
 import {
@@ -175,56 +174,24 @@ export async function POST(request: NextRequest, context: Context) {
       "config.services.departments.manage",
     );
     if (!principal) return authResponse(403, { ok: false }, response);
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-    const { data: service, error: serviceError } = await client
-      .from("services")
-      .select("id")
-      .eq("id", ids.serviceId)
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (serviceError) return authResponse(503, { ok: false }, response);
-    if (!service) return authResponse(404, { ok: false }, response);
-    const { data: department, error: departmentError } = await client
-      .from("departments")
-      .select("id")
-      .eq("id", departmentId)
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (departmentError) return authResponse(503, { ok: false }, response);
-    if (!department) return authResponse(404, { ok: false }, response);
-    const id = randomUUID();
-    const { data, error } = await client
-      .from("service_departments")
-      .insert({
-        id,
-        unit_id: ids.unitId,
-        service_id: ids.serviceId,
-        department_id: departmentId,
-      })
-      .select("id")
-      .maybeSingle();
+    const { data, error } = await client.rpc("sigs_service_department_assign", {
+      p_unit_id: ids.unitId,
+      p_service_id: ids.serviceId,
+      p_department_id: departmentId,
+    });
     if (error)
       return authResponse(
-        error.code === "23505" ? 409 : 503,
+        error.code === "23505" ? 409 : error.code === "P0002" ? 404 : 503,
         { ok: false },
         response,
       );
-    if (
-      typeof data?.id !== "string" ||
-      data.id.toLowerCase() !== id ||
-      !uuidPattern.test(data.id)
-    )
+    if (typeof data !== "string" || !uuidPattern.test(data))
       return authResponse(503, { ok: false }, response);
-    return authResponse(201, { ok: true, associationId: id }, response);
+    return authResponse(
+      201,
+      { ok: true, associationId: data.toLowerCase() },
+      response,
+    );
   } catch {
     return response
       ? authResponse(503, { ok: false }, response)
