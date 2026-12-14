@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:09:00Z",
+  "updated_at": "2026-12-14T13:17:25Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -19,7 +19,7 @@
     "verified_at": "2026-12-14T13:06:30Z",
     "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed",
-    "docs_snapshot_parent": "e51f87a7e1bc1c245bdba3c2dac9d60312008968"
+    "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0"
   },
   "modules": [
     {

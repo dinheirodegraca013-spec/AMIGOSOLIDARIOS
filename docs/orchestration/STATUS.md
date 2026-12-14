@@ -1,7 +1,7 @@
 # SIGS — acompanhamento externo
 
-Atualizado: 2026-12-14T13:09:00Z (checagem remota)
-Draft PR #1 permanece aberto em modo Draft. Último commit de código verificado: `7eccf351eb69e011b610610be34a375aaa3405a4`. O ledger foi sincronizado após o commit documental `e51f87a7e1bc1c245bdba3c2dac9d60312008968`; `main` permanece em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+Atualizado: 2026-12-14T13:17:25Z (checagem remota)
+Draft PR #1 permanece aberto em modo Draft. Último commit de código verificado: `7eccf351eb69e011b610610be34a375aaa3405a4`. Escopo documental SIGS 2.2 (F01–F08, Q251–Q280 e RN081–RN100) também sincronizado neste checkpoint; propostas continuam pendentes de homologação. `main` permanece em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
 
 ## CI histórico
 - #21 — SUCCESS, baseline em `21102b5`.
@@ -17,7 +17,7 @@ Draft PR #1 permanece aberto em modo Draft. Último commit de código verificado
 - #46 — SUCCESS no mesmo HEAD; execução repetida do evento de push. [Execução]( https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608 ).
 - A validação pgTAP incluiu 01j, 01r (M03), 01u–01w (M06), além de migrations e testes do banco.
 
-O commit documental `e51f87a` atualizou apenas os registros e pulou CI; não alterou o código validado em #47.
+O commit documental `1bcd920` antecede esta sincronização; o adendo e os ledgers são documentação, sem alteração no código validado em #47.
 
 ## Estado candidato
 - **M03:** normalização de CPF/telefone para busca; gate fail-closed para esses modos até aprovação. A migration candidata restringe CPF a 11 dígitos e telefone a 8–15 dígitos; 01r passou no CI. A API não grava esses campos.

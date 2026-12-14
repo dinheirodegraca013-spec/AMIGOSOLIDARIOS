@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:09:00Z",
+  "updated_at": "2026-12-14T13:17:25Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -430,6 +430,23 @@
       "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "pendente de decisão D00 e implementação após aprovação"
+    },
+    {
+      "id": "SCOPE-2.2-001",
+      "module": "governance",
+      "requirement": "incorporar proveniência dos formulários da equipe e propostas de expansão ao backlog oficial",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "docs/00-governanca/BACKLOG.md"
+      ],
+      "acceptance": "F01–F08, Q251–Q280 e RN081–RN100 documentados como propostas, gates e homologação pendentes, sem mudança funcional",
+      "evidence": "Adendo SIGS 2.2 publicado neste checkpoint documental; propostas explicitamente não homologadas.",
+      "commit": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "verificação documental de diff semântico: apenas adendo de 76 linhas; CI de código #47 continua válido."
     }
   ]
 }
