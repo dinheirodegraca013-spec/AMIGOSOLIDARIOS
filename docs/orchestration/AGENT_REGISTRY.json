@@ -359,7 +359,7 @@
       "observed_at": "2026-12-14T16:05:41Z"
     }
   ],
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-14T16:53:55Z",
   "agents": [
     {
       "id": "root",
@@ -482,15 +482,41 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T16:05:41Z",
+    "observed_at": "2026-12-14T16:53:55Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": null,
     "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
-    "note": "16 tarefas de subagente concluídas. O pico simultâneo desta onda não foi medido; não afirmar 15 ou 30 ativos.",
-    "dispatched_tasks_this_wave": 16,
-    "completed_tasks_this_wave": 16
+    "note": "15 revisões independentes concluídas nesta onda; pico simultâneo não medido; a onda de 30 não foi iniciada sem trabalho independente correspondente.",
+    "dispatched_tasks_this_wave": 15,
+    "completed_tasks_this_wave": 15
+  },
+  "latest_wave_acceleration_09_review": {
+    "observed_at": "2026-12-14T16:53:55Z",
+    "dispatched_tasks": 15,
+    "completed_tasks": 15,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "agents": [
+      "m03_route_review",
+      "m03_migration_review",
+      "pgtap_plan_review",
+      "ui_conflict_review",
+      "api_contract_review",
+      "race_semantics_review",
+      "privacy_scope_review",
+      "encoding_integrity_review",
+      "publication_integrity_review",
+      "route_tests_review",
+      "rbac_diff_review",
+      "integration_contract_review",
+      "error_mapping_review",
+      "changed_files_hygiene",
+      "ci_workflow_review"
+    ],
+    "second_wave_30": "not_started",
+    "reason": "Depois da revisão M03, não restaram 30 tarefas independentes de código seguras neste checkpoint; nenhuma capacidade foi contabilizada como ativa sem evidência."
   }
 }

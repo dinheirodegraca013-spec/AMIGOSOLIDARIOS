@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-14T16:53:55Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -11,18 +11,18 @@
     "HOMOLOGATED"
   ],
   "checkpoint": {
-    "pr": 1,
-    "code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "ci_run": 73,
-    "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "verified_at": "2026-12-14T16:05:41Z",
+    "pr": 2,
+    "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "ci_run": 75,
+    "ci_state": "FAILURE_DATABASE_STARTUP",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+    "verified_at": "2026-12-14T16:53:55Z",
     "preview_state": "READY registrado anteriormente; readiness última medição HTTP 503 por cadastro público habilitado (não revalidada)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
-    "previous_green_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-    "previous_green_ci_run": 53,
-    "ci_run_id": 49328920523
+    "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
+    "previous_green_ci_run": 73,
+    "ci_run_id": 49339373437
   },
   "modules": [
     {
@@ -43,8 +43,8 @@
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "Normalização CPF/telefone e checksum SQL são candidatos; 52 testes de regressão do parser de perfil passaram localmente e CI #71 passou. Escrita e acesso operacional continuam fechados."
+      "code_state": "optimistic_concurrency_candidate_local_tests_pass_ci_database_not_validated",
+      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados."
     },
     {
       "id": "M04",

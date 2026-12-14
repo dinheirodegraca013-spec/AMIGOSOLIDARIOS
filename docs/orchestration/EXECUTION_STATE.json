@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-14T16:53:55Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -11,10 +11,10 @@
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
-    "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "checkpoint_files": 113,
-    "pull_request": 1,
+    "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
+    "checkpoint_head": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "checkpoint_files": 9,
+    "pull_request": 2,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false
@@ -77,18 +77,19 @@
       }
     ],
     "current": {
-      "run": 71,
-      "run_id": 49322911175,
-      "state": "SUCCESS",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175",
-      "observed_at": "2026-12-14T15:36:16Z",
+      "run": 75,
+      "run_id": 49339373437,
+      "state": "FAILURE_DATABASE_STARTUP",
+      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+      "observed_at": "2026-12-14T16:53:55Z",
+      "attempts": 2,
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
         "gitleaks": "SUCCESS"
       },
-      "summary": "CI completo: aplicação, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram; 01j 22 assertions sem enfraquecer auditoria."
+      "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
     }
   },
   "preview": {
@@ -127,6 +128,15 @@
       "peak_simultaneous_agents": null,
       "observed_at": "2026-12-14T16:05:41Z",
       "note": "Dezesseis tarefas delegadas terminaram; não há medição confiável do pico simultâneo nem evidência de 15 ou 30 agentes ativos."
+    },
+    "wave_2026_12_14_acceleration_09_followup": {
+      "dispatched_tasks": 15,
+      "completed_tasks": 15,
+      "active_tasks": 0,
+      "peak_simultaneous_agents": null,
+      "observed_at": "2026-12-14T16:53:55Z",
+      "second_wave_30": "not_started",
+      "note": "15 revisões independentes de M03/transferência concluídas; pico simultâneo não foi medido. A onda de 30 não foi aberta sem 30 pacotes independentes úteis."
     }
   },
   "gates": {
@@ -160,38 +170,40 @@
   "active_work": [],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 73,
-    "run_id": 49328920523,
-    "state": "SUCCESS",
-    "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "observed_at": "2026-12-14T16:05:41Z",
+    "run": 75,
+    "run_id": 49339373437,
+    "state": "FAILURE_DATABASE_STARTUP",
+    "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+    "observed_at": "2026-12-14T16:53:55Z",
+    "attempts": 2,
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+    "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
   },
   "latest_ci_result": {
-    "run": 73,
-    "run_id": 49328920523,
-    "state": "SUCCESS",
-    "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "observed_at": "2026-12-14T16:05:41Z",
+    "run": 75,
+    "run_id": 49339373437,
+    "state": "FAILURE_DATABASE_STARTUP",
+    "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+    "observed_at": "2026-12-14T16:53:55Z",
+    "attempts": 2,
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+    "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
   },
   "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #69 SUCCESS no código 1986636; inclui 01j com 22 assertions. CI #21 é baseline histórica 21102b.",
-    "current_ci": "CI #73 SUCCESS em 070f307; aplicação, migrations/pgTAP e Gitleaks.",
-    "pending_ci": "Nenhuma execução pendente para o checkpoint atual."
+    "current_ci": "CI #75 falhou duas vezes ao iniciar a stack Supabase local no commit 39ecd91; aplicação e Gitleaks passaram, migrations/pgTAP/Auth/MFA/01B não executaram.",
+    "pending_ci": "Sem execução pendente; diagnóstico da inicialização da stack necessário."
   },
   "local_full_verification": {
     "vitest": "975/975, 78 arquivos",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-14T16:53:55Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -625,6 +625,32 @@
       "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523"
+    },
+    {
+      "id": "M03-PROFILE-OPTIMISTIC-CONCURRENCY-001",
+      "module": "M03",
+      "requirement": "prevenir sobrescrita concorrente de dados do perfil central sem duplicar PII nem abrir permissões",
+      "priority": "P0",
+      "owner": "root",
+      "status": "BLOCKED",
+      "depends_on": [
+        "CI local Supabase start/replay migration"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.ts",
+        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
+        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
+        "supabase/migrations/20261215010000_m03_beneficiary_profile_version_candidate.sql",
+        "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
+      ],
+      "acceptance": "duas atualizações concorrentes com a mesma versão não sobrescrevem dados; resposta obsoleta 412 e UI atualizável; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudança",
+      "evidence": "Commit 39ecd919b2764a4233a3e54cf9a73cb8989a3e30 no Draft PR #2. Vitest focal 122/122, typecheck, Biome, diff-check e integrity 4/4 PASS. CI #75 duas tentativas: job de banco falhou ao iniciar stack local; app e Gitleaks PASS, pgTAP/01B NOT RUN.",
+      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+      "blocker": "A workflow deliberadamente oculta todo o log de supabase start e o runner local não tem Docker/Supabase CLI/psql/pg_prove; causa da falha não determinada.",
+      "next_step": "Recuperar diagnóstico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
     }
   ]
 }

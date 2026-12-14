@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-14T16:53:55Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
     "github": {
-      "pr": 1,
+      "pr": 2,
       "state": "open_draft",
-      "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
+      "head_branch": "codex/sigs-acceleration-09-2026-12-14",
+      "head_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 110,
-      "observed_at": "2026-12-14T16:05:41Z",
+      "changed_files": 9,
+      "observed_at": "2026-12-14T16:53:55Z",
       "latest_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "note": "Código atual é candidato em Draft PR; main e Production intactas."
+      "note": "Draft PR #2; base 15967aa; main intacta."
     },
     "ci": {
       "current": {
@@ -271,12 +271,12 @@
       "observed_at": "2026-12-14T14:44:13Z"
     },
     "agents_snapshot": {
-      "dispatched_tasks": 16,
-      "completed_tasks": 16,
+      "dispatched_tasks": 15,
+      "completed_tasks": 15,
       "active_tasks_in_this_wave": 0,
       "peak_simultaneous_agents": null,
-      "observed_at": "2026-12-14T16:05:41Z",
-      "note": "Dezesseis tarefas delegadas terminaram; não há medição confiável do pico simultâneo nem evidência de 15 ou 30 agentes ativos."
+      "observed_at": "2026-12-14T16:53:55Z",
+      "note": "15 revisões independentes concluídas; sem medição confiável de pico simultâneo; onda de 30 não iniciada por falta de 30 tarefas independentes úteis."
     },
     "latest_verified_ci": {
       "run": 73,
@@ -291,6 +291,21 @@
         "gitleaks": "SUCCESS"
       },
       "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+    },
+    "latest_attempt": {
+      "run": 75,
+      "run_id": 49339373437,
+      "state": "FAILURE_DATABASE_STARTUP",
+      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
+      "observed_at": "2026-12-14T16:53:55Z",
+      "attempts": 2,
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
+        "gitleaks": "SUCCESS"
+      },
+      "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
     }
   },
   "unavailable": [
