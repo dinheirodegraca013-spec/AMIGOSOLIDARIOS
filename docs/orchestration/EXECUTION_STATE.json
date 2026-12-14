@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:14:31Z",
+  "updated_at": "2026-12-14T18:49:43Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -139,6 +139,16 @@
       "observed_at": "2026-12-14T17:14:31Z",
       "second_wave_30": "not_started",
       "note": "20 tarefas de revisão e implementação/testes locais concluídas nesta continuação; pico simultâneo não medido. Não abrir onda de 30 sem pacotes independentes úteis no escopo com gates fechados."
+    },
+    "module_owner_wave": {
+      "dispatched": 37,
+      "completed": 37,
+      "active_now": 0,
+      "peak_simultaneous": "unavailable",
+      "modules_with_candidate_changes": 17,
+      "modules_blocked_without_safe_change": 20,
+      "observed_at": "2026-12-14T18:34:21Z",
+      "note": "Um agente foi designado para cada módulo. Entregas candidatas foram mantidas locais; módulos bloqueados não receberam regras inventadas."
     }
   },
   "gates": {
@@ -162,66 +172,66 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "vitest": "1001/1001 (79 arquivos)",
-    "node": "28/28",
-    "lint": "Biome PASS (189 arquivos)",
+    "observed_at": "2026-12-14T18:49:43Z",
+    "vitest": "1074/1074 (89 arquivos)",
+    "node": "31/31",
+    "lint": "Biome PASS (208 arquivos)",
     "typecheck": "PASS",
-    "diff_check": "PASS com core.whitespace=cr-at-eol",
-    "publication_integrity": "13/13; readback e avanço de branch testados",
-    "m03_race": "bash -n PASS; corrida SQL aguarda CI",
+    "diff_check": "PASS com core.whitespace=cr-at-eol; fixture SQL-base usa CRLF",
+    "publication_integrity": "16/16",
+    "m03_race": "bash -n PASS; corrida SQL ainda não executada",
     "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
-    "build": "CI #75 aplicação builds Preview/Production SUCCESS, no commit anterior 39ecd91"
+    "build": "npm run build -- --webpack PASS; build Turbopack padrão falha pelo junction node_modules externo"
   },
   "active_work": [
-    "checkpoint local em validação; publicação remota pendente"
+    "Checkpoint local validado no commit candidato ae40bb3; publicação no PR #2 e novo CI pendentes."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 75,
-    "run_id": 49339373437,
-    "state": "FAILURE_DATABASE_STARTUP",
-    "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-    "observed_at": "2026-12-14T16:53:55Z",
-    "attempts": 2,
+    "run": 77,
+    "run_id": 49347560223,
+    "state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
+    "commit": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
+    "observed_at": "2026-12-14T17:24:00Z",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
-      "gitleaks": "SUCCESS"
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
+      "gitleaks": "FAILURE_THREE_SYNTHETIC_FIXTURE_FALSE_POSITIVES"
     },
-    "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
+    "summary": "Aplicação passou. Gitleaks reportou 3 UUIDs sintéticos em fixture pgTAP; diagnosticar e restringir por fingerprint. O job Supabase falhou no startup com resumo unclassified; log bruto não existe."
   },
   "latest_ci_result": {
-    "run": 75,
-    "run_id": 49339373437,
-    "state": "FAILURE_DATABASE_STARTUP",
-    "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-    "observed_at": "2026-12-14T16:53:55Z",
-    "attempts": 2,
+    "run": 77,
+    "run_id": 49347560223,
+    "state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
+    "commit": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
+    "observed_at": "2026-12-14T18:49:43Z",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
-      "gitleaks": "SUCCESS"
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
+      "gitleaks": "FAILURE_THREE_SYNTHETIC_FIXTURE_FALSE_POSITIVES"
     },
-    "summary": "CI #75 segue como última execução remota; aplicação/Gitleaks passaram, banco falhou ao iniciar stack. Foi integrado diagnóstico sanitizado para próximo CI; causa desta execução segue indisponível."
+    "summary": "Último remoto confirmado; não valida o novo checkpoint local."
   },
-  "pending_ci": "Próximo CI após publicação: validar início Supabase, migrations/pgTAP, Auth/MFA, 01B e nova corrida M03",
+  "pending_ci": "Publicar ae40bb3 no Draft PR #2 e executar CI completo; verificar Gitleaks, boot Supabase, migrations/pgTAP, Auth/MFA e corridas.",
   "execution_split": {
-    "historical_ci": "CI #69 SUCCESS no código 1986636; inclui 01j com 22 assertions. CI #21 é baseline histórica 21102b.",
-    "current_ci": "CI #75 falhou duas vezes ao iniciar a stack Supabase local no commit 39ecd91; aplicação e Gitleaks passaram, migrations/pgTAP/Auth/MFA/01B não executaram.",
-    "pending_ci": "Sem execução pendente; diagnóstico da inicialização da stack necessário."
+    "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
+    "current_ci": "run 49347560223 (workflow run 77) no head remoto fba5e72: app SUCCESS; Gitleaks FAIL por 3 falsos positivos de UUID sintético; Supabase startup FAIL unclassified e etapas SQL/Auth/MFA/race não executadas.",
+    "pending_ci": "Novo run após publicação dos arquivos locais; precisa validar Gitleaks, boot Supabase, migrations/pgTAP, Auth/MFA e corrida M03."
   },
   "local_full_verification": {
-    "vitest": "1001/1001 (79 arquivos)",
-    "node": "28/28",
-    "lint": "Biome PASS (189 arquivos)",
+    "vitest": "1074/1074 (89 arquivos)",
+    "node": "31/31",
+    "lint": "Biome PASS (208 arquivos)",
     "typecheck": "PASS",
     "diff_check": "PASS com core.whitespace=cr-at-eol",
-    "publication_integrity": "13/13; readback e avanço de branch testados",
-    "m03_race": "bash -n PASS; corrida SQL aguarda CI",
+    "publication_integrity": "16/16; testes cobrem truncamento, UTF-8, branch avançada e conteúdo exato",
+    "gitleaks_sanitizer": "3/3 testes; somente regra/caminho/linha/commit podem ser emitidos",
+    "m03_race": "bash -n PASS; corrida SQL ainda não executada",
     "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
-    "build": "CI #75 aplicação builds Preview/Production SUCCESS, no commit anterior 39ecd91"
+    "build": "npm run build padrão falhou pelo junction node_modules fora da raiz Turbopack; npm run build -- --webpack PASS; CI remoto anterior também compilou Preview/Production"
   },
   "latest_green": {
     "run": 73,

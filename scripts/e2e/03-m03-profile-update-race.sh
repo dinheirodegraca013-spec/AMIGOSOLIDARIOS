@@ -7,7 +7,7 @@ readonly DB_HOST=127.0.0.1
 readonly DB_PORT=${SIGS_LOCAL_DB_PORT:-26170}
 readonly DB_NAME=postgres
 readonly DB_USER=postgres
-readonly DB_PASSWORD=${SIGS_LOCAL_DB_PASSWORD:-postgres}
+readonly DB_PASSWORD=${SIGS_LOCAL_DB_PASSWORD:?SIGS_LOCAL_DB_PASSWORD must be provided by the local Supabase test runner}
 readonly DB_ARGS=(-h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -X -q -v ON_ERROR_STOP=1)
 readonly TEMP_DIR=$(mktemp -d)
 

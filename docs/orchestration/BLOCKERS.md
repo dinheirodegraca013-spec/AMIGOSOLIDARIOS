@@ -1,3 +1,12 @@
+# Bloqueios atualizados — Aceleração 09, checkpoint `ae40bb3` — 2026-12-14T18:49:43Z
+
+- **CI do banco:** o run 49347560223 falhou ao iniciar a stack Supabase; diagnóstico sanitizado marcou `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não rodaram. O log bruto foi descartado, então não há causa recuperável. Novo run precisa trazer diagnóstico de ambiente sem log cru.
+- **Gitleaks:** três detecções `generic-api-key` são UUIDs sintéticos da fixture `01b_organization_units.test.sql`; não há evidência de credenciais operacionais. A correção local registra fingerprints exatos das ocorrências históricas e anota as fixtures atuais. O CI novo ainda precisa comprovar a supressão.
+- **M03:** a corrida SQL de duas sessões ainda não foi executada. A etapa CI foi atualizada para buscar a senha apenas do `DB_URL` do Supabase local, depois de validar loopback/porta e aplicar mascaramento; nenhum valor está codificado no script.
+- **Build local:** Turbopack não resolve a dependência Next.js através do junction `node_modules` deste worktree; `next build --webpack` passou. O CI anterior compilou Preview/Production no runner Linux.
+- **Institucional/produção:** F01–F08 não persistem dados operacionais; RBAC/RLS/grants, migrations hospedadas, acessos institucionais e Production seguem fechados. Readiness DEV continua sem revalidação; última resposta registrada HTTP 503 por cadastro público habilitado.
+- **Módulos:** 37 responsáveis concluíram relatórios; 17 entregaram teste/contrato candidato, 20 permaneceram sem alteração segura por gates/falta de superfície. Nenhum desses relatórios equivale a módulo homologado.
+
 ## Atualização — 2026-12-14T15:15:58Z
 
 - Draft PR #1, código 19866368f22d86760218f6a19daa8ab3b04a9f5a; CI #69 SUCCESS (run 49318657126). CI #67 também SUCCESS. Execução completa no [CI #69](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126).

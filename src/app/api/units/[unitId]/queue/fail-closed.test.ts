@@ -131,6 +131,38 @@ describe("M06 fails closed when authorization or scoped RPCs fail", () => {
   });
 
   it.each([
+    ["queue read", "read"],
+    ["queue write", "write"],
+  ] as const)(
+    "fails closed when authorization lookup throws during %s",
+    async (_label, mode) => {
+      mocks.authorize.mockRejectedValueOnce(new Error("private auth detail"));
+
+      const response =
+        mode === "read"
+          ? await GET(
+              readRequest(
+                `/api/units/${unitId}/queue?departmentId=${departmentId}`,
+              ),
+              context(),
+            )
+          : await POST(
+              writeRequest(`/api/units/${unitId}/queue`, {
+                beneficiaryId,
+                departmentId,
+                serviceId,
+              }),
+              context(),
+            );
+
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({ ok: false });
+      expect(mocks.rpc).not.toHaveBeenCalled();
+      expect(mocks.from).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
     ["permission denial", { code: "42501", message: "private detail" }, 503],
     ["database failure", { code: "XX000", message: "private detail" }, 503],
   ])(

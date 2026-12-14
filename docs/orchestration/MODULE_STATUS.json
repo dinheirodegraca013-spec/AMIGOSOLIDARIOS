@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:14:31Z",
+  "updated_at": "2026-12-14T18:49:43Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,88 +12,89 @@
   ],
   "checkpoint": {
     "pr": 2,
-    "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-    "ci_run": 75,
-    "ci_state": "FAILURE_DATABASE_STARTUP",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-    "verified_at": "2026-12-14T16:53:55Z",
+    "code_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+    "ci_run": 77,
+    "ci_state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
+    "verified_at": "2026-12-14T18:34:21Z",
     "preview_state": "Vercel amigosolidariosofc READY no commit de código 39ecd91 (target=null/Preview); API readiness não revalidada, última medição 503 por cadastro público habilitado",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49339373437
+    "ci_run_id": 49347560223,
+    "latest_remote_note": "A aplicação passou; Gitleaks reportou três falsos positivos genéricos em UUIDs sintéticos de pgTAP e o job de banco falhou na inicialização Supabase com categoria unclassified. SQL/Auth/MFA/races não rodaram."
   },
   "modules": [
     {
       "id": "M01",
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate",
-      "evidence": "CI #69 SUCCESS; 01j passou com 22 assertions, snapshots limitados e rollback auditável; grants permanecem fechados."
+      "code_state": "partial_candidate_with_historical_assignment_guard_test",
+      "evidence": "CI #69 SUCCESS; 01j passou com 22 assertions, snapshots limitados e rollback auditável; grants permanecem fechados. pgTAP plan(86) confere estaticamente; execução SQL aguarda CI."
     },
     {
       "id": "M02",
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate",
-      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending."
+      "code_state": "partial_candidate_input_validation_tested",
+      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending. Vitest 16/16; nomes de serviço vazios/trim são rejeitados. Catálogos continuam candidatos."
     },
     {
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "optimistic_concurrency_candidate_local_tests_pass_ci_database_not_validated",
-      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados. Testes atuais de conflito HTTP/UI e corrida local adicionados; Vitest integral 1001/1001, mas migration e concorrência SQL ainda aguardam CI."
+      "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
+      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados. Testes atuais de conflito HTTP/UI e corrida local adicionados; Vitest integral 1001/1001, mas migration e concorrência SQL ainda aguardam CI. Vitest 1074/1074 e Node 31/31 no checkpoint local; API If-Match obsoleto responde 412; script de corrida sem senha literal; SQL/pgTAP não executados porque CI #77 falhou ao iniciar Supabase."
     },
     {
       "id": "M04",
       "name": "Origens e indicações",
       "status": "BLOCKED",
-      "code_state": "not_verified",
-      "evidence": "Persistência bloqueada até D00-02/03/16; sem registro de origem."
+      "code_state": "origin_parser_candidate_not_integrated",
+      "evidence": "Persistência bloqueada até D00-02/03/16; sem registro de origem. Parser de IDs/rejeição de campos não aprovados; 11/11 testes. Persistência e semântica dependem de D00-02/03/16."
     },
     {
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "forms_preview_fail_closed; central_field_persistence_pending",
-      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos."
+      "code_state": "forms_preview_registry_immutable_persistence_gated",
+      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos. F01–F08 protegidos contra mutação acidental; 7/7 testes. Prévia continua sem coleta/envio/persistência."
     },
     {
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "scoped_write_rpc_candidate_tested_access_closed",
-      "evidence": "Commit 41289d9; CI #71 SUCCESS incluiu migrations/pgTAP e app. RPCs de associação exigem AAL2, permissão específica e vínculo ativo exato; pgTAP 01o/01v/01y 50/50 local e teste concorrente manual. Grants/API RLS continuam fechados; sem homologação."
+      "code_state": "queue_fail_closed_tests_added",
+      "evidence": "Commit 41289d9; CI #71 SUCCESS incluiu migrations/pgTAP e app. RPCs de associação exigem AAL2, permissão específica e vínculo ativo exato; pgTAP 01o/01v/01y 50/50 local e teste concorrente manual. Grants/API RLS continuam fechados; sem homologação. 8/8 testes cobrem falha de autorização em leitura/escrita; sem alteração de RLS/grants."
     },
     {
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "atomic_request_candidate_tested_protocol_blocked",
-      "evidence": "Formatter de código legível segue candidato; interface não o publica como protocolo oficial até homologação."
+      "code_state": "atomic_request_candidate_validation_tested_pgtap_pending",
+      "evidence": "Formatter de código legível segue candidato; interface não o publica como protocolo oficial até homologação. plano pgTAP 01s fecha estaticamente em 35 assertions; sem runtime SQL local/CI neste checkpoint."
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
-      "code_state": "fail_closed_candidate",
-      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso."
+      "code_state": "fail_closed_candidate_body_not_read_tested",
+      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso. 3/3 testes; API continua fechada até homologação."
     },
     {
       "id": "M09",
       "name": "Atendimentos e resultados",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "candidate_create_dto_not_integrated",
+      "evidence": "sem aceite verificado neste checkpoint Contrato local estrito; 12/12 testes, sem API/persistência/permissão."
     },
     {
       "id": "M10",
       "name": "Acompanhamentos e SLA",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "parâmetros e homologação pendentes"
+      "code_state": "candidate_followup_contract_not_integrated",
+      "evidence": "parâmetros e homologação pendentes 12/12 testes; sem API, cálculo de SLA, estados ou pausas homologados."
     },
     {
       "id": "M11",
@@ -106,8 +107,8 @@
       "id": "M12",
       "name": "Medicina e enfermagem",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "requer homologação clínica"
+      "code_state": "authorization_contract_test_only",
+      "evidence": "requer homologação clínica 4/4 testes candidatos; módulo clínico continua sem implementação e requer homologação profissional."
     },
     {
       "id": "M13",
@@ -120,15 +121,15 @@
       "id": "M14",
       "name": "Fisioterapia",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "requer homologação clínica e privacidade"
+      "code_state": "clinical_access_fail_closed_tests_only",
+      "evidence": "requer homologação clínica e privacidade 2/2 testes; sem schema, grant ou fluxo clínico."
     },
     {
       "id": "M15",
       "name": "Home Care",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "candidate_logistical_status_guard_not_integrated",
+      "evidence": "sem aceite verificado neste checkpoint 2/2 testes de rótulos; sem transições/persistência/acesso."
     },
     {
       "id": "M16",
@@ -141,22 +142,22 @@
       "id": "M17",
       "name": "Motoristas",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "candidate_trip_assignment_dto_not_integrated",
+      "evidence": "sem aceite verificado neste checkpoint 4/4 testes; somente UUIDs opacos; alçadas e fluxo operacional não homologados."
     },
     {
       "id": "M18",
       "name": "Frota e logística",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "candidate_vehicle_identity_parser_not_integrated",
+      "evidence": "sem aceite verificado neste checkpoint 9/9 testes; sem capacidade, manutenção, autorização ou persistência."
     },
     {
       "id": "M19",
       "name": "Assistência e núcleos familiares",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "explicit_grant_scope_test_only",
+      "evidence": "sem aceite verificado neste checkpoint 2/2 testes no resolvedor geral; famílias e autorização M19 por finalidade/caso não implementadas."
     },
     {
       "id": "M20",
@@ -169,8 +170,8 @@
       "id": "M21",
       "name": "Estoque e almoxarifado",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint"
+      "code_state": "candidate_inventory_ledger_projection_not_integrated",
+      "evidence": "sem aceite verificado neste checkpoint 10/10 testes; não define conversão, reserva, saldo negativo ou autorização."
     },
     {
       "id": "M22",
@@ -294,22 +295,19 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T17:14:31Z",
-    "branch": "codex/sigs-acceleration-09-2026-12-14",
-    "remote_head_before_changes": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
+    "observed_at": "2026-12-14T18:49:43Z",
+    "branch": "codex/sigs-acceleration-09-publish-2026-12-14",
+    "local_head": "ae40bb3",
+    "remote_head_before_publication": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+    "state": "local candidate validated; PR publication and CI pending",
     "local_validation": {
-      "vitest": "1001/1001",
-      "node": "28/28",
-      "lint": "PASS",
+      "vitest": "1074/1074 (89 files)",
+      "node": "31/31",
+      "lint": "Biome 208 files PASS",
       "typecheck": "PASS",
-      "publication_integrity": "13/13"
-    },
-    "ci_latest": {
-      "run": 75,
-      "state": "FAILURE_DATABASE_STARTUP",
-      "database_tests": "not run",
-      "sanitized_diagnostics": "added for next run"
-    },
-    "gates": "RBAC/RLS/grants, institutional acceptance and Production unchanged"
+      "integrity_tests": "16/16",
+      "next_build_webpack": "PASS",
+      "pgtap_and_race": "not run locally; CI pending"
+    }
   }
 }

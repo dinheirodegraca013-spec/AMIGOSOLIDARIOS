@@ -1,12 +1,24 @@
 # Orquestração do SIGS
 
-Atualizado: 2026-12-14 14:44 UTC.
+Atualização mais recente: 2026-12-14T18:49:43Z.
+
+O Draft PR #2 permanece aberto; o head remoto `fba5e72` aguarda o candidato local `ae40bb3`. Verificações locais deste candidato: 1.074 Vitest, 31 testes Node, lint, typecheck, integridade 16/16 e build Webpack passaram. CI remoto, banco/pgTAP, readiness e homologação ainda pendentes. Os módulos continuam em estados mistos; relatório de agente não equivale a entrega integrada.
+
+Atualizado: 2026-12-14 18:34 UTC.
+
+## Snapshot histórico — 2026-12-14T16:05Z
+
+- Repositório em Draft PR #2; último head remoto confirmado `fba5e72`, checkpoint local seguinte ainda não publicado.
+- Último CI remoto (run 49347560223): aplicação SUCCESS; Gitleaks marcou três UUIDs sintéticos de fixture; Supabase local falhou no startup, sem categoria específica. CI completo do código local aguarda publicação.
+- Local: 1.074 Vitest, 31 testes Node, Biome, typecheck e 16 testes de integridade passaram; build via Webpack passou. SQL/pgTAP não rodou localmente.
+- Uma atribuição para cada M01–M37 foi concluída. Relatório recebido não significa implementação: 17 módulos tiveram candidatos de código/teste; 20 seguem sem mudança segura por decisões pendentes.
+- Sem migrations hospedadas, grants/RLS, dados reais, acesso institucional, `main` ou Production.
 
 ## Escopo e estado
 
 SIGS 2.1 com adendo 2.2 proposto: 37 módulos, 280 questionamentos, 100 regras e 18 marcos. Q251–Q280, RN081–RN100 e M36/M37 continuam propostas até homologação.
 
-O Draft PR #1 tem checkpoint de código dbccd01a554d761a09e5ee67a980c8a35beb2d52; main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a. CI #61 e #60 passaram; pgTAP 691 assertions em 32 arquivos. O Preview amigosolidariosofc está READY, target=null; health 200 e readiness 503 por publicSignupPolicy=enabled. A migration M06 está na branch remota do PR; não há confirmação de aplicação hospedada.
+Histórico: Draft PR #1 publicou o checkpoint `dbccd01a554d761a09e5ee67a980c8a35beb2d52`; CI #61 e #60 passaram com 691 assertions pgTAP. Esse resultado não valida o PR #2 nem o candidato atual. O Preview e a readiness indicados nos registros anteriores também são observações históricas, não revalidadas neste checkpoint.
 
 ## Regras
 

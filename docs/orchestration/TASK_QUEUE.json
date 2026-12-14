@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:14:31Z",
+  "updated_at": "2026-12-14T18:49:43Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -645,11 +645,11 @@
         "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
       ],
       "acceptance": "duas atualizações concorrentes com a mesma versão não sobrescrevem dados; resposta obsoleta 412 e UI atualizável; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudança",
-      "evidence": "Commit 39ecd919b2764a4233a3e54cf9a73cb8989a3e30 no Draft PR #2. Vitest focal 122/122, typecheck, Biome, diff-check e integrity 4/4 PASS. CI #75 duas tentativas: job de banco falhou ao iniciar stack local; app e Gitleaks PASS, pgTAP/01B NOT RUN.",
+      "evidence": "Código candidato publicado em fba5e72; controles 412/auditoria mínima preservados. Local: 1074 Vitest, 31 Node, lint/typecheck e build webpack passaram; SQL aguarda novo CI.",
       "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-      "blocker": "A workflow deliberadamente oculta todo o log de supabase start e o runner local não tem Docker/Supabase CLI/psql/pg_prove; causa da falha não determinada.",
+      "blocker": "CI run 49347560223 falhou no startup Supabase; a causa foi unclassified. Próximo CI precisa executar 01x/01B e validar migrações.",
       "next_step": "Recuperar diagnóstico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
     },
     {
@@ -666,10 +666,10 @@
         "scripts/ci/summarize-supabase-start-failure.test.mjs"
       ],
       "acceptance": "em falha publica somente categorias allowlisted, código e metadados; nunca log bruto; CI futuro identifica categoria",
-      "evidence": "8 testes do helper passam; teste sintético prova ausência de Bearer, JWT, credenciais URL, ANSI e payload arbitrário; run #75 precedente ainda sem causa exata",
+      "evidence": "Resumo sanitizado foi exercitado no CI 49347560223, que retornou categoria unclassified; startup root cause continua desconhecida. Nova coleta só de diagnóstico deve continuar sem log bruto.",
       "commit": null,
       "pr": "Draft PR #2",
-      "tests": "npm run test:integrity incluído; CI pendente"
+      "tests": "summarize-supabase-start-failure local tests PASS; CI new run pending."
     },
     {
       "id": "M03-PROFILE-RACE-001",
@@ -677,7 +677,7 @@
       "requirement": "provar atualização otimista simultânea em duas sessões com auditoria mínima",
       "priority": "P0",
       "owner": "m03_concurrency_test",
-      "status": "BLOCKED",
+      "status": "INTEGRATION",
       "depends_on": [
         "CI-STARTUP-DIAGNOSTIC-002"
       ],
@@ -686,7 +686,7 @@
         ".github/workflows/ci.yml"
       ],
       "acceptance": "uma escrita v1→v2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "bash -n passou; não executado sem PostgreSQL local; passo integrado no workflow e aguarda CI",
+      "evidence": "Script agora exige SIGS_LOCAL_DB_PASSWORD; workflow extrai apenas do DB_URL do Supabase local depois de validar host/porta e mascara valor. bash -n PASS; SQL race ainda não rodou.",
       "commit": null,
       "pr": "Draft PR #2",
       "tests": "execução SQL pendente no próximo CI"
@@ -730,10 +730,49 @@
         "supabase/tests/01b_organization_units.test.sql"
       ],
       "acceptance": "local regression passes without opening permissions, duplicate PII, or changing production",
-      "evidence": "Vitest 1001/1001; node 28/28; lint/typecheck pass. New pgTAP assertions not executed pending CI",
+      "evidence": "Local npm test PASS: Vitest 1074/1074 e Node 31/31; Biome 208 arquivos, typecheck e 16 testes de integridade PASS. pgTAP ainda não rodou.",
       "commit": null,
       "pr": "Draft PR #2",
-      "tests": "full local npm test PASS; next CI required for pgTAP"
+      "tests": "npm test; npm run lint; npm run typecheck; npm run test:integrity; build webpack PASS."
+    },
+    {
+      "id": "CI-REPORT-SANITIZER-004",
+      "module": "CI",
+      "requirement": "exibir metadados sanitizados dos achados Gitleaks sem expor Secret/Match/fingerprint",
+      "priority": "P0",
+      "owner": "root",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/summarize-gitleaks-report.mjs",
+        "scripts/ci/summarize-gitleaks-report.test.mjs",
+        "package.json"
+      ],
+      "acceptance": "scan completo gera relatório privado temporário; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
+      "evidence": "3/3 testes locais do sanitizador; npm test 1074/1074 Vitest + 31/31 Node; lint/typecheck/integridade/build Webpack PASS. Checkpoint ae40bb3 aguarda publicação/CI.",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "npm run test:integrity 16/16; próximo CI valida fluxo Gitleaks e supressões exatas dos UUIDs sintéticos."
+    },
+    {
+      "id": "SIGS-ACC09-MODULE-OWNER-WAVE-37",
+      "module": "M01-M37",
+      "requirement": "um responsável por módulo deve executar ou registrar bloqueio sem inventar regra institucional",
+      "priority": "P1",
+      "owner": "root",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/**",
+        "supabase/tests/**",
+        "docs/orchestration/**"
+      ],
+      "acceptance": "37 responsáveis concluem entrega pequena ou gate específico; nenhuma permissão/Production é liberada; integração e testes consolidados",
+      "evidence": "37 responsáveis, 37 relatórios; 17 módulos tiveram candidato local, 20 sem mudança segura. Revisão final: 0 ativos; pico simultâneo indisponível. Testes locais integrados PASS; módulo não homologado por relatório.",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "full npm test 1074 Vitest/31 Node; lint/typecheck PASS; pgTAP aguarda CI."
     }
   ]
 }

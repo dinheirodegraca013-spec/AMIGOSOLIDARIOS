@@ -1,3 +1,12 @@
+## Operação SIGS — Aceleração 09, onda de responsáveis por módulo — 2026-12-14T18:34:21Z
+
+- **Agentes:** um responsável foi designado para cada M01–M37. Os 37 relatórios chegaram; 17 módulos tiveram uma entrega candidata local de código/teste e 20 não receberam alteração porque falta superfície executável ou homologação. Agora há 0 subagentes ativos. O pico simultâneo desta onda não está disponível e não será inferido.
+- **Verificação local:** `npm test` passou (1.074 Vitest/89 arquivos + 31 testes Node); `npm run lint` (208 arquivos), `npm run typecheck` e `npm run test:integrity` (16/16) passaram. `npm run build -- --webpack` passou. O build Turbopack padrão não resolveu Next.js por causa do `node_modules` junction deste worktree; a build anterior do CI remoto passou.
+- **CI remoto mais recente:** run [49347560223](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223), no head `fba5e72`. Aplicação SUCCESS; Gitleaks FAILURE com três falsos positivos de UUIDs sintéticos na fixture pgTAP; job de banco FAILURE em `Start isolated local Supabase stack`, categoria sanitizada `unclassified`. Migrations/pgTAP/Auth/MFA e corridas não foram executados. A causa do startup não é recuperável do log descartado.
+- **Correções locais ainda não publicadas:** Gitleaks passa a gerar relatório temporário e expor apenas regra/caminho/linha/commit, com teste para nunca imprimir `Secret`/`Match`; as três ocorrências históricas têm fingerprints exatos na allowlist e as fixtures atuais têm comentários `gitleaks:allow`. A corrida M03 exige senha local fornecida pelo runtime; o workflow valida host/porta do `DB_URL`, mascara a senha e não a imprime. O status real do próximo CI ainda está pendente.
+- **Módulos:** M03 conserva auditoria mínima e versionamento; M04/M09/M10/M15/M17/M18/M21 receberam parsers/contratos candidatos, não integrados à API/banco. M01/M02/M05–M08/M12/M14/M19 receberam testes; suas limitações permanecem registradas no `MODULE_STATUS.json`. M11 e vários módulos posteriores seguem sem implementação por gates institucionais.
+- **Publicação/gates:** o PR #2 remoto segue Draft no head `fba5e72`; o checkpoint local está em integração. `main`, Supabase hospedado, grants/RLS, acessos institucionais e Production não foram alterados. F01–F08 continuam sem persistência operacional; readiness DEV não foi revalidada (última medida 503).
+
 ## Operação SIGS — Aceleração 09, continuação — 2026-12-14T17:14:31Z
 
 - Trabalho local preparado sobre o Draft PR #2, branch `codex/sigs-acceleration-09-2026-12-14`, cujo último HEAD remoto verificado era `72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db`. Este novo checkpoint ainda não foi publicado.
@@ -101,3 +110,8 @@ Draft PR #1 permanece aberto. HEAD remoto `f69666150f4424589e7ab07e70a310d5801d3
 - Readiness DEV: última medição HTTP 503 por cadastro público habilitado; não revalidada.
 
 Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração de main ou Production.
+## Atualização de verificação local — 2026-12-14T18:49:43Z
+
+- Candidato local `ae40bb3`, baseado no head remoto `fba5e72` do Draft PR #2. A revisão de CI não encontrou vazamento de senha ou log; revisão do diff não encontrou credenciais/dados reais. O PR ainda não recebeu este commit.
+- Verificações: 1.074/1.074 Vitest, 31/31 Node, Biome (208 arquivos), typecheck, integridade (16/16) e build Webpack passaram. SQL/pgTAP não foi executado localmente.
+- CI remoto mais recente continua sendo o run 49347560223, com falha no startup do Supabase e no Gitleaks; o novo CI só começa após publicar o checkpoint.

@@ -78,7 +78,7 @@ const equipmentRequested = field(
   "Equipamento solicitado",
 );
 
-export const receptionFormDefinitions: readonly ReceptionFormDefinition[] = [
+const formDefinitions: ReceptionFormDefinition[] = [
   {
     id: "F01",
     name: "Falar com Santiago",
@@ -215,6 +215,18 @@ export const receptionFormDefinitions: readonly ReceptionFormDefinition[] = [
     ],
   },
 ];
+
+export const receptionFormDefinitions: readonly ReceptionFormDefinition[] =
+  Object.freeze(
+    formDefinitions.map((form) =>
+      Object.freeze({
+        ...form,
+        fields: Object.freeze(
+          form.fields.map((item) => Object.freeze({ ...item })),
+        ),
+      }),
+    ),
+  );
 
 export function getReceptionFormDefinition(
   id: ReceptionFormId,

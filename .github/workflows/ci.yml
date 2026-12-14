@@ -103,15 +103,42 @@ jobs:
             exit 1
           fi
 
-          docker run --rm \
+          report_path="$RUNNER_TEMP/gitleaks-report.json"
+          scan_output_path="$RUNNER_TEMP/gitleaks-scan-output.log"
+          rm -f "$report_path" "$scan_output_path"
+
+          if docker run --rm \
             --user "$(id -u):$(id -g)" \
             --network none \
             --cap-drop ALL \
             --security-opt no-new-privileges \
             --volume "$GITHUB_WORKSPACE:/repo:ro" \
+            --volume "$RUNNER_TEMP:/reports:rw" \
             --workdir /repo \
             "$GITLEAKS_IMAGE" \
-            git --no-banner --redact --log-opts="$log_opts" /repo
+            git --no-banner --redact --report-format json \
+              --report-path=/reports/gitleaks-report.json \
+              --log-opts="$log_opts" /repo \
+            >"$scan_output_path" 2>&1; then
+            scan_status=0
+          else
+            scan_status=$?
+          fi
+
+          if node scripts/ci/summarize-gitleaks-report.mjs "$report_path" "$scan_status"; then
+            summary_status=0
+          else
+            summary_status=$?
+          fi
+          rm -f "$report_path" "$scan_output_path"
+          if [[ "$summary_status" -ne 0 ]]; then
+            echo "::error::Gitleaks report is unavailable or invalid; raw output was withheld."
+            exit 1
+          fi
+          if [[ "$scan_status" -ne 0 ]]; then
+            echo "::error::Gitleaks exited nonzero; review only the sanitized file/rule/line details above."
+            exit "$scan_status"
+          fi
 
   database:
     name: Verify database migrations and pgTAP
@@ -258,8 +285,40 @@ jobs:
         env:
           SIGS_LOCAL_DB_PORT: "54322"
         run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          database_url="$(printf '%s\n' "$status" | sed -n "s/^DB_URL='\\(.*\\)'$/\\1/p")"
+          unset status
+          if [[ -z "$database_url" ]]; then
+            echo "::error::Supabase status did not provide the local database URL."
+            exit 1
+          fi
+          authority="${database_url#*@}"
+          database_host="${authority%%:*}"
+          database_port="${authority#*:}"
+          database_port="${database_port%%/*}"
+          if [[ "$database_host" != "127.0.0.1" || "$database_port" != "$SIGS_LOCAL_DB_PORT" ]]; then
+            unset database_url
+            echo "::error::Refusing a database target outside the approved local Supabase loopback ports."
+            exit 1
+          fi
+          if ! database_password="$(node -e 'const fs = require("node:fs"); process.stdout.write(decodeURIComponent(new URL(fs.readFileSync(0, "utf8").trim()).password));' 2>/dev/null <<<"$database_url")"; then
+            unset database_url
+            echo "::error::Supabase local database URL was invalid."
+            exit 1
+          fi
+          unset database_url
+          if [[ -z "$database_password" ]]; then
+            echo "::error::Supabase status did not provide the local database password."
+            exit 1
+          fi
+          printf '::add-mask::%s\n' "$database_password"
           bash -n scripts/e2e/03-m03-profile-update-race.sh
-          bash scripts/e2e/03-m03-profile-update-race.sh
+          SIGS_LOCAL_DB_PASSWORD="$database_password" bash scripts/e2e/03-m03-profile-update-race.sh
+          unset database_password
 
       - name: Stop local Supabase stack
         if: always()

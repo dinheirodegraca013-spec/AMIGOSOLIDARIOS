@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:14:31Z",
+  "updated_at": "2026-12-14T18:49:43Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
+      "head_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 15,
-      "observed_at": "2026-12-14T17:14:31Z",
-      "latest_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "note": "Draft PR #2; HEAD remoto verificado em 72c1dd1 antes do novo checkpoint local; main intacta.",
+      "changed_files": 36,
+      "observed_at": "2026-12-14T18:49:43Z",
+      "latest_code_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+      "note": "PR #2 segue Draft no head remoto fba5e72; candidato local ae40bb3 está validado e aguarda publicação.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 73,
-        "run_id": 49328920523,
-        "state": "SUCCESS",
-        "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-        "observed_at": "2026-12-14T16:05:41Z",
+        "run": 77,
+        "run_id": 49347560223,
+        "state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
+        "commit": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
+        "observed_at": "2026-12-14T17:24:00Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
-          "gitleaks": "SUCCESS"
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED",
+          "gitleaks": "FAILURE_THREE_SYNTHETIC_UUID_FALSE_POSITIVES"
         },
-        "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+        "summary": "App passou; database stack startup falhou; três achados Gitleaks são UUIDs de fixture pgTAP, sem evidência de credencial operacional."
       },
       "historical": [
         {
@@ -206,6 +206,12 @@
           "gitleaks": "SUCCESS"
         },
         "summary": "CI completo: aplicação, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram; 01j 22 assertions sem enfraquecer auditoria."
+      },
+      "previous_green": {
+        "run": 73,
+        "run_id": 49328920523,
+        "state": "SUCCESS",
+        "commit": "070f307ea794b71f7ef8663569b43ee382b88c62"
       }
     },
     "preview": {
@@ -327,6 +333,17 @@
       "peak_concurrent_agents": null,
       "second_wave_30": "not_started",
       "note": "Contagem de tarefas concluídas verificável; pico simultâneo não mensurado."
+    },
+    "local": {
+      "observed_at": "2026-12-14T18:49:43Z",
+      "commit": "ae40bb3",
+      "vitest": "1074/1074",
+      "node": "31/31",
+      "lint": "Biome 208 arquivos PASS",
+      "typecheck": "PASS",
+      "integrity": "16/16 PASS",
+      "build": "Webpack PASS",
+      "pending": "novo CI remoto e SQL/pgTAP"
     }
   },
   "unavailable": [
@@ -335,7 +352,9 @@
     "per-agent wall time",
     "historical throughput",
     "CPU/RAM attribution",
-    "remaining effort"
+    "remaining effort",
+    "pico simultâneo exato da onda de 37 agentes",
+    "causa interna do Supabase startup do run 49347560223 (log bruto descartado pelo workflow)"
   ],
   "estimated": {
     "delivery_velocity": null,
@@ -348,6 +367,18 @@
     "100 active agents",
     "institutional acceptance from local tests",
     "Production from Preview READY",
-    "hosted migration from GitHub file presence"
-  ]
+    "hosted migration from GitHub file presence",
+    "37 módulos concluídos a partir de 37 agentes atribuídos",
+    "CI atual verde a partir de CI #73 histórico",
+    "Gitleaks false positives como credenciais operacionais"
+  ],
+  "current_module_wave": {
+    "observed_at": "2026-12-14T18:49:43Z",
+    "assigned": 37,
+    "completed": 37,
+    "active": 0,
+    "peak_simultaneous": null,
+    "modules_with_candidate_changes": 17,
+    "modules_without_safe_change": 20
+  }
 }

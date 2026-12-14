@@ -1,3 +1,12 @@
+## Handoff — Aceleração 09, checkpoint local — 2026-12-14T18:34:21Z
+
+- PR #2 permanece Draft no head remoto `fba5e72`; mudanças novas estão locais e ainda não publicadas.
+- Local: 1.074/1.074 Vitest, 31/31 testes Node, Biome 208 arquivos, typecheck e integridade 16/16 passaram. `next build --webpack` passou; Turbopack local falhou por junction externo de `node_modules`.
+- CI remoto 49347560223: aplicação SUCCESS; Gitleaks encontrou três UUIDs sintéticos de pgTAP; banco falhou no startup Supabase com categoria `unclassified`. SQL/Auth/MFA/corridas ficaram sem execução.
+- Entregas locais: relatório Gitleaks sanitizado; allowlist de fingerprints exatos para os falsos positivos históricos; workflow M03 extrai e mascara senha somente do Supabase local; testes/candidatos de 17 módulos. Um responsável por cada M01–M37 concluiu o relatório; 0 ativos, pico simultâneo indisponível.
+- Próximo: revisar e publicar checkpoint com comparação de bytes/OID/hash e avanço sem force push; atualizar o PR e Notion; aguardar CI completo. Não fechar bloqueio SQL antes da execução.
+- Módulos e gates institucionais não foram homologados. Sem migrations hospedadas, grants/RLS, acesso institucional, `main` ou Production.
+
 ## Handoff atualizado — 2026-12-14T15:15:58Z
 
 - Commit de código sincronizado no Draft PR #1: 19866368f22d86760218f6a19daa8ab3b04a9f5a.
@@ -37,3 +46,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M03 schema candidata valida CPF checksum; API/grants permanecem fechados.
 - F01–F08 ainda sem persistência operacional PII até homologação. M08 403; protocolo não homologado.
 - Readiness DEV último 503 não revalidado. Nenhuma migration hospedada, acesso institucional, alteração de main ou Production.
+## Handoff — verificação local do checkpoint — 2026-12-14T18:49:43Z
+
+- Candidato `ae40bb3` pronto para sincronização no Draft PR #2; remoto confirmado antes da publicação: `fba5e72`.
+- Testes locais: Vitest 1074/1074, Node 31/31, Biome 208, typecheck, integridade 16/16 e build Webpack PASS.
+- Revisão de CI e higiene sem achados bloqueantes. SQL/pgTAP e corrida Supabase continuam sem validação porque o runtime local não está instalado; aguardar o novo CI.
+- Nenhum merge, mudança em main, migration hospedada, acesso institucional ou Production.

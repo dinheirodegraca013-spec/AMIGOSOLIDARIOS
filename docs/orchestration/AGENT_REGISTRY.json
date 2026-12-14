@@ -359,7 +359,7 @@
       "observed_at": "2026-12-14T16:05:41Z"
     }
   ],
-  "updated_at": "2026-12-14T17:14:31Z",
+  "updated_at": "2026-12-14T18:49:43Z",
   "agents": [
     {
       "id": "root",
@@ -482,16 +482,14 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T16:53:55Z",
+    "observed_at": "2026-12-14T18:49:43Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": null,
-    "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
-    "note": "15 revisões independentes concluídas nesta onda; pico simultâneo não medido; a onda de 30 não foi iniciada sem trabalho independente correspondente.",
-    "dispatched_tasks_this_wave": 15,
-    "completed_tasks_this_wave": 15
+    "capacity_source": "Runtime anuncia capacidade, mas a concorrência real não foi contabilizada neste snapshot.",
+    "note": "Onda com um agente designado por cada M01-M37 terminou; 37 relatórios recebidos; simultaneidade exata indisponível."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",
@@ -613,5 +611,202 @@
       }
     ],
     "note": "Onda de 20 tarefas com revisões/entregas locais; não inferir 20 simultâneos. A onda de 30 não foi iniciada sem 30 tarefas independentes úteis."
+  },
+  "module_owner_wave": {
+    "observed_at": "2026-12-14T18:49:43Z",
+    "dispatched_tasks": 37,
+    "completed_tasks": 37,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "with_local_candidate_changes": 17,
+    "blocked_without_safe_change": 20,
+    "agents": [
+      {
+        "id": "sigs_m01",
+        "module": "M01",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m02",
+        "module": "M02",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m03",
+        "module": "M03",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m04",
+        "module": "M04",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m05",
+        "module": "M05",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m06",
+        "module": "M06",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m07",
+        "module": "M07",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m08",
+        "module": "M08",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m09",
+        "module": "M09",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m10",
+        "module": "M10",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m11",
+        "module": "M11",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m12",
+        "module": "M12",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m13",
+        "module": "M13",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m14",
+        "module": "M14",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m15",
+        "module": "M15",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m16",
+        "module": "M16",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m17",
+        "module": "M17",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m18",
+        "module": "M18",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m19",
+        "module": "M19",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m20",
+        "module": "M20",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m21",
+        "module": "M21",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m22",
+        "module": "M22",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m23",
+        "module": "M23",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m24",
+        "module": "M24",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m25",
+        "module": "M25",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m26",
+        "module": "M26",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m27",
+        "module": "M27",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m28",
+        "module": "M28",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m29",
+        "module": "M29",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m30",
+        "module": "M30",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m31",
+        "module": "M31",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m32",
+        "module": "M32",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m33",
+        "module": "M33",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m34",
+        "module": "M34",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m35",
+        "module": "M35",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m36",
+        "module": "M36",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m37",
+        "module": "M37",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      }
+    ],
+    "note": "O estado COMPLETED significa que o relatório da atribuição foi recebido; não significa que o módulo foi implementado ou homologado."
   }
 }
