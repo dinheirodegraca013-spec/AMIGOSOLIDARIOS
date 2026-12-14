@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T07:02:29Z",
+  "updated_at": "2026-12-14T11:18:12Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "018ec16bafe08ec3b9b993517a7ba2eab0b3810d",
+    "checkpoint_head": "21102b591fa8af0af482fd256a6e81a27aeca4a",
     "checkpoint_files": 72,
     "pull_request": 1,
     "pull_request_state": "open_draft",
@@ -20,12 +20,10 @@
     "main_modified": false
   },
   "ci": {
-    "run": 19,
-    "state": "database and Gitleaks passed; application test step failed because secure-rpc.test.ts was empty; corrected local tests pending new CI",
-    "failed": [
-      "Application test suite: secure-rpc.test.ts was an empty file on remote head"
-    ],
-    "fixes": "DB migrations/pgTAP/Auth E2E/01B race and Gitleaks passed; app had 831 passing tests and 73 passing files, one empty file; restored four tests locally, vitest 4/4 and biome check passed; UTF-8 blob compared exactly"
+    "run": 21,
+    "state": "SUCCESS — aplicação, banco/pgTAP/Auth/01B e secret scan",
+    "failed": [],
+    "fixes": "Run #21 aprovado no head 21102b591fa8af0af482fd256a6e81a27aeca4a. Testes de aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e varredura de segredos passaram. Evidência: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -40,10 +38,10 @@
     "supabase_hosted_application": "not established"
   },
   "agents": {
-    "active_subagents_observed": 1,
+    "active_subagents_observed": 0,
     "root_active": true,
     "timing_and_cost": "unavailable",
-    "note": "Snapshot 2026-12-14T07:02:29Z: root and github_checkpoint_manager active; remaining observed agents completed or interrupted."
+    "note": "Snapshot 2026-12-14T11:18Z: nenhum subagente ativo observado; tarefas concluídas/encerradas. Métricas históricas indisponíveis."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",

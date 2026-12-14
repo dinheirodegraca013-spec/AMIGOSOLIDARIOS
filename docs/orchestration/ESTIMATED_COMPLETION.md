@@ -1,8 +1,9 @@
 # Estimativa de conclusão
 
-Atualizado: 2026-12-14 06:15 UTC.
-Estado: não estimável com confiança.
+Atualizado: 2026-12-14T11:18:12Z.
 
-O Draft PR inclui 46 arquivos, mas o CI run #11 falhou e as correções continuam locais. A readiness do Preview responde 503. Não há série confiável de entregas aprovadas, throughput por agente ou estimativa de esforço restante.
+**Prazo não estimável com confiança.** CI #21 aprovou o checkpoint técnico 21102b5; não há throughput de entregas aprovadas ou esforço restante mensurado.
 
-Caminho crítico: corrigir e repetir CI; validar M06/M05–M08; fechar gates M01/M02; executar testes formais; obter homologação institucional. Production requer validação e autorização separadas.
+Caminho crítico: revalidar readiness DEV sem habilitar cadastro público; integrar M01–M08 e rastreabilidade F01–F08; fechar decisões e aceite M01/M02; cumprir TC073–TC084; homologar módulos na sequência; validar operação autenticada, contingência e ambiente de produção separado.
+
+CI verde não significa homologação ou prontidão para produção.

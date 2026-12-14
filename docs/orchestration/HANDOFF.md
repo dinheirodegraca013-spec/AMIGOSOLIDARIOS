@@ -1,16 +1,11 @@
-# Handoff da execução
+# Handoff SIGS
 
-Atualizado: 2026-12-14 06:15 UTC.
+Atualizado: 2026-12-14T11:18:12Z.
 
-## Estado remoto
-
-- PR #1 Draft, branch codex/sigs-2.2-checkpoint-2026-12-14, head 30750bc4e45d8258877383f022011de0bcc3d7da, 46 arquivos.
-- Base main: 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
-- CI run #11 falhou em 01u (testes 9–12) e expectativas antigas de 01c, 01l e 01s. Correções ainda locais.
-- Preview amigosolidariosofc READY, target=null; /api/health 200; /api/ready 503 por publicSignupPolicy=enabled.
-- Migration M06 consta no PR remoto; aplicação ao Supabase hospedado não está confirmada.
-- Sem merge em main ou deploy Production neste checkpoint.
-
-## Continuação
-
-Integrar e revisar as correções locais do CI; repetir workflow; validar pgTAP M06; atualizar status por evidência; manter acessos e produção bloqueados até homologação.
+- Draft PR #1, branch `codex/sigs-2.2-checkpoint-2026-12-14`, head verificado `21102b591fa8af0af482fd256a6e81a27aeca4a`.
+- CI #21 passou: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625.
+- 72 arquivos no candidato. `main` permanece `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+- Próximo checkpoint: sincronizar ledgers, sem publicar em bloco o código local ainda não revisado.
+- Readiness DEV ainda não revalidada; último resultado foi 503 por cadastro público habilitado.
+- M05–M08 são candidatos testados; M01/M02 e TC073–TC084 sem homologação. Acessos institucionais e clínicos permanecem fechados.
+- Não aplicar migrations hospedadas, promover deployment ou alterar Production.

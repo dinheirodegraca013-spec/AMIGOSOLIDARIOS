@@ -1,14 +1,42 @@
 {
-  "updated_at":"2026-12-14T06:15:37Z",
-  "capacity":{"total_slots":101,"root_included":true,"max_subagents":100,"source":"runtime capability"},
-  "snapshot":{"active_subagents":2,"root_active":true,"historical_total":null,"waiting":null,"blocked":null,"idle":null,"observed_at":"2026-12-14T06:15Z"},
-  "agents":[
-    {"id":"root","status":"IN_PROGRESS","task":"integrar correções locais de CI e atualizar checkpoint","branch":"codex/sigs-foundation-preview","started_at":"not exposed"},
-    {"id":"github_checkpoint_manager","status":"IN_PROGRESS","task":"preparar sincronização do checkpoint público","branch":"codex/sigs-2.2-checkpoint-2026-12-14","started_at":"not exposed"},
-    {"id":"public_checkpoint_review","status":"IN_PROGRESS","task":"sanitizar e validar docs/orchestration","branch":"codex/sigs-foundation-preview","started_at":"not exposed"}
+  "updated_at": "2026-12-14T11:18:12Z",
+  "capacity": {
+    "total_slots": 101,
+    "root_included": true,
+    "max_subagents": 100,
+    "source": "runtime capability"
+  },
+  "snapshot": {
+    "active_subagents": 0,
+    "root_active": true,
+    "historical_total": null,
+    "waiting": null,
+    "blocked": null,
+    "idle": null,
+    "observed_at": "2026-12-14T11:18Z"
+  },
+  "agents": [
+    {
+      "branch": "codex/sigs-foundation-preview",
+      "task": "orquestrar integração, checkpoint e caminho crítico",
+      "status": "IN_PROGRESS",
+      "started_at": "not exposed",
+      "id": "root"
+    }
   ],
-  "recent_completed":[
-    {"id":"ci_race_failure","status":"COMPLETED","task":"corrigir guard de concorrência do CI","result":"alteração local em .github/workflows/ci.yml; bash -n, fixtures do guard e diff-check passaram; CI remoto ainda não reexecutado"}
+  "recent_completed": [
+    {
+      "task": "corrigir guard concorrência 01B",
+      "status": "COMPLETED",
+      "result": "CI #21 passou",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
+      "id": "ci_race_failure"
+    }
   ],
-  "unavailable":["tempo individual","créditos","histórico completo de tarefas e agentes","filas internas"]
+  "unavailable": [
+    "tempo individual",
+    "créditos",
+    "histórico completo de tarefas e agentes",
+    "filas internas"
+  ]
 }

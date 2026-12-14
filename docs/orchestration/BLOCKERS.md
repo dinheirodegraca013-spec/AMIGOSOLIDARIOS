@@ -1,21 +1,21 @@
-# Bloqueios atuais
+# Bloqueios e pendências atuais
 
-Atualizado: 2026-12-14T07:02:29Z.
+Atualizado: 2026-12-14T11:18:12Z.
 
 ## Técnicos
 
-- CI run #19: job de banco SUCCESS (migrations, pgTAP, Auth E2E e corrida 01B); Gitleaks SUCCESS.
-- Job de aplicação falhou somente porque src/app/api/units/[unitId]/queue/secure-rpc.test.ts estava vazio no head anterior. 73 outros arquivos passaram; 831 testes passaram. O conteúdo local foi lido com path wildcard e publicado vazio.
-- O arquivo local restaurado contém 4 testes; itest 4/4 e iome check passaram. Blob UTF-8 validado por igualdade com o conteúdo local. Ainda requer CI no novo head.
-- CSV Q001–Q280 está legível e conferido no GitHub.
-- M05–M08 continuam candidatos, sem aceite técnico ou homologação. Preview registrado READY, target=null; /api/health 200 e /api/ready 503 por cadastro público habilitado; não revalidado.
+- CI #21 passou integralmente no head `21102b591fa8af0af482fd256a6e81a27aeca4a`: aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e secret scan. Evidência: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625.
+- A causa do CI #19 (`secure-rpc.test.ts` vazio por leitura com wildcard PowerShell) foi corrigida; os quatro testes estão no checkpoint e o CI #21 passou.
+- M05–M08 e testes candidatos passaram no CI #21; continuam candidatos sem aceite institucional. M09–M11 não estão implementados.
+- Readiness DEV: último snapshot `/api/ready` 503 devido a `publicSignupPolicy=enabled`; precisa revalidar e resolver sem abrir cadastro público.
+- Fluxo de login/MFA em Preview autenticado não homologado.
+- Backup/restore, casos formais TC073–TC084 e homologação seguem pendentes.
 
 ## Institucionais e segurança
 
-- Matriz RBAC/RLS, alçadas, papéis e homologador aguardam aprovação; grants e políticas permanecem fechados.
-- Finalidade, necessidade, base legal, acesso e retenção de dados pessoais/sensíveis aguardam aprovação.
-- F01–F08 vieram da equipe; complementos, M36/M37 e RN081–RN100 são propostas.
-- TC073–TC084 e homologação institucional permanecem pendentes.
-- main, Production e Supabase hospedado não foram alterados.
+- Matriz RBAC/RLS, alçadas, papéis, homologador, finalidade e retenção aguardam decisão/homologação; privilégios permanecem fechados.
+- F01–F08 têm proveniência na equipe; campos devem respeitar finalidade e acesso mínimo.
+- Complementos M36/M37 e RN081–RN100 continuam propostas até aprovação institucional.
+- `main`, Vercel Production e Supabase hospedado não foram alterados.
 
-Não há percentual global nem prazo sustentados por throughput medido. Preview não equivale a Production.
+Sem prazo confiável: não há throughput validado nem esforço restante mensurado.

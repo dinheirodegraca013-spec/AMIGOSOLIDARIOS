@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:15:37Z",
+  "updated_at": "2026-12-14T11:18:12Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -18,14 +18,14 @@
       "requirement": "workflow verifies candidate checkpoint",
       "priority": "P0",
       "owner": "ci_race_failure",
-      "status": "REVIEW",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [],
       "acceptance": "fix failures without weakening controls",
-      "evidence": "Correção local em .github/workflows/ci.yml; bash -n, fixtures do guard e diff-check passaram. Novo CI remoto pendente.",
+      "evidence": "CI #21 SUCCESS: aplicação, DB/pgTAP/Auth/01B e secret scan; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
       "commit": null,
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Validação local passou; run remoto #11 continua falho até reexecução"
+      "tests": "CI remoto #21 aprovado no head 21102b591fa8af0af482fd256a6e81a27aeca4a"
     },
     {
       "id": "GITHUB-001",
@@ -43,10 +43,10 @@
         "candidate M05-M08"
       ],
       "acceptance": "maintain accurate Draft PR; do not promote main",
-      "evidence": "PR #1 open Draft, 46 files, head 30750bc4e45d8258877383f022011de0bcc3d7da",
-      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "evidence": "Draft PR #1, head 21102b591fa8af0af482fd256a6e81a27aeca4a; CI #21 SUCCESS",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "run #11 failed; local fixes not published"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
     },
     {
       "id": "M06-001",
@@ -54,7 +54,7 @@
       "requirement": "scoped queue RPCs",
       "priority": "P0",
       "owner": "root",
-      "status": "TESTING",
+      "status": "REVIEW",
       "depends_on": [
         "M01/M02 gates"
       ],
@@ -64,10 +64,10 @@
         "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
       ],
       "acceptance": "scoped behavior and SQL tests pass with grants closed",
-      "evidence": "migration is in remote Draft PR; 01u tests 9-12 fail in run #11",
-      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "evidence": "01u scoped queue RPC tests passaram no CI #21; candidato segue fechado até homologação institucional",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "pgTAP CI failure; rerun pending"
+      "tests": "CI #21 database/pgTAP SUCCESS"
     },
     {
       "id": "M05-001",
@@ -87,10 +87,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "in PR #1; shared CI failed",
-      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; acesso operacional não homologado",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "current CI not green"
+      "tests": "CI #21 aplicação e banco SUCCESS"
     },
     {
       "id": "M07-001",
@@ -110,10 +110,10 @@
         "supabase/migrations/20261214110000_m07_requests_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "in PR #1; run #11 reports stale expectations in 01s",
-      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; aceite institucional pendente",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "local fix pending new CI"
+      "tests": "CI #21 aplicação e banco SUCCESS"
     },
     {
       "id": "M08-001",
@@ -133,10 +133,10 @@
         "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "in PR #1; shared CI failed",
-      "commit": "30750bc4e45d8258877383f022011de0bcc3d7da",
+      "evidence": "Migrations/testes candidatos passaram CI #21; Draft PR #1; aceite institucional pendente",
+      "commit": "21102b591fa8af0af482fd256a6e81a27aeca4a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "current CI not green"
+      "tests": "CI #21 aplicação e banco SUCCESS"
     },
     {
       "id": "GATES-001",

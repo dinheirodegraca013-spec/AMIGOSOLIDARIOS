@@ -1,24 +1,26 @@
-# SIGS — painel de acompanhamento
+# SIGS — acompanhamento externo
 
-Atualizado: 2026-12-14T07:02:29Z
+Atualizado: 2026-12-14T11:18:12Z
 
-Repositório: dinheirodegraca013-spec/AMIGOSOLIDARIOS
-Branch: codex/sigs-2.2-checkpoint-2026-12-14
-Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1
-Head verificado antes deste checkpoint: 018ec16bafe08ec3b9b993517a7ba2eab0b3810d (72 arquivos)
-Base main: 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a
+Repositório: dinheirodegraca013-spec/AMIGOSOLIDARIOS  
+Branch: `codex/sigs-2.2-checkpoint-2026-12-14`  
+Draft PR #1: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1  
+Head verificado: `21102b591fa8af0af482fd256a6e81a27aeca4a` (72 arquivos)  
+`main`: `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`, inalterada.
 
-## Estado verificado
+## Evidência mais recente
 
-- CI run #19: job de banco SUCCESS, incluindo migrations, pgTAP, Auth E2E e corrida 01B de duas sessões; Gitleaks SUCCESS.
-- Job de aplicação falhou porque src/app/api/units/[unitId]/queue/secure-rpc.test.ts chegou vazio no head anterior; 73 outros arquivos passaram e 831 testes passaram. Causa: leitura local com wildcard de caminho contendo colchetes.
-- O arquivo foi refeito com seus quatro testes; leitura do blob UTF-8 foi comparada exatamente ao local. Vitest focado: 4/4; Biome check passou. Novo CI aguardando publicação.
-- A matriz CSV Q001–Q280 permanece legível no GitHub e foi comparada ao conteúdo local.
-- Snapshot do runtime: agente principal e agente de governança ativos; demais agentes observados concluídos ou interrompidos. Métricas de duração, consumo e produtividade indisponíveis.
-- M05–M08 são candidatos sem aceite técnico/homologação. RBAC/RLS e acessos institucionais permanecem fechados.
-- Preview registrado antes: READY, target=null; health 200, readiness 503 por cadastro público habilitado. Não revalidado.
-- main, Production e Supabase hospedado não foram alterados.
+CI remoto #21: **SUCCESS** — aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e varredura de segredos. [Execução](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625).
 
-## Próximas ações
+As correções de `secure-rpc.test.ts` e os testes candidatos M05–M08 estão validados por esse CI. O Draft PR não equivale a merge nem homologação.
 
-Publicar os quatro testes restaurados e ledgers; acompanhar CI do novo head. Manter os gates institucionais fechados.
+## Em andamento e gates
+
+- M01–M08: candidatos técnicos em integração/revisão; M05–M08 passaram no CI #21. Nenhum acesso institucional foi liberado.
+- M09–M11: preparação condicionada aos gates anteriores; não contabilizados como implementados.
+- Readiness DEV: último registro `/api/ready` 503 associado a `publicSignupPolicy=enabled`; ainda não revalidado. O deployment Vercel registrado estava READY com `target=null`; isso não significa produção.
+- RBAC/RLS, papéis, dados sensíveis e homologação institucional continuam bloqueados até aprovação apropriada.
+- Supabase hospedado, Vercel Production e `main` não foram alterados.
+- Snapshot de execução: 0 subagentes ativos observados; duração, consumo e throughput não disponíveis.
+
+Próxima prioridade: revalidar/corrigir readiness DEV sem habilitar cadastro público, continuar integração e testes M01–M08 e preparar M09–M11 sem ultrapassar os gates. Não há percentual ou data final sustentados por medição.
