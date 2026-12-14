@@ -1,6 +1,6 @@
 # PRD — Sistema Integrado de Gestão Social
 
-**Versão:** rascunho SIGS 2.1
+**Versão:** SIGS 2.1 + formulários recebidos da equipe (03/12/2026) e propostas 2.2 do solicitante (14/12/2026)
 **Estado:** para revisão/homologação; não é autorização para produção.
 
 ## Problema
@@ -35,11 +35,30 @@ Beneficiários, doadores e parceiros não recebem contas no MVP. O atendimento e
 | 07 | Agenda básica presencial/externa e controle de conflitos |
 | 08 | Histórico administrativo, qualidade, alertas internos no SIGS e indicadores operacionais básicos aprovados; sem mensagens externas, metas ou BI avançado |
 
-O detalhamento de módulos e entregas está em `docs/00-governanca/ROADMAP.md`; os 250 questionamentos estão na matriz CSV. Q216–Q250 permanecem propostas até homologação.
+O detalhamento de módulos e entregas está em `docs/00-governanca/ROADMAP.md`; o baseline atualizado prevê 37 módulos, 280 questionamentos, 100 regras e os mesmos 18 marcos. Q216–Q250 permanecem propostas da equipe; Q251–Q280 são propostas do solicitante em 14/12/2026 e aguardam homologação das métricas.
+
+## Adendo 2.2 — formulários recebidos da equipe
+
+Os oito formulários abaixo são requisitos de interface e fluxo informados pela equipe operacional. A recepção pesquisa a identidade central antes de abrir um formulário; uma pessoa já cadastrada mantém um único beneficiário e pode ter várias solicitações. Cada solicitação referencia o beneficiário e o serviço. A data do registro é automática. Isso não autoriza coletar dados reais nem libera os formulários em produção.
+
+| Formulário | Campos recebidos da equipe |
+|---|---|
+| F01 — Atendimento institucional | Data automática; indicação; nome; endereço; bairro; data de nascimento; telefone |
+| F02 — Atendimento profissional | Data automática; indicação; nome; RG; CPF; data de nascimento; Cartão SUS; endereço; bairro; CEP; telefone |
+| F03 — Currículo | Data automática; indicação; nome; endereço; bairro; data de nascimento; telefone |
+| F04 — Psicologia presencial | Data automática; indicação; nome; RG; CPF; data de nascimento; Cartão SUS; endereço; bairro; CEP; telefone; profissional designado |
+| F05 — Fisioterapia presencial | Mesmos campos de F04 |
+| F06 — Psicologia Home Care | Mesmos campos de F04 |
+| F07 — Fisioterapia Home Care | Mesmos campos de F04 |
+| F08 — Equipamentos hospitalares | Data automática; indicação; nome; endereço; telefone; equipamento solicitado |
+
+**Separação entre recebido e proposto:** os campos acima vieram da equipe. Protocolo institucional, assunto/descrição, recepcionista responsável, agendamento, status, resultado e retorno para F01; fila/agenda própria e etapas de acompanhamento para F02; escolaridade, qualificações, experiências, disponibilidade, PDF, empresa e resultado para empregabilidade; e inventário, reserva, empréstimo, devolução, higienização, manutenção e baixa para equipamentos são complementos propostos no adendo. M36 — Currículos e Empregabilidade e M37 — Equipamentos Hospitalares e Assistivos são módulos candidatos, fora da liberação do MVP, até aprovação dos requisitos e marcos correspondentes.
+
+Os formulários reutilizam o cadastro central; não haverá tabela independente de beneficiários por formulário. Campos clínicos/identificadores de saúde só podem ser solicitados quando necessários à finalidade e acessíveis por autorização explícita de perfil profissional e vínculo ativo. RG, CPF, Cartão SUS, nascimento, endereço, telefone, currículo e documentos exigem decisão de necessidade, base legal, retenção, acesso e proteção antes da coleta. Compartilhamento de currículo exige autorização específica de finalidade de empregabilidade. Indicação não define prioridade, benefício ou influência política.
 
 ## Fora do MVP
 
-Prontuários clínicos, decisões ou planos terapêuticos; concessão completa de benefícios; estoque e doações completos; Home Care clínico; frota completa; educação completa; ERP/financeiro; integrações externas e mensagens automatizadas; BI avançado; IA; portal, aplicativo, login, pré-cadastro ou autoagendamento de beneficiários.
+Prontuários clínicos, decisões ou planos terapêuticos; concessão completa de benefícios; estoque e doações completos; Home Care clínico; frota completa; educação completa; ERP/financeiro; integrações externas e mensagens automatizadas; BI avançado; IA; M36 — Currículos e Empregabilidade e M37 — Equipamentos Hospitalares e Assistivos (módulos propostos ainda sem aceite); portal, aplicativo, login, pré-cadastro ou autoagendamento de beneficiários.
 
 ## Restrições e medidas de sucesso propostas
 
