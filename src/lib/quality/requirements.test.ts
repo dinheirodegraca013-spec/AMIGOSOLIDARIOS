@@ -677,8 +677,8 @@ describe("document traceability validation", () => {
     );
     expect(databaseJob).toContain("::error::Supabase local startup failed");
     expect(databaseJob).toContain("::error::Supabase status failed");
-    expect([...databaseJob.matchAll(/rm -f "\$start_log"/g)]).toHaveLength(2);
-    expect([...databaseJob.matchAll(/\$start_log/g)]).toHaveLength(4);
+    expect([...databaseJob.matchAll(/rm -f "\$start_log"/g)]).toHaveLength(3);
+    expect([...databaseJob.matchAll(/\$start_log/g)]).toHaveLength(7);
     expect(databaseJob).not.toMatch(/cat\s+.*supabase-start\.log/);
   });
 
