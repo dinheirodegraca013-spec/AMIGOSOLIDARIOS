@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:35:17Z",
+  "updated_at": "2026-12-14T13:38:43Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -454,16 +454,16 @@
       "requirement": "validar normalização CPF/telefone em entradas válidas, checksum inválido, Unicode e formatos malformados",
       "priority": "P1",
       "owner": "identity_normalization_review",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/lib/beneficiaries/identity-input.test.ts"
       ],
       "acceptance": "testes focados e formatador aprovados; CI do commit corrente verde antes de aceite técnico",
-      "evidence": "41/41 focais; Biome/diff-check passam; fix EOF publicado; CI #53 pendente.",
+      "evidence": "41/41 testes unitários; Biome/diff-check pass; CI #53 passou integralmente.",
       "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #49 apenas lint EOF falhou; DB/pgTAP/Auth/MFA/01B/Gitleaks passaram."
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
     },
     {
       "id": "CI-CURRENT-002",
@@ -471,7 +471,7 @@
       "requirement": "validar checkpoint de testes M03 no CI remoto integral",
       "priority": "P0",
       "owner": "root",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M03-NORM-TEST-002"
       ],
@@ -480,10 +480,28 @@
         "src/lib/beneficiaries/identity-input.test.ts"
       ],
       "acceptance": "todos os jobs aplicacionais, DB/pgTAP/Auth/01B e Gitleaks concluídos com sucesso no commit f1fe583",
-      "evidence": "CI #49 falhou somente EOF Biome em f1fe583; corrigido em c0aac9f; CI #53 pendente.",
+      "evidence": "CI #53 SUCCESS em todos os jobs; #49 failure de EOF corrigida em c0aac9f.",
       "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #53 pending: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
+    },
+    {
+      "id": "M03-SQL-CPF-CHECK",
+      "module": "M03",
+      "requirement": "constraint SQL candidata valida CPF conforme checksum canônico",
+      "priority": "P1",
+      "owner": "cpf_sql_checksum",
+      "status": "IN_PROGRESS",
+      "depends_on": [],
+      "files": [
+        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
+        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
+      ],
+      "acceptance": "casos SQL válidos e inválidos; grants/RLS permanecem fechados; CI pgTAP verde antes de aceitar",
+      "evidence": "lacuna identificada na revisão: constraint atual valida formato e repetição, mas não dígitos verificadores; agente preparando patch local, sem aplicação hospedada.",
+      "commit": null,
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "não executado; aguarda patch local"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:35:17Z",
+  "updated_at": "2026-12-14T13:38:43Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -14,9 +14,9 @@
     "pr": 1,
     "code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
     "ci_run": 53,
-    "ci_state": "PENDING",
+    "ci_state": "SUCCESS",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451",
-    "verified_at": "2026-12-14T13:32:18Z",
+    "verified_at": "2026-12-14T13:38:10Z",
     "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
@@ -29,7 +29,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "01j passou em CI #45 (22 assertions) e #47; snapshots restritos, rollback preservado, grants fechados. M01 ainda depende dos gates/homologação."
+      "evidence": "01j passou 22 assertions em CI #45 e pipeline completo #53; snapshots allowlist/rollback; grants fechados."
     },
     {
       "id": "M02",
@@ -43,7 +43,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "Normalizadores CPF/telefone; 41 focais e suíte integrada 97/97 em 7 arquivos passaram localmente. Commit f1fe pendente de CI. Busca/gravação restritas até aprovação; migration SQL candidata ainda não valida checksum CPF."
+      "evidence": "Normalização CPF/telefone validada no CI #53; 41 unitários e 97 testes focais localmente. Constraint SQL candidata ainda sem checksum completo; patch local em andamento, acesso/gravação fechados."
     },
     {
       "id": "M04",
@@ -57,7 +57,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "privacy_corrected_forms_incomplete",
-      "evidence": "F01–F08 vinculados ao beneficiário central; testes locais 97/97 em 7 arquivos, sem persistência de PII em requests. Fluxo de atualização central auditável e permissões ainda pendentes de homologação."
+      "evidence": "F01–F08 ligados ao cadastro central; 97/97 focais e CI #53 verde. Dados pessoais não são duplicados em requests; fluxo central auditável ainda bloqueia persistência operacional."
     },
     {
       "id": "M06",
@@ -71,7 +71,7 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "atomic_request_candidate_tested_protocol_blocked",
-      "evidence": "Formatter de protocolo legível permanece isolado; cinco testes e contrato verificados. Não expor até homologar o formato. Commit de testes f1fe aguarda CI."
+      "evidence": "Formatter candidato não exposto; testes de protocolo passaram; CI #53 verde para código c0aac9f."
     },
     {
       "id": "M08",

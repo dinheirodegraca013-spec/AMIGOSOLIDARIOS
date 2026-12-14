@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-14T13:35:17Z",
+  "updated_at": "2026-12-14T13:38:43Z",
   "items": [
+    {
+      "id": "INT-005",
+      "scope": "testes CPF/telefone M03 e correção Biome EOF",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+      "status": "CI_SUCCESS",
+      "checks": [
+        "CI #53 SUCCESS: app/lint/typecheck/build",
+        "CI #53 SUCCESS: migrations/pgTAP/Auth/MFA/01B",
+        "CI #53 SUCCESS: Gitleaks",
+        "CI #49 lint-only failure recorded and fixed"
+      ],
+      "pending": [
+        "SQL checksum CPF candidate remains local IN_PROGRESS; requires separate CI after checkpoint"
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main e Production inalteradas"
+    },
     {
       "id": "INT-004",
       "scope": "corrigir EOF no teste M03 após CI #49",

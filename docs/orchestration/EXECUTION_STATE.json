@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:35:17Z",
+  "updated_at": "2026-12-14T13:38:43Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+    "checkpoint_head": "908ac85a47a32701de62bccbf78ddc88ecf343e4",
     "checkpoint_files": 72,
     "pull_request": 1,
     "pull_request_state": "open_draft",
@@ -21,23 +21,17 @@
   },
   "ci": {
     "latest_green": {
-      "run": 47,
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "state": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    "latest_completed": {
-      "run": 49,
-      "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
-      "state": "FAILURE_LINT_ONLY",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49297179965"
-    },
-    "pending": {
       "run": 53,
       "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "state": "PENDING",
+      "state": "SUCCESS",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    }
+    },
+    "latest_code_checkpoint": {
+      "run": 53,
+      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+      "state": "SUCCESS"
+    },
+    "pending": null
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -52,48 +46,43 @@
     "supabase_hosted_application": "not established"
   },
   "agents": {
-    "active_subagents_observed": 0,
+    "active_subagents_observed": 1,
     "root_active": true,
     "peak_concurrent_subagents_this_wave": 4,
     "total_slots": 101,
     "max_subagents": 100,
     "timing_and_cost": "indisponíveis",
-    "note": "Quatro agentes focados concluíram em paralelo; zero ativos no momento deste snapshot."
+    "note": "Quatro agentes focados concluíram; um pacote adicional de SQL/pgTAP M03 está em execução local."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
     "institutional_homologation": "not_complete",
     "production_readiness": "not_complete"
   },
-  "active_subagents": 0,
+  "active_subagents": 1,
   "latest_verified_ci": {
-    "run": 47,
-    "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+    "run": 53,
+    "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
     "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
   },
   "latest_local_verification": {
     "vitest": "97/97 em 7 arquivos",
     "biome": "pass; 11 arquivos",
     "diff_check": "pass",
-    "typecheck": "não repetido",
-    "build": "não repetido",
-    "pgTap": "CI #45/#47 passou 01j; sem execução local"
+    "typecheck": "pass no CI #53",
+    "build": "pass no CI #53",
+    "pgTap": "pass no CI #53"
   },
   "active_work": [
-    "aguardar CI #53 no commit c0aac9f; persistência pessoal continua bloqueada até homologação"
+    "revisar validação/checksum CPF no schema candidato e pgTAP local; sem publicar antes de verificar"
   ],
   "latest_ci_result": {
-    "run": 47,
-    "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-    "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-  },
-  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
-  "pending_ci": {
     "run": 53,
     "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-    "state": "PENDING",
+    "state": "SUCCESS",
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-  }
+  },
+  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
+  "pending_ci": null
 }
