@@ -107,7 +107,6 @@ describe("M07 candidate API", () => {
         formId: "F01",
         formVersion: 1,
         referral: "Busca espontânea",
-        formData: {},
       }),
       { params: Promise.resolve({ unitId }) },
     );
@@ -119,31 +118,7 @@ describe("M07 candidate API", () => {
       p_form_version: 1,
       p_referral: "Busca espontânea",
       p_equipment_requested: null,
-      p_form_data: {},
     });
-  });
-
-  it("persists only the fields allowed by the selected official form", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-        formData: { address: "Rua sintética", phone: "11999999999" },
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(201);
-    expect(mocks.rpc).toHaveBeenCalledWith(
-      "sigs_request_create",
-      expect.objectContaining({
-        p_form_data: { address: "Rua sintética", phone: "11999999999" },
-      }),
-    );
   });
 
   it("accepts equipment only for F08", async () => {
@@ -156,7 +131,6 @@ describe("M07 candidate API", () => {
         formId: "F08",
         formVersion: 1,
         referral: null,
-        formData: {},
         equipmentRequested: "Cadeira de rodas",
       }),
       { params: Promise.resolve({ unitId }) },
@@ -177,14 +151,12 @@ describe("M07 candidate API", () => {
       formId: "F01",
       formVersion: 2,
       referral: null,
-      formData: {},
     },
     {
       beneficiaryId,
       formId: "F01",
       formVersion: 1,
       referral: null,
-      formData: {},
       cpf: "must-not-copy",
     },
     {
@@ -192,7 +164,6 @@ describe("M07 candidate API", () => {
       formId: "F01",
       formVersion: 1,
       referral: null,
-      formData: {},
       equipmentRequested: "not F08",
     },
     {
@@ -200,21 +171,26 @@ describe("M07 candidate API", () => {
       formId: "F08",
       formVersion: 1,
       referral: null,
-      formData: {},
     },
     {
       beneficiaryId,
       formId: "F01",
       formVersion: 1,
       referral: "  ",
-      formData: {},
     },
     {
       beneficiaryId,
       formId: "F01",
       formVersion: 1,
       referral: null,
-      formData: { cpf: "restricted" },
+      formData: { address: "Rua sintética" },
+    },
+    {
+      beneficiaryId,
+      formId: "F01",
+      formVersion: 1,
+      referral: null,
+      birthDate: "2026-02-30",
     },
   ])("rejects invalid or overbroad form payload %#", async (body) => {
     const response = await POST(writeRequest(body), {
@@ -235,7 +211,6 @@ describe("M07 candidate API", () => {
         formId: "F01",
         formVersion: 1,
         referral: null,
-        formData: {},
       }),
       { params: Promise.resolve({ unitId }) },
     );
@@ -252,7 +227,6 @@ describe("M07 candidate API", () => {
         formId: "F01",
         formVersion: 1,
         referral: null,
-        formData: {},
       }),
       { params: Promise.resolve({ unitId }) },
     );
@@ -262,3 +236,4 @@ describe("M07 candidate API", () => {
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });
+

@@ -23,6 +23,10 @@ const identityFetchSize = identityPageSize + 1;
 const maximumIdentityPage = 10_000;
 const minimumIdentitySearchLength = 3;
 const maximumIdentitySearchLength = 100;
+// CPF/phone search is a restricted purpose and remains disabled until D00
+// approval and a dedicated server-side capability are implemented. A generic
+// beneficiary.identity.read grant must never enable these lookup modes.
+const restrictedIdentitySearchEnabled = false;
 
 type RouteContext = { params: Promise<{ unitId: string }> };
 
@@ -139,6 +143,12 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const identityQuery = readIdentityQuery(request);
     if (identityQuery === null) return authResponse(400, { ok: false });
     const { page, mode, q } = identityQuery;
+    if (
+      (mode === "cpf" || mode === "phone") &&
+      !restrictedIdentitySearchEnabled
+    ) {
+      return authResponse(403, { ok: false });
+    }
     const unitId = requestedUnitId.toLowerCase();
 
     response = new NextResponse();
@@ -278,3 +288,4 @@ export async function POST(request: NextRequest, context: RouteContext) {
       : authResponse(503, { ok: false });
   }
 }
+

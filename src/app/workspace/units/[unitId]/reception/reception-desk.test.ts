@@ -194,8 +194,9 @@ it("renders each official form from the shared field registry", async () => {
     expect(renderedText).toContain(definition.name);
     if (definition.fields.some((field) => field.serverGenerated)) {
       expect(renderedText).toContain("Data do cadastro: gerada pelo servidor");
-      expect(Boolean(form.querySelector('input[type="date"]'))).toBe(
-        definition.fields.some((field) => field.id === "birthDate"),
+      expect(form.querySelector('input[type="date"]')).toBeNull();
+      expect(form.textContent).toContain(
+        "alteração não disponível neste fluxo",
       );
     }
   }
@@ -243,7 +244,6 @@ it("creates an F08 request using only the selected central identity and equipmen
         formId: "F08",
         formVersion: 1,
         referral: null,
-        formData: {},
         equipmentRequested: "Andador (item sintético)",
       }),
     }),
@@ -254,18 +254,11 @@ it("creates an F08 request using only the selected central identity and equipmen
   );
 });
 
-it("submits the visible F01 fields instead of dropping them", async () => {
+it("keeps central F01 fields out of request data and submits only indication", async () => {
   await render();
   await selectBeneficiary();
   await selectOfficialForm("F01");
-  setValue(
-    container.querySelector("#F01-address") as HTMLInputElement,
-    "Rua sintética",
-  );
-  setValue(
-    container.querySelector("#F01-phone") as HTMLInputElement,
-    "11999999999",
-  );
+  expect(container.querySelector("#F01-address")).toBeNull();
   setValue(
     container.querySelector("#F01-referral") as HTMLInputElement,
     "Procura espontânea",
@@ -287,14 +280,13 @@ it("submits the visible F01 fields instead of dropping them", async () => {
         formId: "F01",
         formVersion: 1,
         referral: "Procura espontânea",
-        formData: { address: "Rua sintética", phone: "11999999999" },
       }),
     }),
   );
 });
 
 it.each(["F02", "F03", "F04", "F05", "F06", "F07"])(
-  "submits only the visible, non-restricted fields for %s",
+  "does not render editable central or restricted fields for %s",
   async (formId) => {
     await render();
     await selectBeneficiary();
@@ -304,54 +296,18 @@ it.each(["F02", "F03", "F04", "F05", "F06", "F07"])(
       (form) => form.id === formId,
     );
     expect(definition).toBeDefined();
-    const visibleFields = definition?.fields.filter(
-      (field) =>
-        field.visibleByDefault &&
-        !field.serverGenerated &&
-        !field.requiresApprovedAccess &&
-        !["fullName", "equipmentRequested"].includes(field.id),
-    );
-    const formData: Record<string, string> = {};
-
-    for (const field of visibleFields ?? []) {
-      const input = container.querySelector(
-        `#${formId}-${field.id}`,
-      ) as HTMLInputElement;
-      expect(input).not.toBeNull();
-      const value =
-        field.id === "birthDate"
-          ? "1990-01-02"
-          : field.id === "phone"
-            ? "11999999999"
-            : `Synthetic ${field.id}`;
-      setValue(input, value);
-      if (field.id !== "referral") formData[field.id] = value;
+    for (const field of definition?.fields ?? []) {
+      if (
+        field.id === "referral" ||
+        field.id === "equipmentRequested" ||
+        field.id === "fullName"
+      )
+        continue;
+      expect(container.querySelector(`#${formId}-${field.id}`)).toBeNull();
     }
-
-    const form = container.querySelector(
-      '[aria-labelledby="official-form-heading"] form',
-    ) as HTMLFormElement;
-    await act(async () =>
-      form.dispatchEvent(
-        new Event("submit", { bubbles: true, cancelable: true }),
-      ),
+    expect(container.textContent).toContain(
+      "alteração não disponível neste fluxo",
     );
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      `/api/units/${unitId}/requests`,
-      expect.objectContaining({
-        method: "POST",
-        body: JSON.stringify({
-          beneficiaryId,
-          formId,
-          formVersion: 1,
-          referral: `Synthetic referral`,
-          formData,
-        }),
-      }),
-    );
-    expect(formData).not.toHaveProperty("rg");
-    expect(formData).not.toHaveProperty("cpf");
-    expect(formData).not.toHaveProperty("susCard");
   },
 );
+

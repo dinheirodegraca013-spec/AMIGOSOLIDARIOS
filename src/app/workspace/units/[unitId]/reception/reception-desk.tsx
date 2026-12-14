@@ -211,20 +211,6 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
           formId: selectedForm.id,
           formVersion: selectedForm.version,
           referral: (formValues.referral ?? "").trim() || null,
-          formData: Object.fromEntries(
-            selectedForm.fields
-              .filter(
-                (field) =>
-                  !field.serverGenerated &&
-                  !field.restricted &&
-                  !field.requiresApprovedAccess &&
-                  !["referral", "fullName", "equipmentRequested"].includes(
-                    field.id,
-                  ),
-              )
-              .filter((field) => (formValues[field.id] ?? "").trim().length > 0)
-              .map((field) => [field.id, formValues[field.id].trim()]),
-          ),
           ...(selectedForm.id === "F08"
             ? { equipmentRequested: formValues.equipmentRequested.trim() }
             : {}),
@@ -374,10 +360,10 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
             Formulários oficiais F01–F08
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            A solicitação usa o cadastro central selecionado. Campos pessoais
-            desta prévia não são enviados nem alteram o cadastro; a indicação
-            aguarda vocabulário institucional aprovado. A data é gerada pelo
-            servidor.
+            A pessoa é vinculada ao cadastro central. Campos cadastrais não são
+            duplicados na solicitação e ficam indisponíveis até existir um fluxo
+            central de alteração com auditoria aprovada. A data é gerada pelo
+            servidor; CPF, RG e Cartão SUS seguem bloqueados.
           </p>
           <label
             className="mt-4 block text-sm font-medium"
@@ -440,12 +426,13 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
                         }
                         readOnly
                       />
-                    ) : (
+                    ) : field.id === "referral" ||
+                      field.id === "equipmentRequested" ? (
                       <input
                         className="mt-1 w-full rounded border border-slate-300 p-2"
                         id={`${selectedForm.id}-${field.id}`}
                         name={field.id}
-                        type={field.id === "birthDate" ? "date" : "text"}
+                        type="text"
                         value={formValues[field.id] ?? ""}
                         onChange={(event) => {
                           setFormValues((values) => ({
@@ -456,6 +443,11 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
                         }}
                         autoComplete="off"
                       />
+                    ) : (
+                      <p className="mt-1 text-sm text-slate-600">
+                        Dado do cadastro central; alteração não disponível neste
+                        fluxo.
+                      </p>
                     )}
                   </div>
                 ),
@@ -539,3 +531,4 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
     </main>
   );
 }
+

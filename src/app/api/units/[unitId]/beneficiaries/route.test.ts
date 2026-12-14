@@ -218,11 +218,7 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
     },
   );
 
-  it.each([
-    ["cpf", "529.982.247-25", "cpf", "52998224725"],
-    ["phone", "+55 (41) 99876-5432", "phone", "5541998765432"],
-    ["id", "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA", "id", unitId],
-  ])(
+  it.each([["id", "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA", "id", unitId]])(
     "uses exact normalized %s lookup within the unit and returns no identifiers",
     async (mode, query, column, normalized) => {
       mocks.range.mockResolvedValueOnce({
@@ -262,6 +258,27 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
         ],
         nextPage: null,
       });
+      const serialized = JSON.stringify(body);
+      expect(serialized).not.toContain("52998224725");
+      expect(serialized).not.toContain("5541998765432");
+    },
+  );
+
+  it.each([
+    ["CPF", "529.982.247-25", "cpf"],
+    ["phone", "+55 (41) 99876-5432", "phone"],
+  ])(
+    "blocks %s lookup by default before generic read authorization",
+    async (_label, q, mode) => {
+      const response = await GET(listRequest("1", q, mode), context());
+
+      expect(response.status).toBe(403);
+      const body = await response.json();
+      expect(body).toEqual({ ok: false });
+      expect(mocks.authorize).not.toHaveBeenCalled();
+      expect(mocks.createClient).not.toHaveBeenCalled();
+      expect(mocks.from).not.toHaveBeenCalled();
+      expect(mocks.select).not.toHaveBeenCalled();
       const serialized = JSON.stringify(body);
       expect(serialized).not.toContain("52998224725");
       expect(serialized).not.toContain("5541998765432");
@@ -614,3 +631,4 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(JSON.stringify(body)).not.toContain("table privileges");
   });
 });
+
