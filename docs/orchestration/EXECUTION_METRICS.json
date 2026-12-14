@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:05:00Z",
+  "updated_at": "2026-12-14T12:15:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,19 +7,19 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
+      "head_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
       "changed_files": 72,
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
     },
     "ci": {
-      "run": 25,
+      "run": 27,
       "state": "partial_failure",
       "failures": [],
       "fixes": "CI #21 passou integralmente no checkpoint remoto.",
       "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
-      "code_sha": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
-      "failure": "DB/pgTAP: nullable unit code rejected by audit snapshot constraint; 01h/01i expected old seven-column shape",
-      "run_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49280697915",
+      "code_sha": "ce76182a8d506c96a522cf22ea50c80e6edfabbf",
+      "failure": "Test-only 01j subquery returned multiple audit events; fixed locally",
+      "run_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49281785553",
       "fix_status": "local fix reviewed; remote revalidation pending"
     },
     "preview": {

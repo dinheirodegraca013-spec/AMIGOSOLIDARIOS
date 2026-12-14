@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:05:00Z",
+  "updated_at": "2026-12-14T12:15:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -249,7 +249,7 @@
     {
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "owner": "fix_audit_snapshot_ci",
-      "evidence": "Constraint now requires both restricted snapshots and permits code JSON null; 01h/01i expect 9 fields; 01j covers nullable code, missing snapshots and rollback. diff-check passes; no local pgTAP runtime.",
+      "evidence": "CI #27 isolated a test-only 01j multi-row subquery. Assertion now filters audit_after.code = JSON null; 22 assertions retained; diff-check passes. Remote pgTAP pending.",
       "requirement": "fix snapshot constraint regression from migration 01F",
       "status": "REVIEW",
       "commit": "d184f584a50944ebb7b6aad5ecca7075efedba5e",

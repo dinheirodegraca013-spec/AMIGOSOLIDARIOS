@@ -177,7 +177,7 @@ SELECT ok(
     FROM private.sigs_security_audit_events
     WHERE event_code = 'institution.unit.updated'
       AND target_id = 'faca1d00-0000-4000-8000-000000000022'::uuid
-      AND audit_after->>'name' = 'Unidade sintética atualizada'),
+      AND audit_after->'code' = 'null'::jsonb),
   'the optional unit code may be null while remaining explicitly present in both snapshots'
 );
 SELECT throws_ok(

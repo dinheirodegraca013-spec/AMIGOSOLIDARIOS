@@ -14,39 +14,33 @@
   ],
   "recent_completed": [
     {
-      "result": "patch reviewed; git diff --check; pgTAP unavailable local",
-      "task": "fix 01F nullable code and snapshot shape tests",
+      "result": "01j filters code-null event; 22 assertions; diff-check passed; CI pending",
+      "task": "fix 01F and 01j assertions",
       "status": "COMPLETED",
       "id": "fix_audit_snapshot_ci"
     },
     {
-      "result": "only audit snapshot failure; other jobs successful",
-      "task": "diagnose CI #25 DB failure",
-      "status": "COMPLETED",
-      "id": "ci25_failure_review"
-    },
-    {
-      "result": "restricted snapshots, no grant changes; CI pending",
-      "task": "independent review of SQL fix",
+      "result": "restricted fields and privileges verified",
+      "task": "review snapshot constraint",
       "status": "COMPLETED",
       "id": "review_audit_fix"
     }
   ],
-  "updated_at": "2026-12-14T12:05:00Z",
+  "updated_at": "2026-12-14T12:15:00Z",
   "agents": [
     {
+      "id": "root",
+      "status": "IN_PROGRESS",
+      "task": "publicar correção focal de pgTAP",
       "branch": "codex/sigs-foundation-preview",
       "started_at": "not exposed",
-      "status": "IN_PROGRESS",
-      "id": "root",
-      "task": "integrar fix CI e atualizar checkpoint Draft",
       "specialty": "orchestration/integration"
     }
   ],
   "snapshot": {
     "idle": null,
     "blocked": null,
-    "observed_at": "2026-12-14T12:05:00Z",
+    "observed_at": "2026-12-14T12:15:00Z",
     "historical_total": null,
     "waiting": null,
     "root_active": true,
