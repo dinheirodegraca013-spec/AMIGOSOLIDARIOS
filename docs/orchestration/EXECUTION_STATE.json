@@ -13,11 +13,12 @@
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
     "checkpoint_head": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-    "checkpoint_files": 9,
+    "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-    "main_modified": false
+    "main_modified": false,
+    "code_files": 9
   },
   "ci": {
     "latest_green": {

@@ -9,10 +9,12 @@
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
       "head_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 9,
+      "changed_files": 15,
       "observed_at": "2026-12-14T16:53:55Z",
       "latest_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "note": "Draft PR #2; base 15967aa; main intacta."
+      "note": "Draft PR #2; base 15967aa; main intacta.",
+      "code_files": 9,
+      "documentation_files": 6
     },
     "ci": {
       "current": {
