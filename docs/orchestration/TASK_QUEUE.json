@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:29:57Z",
+  "updated_at": "2026-12-14T20:59:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -750,10 +750,10 @@
         "package.json"
       ],
       "acceptance": "scan completo gera relatório privado temporário; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
-      "evidence": "Gitleaks SUCCESS no CI #79 após relatório JSON sanitizado; testes locais 3/3; nenhum Secret/Match/Fingerprint é exibido.",
-      "commit": null,
+      "evidence": "CI #99 Gitleaks SUCCESS; arquivo verificado remoto/local SHA a8acca3a3f3ecd5a637056c1bca249c1fb64ae53, LF e sanitização presente.",
+      "commit": "d69c327e4c639835a1b804f52df211509519399d",
       "pr": "Draft PR #2",
-      "tests": "npm run test:integrity 16/16; próximo CI valida fluxo Gitleaks e supressões exatas dos UUIDs sintéticos."
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
     },
     {
       "id": "SIGS-ACC09-MODULE-OWNER-WAVE-37",
@@ -813,6 +813,42 @@
       "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "Local 88/88 focused Vitest, Biome, typecheck, diff-check PASS; CI #83 app/Gitleaks PASS, DB startup failure. CI #85 is validating new Docker preflight."
+    },
+    {
+      "id": "FE-PROTOTYPE-37",
+      "module": "M01-M37",
+      "requirement": "protótipo navegável e interativo para inspeção visual dos módulos com dados sintéticos",
+      "priority": "P1",
+      "owner": "root",
+      "status": "IN_PROGRESS",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/**",
+        "src/lib/prototype/**"
+      ],
+      "acceptance": "37 rotas disponíveis; controles demonstrativos funcionam sem persistência/API; inventário visual revisado",
+      "evidence": "Protótipo visual implementado antes deste checkpoint; este commit não adicionou telas. Cobertura e interações devem ser tratadas como demonstração, não módulo integrado.",
+      "commit": "c5a6a54aeb777eb52c267e3a6b022c02061f64f5",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "verificações locais já registradas; CI #99 não valida o protótipo em navegação manual"
+    },
+    {
+      "id": "CI-SUPABASE-STARTUP-ROOT-CAUSE",
+      "module": "CI/Supabase",
+      "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
+      "priority": "P0",
+      "owner": "root",
+      "status": "BLOCKED",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/summarize-supabase-start-failure.mjs"
+      ],
+      "acceptance": "startup Supabase passa e suíte de banco/pgTAP/Auth/MFA/corridas termina ou evidência sanitizada identifica falha raiz",
+      "evidence": "CI #99 falha ao iniciar stack; exit code 1, Docker disponível, categoria unclassified; logs do CLI são ocultados.",
+      "commit": "d69c327e4c639835a1b804f52df211509519399d",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
     }
   ]
 }

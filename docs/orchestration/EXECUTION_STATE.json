@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:29:57Z",
+  "updated_at": "2026-12-14T20:59:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
-    "checkpoint_head": "84a2d20bcb7c56416401de7721e257f4f4917efa",
+    "checkpoint_head": "d69c327e4c639835a1b804f52df211509519399d",
     "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
@@ -20,7 +20,7 @@
     "main_modified": false,
     "code_files": 9,
     "working_head": "ecf9618667befe0163fb5a6fa5c7dd8f228bcfdd",
-    "remote_head_observed_at": "2026-12-14T19:29:57Z"
+    "remote_head_observed_at": "2026-12-14T20:59:00Z"
   },
   "ci": {
     "latest_green": {
@@ -119,11 +119,11 @@
     "snapshot": {
       "active_subagents": 0,
       "root_active": true,
-      "peak_concurrent_subagents_this_wave": 5,
+      "peak_concurrent_subagents_this_wave": null,
       "total_slots": 101,
       "max_subagents": 100,
-      "observed_at": "2026-12-14T15:36:16Z",
-      "note": "Cinco subagentes simultâneos observados; sete tarefas delegadas concluídas nesta rodada; nenhum ativo no snapshot final. Máximo 100 não testado."
+      "observed_at": "2026-12-14T20:59:00Z",
+      "note": "Nenhum subagente ativo observado nesta atualização; pico simultâneo da onda de 37 agentes não medido."
     },
     "wave_2026_12_14_acceleration_09": {
       "dispatched_tasks": 16,
@@ -188,16 +188,21 @@
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 85,
-    "run_id": 49373071277,
-    "commit": "84a2d20bcb7c56416401de7721e257f4f4917efa",
-    "state": "IN_PROGRESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277",
-    "observed_at": "2026-12-14T19:29:57Z",
-    "summary": "Validação do preflight Docker e reexecução da suíte; resultado pendente."
+    "run": 99,
+    "run_id": 49390837115,
+    "commit": "d69c327e4c639835a1b804f52df211509519399d",
+    "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
+    "observed_at": "2026-12-14T20:59:00Z",
+    "jobs": {
+      "application": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+      "gitleaks": "SUCCESS"
+    },
+    "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
   },
-  "latest_ci_result": "CI #83: aplicação e Gitleaks SUCCESS; Supabase local falhou no startup com resumo sanitizado unclassified; banco/pgTAP/Auth/MFA/corridas não executaram.",
-  "pending_ci": "CI #85 em andamento; validar separadamente jobs app, Gitleaks e stack/migrations/pgTAP/Auth/MFA/corridas.",
+  "latest_ci_result": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram.",
+  "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",
@@ -229,7 +234,7 @@
     },
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
-  "pending": null,
+  "pending": "Investigar causa do startup Supabase local; executar migrations/pgTAP/Auth/MFA/corridas após resolver; preservar gates.",
   "latest_pr_preview": {
     "project": "amigosolidariosofc",
     "deployment_id": "dpl_CZMdL3a3xXaC2Uy2PcFt1EN14gQu",

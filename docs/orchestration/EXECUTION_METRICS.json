@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:29:57Z",
+  "updated_at": "2026-12-14T20:59:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
+      "head_sha": "d69c327e4c639835a1b804f52df211509519399d",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 64,
-      "observed_at": "2026-12-14T19:17:08Z",
+      "observed_at": "2026-12-14T20:59:00Z",
       "latest_code_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-      "note": "PR #2 Draft; remoto c3b0cbc. Esta onda deixou novas alterações locais ainda não publicadas.",
+      "note": "Draft PR #2 atualizado; checkpoint d69c327 contém correção sanitizada de Gitleaks e LF.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 85,
-        "run_id": 49373071277,
-        "state": "IN_PROGRESS",
-        "commit": "84a2d20bcb7c56416401de7721e257f4f4917efa",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277",
-        "observed_at": "2026-12-14T19:29:57Z",
+        "run": 99,
+        "run_id": 49390837115,
+        "commit": "d69c327e4c639835a1b804f52df211509519399d",
+        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
+        "observed_at": "2026-12-14T20:59:00Z",
         "jobs": {
-          "application": "IN_PROGRESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "IN_PROGRESS",
-          "gitleaks": "IN_PROGRESS"
+          "application": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+          "gitleaks": "SUCCESS"
         },
-        "summary": "Validação do preflight Docker e testes no CI #85; resultado pendente."
+        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
       },
       "historical": [
         {
@@ -172,17 +172,18 @@
       },
       "pending_checkpoint": null,
       "latest_completed": {
-        "run": 75,
-        "run_id": 49339373437,
-        "state": "FAILURE_DATABASE_STARTUP",
-        "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-        "observed_at": "2026-12-14T16:53:55Z",
+        "run": 99,
+        "run_id": 49390837115,
+        "commit": "d69c327e4c639835a1b804f52df211509519399d",
+        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
+        "observed_at": "2026-12-14T20:59:00Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "NOT_RUN_STACK_START_FAILED",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "attempts": 2
+        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
       },
       "duplicate_push_run": {
         "run": 60,
@@ -361,7 +362,8 @@
     "CPU/RAM attribution",
     "remaining effort",
     "pico simultâneo exato da onda de 37 agentes",
-    "causa interna do Supabase startup do run 49347560223 (log bruto descartado pelo workflow)"
+    "causa interna do Supabase startup do run 49347560223 (log bruto descartado pelo workflow)",
+    "causa raiz de CI #99 Supabase startup (diagnóstico unclassified; logs CLI ocultos)"
   ],
   "estimated": {
     "delivery_velocity": null,
@@ -380,13 +382,13 @@
     "Gitleaks false positives como credenciais operacionais"
   ],
   "current_module_wave": {
-    "observed_at": "2026-12-14T19:29:57Z",
+    "observed_at": "2026-12-14T20:59:00Z",
     "assigned": 37,
     "completed": 37,
     "active": 0,
     "peak_simultaneous": null,
     "modules_with_candidate_changes": 18,
     "modules_without_safe_change": 19,
-    "note": "37/37 agentes designados por módulo retornaram; 0 ativos agora. Pico simultâneo não foi medido."
+    "note": "0 agentes ativos observados; pico simultâneo da onda anterior não foi medido."
   }
 }

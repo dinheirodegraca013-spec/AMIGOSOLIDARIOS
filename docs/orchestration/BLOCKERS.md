@@ -1,3 +1,10 @@
+## Atualização — CI #99 concluído, causa Supabase ainda não classificada (2026-12-14T20:59:00Z)
+
+- Checkpoint de código: `d69c327e4c639835a1b804f52df211509519399d` no Draft PR #2. O script Gitleaks foi conferido por SHA local/remoto; LF, sanitização de diagnóstico presente.
+- CI #99: aplicação SUCCESS; Gitleaks SUCCESS; banco FAILURE ao iniciar Supabase local. Resumo sanitizado: exit code 1, Docker disponível, 4.271 bytes, categoria `unclassified`; migrations/pgTAP/Auth/MFA/corridas não executaram. [CI #99](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115).
+- Protótipo frontend: 37 rotas demonstrativas já existem; este checkpoint não acrescentou telas. A integração real/persistência e homologação permanecem pendentes.
+- Sem agentes ativos observados nesta atualização; pico histórico da onda de 37 continua desconhecido. Nenhum acesso, Production, migration hospedada ou main foi alterado.
+
 # Bloqueios atualizados — Aceleração 09, CI #79 — 2026-12-14T19:03:15Z
 
 - **Startup Supabase:** CI #79 falhou de novo com categoria `unclassified`; logs brutos não estão disponíveis e não podemos deduzir a causa. O app e o Gitleaks passaram. A próxima execução terá `--debug` capturado e sanitizado; migrations/pgTAP/Auth/MFA/races continuam sem resultado neste checkpoint.

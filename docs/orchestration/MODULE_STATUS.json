@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:29:57Z",
+  "updated_at": "2026-12-14T20:59:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,11 +12,11 @@
   ],
   "checkpoint": {
     "pr": 2,
-    "code_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
-    "ci_run": 79,
+    "code_sha": "d69c327e4c639835a1b804f52df211509519399d",
+    "ci_run": 99,
     "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
-    "verified_at": "2026-12-14T18:34:21Z",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
+    "verified_at": "2026-12-14T20:59:00Z",
     "preview_state": "Vercel amigosolidariosofc READY no commit de código 39ecd91 (target=null/Preview); API readiness não revalidada, última medição 503 por cadastro público habilitado",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
@@ -295,11 +295,11 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T19:29:57Z",
+    "observed_at": "2026-12-14T20:59:00Z",
     "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "local_head": "ecf9618",
     "remote_head_before_module_changes": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-    "state": "preflight silencioso do Docker publicado; CI #85 em andamento; módulos permanecem parciais/planned/blocked",
+    "state": "37 rotas demonstrativas existentes; checkpoint atual corrigiu diagnóstico Gitleaks/LF, sem novas telas. CI #99 app/Gitleaks PASS; Supabase startup falhou unclassified.",
     "local_validation": {
       "focused_vitest": "88/88 (5 arquivos)",
       "biome": "PASS (6 arquivos)",
@@ -307,12 +307,12 @@
       "diff_check": "PASS com core.whitespace=cr-at-eol",
       "pgtap_and_database_race": "not run; CI #81 failed at Supabase stack startup"
     },
-    "remote_head": "84a2d20bcb7c56416401de7721e257f4f4917efa",
+    "remote_head": "d69c327e4c639835a1b804f52df211509519399d",
     "ci": {
-      "run": 85,
-      "run_id": 49373071277,
-      "state": "IN_PROGRESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277"
+      "run": 99,
+      "run_id": 49390837115,
+      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
     },
     "preview": {
       "deployment_id": "dpl_CZMdL3a3xXaC2Uy2PcFt1EN14gQu",

@@ -1,3 +1,10 @@
+## Atualização — CI #99 concluído, causa Supabase ainda não classificada (2026-12-14T20:59:00Z)
+
+- Checkpoint de código: `d69c327e4c639835a1b804f52df211509519399d` no Draft PR #2. O script Gitleaks foi conferido por SHA local/remoto; LF, sanitização de diagnóstico presente.
+- CI #99: aplicação SUCCESS; Gitleaks SUCCESS; banco FAILURE ao iniciar Supabase local. Resumo sanitizado: exit code 1, Docker disponível, 4.271 bytes, categoria `unclassified`; migrations/pgTAP/Auth/MFA/corridas não executaram. [CI #99](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115).
+- Protótipo frontend: 37 rotas demonstrativas já existem; este checkpoint não acrescentou telas. A integração real/persistência e homologação permanecem pendentes.
+- Sem agentes ativos observados nesta atualização; pico histórico da onda de 37 continua desconhecido. Nenhum acesso, Production, migration hospedada ou main foi alterado.
+
 ## Operação SIGS — Aceleração 09, revisão M01–M37 e CI #85 — 2026-12-14T19:29:57Z
 
 - **Agentes:** um agente foi direcionado para cada módulo M01–M37; os 37 retornaram. Não há subagentes ativos agora e o pico simultâneo não está medido. A regra de 1 agente por módulo foi atendida como atribuição, sem afirmar que os 37 executaram simultaneamente.
