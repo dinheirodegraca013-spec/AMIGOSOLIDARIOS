@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T05:40:55Z",
+  "updated_at": "2026-12-14T06:20:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 com adendo 2.2 em atualização",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
     "local_head": "a9c172fc30908cad0f423ab75f885bc6ea33a157",
-    "remote_head": "checkpoint atualizado no Draft PR #1",
+    "remote_head": "5ba1e55dc5946424e04c36d046101134486933bf",
     "main_modified": false
   },
   "deployment": {
@@ -52,6 +52,16 @@
     "includes_m05_m08_code": true,
     "main_updated": false,
     "production_deployed": false,
-    "hosted_migrations_applied": false
+    "hosted_migrations_applied": false,
+    "commit": "5ba1e55dc5946424e04c36d046101134486933bf",
+    "checkpoint_file_count": 43,
+    "excluded_files": [
+      "docs/00-governanca/BACKLOG.md",
+      "docs/01-requisitos/matriz-rastreabilidade-Q001-Q250.csv",
+      "docs/05-qualidade/PLANO_DE_TESTES.md",
+      "docs/04-seguranca/MAPA_RBAC_RECURSOS_ACOES.md",
+      "docs/04-seguranca/MATRIZ_RBAC.md"
+    ],
+    "note": "Outros ledgers permanecem no checkout local; itens não classificados não foram enviados."
   }
 }
