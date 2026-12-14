@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:22:07Z",
+  "updated_at": "2026-12-14T19:29:57Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -18,18 +18,18 @@
     },
     "ci": {
       "current": {
-        "run": 83,
-        "run_id": 49371359404,
-        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
-        "observed_at": "2026-12-14T19:22:07Z",
+        "run": 85,
+        "run_id": 49373071277,
+        "state": "IN_PROGRESS",
+        "commit": "84a2d20bcb7c56416401de7721e257f4f4917efa",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277",
+        "observed_at": "2026-12-14T19:29:57Z",
         "jobs": {
-          "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
-          "gitleaks": "SUCCESS"
+          "application": "IN_PROGRESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "IN_PROGRESS",
+          "gitleaks": "IN_PROGRESS"
         },
-        "summary": "Run #83: aplicação (tests/lint/typecheck/build/headers) e Gitleaks passaram; startup Supabase local falhou. Sem causa identificada no resumo; gates de banco não executaram."
+        "summary": "Validação do preflight Docker e testes no CI #85; resultado pendente."
       },
       "historical": [
         {
@@ -380,13 +380,13 @@
     "Gitleaks false positives como credenciais operacionais"
   ],
   "current_module_wave": {
-    "observed_at": "2026-12-14T19:17:08Z",
+    "observed_at": "2026-12-14T19:29:57Z",
     "assigned": 37,
     "completed": 37,
     "active": 0,
     "peak_simultaneous": null,
     "modules_with_candidate_changes": 18,
     "modules_without_safe_change": 19,
-    "note": "Uma atribuição por módulo M01–M37. O pico simultâneo não foi medido. Mudanças locais em M01/M03/M04/M13/M18; 19 módulos sem alteração segura nesta rodada."
+    "note": "37/37 agentes designados por módulo retornaram; 0 ativos agora. Pico simultâneo não foi medido."
   }
 }

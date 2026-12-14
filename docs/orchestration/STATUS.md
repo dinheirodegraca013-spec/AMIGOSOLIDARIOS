@@ -1,4 +1,4 @@
-## Operação SIGS — Aceleração 09, revisão M01–M37 e CI #83 — 2026-12-14T19:22:07Z
+## Operação SIGS — Aceleração 09, revisão M01–M37 e CI #85 — 2026-12-14T19:29:57Z
 
 - **Agentes:** um agente foi direcionado para cada módulo M01–M37; os 37 retornaram. Não há subagentes ativos agora e o pico simultâneo não está medido. A regra de 1 agente por módulo foi atendida como atribuição, sem afirmar que os 37 executaram simultaneamente.
 - **Mudanças locais desta rodada:** testes M01 (negação antes de acesso ao banco em atualização combinada), M03 (duas gravações com a mesma versão: 200/412), M04 (canal não substitui origem), M13 (negação de acesso clínico sem grant explícito) e correção M18 (rejeita caracteres de controle nas extremidades). M02/M05 e demais módulos foram rechecados; não houve mudança adicional quando já estavam completos ou dependiam de homologação.
@@ -6,6 +6,8 @@
 - **Módulos prontos:** nenhum pode ser declarado homologado com base nesta rodada. Foram fortalecidos testes/contratos candidatos; os módulos funcionais permanecem parciais ou bloqueados conforme `MODULE_STATUS.json`. M13 continua sem fluxo clínico e M18 sem integração operacional.
 - **Checkpoint externo:** commit [`6734985`](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/commit/6734985e67a6b694d798b9af3ff0cca8b82fa42f) publicado no Draft PR #2; os 11 blobs foram comparados por SHA local/remoto e coincidem.
 - **CI #83:** [workflow 49371359404](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404) — aplicação e Gitleaks passaram; falhou em “Start isolated local Supabase stack”. Migrations, pgTAP, Auth/MFA e corridas foram ignorados. A causa permanece não identificada pelo resumo sanitizado.
+- **Diagnóstico do CI:** commit [`84a2d20`](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/commit/84a2d20bcb7c56416401de7721e257f4f4917efa) adiciona pré-checagem silenciosa de `docker info`; só emite `available/unavailable`. CI #85 está em andamento para validar. [Run #85](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277).
+- **Vercel:** Preview do commit 84a2d20 está BUILDING (`target=null`). A Preview anterior 6734985 estava READY; `/api/ready` respondeu 503 por `publicSignupPolicy=enabled`. A produção não foi alterada.
 - **Proteções:** Production, `main`, permissões/RLS hospedadas e dados reais permanecem intocados.
 
 ## Operação SIGS — Aceleração 09, onda de responsáveis por módulo — 2026-12-14T18:34:21Z

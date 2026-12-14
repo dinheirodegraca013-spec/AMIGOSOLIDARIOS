@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:22:07Z",
+  "updated_at": "2026-12-14T19:29:57Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -809,10 +809,10 @@
         "src/lib/fleet/vehicle-identity.test.ts"
       ],
       "acceptance": "Focused Vitest, Biome, typecheck and diff-check pass; publish coherent checkpoint and confirm CI without changing permissions/Production.",
-      "evidence": "11 file blobs matched locally/remotely; CI #83 run https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
+      "evidence": "37 module reports; code/test checkpoint 6734985, docs 94c1b51, CI diagnostic 84a2d20; 11 blobs module changes and 5 docs confirmed; 3 CI diagnostic blobs confirmed.",
       "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local focused suite 88/88, Biome/typecheck/diff-check PASS; CI #83 app and Gitleaks PASS, DB startup FAILURE; pgTAP/Auth/MFA/races NOT_RUN."
+      "tests": "Local 88/88 focused Vitest, Biome, typecheck, diff-check PASS; CI #83 app/Gitleaks PASS, DB startup failure. CI #85 is validating new Docker preflight."
     }
   ]
 }

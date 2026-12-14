@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:22:07Z",
+  "updated_at": "2026-12-14T19:29:57Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
-    "checkpoint_head": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
+    "checkpoint_head": "84a2d20bcb7c56416401de7721e257f4f4917efa",
     "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
@@ -20,7 +20,7 @@
     "main_modified": false,
     "code_files": 9,
     "working_head": "ecf9618667befe0163fb5a6fa5c7dd8f228bcfdd",
-    "remote_head_observed_at": "2026-12-14T19:22:07Z"
+    "remote_head_observed_at": "2026-12-14T19:29:57Z"
   },
   "ci": {
     "latest_green": {
@@ -188,20 +188,16 @@
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 83,
-    "run_id": 49371359404,
-    "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
-    "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
-    "jobs": {
-      "application": "SUCCESS",
-      "database": "FAILURE at Start isolated local Supabase stack; migrations/pgTAP/Auth/MFA/races NOT_RUN",
-      "gitleaks": "SUCCESS"
-    },
-    "observed_at": "2026-12-14T19:22:07Z"
+    "run": 85,
+    "run_id": 49373071277,
+    "commit": "84a2d20bcb7c56416401de7721e257f4f4917efa",
+    "state": "IN_PROGRESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277",
+    "observed_at": "2026-12-14T19:29:57Z",
+    "summary": "Validação do preflight Docker e reexecução da suíte; resultado pendente."
   },
   "latest_ci_result": "CI #83: aplicação e Gitleaks SUCCESS; Supabase local falhou no startup com resumo sanitizado unclassified; banco/pgTAP/Auth/MFA/corridas não executaram.",
-  "pending_ci": "Diagnosticar o motivo de falha do startup Supabase sem expor logs; depois executar migrations, pgTAP, Auth/MFA e corridas. Run #83 confirma que app/Gitleaks estão verdes, mas não valida banco.",
+  "pending_ci": "CI #85 em andamento; validar separadamente jobs app, Gitleaks e stack/migrations/pgTAP/Auth/MFA/corridas.",
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",
@@ -236,13 +232,13 @@
   "pending": null,
   "latest_pr_preview": {
     "project": "amigosolidariosofc",
-    "deployment_id": "dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce",
-    "url": "https://amigosolidariosofc-70k4m8hej-dinheirodegraca013-specs-projects.vercel.app",
-    "state": "READY",
+    "deployment_id": "dpl_CZMdL3a3xXaC2Uy2PcFt1EN14gQu",
+    "url": "https://amigosolidariosofc-pn4o5eock-dinheirodegraca013-specs-projects.vercel.app",
+    "state": "BUILDING",
     "target": null,
-    "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-    "observed_at": "2026-12-14T17:00:24Z",
+    "code_sha": "84a2d20bcb7c56416401de7721e257f4f4917efa",
+    "observed_at": "2026-12-14T19:29:57Z",
     "production_changed": false,
-    "api_ready": "not revalidated"
+    "api_ready": "latest READY Preview for 6734985 returns 503: public signup enabled"
   }
 }
