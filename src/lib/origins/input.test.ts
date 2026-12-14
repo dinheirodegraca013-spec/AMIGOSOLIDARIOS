@@ -37,6 +37,7 @@ describe("M04 beneficiary origin candidate input", () => {
     { beneficiaryId, originId, party: "sample" },
     { beneficiaryId, originId, votePreference: "sample" },
     { beneficiaryId, originId, referrerName: "Synthetic Person" },
+    { beneficiaryId, originId, channelId: serviceId },
     {
       beneficiaryId,
       originId,

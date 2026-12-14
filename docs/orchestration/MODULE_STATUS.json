@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:03:15Z",
+  "updated_at": "2026-12-14T19:17:08Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -31,7 +31,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_with_historical_assignment_guard_test",
-      "evidence": "CI #69 SUCCESS; 01j passou com 22 assertions, snapshots limitados e rollback auditável; grants permanecem fechados. pgTAP plan(86) confere estaticamente; execução SQL aguarda CI."
+      "evidence": "CI/pgTAP SQL continua pendente. Nova regressão local: atualização combinada nome+status deve retornar 403 sem consultar/gravar banco quando falta uma das permissões; Vitest 8/8, Biome e diff-check PASS. Nenhuma permissão alterada."
     },
     {
       "id": "M02",
@@ -45,14 +45,14 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
-      "evidence": "ETag/If-Match e profile_version implementados; conflito obsoleto retorna 412; auditoria mínima e grants/RLS fechados. Vitest focado 122/122, typecheck, Biome e 4/4 testes de integridade passaram localmente. CI #75: app/Gitleaks SUCCESS, stack Supabase local falhou em duas tentativas; migration/pgTAP e corrida não foram executados. Testes atuais de conflito HTTP/UI e corrida local adicionados; Vitest integral 1001/1001, mas migration e concorrência SQL ainda aguardam CI. Vitest 1074/1074 e Node 31/31 no checkpoint local; API If-Match obsoleto responde 412; script de corrida sem senha literal; SQL/pgTAP não executados porque CI #77 falhou ao iniciar Supabase."
+      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes."
     },
     {
       "id": "M04",
       "name": "Origens e indicações",
       "status": "BLOCKED",
       "code_state": "origin_parser_candidate_not_integrated",
-      "evidence": "Persistência bloqueada até D00-02/03/16; sem registro de origem. Parser de IDs/rejeição de campos não aprovados; 11/11 testes. Persistência e semântica dependem de D00-02/03/16."
+      "evidence": "Parser de origem candidato, sem persistência. Novo teste rejeita channelId como substituto da origem; testes focados 12/12, Biome e diff-check PASS. Semântica/persistência aguardam D00-02/03/16."
     },
     {
       "id": "M05",
@@ -115,7 +115,7 @@
       "name": "Psicologia",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "requer homologação clínica e privacidade"
+      "evidence": "Sem fluxo clínico, modelo ou grants. Novo teste candidato de negação valida ausência de grant explícito, não inferência de timeline administrativa/enfermagem e escopo de outra unidade; 4/4 testes e Biome PASS. Homologação clínica/privacidade pendente."
     },
     {
       "id": "M14",
@@ -150,7 +150,7 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint 9/9 testes; sem capacidade, manutenção, autorização ou persistência."
+      "evidence": "Parser de identidade de veículo candidato e não integrado. Corrigido para rejeitar caracteres de controle inclusive nas extremidades; testes 10/10, Biome e diff-check PASS. Regras operacionais e homologação pendentes."
     },
     {
       "id": "M19",
@@ -295,26 +295,17 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T18:49:43Z",
-    "branch": "codex/sigs-acceleration-09-publish-2026-12-14",
-    "local_head": "ae40bb3",
-    "remote_head_before_publication": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
-    "state": "local candidate validated; PR publication and CI pending",
+    "observed_at": "2026-12-14T19:17:08Z",
+    "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
+    "local_head": "ecf9618",
+    "remote_head_before_module_changes": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
+    "state": "mudanças de teste/correção locais, sem commit/publicação; integração local verificada, CI pendente",
     "local_validation": {
-      "vitest": "1074/1074 (89 files)",
-      "node": "31/31",
-      "lint": "Biome 208 files PASS",
+      "focused_vitest": "88/88 (5 arquivos)",
+      "biome": "PASS (6 arquivos)",
       "typecheck": "PASS",
-      "integrity_tests": "16/16",
-      "next_build_webpack": "PASS",
-      "pgtap_and_race": "not run locally; CI pending"
-    },
-    "diagnostic_followup": {
-      "observed_at": "2026-12-14T19:03:15Z",
-      "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
-      "change": "supabase --debug no startup, log continua privado e somente classificador sanitizado publica resultado",
-      "targeted_test": "requirements.test.ts 49/49",
-      "publication_and_ci": "pendentes"
+      "diff_check": "PASS com core.whitespace=cr-at-eol",
+      "pgtap_and_database_race": "not run; CI #81 failed at Supabase stack startup"
     }
   }
 }

@@ -1,3 +1,11 @@
+## Operação SIGS — Aceleração 09, nova revisão M01–M37 — 2026-12-14T19:17:08Z
+
+- **Agentes:** um agente foi direcionado para cada módulo M01–M37; os 37 retornaram. Não há subagentes ativos agora e o pico simultâneo não está medido. A regra de 1 agente por módulo foi atendida como atribuição, sem afirmar que os 37 executaram simultaneamente.
+- **Mudanças locais desta rodada:** testes M01 (negação antes de acesso ao banco em atualização combinada), M03 (duas gravações com a mesma versão: 200/412), M04 (canal não substitui origem), M13 (negação de acesso clínico sem grant explícito) e correção M18 (rejeita caracteres de controle nas extremidades). M02/M05 e demais módulos foram rechecados; não houve mudança adicional quando já estavam completos ou dependiam de homologação.
+- **Verificação desta integração local:** Vitest focal 5 arquivos, 88/88; Biome nos 6 arquivos alterados, passou; `npm run typecheck`, passou; `git -c core.whitespace=cr-at-eol diff --check`, passou. Nenhum teste de banco/pgTAP foi executado nesta rodada.
+- **Módulos prontos:** nenhum pode ser declarado homologado com base nesta rodada. Foram fortalecidos testes/contratos candidatos; os módulos funcionais permanecem parciais ou bloqueados conforme `MODULE_STATUS.json`. M13 continua sem fluxo clínico e M18 sem integração operacional.
+- **Checkpoint externo:** ainda não publiquei estas alterações; o PR #2 remoto precisa receber um checkpoint coerente e novo CI. Production, `main`, permissões/RLS hospedadas e dados reais permanecem intocados.
+
 ## Operação SIGS — Aceleração 09, onda de responsáveis por módulo — 2026-12-14T18:34:21Z
 
 - **Agentes:** um responsável foi designado para cada M01–M37. Os 37 relatórios chegaram; 17 módulos tiveram uma entrega candidata local de código/teste e 20 não receberam alteração porque falta superfície executável ou homologação. Agora há 0 subagentes ativos. O pico simultâneo desta onda não está disponível e não será inferido.

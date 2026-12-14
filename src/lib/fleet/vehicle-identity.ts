@@ -23,13 +23,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function parseText(value: unknown, maxLength: number): string | null {
   if (typeof value !== "string") return null;
-  const normalized = value.trim();
-  if (!normalized || normalized.length > maxLength) return null;
-  for (const character of normalized) {
+  for (const character of value) {
     const codePoint = character.codePointAt(0);
     if (codePoint !== undefined && codePoint <= 31) return null;
     if (codePoint === 127) return null;
   }
+  const normalized = value.trim();
+  if (!normalized || normalized.length > maxLength) return null;
   return normalized;
 }
 

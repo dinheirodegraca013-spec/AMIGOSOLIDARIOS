@@ -31,6 +31,10 @@ describe("parseVehicleIdentity", () => {
       { plate: "A", make: "B", model: "\u0000", year: 2020, category: "C" },
       "model",
     ],
+    [
+      { plate: "A", make: "B\n", model: "C", year: 2020, category: "D" },
+      "make",
+    ],
     [{ plate: "A", make: "B", model: "C", year: 1.5, category: "D" }, "year"],
     [{ plate: "A", make: "B", model: "C", year: 0, category: "D" }, "year"],
     [

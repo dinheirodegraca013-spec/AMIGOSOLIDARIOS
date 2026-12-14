@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:03:15Z",
+  "updated_at": "2026-12-14T19:17:08Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -791,6 +791,28 @@
       "commit": null,
       "pr": "Draft PR #2",
       "tests": "requirements.test.ts; CI novo após publicação"
+    },
+    {
+      "id": "MODULE-WAVE-2026-12-14-FOLLOWUP",
+      "module": "M01/M03/M04/M13/M18",
+      "requirement": "M01-M37 assigned one module agent each; consolidate safe test/correction follow-ups",
+      "priority": "P1",
+      "owner": "root + sigs_m01/sigs_m03/sigs_m04/sigs_m13/sigs_m18",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/api/units/[unitId]/route.test.ts",
+        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
+        "src/lib/origins/input.test.ts",
+        "src/lib/clinical/m13-authorization.test.ts",
+        "src/lib/fleet/vehicle-identity.ts",
+        "src/lib/fleet/vehicle-identity.test.ts"
+      ],
+      "acceptance": "Focused Vitest, Biome, typecheck and diff-check pass; publish coherent checkpoint and confirm CI without changing permissions/Production.",
+      "evidence": "37/37 agents returned; focused Vitest 88/88, Biome PASS, typecheck PASS, diff-check PASS. New local edits remain uncommitted.",
+      "commit": null,
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "CI pending; latest run #81 failed at local Supabase stack startup before DB gates."
     }
   ]
 }

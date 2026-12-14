@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:03:15Z",
+  "updated_at": "2026-12-14T19:17:08Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
+      "head_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 64,
-      "observed_at": "2026-12-14T19:03:15Z",
-      "latest_code_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
-      "note": "PR #2 Draft; commit ad49a0a6 foi publicado e seu preflight verificou 40 blobs/bytes. CI #79 passou app/Gitleaks, falhou no startup Supabase unclassified.",
+      "observed_at": "2026-12-14T19:17:08Z",
+      "latest_code_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
+      "note": "PR #2 Draft; remoto c3b0cbc. Esta onda deixou novas alterações locais ainda não publicadas.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 79,
-        "run_id": 49366583910,
+        "run": 81,
+        "run_id": 49368484631,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
-        "observed_at": "2026-12-14T18:58:44Z",
+        "commit": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49368484631",
+        "observed_at": "2026-12-14T19:17:08Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
           "gitleaks": "SUCCESS"
         },
-        "summary": "App e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado permaneceu unclassified. Sem log bruto; não atribuir causa."
+        "summary": "App e Gitleaks passaram. O start do Supabase falhou; diagnóstico sanitizado permaneceu unclassified. Não atribuir causa sem evidência."
       },
       "historical": [
         {
@@ -380,12 +380,13 @@
     "Gitleaks false positives como credenciais operacionais"
   ],
   "current_module_wave": {
-    "observed_at": "2026-12-14T18:49:43Z",
+    "observed_at": "2026-12-14T19:17:08Z",
     "assigned": 37,
     "completed": 37,
     "active": 0,
     "peak_simultaneous": null,
-    "modules_with_candidate_changes": 17,
-    "modules_without_safe_change": 20
+    "modules_with_candidate_changes": 18,
+    "modules_without_safe_change": 19,
+    "note": "Uma atribuição por módulo M01–M37. O pico simultâneo não foi medido. Mudanças locais em M01/M03/M04/M13/M18; 19 módulos sem alteração segura nesta rodada."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:03:15Z",
+  "updated_at": "2026-12-14T19:17:08Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -10,15 +10,17 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/sigs-acceleration-09-2026-12-14",
+    "local_branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
-    "checkpoint_head": "72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db",
+    "checkpoint_head": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
     "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
-    "code_files": 9
+    "code_files": 9,
+    "working_head": "ecf9618667befe0163fb5a6fa5c7dd8f228bcfdd",
+    "remote_head_observed_at": "2026-12-14T19:17:08Z"
   },
   "ci": {
     "latest_green": {
@@ -144,11 +146,11 @@
       "dispatched": 37,
       "completed": 37,
       "active_now": 0,
-      "peak_simultaneous": "unavailable",
-      "modules_with_candidate_changes": 17,
-      "modules_blocked_without_safe_change": 20,
-      "observed_at": "2026-12-14T18:34:21Z",
-      "note": "Um agente foi designado para cada módulo. Entregas candidatas foram mantidas locais; módulos bloqueados não receberam regras inventadas."
+      "peak_simultaneous": null,
+      "modules_with_candidate_changes": 18,
+      "modules_without_safe_change": 19,
+      "observed_at": "2026-12-14T19:17:08Z",
+      "note": "Uma atribuição por módulo. Pico simultâneo não medido; não afirmar 37 simultâneos."
     }
   },
   "gates": {
@@ -172,17 +174,14 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-14T18:49:43Z",
-    "vitest": "1074/1074 (89 arquivos)",
-    "node": "31/31",
-    "lint": "Biome PASS (208 arquivos)",
+    "observed_at": "2026-12-14T19:17:08Z",
+    "focused_vitest": "88/88 (5 arquivos alterados)",
+    "biome": "PASS (6 arquivos alterados)",
     "typecheck": "PASS",
-    "diff_check": "PASS com core.whitespace=cr-at-eol; fixture SQL-base usa CRLF",
-    "publication_integrity": "16/16",
-    "m03_race": "bash -n PASS; corrida SQL ainda não executada",
-    "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
-    "build": "npm run build -- --webpack PASS; build Turbopack padrão falha pelo junction node_modules externo",
-    "targeted_after_ci_diagnostic_change": "requirements.test.ts 49/49; Biome 208 arquivos, typecheck e diff-check PASS; full suite 1074/1074 ocorreu antes desta alteração localizada."
+    "diff_check": "PASS com core.whitespace=cr-at-eol",
+    "database": "pgTAP e corrida real não executados; CI #81 falhou no startup da stack Supabase",
+    "full_suite": "último resultado registrado 1074/1074 Vitest + 31 Node, anterior às alterações desta rodada",
+    "publication": "alterações atuais ainda locais e não publicadas"
   },
   "active_work": [
     "Investigar falha não classificada do startup Supabase; diagnóstico ampliado com --debug está local e aguarda publicação/CI."
@@ -216,7 +215,7 @@
     },
     "summary": "App e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado permaneceu unclassified. Sem log bruto; não atribuir causa."
   },
-  "pending_ci": "Após publicar a instrumentação supabase --debug (capturada em arquivo local e classificada por allowlist), validar boot, migrations/pgTAP, Auth/MFA e corridas. Não repetir sem alteração diagnóstica.",
+  "pending_ci": "Publicar as alterações revisadas no Draft PR #2 e executar CI. Run #81 passou app/Gitleaks, mas a stack Supabase falhou antes de migrations/pgTAP/Auth/MFA/corrida; categoria sanitizada unclassified.",
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",
