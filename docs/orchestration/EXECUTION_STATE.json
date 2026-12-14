@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+    "checkpoint_head": "f69666150f4424589e7ab07e70a310d5801d32e2",
     "checkpoint_files": 72,
     "pull_request": 1,
     "pull_request_state": "open_draft",
@@ -21,17 +21,12 @@
   },
   "ci": {
     "latest_green": {
-      "run": 53,
-      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "state": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    },
-    "pending": {
       "run": 55,
       "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-      "state": "IN_PROGRESS",
+      "state": "SUCCESS",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-    }
+    },
+    "pending": null
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -52,7 +47,7 @@
     "total_slots": 101,
     "max_subagents": 100,
     "timing_and_cost": "indisponíveis",
-    "note": "Quatro subagentes simultâneos na onda inicial; implementação SQL e revisão independente concluídas; zero ativos no snapshot."
+    "note": "Quatro agentes em paralelo no pico observado desta onda; todos concluídos."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
@@ -61,33 +56,26 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 53,
-    "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+    "run": 55,
+    "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
     "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
   },
   "latest_local_verification": {
     "vitest": "97/97 em 7 arquivos",
-    "biome": "pass em 11 arquivos",
+    "biome": "pass 11 arquivos",
     "diff_check": "pass",
-    "typecheck": "pass CI #53",
-    "build": "pass CI #53",
-    "pgTap": "01r nova em validação #55"
+    "typecheck": "pass CI #55",
+    "build": "pass CI #55",
+    "pgTap": "pass CI #55, incl. 01j e 01r"
   },
-  "active_work": [
-    "aguardar CI #55 da migration/pgTAP de CPF"
-  ],
+  "active_work": [],
   "latest_ci_result": {
-    "run": 53,
-    "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-    "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-  },
-  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
-  "pending_ci": {
     "run": 55,
     "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-    "state": "IN_PROGRESS",
+    "state": "SUCCESS",
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-  }
+  },
+  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable",
+  "pending_ci": null
 }

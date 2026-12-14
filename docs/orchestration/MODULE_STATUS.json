@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -14,9 +14,9 @@
     "pr": 1,
     "code_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
     "ci_run": 55,
-    "ci_state": "IN_PROGRESS",
+    "ci_state": "SUCCESS",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
-    "verified_at": "2026-12-14T13:42:54Z",
+    "verified_at": "2026-12-14T13:45:47Z",
     "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
@@ -29,7 +29,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "01j passou 22 assertions em CI #45 e pipeline completo #53; snapshots allowlist/rollback; grants fechados."
+      "evidence": "01j 22 assertions passou em #45/#53/#55; allowlist e rollback preservados; grants fechados."
     },
     {
       "id": "M02",
@@ -43,7 +43,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "CPF/telefone normalizados; constraint candidate agora confere dígitos verificadores; 32 assertions pgTAP; revisão independente passou; CI #55 em andamento; acesso/gravação fechados."
+      "evidence": "CPF/telefone normalizados; constraint candidata valida checksum; pgTAP 01r 32/32 passou em CI #55; revisão independente passou. Escrita operacional segue fechada."
     },
     {
       "id": "M04",
@@ -57,7 +57,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "privacy_corrected_forms_incomplete",
-      "evidence": "F01–F08 ligados ao cadastro central; persistência de dados pessoais bloqueada até homologação do fluxo auditável."
+      "evidence": "F01–F08 ligados ao cadastro central; não duplicam PII em requests; persistência operacional segue bloqueada por homologação."
     },
     {
       "id": "M06",
@@ -71,7 +71,7 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "atomic_request_candidate_tested_protocol_blocked",
-      "evidence": "Formatter candidato não exposto; testes de protocolo passaram; CI #53 verde para código c0aac9f."
+      "evidence": "Formatter candidato não exposto; CI #55 verde para integração de banco e testes."
     },
     {
       "id": "M08",

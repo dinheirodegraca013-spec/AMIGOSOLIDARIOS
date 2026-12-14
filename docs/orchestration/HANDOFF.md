@@ -1,11 +1,12 @@
 # Handoff SIGS
 
-Atualizado: 2026-12-14T13:42:54Z.
+Atualizado: 2026-12-14T13:46:14Z.
 
-- PR #1, código 232be5c; CI #55 em andamento.
-- CI #53 SUCCESS em c0aac9f; 01j validado em #45/#53 com 22 assertions e rollback.
-- Migration candidata M03 valida CPF por checksum; pgTAP 01r tem 32 assertions. Revisão independente aprovou algoritmo, search_path vazio e ACL fechada.
-- pgTAP local indisponível; aguardar CI #55.
-- Quatro subagentes em paralelo na onda, todos concluídos; zero ativos no snapshot.
-- F01–F08 sem persistência operacional PII até homologação. M06 grants fechados; M08 403; protocolo aguarda aprovação.
-- Sem migration hospedada, acesso institucional, alteração em main ou Production.
+- Draft PR #1, último código 232be5c; ledgers [skip ci] no HEAD f696661.
+- CI #55 SUCCESS em migrations/pgTAP (01r 32 assertions), aplicação, Auth/MFA/recuperação, corrida 01B e Gitleaks.
+- #53 também SUCCESS; #49 falha de EOF lint foi corrigida.
+- 01j 22 assertions confirmadas em CI #45/#53/#55; auditoria/rollback preservados.
+- Quatro subagentes trabalharam em paralelo no pico observado; todos concluíram, zero ativos.
+- M03 schema candidata valida CPF checksum; API/grants permanecem fechados.
+- F01–F08 ainda sem persistência operacional PII até homologação. M08 403; protocolo não homologado.
+- Readiness DEV último 503 não revalidado. Nenhuma migration hospedada, acesso institucional, alteração de main ou Production.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,25 +7,25 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "head_sha": "f69666150f4424589e7ab07e70a310d5801d32e2",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 99,
-      "observed_at": "2026-12-14T13:42:54Z",
+      "observed_at": "2026-12-14T13:46:14Z",
       "latest_code_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-      "note": "Nova migration M03 de checksum CPF no PR; CI #55 em execução."
+      "note": "HEAD remoto atual é ledger-only; latest code 232be5c tem CI #55 verde."
     },
     "ci": {
       "current": {
-        "run": 53,
+        "run": 55,
         "state": "SUCCESS",
-        "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451",
+        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
         "jobs": {
           "application": "success",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
           "gitleaks": "success"
         },
-        "observed_at": "2026-12-14T13:38:10Z"
+        "observed_at": "2026-12-14T13:45:47Z"
       },
       "historical": [
         {
@@ -91,7 +91,7 @@
           "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
         }
       ],
-      "pending": "CI #55 em andamento para migration/checksum CPF; pgTAP local indisponível.",
+      "pending": "Nenhuma execução de código pendente; ledger seguinte é [skip ci].",
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -100,24 +100,18 @@
         "note": "execução repetida do evento de push; todos os jobs passaram",
         "observed_at": "2026-12-14T13:06:30Z"
       },
-      "pending_checkpoint": {
-        "run": 55,
-        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-        "state": "IN_PROGRESS",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
-        "observed_at": "2026-12-14T13:42:54Z"
-      },
+      "pending_checkpoint": null,
       "latest_completed": {
-        "run": 53,
+        "run": 55,
         "state": "SUCCESS",
-        "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451",
+        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
         "jobs": {
           "application": "success",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "success",
           "gitleaks": "success"
         },
-        "observed_at": "2026-12-14T13:38:10Z"
+        "observed_at": "2026-12-14T13:45:47Z"
       }
     },
     "preview": {
@@ -142,7 +136,7 @@
       "pgTap": "CI #47 e #46 SUCCESS; localmente não executado"
     },
     "local_progress": {
-      "M03": "Normalizadores CPF/telefone e teste de entradas-limite validados em #53. Constraint SQL candidata não confere checksum; correção/teste pgTAP está em trabalho local, ainda não publicada. Gravação permanece fechada.",
+      "M03": "Normalizer CPF/telefone e constraint candidata com checksum passaram CI #55; 01r 32 assertions. Revisão independente passou. Persistência operacional de identificadores permanece bloqueada.",
       "M05": "F01-F08 centralizados; testes locais 97/97 e CI #53 verde. Persistência pessoal não operacional até homologação do fluxo auditável.",
       "M06": "RPCs candidatas validam papel aprovado ligado à atribuição ativa; testes 01u–01w passaram em #47/#46. Grants fechados e sem homologação.",
       "M07": "Formatter candidato isolado; sem exposição antes da aprovação.",
@@ -159,9 +153,9 @@
       "remote_ci": "#37 SUCCESS no head 6352257."
     },
     "execution_split": {
-      "historical_ci": "CI #21/#29/#37/#39/#45/#46/#47/#53 SUCCESS; #49 falhou somente lint EOF e foi corrigido.",
-      "current_ci": "#53 SUCCESS em c0aac9f.",
-      "pending_ci": "#55 IN_PROGRESS em 232be5c; nova migration CPF ainda não validada."
+      "historical_ci": "CI #21/#29/#37/#39/#45/#46/#47/#53/#55 SUCCESS; #49 falhou somente EOF lint e foi corrigido.",
+      "current_ci": "#55 SUCCESS em 232be5c; inclui M03 CPF checksum e 01r 32 assertions.",
+      "pending_ci": "Nenhuma execução de código pendente; document-only checkpoint [skip ci]."
     },
     "local_focused_validation": {
       "observed_at": "2026-12-14T13:29:37Z",
@@ -169,9 +163,9 @@
       "biome": "pass; 11 arquivos",
       "diff_check": "pass",
       "scope": "M03 identidade, F01–F08, M05 recepção, M07 API/protocolo",
-      "typecheck": "pass CI #53",
-      "build": "pass CI #53",
-      "pgTap": "01j passou #53; 01r nova migration aguarda #55"
+      "typecheck": "pass CI #55",
+      "build": "pass CI #55",
+      "pgTap": "pass CI #55; 01r e 01j"
     }
   },
   "unavailable": [

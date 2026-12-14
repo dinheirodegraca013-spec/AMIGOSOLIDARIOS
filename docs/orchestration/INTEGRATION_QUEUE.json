@@ -1,19 +1,20 @@
 {
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "items": [
     {
       "id": "INT-006",
       "scope": "M03 CPF checksum SQL candidate + pgTAP 01r",
       "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
       "head_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-      "status": "CI_IN_PROGRESS",
+      "status": "CI_SUCCESS",
       "checks": [
         "Revisão independente de algoritmo/ACL PASS",
         "Plan 32 consistente",
-        "01j CI #45/#53 SUCCESS"
+        "01j CI #45/#53 SUCCESS",
+        "CI #55 SUCCESS: app/DB/pgTAP/Auth/MFA/01B/Gitleaks"
       ],
       "pending": [
-        "CI #55 valida migration e pgTAP; não aplicar Supabase hospedado"
+        "Nenhuma pendência técnica para esta migration candidata; persistência operacional ainda requer gate institucional."
       ],
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "production": "main/Production intactas"

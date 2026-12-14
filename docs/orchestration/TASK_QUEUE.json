@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -491,17 +491,17 @@
       "requirement": "constraint SQL candidata valida CPF conforme checksum canônico",
       "priority": "P1",
       "owner": "cpf_sql_checksum",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
         "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
       ],
       "acceptance": "casos SQL válidos e inválidos; grants/RLS permanecem fechados; CI pgTAP verde antes de aceitar",
-      "evidence": "Validador SQL checksum implementado; 32 assertions; revisão independente aprovou algoritmo e ACL; pgTAP local indisponível.",
+      "evidence": "Constraint checksum CPF e ACL fechada; revisão independente passou; CI #55 validou 32 assertions 01r.",
       "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #55 in_progress: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
+      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
     },
     {
       "id": "CI-CURRENT-003",
@@ -509,7 +509,7 @@
       "requirement": "validar migration CPF e pgTAP 01r",
       "priority": "P0",
       "owner": "root",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M03-SQL-CPF-CHECK"
       ],
@@ -518,7 +518,7 @@
         "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
       ],
       "acceptance": "app/DB pgTAP/secret scan passam no commit 232be5c",
-      "evidence": "Revisão independente passou; CI #55 in_progress.",
+      "evidence": "CI #55 SUCCESS: aplicação, DB/pgTAP, Auth/MFA/01B e Gitleaks.",
       "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"

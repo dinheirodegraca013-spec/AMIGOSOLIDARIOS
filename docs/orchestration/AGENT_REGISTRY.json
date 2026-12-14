@@ -15,6 +15,12 @@
   ],
   "recent_completed": [
     {
+      "id": "identity_normalization_review",
+      "task": "review independente da constraint SQL CPF e ACL",
+      "status": "COMPLETED",
+      "result": "Algoritmo, search_path vazio, revogações e 32 assertions corretos; CI #55 passou."
+    },
+    {
       "id": "protocol_candidate_review",
       "task": "revisar protocolo M07 sem exposição prematura",
       "status": "COMPLETED",
@@ -63,7 +69,7 @@
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T13:42:54Z",
+  "updated_at": "2026-12-14T13:46:14Z",
   "agents": [
     {
       "id": "root",
@@ -129,7 +135,7 @@
       "id": "identity_normalization_review",
       "task": "revisar CPF/telefone e cobrir entradas-limite",
       "status": "COMPLETED",
-      "result": "Revisão SQL independente: algoritmo/checksum, search_path vazio, ACL fechada e plano 32 coerentes; CI #55 pendente.",
+      "result": "Revisão independente confirmou algoritmo, search_path vazio, ACL revogada e plano 32; CI #55 SUCCESS.",
       "branch": "shared workspace / PR #1",
       "started_at": "not exposed",
       "specialty": "identity_normalization_review",
@@ -152,17 +158,17 @@
       "branch": "shared workspace; não incluído em checkpoint remoto",
       "started_at": "not exposed",
       "specialty": "M03 PostgreSQL/pgTAP",
-      "result": "Validador CPF SQL e pgTAP 32 assertions; diff-check passou; pgTAP local indisponível; publicado em 232be5c e aguarda CI #55."
+      "result": "Função SQL checksum CPF + 32 assertions pgTAP; CI #55 SUCCESS; sem grants/acesso operacional."
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T13:42:54Z",
+    "observed_at": "2026-12-14T13:46:14Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": 4,
-    "capacity_source": "Runtime expõe até 100 subagentes/101 slots incluindo raiz; uso observado foi quatro em paralelo.",
-    "note": "Todos os agentes desta onda concluíram; zero ativos."
+    "capacity_source": "Runtime informa máximo 100 subagentes; 101 slots incluem o agente principal; quatro agentes simultâneos foram observados nesta onda.",
+    "note": "Todos os subagentes concluíram; zero ativos."
   }
 }
