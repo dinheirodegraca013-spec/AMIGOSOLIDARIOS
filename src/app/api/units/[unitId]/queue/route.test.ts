@@ -84,16 +84,6 @@ function queryFor(data: unknown) {
     Promise.resolve({ data: [], error: null }).then(resolve);
   return query;
 }
-function rowsQuery(data: unknown) {
-  const query: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in", "order", "limit", "is"])
-    query[method] = vi.fn(() => query);
-  // biome-ignore lint/suspicious/noThenProperty: Supabase query builders are thenable.
-  query.then = (resolve: (value: unknown) => unknown) =>
-    Promise.resolve({ data, error: null }).then(resolve);
-  return query;
-}
-
 beforeEach(() => {
   mocks.authorize
     .mockReset()
@@ -161,15 +151,23 @@ describe("queue API scope guards", () => {
       arrived_at: "2026-12-14T12:00:00Z",
       queue_cases: { beneficiary_id: userId },
     };
-    mocks.from.mockImplementation((table: string) => {
-      if (table === "queue_passages") return rowsQuery([passage]);
-      if (table === "beneficiaries")
-        return rowsQuery([{ id: userId, full_name: "Nome Sintético" }]);
-      if (table === "services")
-        return rowsQuery([
-          { id: passage.service_id, name: "Atendimento", status: "active" },
-        ]);
-      return rowsQuery([{ service_id: passage.service_id }]);
+    mocks.rpc.mockResolvedValueOnce({
+      error: null,
+      data: [
+        {
+          id: passage.id,
+          case_id: passage.case_id,
+          beneficiary_id: userId,
+          beneficiary_name: "Nome Sintético",
+          service_id: passage.service_id,
+          service_name: "Atendimento",
+          service_active: true,
+          service_department_active: true,
+          status: passage.status,
+          version: passage.version,
+          arrived_at: passage.arrived_at,
+        },
+      ],
     });
     const response = await GET(getRequest(), {
       params: Promise.resolve({ unitId }),
@@ -195,13 +193,11 @@ describe("queue API scope guards", () => {
         },
       ],
     });
-    const queueQuery = mocks.from.mock.results[0]?.value as Record<
-      string,
-      ReturnType<typeof vi.fn>
-    >;
-    expect(queueQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
-    expect(queueQuery.eq).toHaveBeenCalledWith("department_id", departmentId);
-    expect(queueQuery.limit).toHaveBeenCalledWith(100);
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("keeps an existing passage visible after its service and association are inactive", async () => {
@@ -214,20 +210,23 @@ describe("queue API scope guards", () => {
       arrived_at: "2026-12-14T12:00:00Z",
       queue_cases: { beneficiary_id: userId },
     };
-    mocks.from.mockImplementation((table: string) => {
-      if (table === "queue_passages") return rowsQuery([passage]);
-      if (table === "beneficiaries")
-        return rowsQuery([{ id: userId, full_name: "Nome Sintético" }]);
-      if (table === "services")
-        return rowsQuery([
-          {
-            id: passage.service_id,
-            name: "Atendimento histórico",
-            status: "inactive",
-          },
-        ]);
-      if (table === "service_departments") return rowsQuery([]);
-      return rowsQuery([]);
+    mocks.rpc.mockResolvedValueOnce({
+      error: null,
+      data: [
+        {
+          id: passage.id,
+          case_id: passage.case_id,
+          beneficiary_id: userId,
+          beneficiary_name: "Nome Sintético",
+          service_id: passage.service_id,
+          service_name: "Atendimento histórico",
+          service_active: false,
+          service_department_active: false,
+          status: passage.status,
+          version: passage.version,
+          arrived_at: passage.arrived_at,
+        },
+      ],
     });
 
     const response = await GET(getRequest(), {
@@ -247,12 +246,11 @@ describe("queue API scope guards", () => {
         },
       ],
     });
-    const tables = mocks.from.mock.calls.map(([table]) => table);
-    expect(tables).toContain("service_departments");
-    const serviceQuery = mocks.from.mock.results.find(
-      (_result, index) => mocks.from.mock.calls[index]?.[0] === "services",
-    )?.value as Record<string, ReturnType<typeof vi.fn>>;
-    expect(serviceQuery.eq).not.toHaveBeenCalledWith("status", "active");
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("marks an existing passage when its service is active but its department association ended", async () => {
@@ -265,16 +263,23 @@ describe("queue API scope guards", () => {
       arrived_at: "2026-12-14T12:00:00Z",
       queue_cases: { beneficiary_id: userId },
     };
-    mocks.from.mockImplementation((table: string) => {
-      if (table === "queue_passages") return rowsQuery([passage]);
-      if (table === "beneficiaries")
-        return rowsQuery([{ id: userId, full_name: "Nome Sintético" }]);
-      if (table === "services")
-        return rowsQuery([
-          { id: passage.service_id, name: "Atendimento", status: "active" },
-        ]);
-      if (table === "service_departments") return rowsQuery([]);
-      return rowsQuery([]);
+    mocks.rpc.mockResolvedValueOnce({
+      error: null,
+      data: [
+        {
+          id: passage.id,
+          case_id: passage.case_id,
+          beneficiary_id: userId,
+          beneficiary_name: "Nome Sintético",
+          service_id: passage.service_id,
+          service_name: "Atendimento",
+          service_active: true,
+          service_department_active: false,
+          status: passage.status,
+          version: passage.version,
+          arrived_at: passage.arrived_at,
+        },
+      ],
     });
 
     const response = await GET(getRequest(), {
@@ -291,19 +296,7 @@ describe("queue API scope guards", () => {
         },
       ],
     });
-    const associationQuery = mocks.from.mock.results.find(
-      (_result, index) =>
-        mocks.from.mock.calls[index]?.[0] === "service_departments",
-    )?.value as Record<string, ReturnType<typeof vi.fn>>;
-    expect(associationQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
-    expect(associationQuery.eq).toHaveBeenCalledWith(
-      "department_id",
-      departmentId,
-    );
-    expect(associationQuery.in).toHaveBeenCalledWith("service_id", [
-      passage.service_id,
-    ]);
-    expect(associationQuery.is).toHaveBeenCalledWith("ended_at", null);
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("rejects malformed and extra create fields before data access", async () => {
@@ -342,11 +335,9 @@ describe("queue API scope guards", () => {
 
   it("still rejects new queue entries when the service is inactive", async () => {
     const serviceId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
-    mocks.from.mockImplementation((table: string) => {
-      if (table === "beneficiaries") return queryFor({ id: userId });
-      if (table === "services") return queryFor(null);
-      if (table === "service_departments") return queryFor({ id: caseId });
-      return queryFor(null);
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "42501" },
     });
     const response = await POST(
       writeRequest(`/api/units/${unitId}/queue`, {
@@ -357,24 +348,18 @@ describe("queue API scope guards", () => {
       { params: Promise.resolve({ unitId }) },
     );
 
-    expect(response.status).toBe(404);
-    expect(mocks.rpc).not.toHaveBeenCalled();
-    const serviceQuery = mocks.from.mock.results.find(
-      (_result, index) => mocks.from.mock.calls[index]?.[0] === "services",
-    )?.value as Record<string, ReturnType<typeof vi.fn>>;
-    expect(serviceQuery.eq).toHaveBeenCalledWith("status", "active");
+    expect(response.status).toBe(403);
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_create", {
+      p_unit_id: unitId,
+      p_beneficiary_id: userId,
+      p_department_id: departmentId,
+      p_service_id: serviceId,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("does not call the transition RPC for a terminal passage", async () => {
-    const completedPassage = queryFor({
-      id: caseId,
-      status: "completed",
-      version: 3,
-      service_id: caseId,
-    });
-    mocks.from.mockImplementation((table: string) =>
-      table === "queue_cases" ? queryFor({ id: caseId }) : completedPassage,
-    );
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: "23514" } });
     const response = await PATCH(
       writeRequest(
         `/api/units/${unitId}/queue/${caseId}`,
@@ -384,19 +369,22 @@ describe("queue API scope guards", () => {
       { params: Promise.resolve({ unitId, caseId }) },
     );
     expect(response.status).toBe(422);
-    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_transition_case", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+      p_case_id: caseId,
+      p_expected_version: 3,
+      p_action: "call",
+      p_destination_service_id: null,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("returns the observed version on a stale optimistic update", async () => {
-    const currentPassage = queryFor({
-      id: caseId,
-      status: "called",
-      version: 4,
-      service_id: caseId,
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "40001", details: "4" },
     });
-    mocks.from.mockImplementation((table: string) =>
-      table === "queue_cases" ? queryFor({ id: caseId }) : currentPassage,
-    );
     const response = await PATCH(
       writeRequest(
         `/api/units/${unitId}/queue/${caseId}`,
@@ -410,7 +398,14 @@ describe("queue API scope guards", () => {
       conflict: true,
       currentVersion: 4,
     });
-    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_transition_case", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+      p_case_id: caseId,
+      p_expected_version: 3,
+      p_action: "recall",
+      p_destination_service_id: null,
+    });
   });
 
   it("maps a database race to 409 with the server version", async () => {

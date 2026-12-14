@@ -5,7 +5,6 @@ import {
   isAllowedAuthSameOriginRead,
 } from "../../../../../../lib/auth/http";
 import { resolveCurrentUserAuthorizationWithClient } from "../../../../../../lib/authz/authorization-resolver";
-import { isUserInDepartmentWithClient } from "../../../../../../lib/authz/department-scope";
 import { createSupabaseRouteHandlerClient } from "../../../../../../lib/supabase/server";
 
 const uuidPattern =
@@ -40,52 +39,10 @@ export async function GET(
       scope: { type: "unit", unitId },
     });
     if (!identity) return authResponse(403, { ok: false }, response);
-    const { data: auth, error: authError } = await client.auth.getUser();
-    if (authError || !auth.user || !uuidPattern.test(auth.user.id))
-      return authResponse(403, { ok: false }, response);
-    const now = new Date().toISOString();
-    const { data: assignments, error: assignmentError } = await client
-      .from("user_department_assignments")
-      .select(
-        "auth_user_id,unit_id,department_id,unit_assignment_id,valid_from,valid_until",
-      )
-      .eq("auth_user_id", auth.user.id)
-      .eq("unit_id", unitId)
-      .lte("valid_from", now)
-      .or(`valid_until.is.null,valid_until.gt.${now}`);
-    if (
-      assignmentError ||
-      !Array.isArray(assignments) ||
-      !assignments.every(isRow)
-    )
-      return authResponse(503, { ok: false }, response);
-    const departmentIds = [
-      ...new Set(
-        assignments
-          .map((row) => row.department_id)
-          .filter(
-            (id): id is string =>
-              typeof id === "string" && uuidPattern.test(id),
-          ),
-      ),
-    ];
-    if (departmentIds.length !== assignments.length)
-      return authResponse(503, { ok: false }, response);
-    const scopedIds: string[] = [];
-    for (const departmentId of departmentIds) {
-      if (await isUserInDepartmentWithClient(client, unitId, departmentId))
-        scopedIds.push(departmentId);
-    }
-    if (!scopedIds.length)
-      return authResponse(200, { ok: true, departments: [] }, response);
-    const { data: departments, error: departmentError } = await client
-      .from("departments")
-      .select("id,name")
-      .eq("unit_id", unitId)
-      .eq("status", "active")
-      .in("id", scopedIds)
-      .order("name", { ascending: true })
-      .order("id", { ascending: true });
+    const { data: departments, error: departmentError } = await client.rpc(
+      "sigs_queue_departments_for_actor",
+      { p_unit_id: unitId },
+    );
     if (
       departmentError ||
       !Array.isArray(departments) ||

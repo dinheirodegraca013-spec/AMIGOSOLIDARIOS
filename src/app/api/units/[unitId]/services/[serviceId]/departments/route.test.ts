@@ -5,15 +5,13 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
   allowRead: vi.fn(),
   allowedPost: vi.fn(),
   allowedTransport: vi.fn(),
   hasAal2: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
-vi.mock("node:crypto", () => ({
-  randomUUID: () => "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
-}));
 vi.mock("../../../../../../../lib/auth/http", async (original) => {
   const actual =
     await original<typeof import("../../../../../../../lib/auth/http")>();
@@ -44,18 +42,8 @@ const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const serviceId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 const deptId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const assocId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
-const client = { from: mocks.from };
+const client = { from: mocks.from, rpc: mocks.rpc };
 
-function query(result: unknown) {
-  const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "is", "order", "insert"])
-    q[method] = vi.fn(() => q);
-  q.maybeSingle = vi.fn().mockResolvedValue(result);
-  // biome-ignore lint/suspicious/noThenProperty: Supabase builders are thenable.
-  q.then = (resolve: (value: unknown) => unknown) =>
-    Promise.resolve(result).then(resolve);
-  return q;
-}
 function getRequest() {
   return new NextRequest(
     `${origin}/api/units/${unitId}/services/${serviceId}/departments`,
@@ -101,17 +89,11 @@ beforeEach(() => {
           : null,
     );
   mocks.createClient.mockReset().mockReturnValue(client);
-  mocks.from.mockReset().mockImplementation((table: string) => {
-    if (table === "units") return query({ data: { id: unitId }, error: null });
-    if (table === "services")
-      return query({ data: { id: serviceId, status: "active" }, error: null });
-    if (table === "departments")
-      return query({
-        data: [{ id: deptId, name: "Assistência" }],
-        error: null,
-      });
-    return query({
-      data: [
+  mocks.from.mockReset();
+  mocks.rpc.mockReset().mockResolvedValue({
+    data: {
+      departments: [{ id: deptId, name: "Assistência" }],
+      associations: [
         {
           id: assocId,
           department_id: deptId,
@@ -119,8 +101,8 @@ beforeEach(() => {
           version: 1,
         },
       ],
-      error: null,
-    });
+    },
+    error: null,
   });
 });
 
@@ -132,7 +114,12 @@ describe("service department associations API", () => {
       permissionCode: "config.services.departments.manage",
       scope: { type: "unit", unitId },
     });
-    expect(mocks.from).toHaveBeenCalledWith("service_departments");
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_service_department_catalog", {
+      p_unit_id: unitId,
+      p_service_id: serviceId,
+      p_include_inactive: false,
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
     const body = await response.json();
     expect(body).toMatchObject({
       ok: true,
@@ -140,6 +127,35 @@ describe("service department associations API", () => {
       canManageDepartments: false,
       associations: [{ id: assocId, department_id: deptId, version: 1 }],
     });
+  });
+
+  it("fails closed when the scoped catalog RPC is unavailable", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: "42501" } });
+    const response = await GET(getRequest(), context());
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("requires AAL2 before resolving permissions or accessing the catalog", async () => {
+    mocks.hasAal2.mockResolvedValue(false);
+    const response = await GET(getRequest(), context());
+    expect(response.status).toBe(403);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("requires AAL2 before resolving the write permission", async () => {
+    mocks.hasAal2.mockResolvedValue(false);
+    const response = await POST(
+      postRequest({ departmentId: deptId }),
+      context(),
+    );
+    expect(response.status).toBe(403);
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
   });
 
   it("fails closed before unit or catalog reads when the explicit write capability is absent", async () => {
@@ -150,7 +166,56 @@ describe("service department associations API", () => {
     );
     expect(response.status).toBe(403);
     expect(mocks.from).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
+
+  it("assigns through the scoped RPC and returns the database-generated ID", async () => {
+    mocks.authorize.mockResolvedValue({
+      subjectId: "11111111-1111-4111-8111-111111111111",
+    });
+    mocks.rpc.mockResolvedValue({ data: assocId, error: null });
+
+    const response = await POST(
+      postRequest({ departmentId: deptId }),
+      context(),
+    );
+
+    expect(mocks.authorize).toHaveBeenCalledExactlyOnceWith(client, {
+      permissionCode: "config.services.departments.manage",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_service_department_assign",
+      { p_unit_id: unitId, p_service_id: serviceId, p_department_id: deptId },
+    );
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ ok: true, associationId: assocId });
+  });
+
+  it.each([
+    { code: "23505", status: 409 },
+    { code: "P0002", status: 404 },
+    { code: "42501", status: 503 },
+  ])(
+    "returns $status for assignment RPC error $code",
+    async ({ code, status }) => {
+      mocks.authorize.mockResolvedValue({
+        subjectId: "11111111-1111-4111-8111-111111111111",
+      });
+      mocks.rpc.mockResolvedValue({ data: null, error: { code } });
+
+      const response = await POST(
+        postRequest({ departmentId: deptId }),
+        context(),
+      );
+
+      expect(mocks.rpc).toHaveBeenCalledOnce();
+      expect(mocks.from).not.toHaveBeenCalled();
+      expect(response.status).toBe(status);
+      expect(await response.json()).toEqual({ ok: false });
+    },
+  );
 
   it("rejects extra creation fields before authorization", async () => {
     const response = await POST(

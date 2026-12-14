@@ -1,0 +1,92 @@
+{
+  "updated_at": "2026-12-14T14:48:33Z",
+  "root": {
+    "path": ".",
+    "branch": "codex/sigs-foundation-preview",
+    "head": "a9c172fc30908cad0f423ab75f885bc6ea33a157",
+    "dirty_paths_at_snapshot": 34,
+    "purpose": "working checkout; snapshot fields below are historical unless revalidated",
+    "remote_main": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
+  },
+  "linked_worktrees": [
+    {
+      "branch": "codex/contact-channels-api",
+      "path": "worktrees/codex_contact-channels-api/AMIGOSOLIDARIOS",
+      "head": "5f9d9fb1566c874f23ad8468a6bd04e9e564a804"
+    },
+    {
+      "branch": "codex/contact-channels-db",
+      "path": "worktrees/codex_contact-channels-db/AMIGOSOLIDARIOS",
+      "head": "6cc9d3361a91282f66737e425a820823da330949"
+    },
+    {
+      "branch": "codex/contact-channels-ui",
+      "path": "worktrees/codex_contact-channels-ui/AMIGOSOLIDARIOS",
+      "head": "7fe48cb355570c7e7b041393234e7a626ee4e27a"
+    },
+    {
+      "branch": "codex/m01-department-api",
+      "path": "worktrees/codex_m01-department-api/AMIGOSOLIDARIOS",
+      "head": "9c5e91fb86a441b360dc91f640dd8d9aee4935aa"
+    },
+    {
+      "branch": "codex/m01-department-authz",
+      "path": "worktrees/codex_m01-department-authz/AMIGOSOLIDARIOS",
+      "head": "055154568a312698c6ab178436d801b1ab8cfa89"
+    },
+    {
+      "branch": "codex/m01-department-db",
+      "path": "worktrees/codex_m01-department-db/AMIGOSOLIDARIOS",
+      "head": "848ee36e3c0f96ce4c5a6ff16d16f665b9d45e3d"
+    },
+    {
+      "branch": "codex/m01-department-ui",
+      "path": "worktrees/codex_m01-department-ui/AMIGOSOLIDARIOS",
+      "head": "b7b802b001a543f68761ccb921fea400b74eae0a"
+    },
+    {
+      "branch": "codex/m02-categories",
+      "path": "worktrees/codex_m02-categories/AMIGOSOLIDARIOS",
+      "head": "8c928c867a67924a0c3d04bbf87803efbf29badc"
+    },
+    {
+      "branch": "codex/m02-service-department-app",
+      "path": "worktrees/codex_m02-service-department-app/AMIGOSOLIDARIOS",
+      "head": "a99e75c4f0125ea00191924960206447026f3cd9"
+    },
+    {
+      "branch": "codex/m02-service-department-db",
+      "path": "worktrees/codex_m02-service-department-db/AMIGOSOLIDARIOS",
+      "head": "9c6f794fa6af7d15b29721585ccebc82d6e89740"
+    },
+    {
+      "branch": "codex/m06-queue-api",
+      "path": "worktrees/codex_m06-queue-api/AMIGOSOLIDARIOS",
+      "head": "ef336729b46b4d21b6dde993afecff6e3bf8eb1b"
+    },
+    {
+      "branch": "codex/m06-queue-db",
+      "path": "worktrees/codex_m06-queue-db/AMIGOSOLIDARIOS",
+      "head": "bec807412fc48f1834011abad51ae0fe7cc0c952"
+    },
+    {
+      "branch": "codex/m06-queue-domain",
+      "path": "worktrees/codex_m06-queue-domain/AMIGOSOLIDARIOS",
+      "head": "1b0394baaec84f205a57c497b1b20f4f2ddc95f8"
+    },
+    {
+      "branch": "codex/m06-queue-ui",
+      "path": "worktrees/codex_m06-queue-ui/AMIGOSOLIDARIOS",
+      "head": "4b0346e5c7a971e24442b00afcd10d12d917af24"
+    }
+  ],
+  "dirty_worktree_detail": "Historical worktree status snapshot; current dirty/clean state was not revalidated for this checkpoint. Machine-specific paths removed for public sharing.",
+  "current_integration_worktree": {
+    "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+    "remote_head": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+    "purpose": "integração do checkpoint candidato, apenas local/DEV",
+    "status": "code state matches checkpoint dbccd01; latest ledger snapshot reflects CI #61",
+    "path": "dedicated Codex worktree (outside repository)",
+    "observed_at": "2026-12-14T14:44:13Z"
+  }
+}

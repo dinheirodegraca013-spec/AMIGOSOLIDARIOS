@@ -103,14 +103,18 @@ if [[ "$schema_ready" != t ]]; then
 fi
 fixtures_created=1
 psql_local <<SQL >/dev/null
+BEGIN;
 INSERT INTO auth.users (id)
 VALUES ('$target_user'::uuid), ('$actor_a'::uuid), ('$actor_b'::uuid);
+SELECT set_config('request.jwt.claim.sub', '$actor_a', true);
+SELECT set_config('request.jwt.claims', '{"sub":"$actor_a"}', true);
 INSERT INTO public.units (id, organization_id, name)
 SELECT '$unit_insert_first'::uuid, id, '01B race insert first $run_id'
 FROM public.organizations;
 INSERT INTO public.units (id, organization_id, name)
 SELECT '$unit_inactivate_first'::uuid, id, '01B race inactivation first $run_id'
 FROM public.organizations;
+COMMIT;
 SQL
 
 # Case 1: INSERT obtains the unit row lock first; inactivation must wait and

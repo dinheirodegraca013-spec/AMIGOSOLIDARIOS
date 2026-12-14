@@ -9,7 +9,11 @@ import {
   readAuthJson,
 } from "../../../../../lib/auth/http";
 import { resolveCurrentUserAuthorizationWithClient } from "../../../../../lib/authz/authorization-resolver";
-import { parseBeneficiaryIdentityInput } from "../../../../../lib/beneficiaries/identity-input";
+import {
+  normalizeCpfDigits,
+  normalizePhoneDigits,
+  parseBeneficiaryIdentityInput,
+} from "../../../../../lib/beneficiaries/identity-input";
 import { createSupabaseRouteHandlerClient } from "../../../../../lib/supabase/server";
 
 const uuidPattern =
@@ -19,6 +23,10 @@ const identityFetchSize = identityPageSize + 1;
 const maximumIdentityPage = 10_000;
 const minimumIdentitySearchLength = 3;
 const maximumIdentitySearchLength = 100;
+// CPF/phone search is a restricted purpose and remains disabled until D00
+// approval and a dedicated server-side capability are implemented. A generic
+// beneficiary.identity.read grant must never enable these lookup modes.
+const restrictedIdentitySearchEnabled = false;
 
 type RouteContext = { params: Promise<{ unitId: string }> };
 
@@ -42,11 +50,20 @@ function isBeneficiaryIdentityRow(
   );
 }
 
-type IdentityQuery = { page: number; q: string | null };
+type IdentitySearchMode = "name" | "cpf" | "phone" | "id";
+type ParsedIdentityQuery = {
+  page: number;
+  mode: IdentitySearchMode;
+  q: string | null;
+};
 
-function readIdentityQuery(request: NextRequest): IdentityQuery | null {
+function readIdentityQuery(request: NextRequest): ParsedIdentityQuery | null {
   const params = request.nextUrl.searchParams;
-  if ([...params.keys()].some((key) => key !== "page" && key !== "q"))
+  if (
+    [...params.keys()].some(
+      (key) => key !== "page" && key !== "q" && key !== "mode",
+    )
+  )
     return null;
 
   const pageValues = params.getAll("page");
@@ -56,20 +73,51 @@ function readIdentityQuery(request: NextRequest): IdentityQuery | null {
   const page = pageValue === undefined ? 1 : Number(pageValue);
   if (!Number.isSafeInteger(page) || page > maximumIdentityPage) return null;
 
-  const queryValues = params.getAll("q");
-  if (queryValues.length > 1) return null;
-  if (queryValues.length === 0) return { page, q: null };
-  const rawQuery = queryValues[0];
-  if (/\p{Cc}/u.test(rawQuery)) return null;
-  const q = rawQuery.trim();
-  const length = Array.from(q).length;
+  const modeValues = params.getAll("mode");
+  if (modeValues.length > 1) return null;
+  const rawMode = modeValues[0] ?? "name";
   if (
-    length < minimumIdentitySearchLength ||
-    length > maximumIdentitySearchLength
+    rawMode !== "name" &&
+    rawMode !== "cpf" &&
+    rawMode !== "phone" &&
+    rawMode !== "id"
   ) {
     return null;
   }
-  return { page, q };
+  const mode: IdentitySearchMode = rawMode;
+
+  const queryValues = params.getAll("q");
+  if (queryValues.length > 1) return null;
+  if (queryValues.length === 0) {
+    return mode === "name" ? { page, mode, q: null } : null;
+  }
+  const rawQuery = queryValues[0];
+  if (/\p{Cc}/u.test(rawQuery)) return null;
+  const q = rawQuery.trim();
+  if (q.length === 0) return null;
+
+  if (mode !== "name" && page !== 1) return null;
+  if (mode === "name") {
+    const length = Array.from(q).length;
+    if (
+      length < minimumIdentitySearchLength ||
+      length > maximumIdentitySearchLength
+    ) {
+      return null;
+    }
+    return { page, mode, q };
+  }
+
+  if (mode === "cpf") {
+    const normalized = normalizeCpfDigits(q);
+    return normalized ? { page, mode, q: normalized } : null;
+  }
+  if (mode === "phone") {
+    const normalized = normalizePhoneDigits(q);
+    return normalized ? { page, mode, q: normalized } : null;
+  }
+  if (!uuidPattern.test(q)) return null;
+  return { page, mode, q: q.toLowerCase() };
 }
 
 function quotePostgrestValue(value: string): string {
@@ -94,7 +142,13 @@ export async function GET(request: NextRequest, context: RouteContext) {
     }
     const identityQuery = readIdentityQuery(request);
     if (identityQuery === null) return authResponse(400, { ok: false });
-    const { page, q } = identityQuery;
+    const { page, mode, q } = identityQuery;
+    if (
+      (mode === "cpf" || mode === "phone") &&
+      !restrictedIdentitySearchEnabled
+    ) {
+      return authResponse(403, { ok: false });
+    }
     const unitId = requestedUnitId.toLowerCase();
 
     response = new NextResponse();
@@ -120,15 +174,24 @@ export async function GET(request: NextRequest, context: RouteContext) {
       canUpdate = false;
     }
 
-    const first = (page - 1) * identityPageSize;
-    const last = first + identityFetchSize - 1;
+    const pageSize = mode === "name" ? identityPageSize : 1;
+    const fetchSize = mode === "name" ? identityFetchSize : 1;
+    const first = (page - 1) * pageSize;
+    const last = first + fetchSize - 1;
     let query = client
       .from("beneficiaries")
       .select("id,full_name,social_name")
       .eq("origin_unit_id", unitId);
-    // Search stays on full_name; OR filters are avoided because they add
-    // PostgREST filter grammar around user-controlled input.
-    if (q !== null) query = query.ilike("full_name", makeLiteralNamePattern(q));
+    if (q !== null) {
+      if (mode === "name") {
+        // OR filters are avoided because they add PostgREST filter grammar.
+        query = query.ilike("full_name", makeLiteralNamePattern(q));
+      } else {
+        // CPF/phone lookup is canonical digits-only; future write paths must
+        // persist that same representation. This route never partially searches IDs.
+        query = query.eq(mode, q);
+      }
+    }
     const { data, error } = await query
       .order("full_name", { ascending: true })
       .order("id", { ascending: true })
@@ -149,14 +212,16 @@ export async function GET(request: NextRequest, context: RouteContext) {
         ok: true,
         canUpdate,
         beneficiaries: data
-          .slice(0, identityPageSize)
+          .slice(0, pageSize)
           .map(({ id, full_name, social_name }) => ({
             id,
             fullName: full_name,
             socialName: social_name,
           })),
         nextPage:
-          data.length > identityPageSize && page < maximumIdentityPage
+          mode === "name" &&
+          data.length > identityPageSize &&
+          page < maximumIdentityPage
             ? page + 1
             : null,
       },

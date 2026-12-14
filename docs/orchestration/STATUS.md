@@ -1,0 +1,81 @@
+## Checkpoint de publicação íntegra — 2026-12-14T16:05:41Z
+
+- Draft PR #1, branch `codex/sigs-2.2-checkpoint-2026-12-14`, atualizado no commit `070f307ea794b71f7ef8663569b43ee382b88c62`; `main` não foi alterada.
+- CI #73 / run `49328920523`: **SUCCESS**. Aplicação, testes, lint, typecheck, dependências, builds Preview/Production, headers/CSP, migrations/pgTAP e Gitleaks passaram. [Execução #73](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523).
+- Commit adiciona preflight de publicação: SHA-256/tamanho/OID Git, comparação entre arquivo e blob do commit, UTF-8 estrito, divergência da base remota e readback do ref remoto. Readback por GitHub foi comparado byte a byte antes de mover a branch e repetido depois.
+- Testes locais: 975/975 Vitest, 19/19 Node, Biome e `git diff --check` passaram; o teste de integridade cobre Unicode, CRLF, conteúdo longo, truncamento, UTF-8 inválido e branch remota.
+- CI #67 em `4c9ce8b` confirmado como SUCCESS histórico; não confundir com CI #73 atual.
+- A candidata M03 de atualização cadastral com auditoria mínima foi preservada no worktree existente. Não foi integrada por este checkpoint. O PATCH ainda precisa de controle otimista contra atualização concorrente; grants/RLS permanecem fechados.
+- F01–F08 continuam em prévia, sem coleta/envio/persistência operacional; M09–M11 seguem preparação e TC135–TC183 permanecem TODO. Readiness DEV não foi revalidada nesta rodada.
+- Foram delegadas 16 tarefas de revisão/preparação; o pico simultâneo não foi medido de forma confiável, então este checkpoint não afirma que 15 ou 30 agentes estavam ativos. O limite de slots não representa utilização real.
+- Nenhum acesso institucional, migration hospedada, grant/RLS, `main` ou Production foi liberado.
+
+## Snapshot verificado — 2026-12-14T15:36:16Z
+
+- Draft PR #1 permanece aberto em `codex/sigs-2.2-checkpoint-2026-12-14`; código atual `41289d9e0ca31ba95e2154faf594d4f876b46122` (GitHub: 15:32:03Z). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+- CI atual #71 / run `49322911175`: **SUCCESS** neste commit. Aplicação, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram. [Execução #71](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175).
+- CI #69 / run `49318657126` é histórico no commit `1986636`; confirmou 01j com 22 assertions. Os snapshots continuam restritos a `name`, `code`, `status`; actor/tempo são do servidor; grants/policies continuam fechados; falha de auditoria reverte a alteração. A correção 01j não removeu controles.
+- M06: POST/PATCH de associação serviço–setor usam RPCs transacionais com AAL2, permissão específica, atribuição exata vigente, escopo ativo e controle de versão. PgTAP 01o/01v/01y local 50/50 e concorrência em duas sessões; CI #71 passou. A tabela e RPCs seguem inacessíveis às roles da API até homologação.
+- Verificação local: 975/975 Vitest com quatro workers; 15/15 testes Node; typecheck, Biome focal e diff-check passaram. A primeira suíte completa, com 78 workers, teve um timeout; repetida com quatro workers, passou. Build local não repetido; CI #71 validou aplicação.
+- M03: normalização CPF/telefone e novo teste do parser de patch passaram (52 testes focados). Escrita/uso operacional continua bloqueado. F01–F08 permanecem em prévia sem envio nem persistência completa; protocolo legível não homologado; M09–M11 em preparação.
+- Nesta rodada, cinco subagentes simultâneos foram observados; sete tarefas delegadas distintas concluíram; zero ativos no snapshot final. O runtime anuncia 100 slots de subagentes, mas esse máximo não foi testado.
+- Nenhuma migration hospedada, grant/RLS aberto, homologação institucional, alteração de `main` ou Production.
+
+## Snapshot verificado — 2026-12-14T15:15:58Z
+
+- Draft PR #1 permanece aberto; código atual 19866368f22d86760218f6a19daa8ab3b04a9f5a na branch `codex/sigs-2.2-checkpoint-2026-12-14` (105 arquivos). `main` continua em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+- CI #69 / run 49318657126: **SUCCESS** neste commit. Aplicação/testes/lint, migrations/pgTAP, Auth/MFA, corrida 01B e Gitleaks passaram. 01j passou com seu plano de 22 assertions; a auditoria manteve snapshots restritos e rollback.
+- CI #67 também passou integralmente no commit `4c9ce8b8296b27756c7d95cf1a407d8e9e1ad411`. CI #63 e #65 foram cancelados após lint de fim de arquivo; não contam como validação completa. CI #21 em `21102b5` é baseline histórica, não a execução atual.
+- F01–F08 continuam em prévia: envio do formulário desabilitado e handler sem chamada de criação; teste parametrizado cobre os oito IDs. Vitest local 20/20 e Biome passaram; CI #69 passou.
+- O bloqueio aplica-se ao envio dos formulários. Busca de beneficiários e check-in/check-out são fluxos separados, com suas próprias rotas e gates; esta atualização não os declara desligados.
+- M03 possui normalização candidata de CPF/telefone e testes, mas coleta/persistência operacional segue bloqueada. Protocolo legível segue não homologado. M08 permanece fail-closed; M09–M11 seguem preparação/planejamento.
+- Nenhuma migration hospedada, grant/RLS aberto, homologação institucional, alteração de `main` ou Production. Readiness DEV continua na última medição HTTP 503 por cadastro público habilitado, sem revalidação.
+- Nesta onda, 3 subagentes simultâneos foram usados e concluíram; zero ativos observados. O runtime anuncia até 100, mas esse máximo não foi testado.
+
+## Snapshot operacional — 2026-12-14T14:44:13Z
+
+- Código corrigido publicado no Draft PR #1: dbccd01a554d761a09e5ee67a980c8a35beb2d52 (14:40:33Z); main continua em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
+- CI #61 / run ID 49311826378: SUCCESS. Aplicação/lint/typecheck/build, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram. pgTAP: 691 assertions em 32 arquivos; 01j (22), 01r (32) e 01x (21) passaram.
+- CI #60 / run ID 49311809165 também passou no evento push do mesmo commit.
+- #57 falhou por fixtures/expectativas; #59 falhou porque o blob 01x foi truncado na transferência Base64. A cópia local era válida; o blob foi reenviado integralmente em dbccd01 e validado no #61.
+- Vitest local 946/946, guard Node 15/15, typecheck/build e Biome focal passaram no checkpoint anterior; app não mudou nesta correção.
+- Nesta onda, cinco subagentes simultâneos observados; zero ativos às 14:44:13Z. Runtime anuncia 100 subagentes, não testados integralmente.
+- F01–F08 ainda sem coleta/persistência operacional integral. Escrita M03, RBAC/RLS e M08 seguem fechados; protocolo legível candidato depende de homologação.
+- Readiness DEV está sem revalidação desde a última medição HTTP 503. Sem migrations hospedadas, acesso institucional, merge, mudança em main ou Production.
+
+## Snapshot operacional — 2026-12-14T14:29:31Z
+
+- Draft PR #1; código remoto atual: 974839849450f75132c5370975b38aa321eb1421. main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
+- CI run ID 49307635485 (run #57) terminou FAILURE às 14:21:38Z: app e Gitleaks passaram; pgTAP falhou em 01h/01i (schema atual com 11 campos, testes esperavam 9), 01r (CEP de fixture não canônica) e 01x (ator sintético ausente).
+- Quatro correções somente em testes estão locais; planos/assertions mantidos. Revisão independente não encontrou enfraquecimento da auditoria. git diff --check PASS. Novo CI pendente; CLI/Docker não existem localmente.
+- CI histórico #55 no commit 232be5c segue SUCCESS e inclui 01j com 22 assertions. Não confundir com CI atual falho.
+- Vitest 946/946, guard Node 15/15, typecheck/build e Biome focal passaram no checkpoint. Lint completo Windows limitado por CRLF preexistente.
+- Pico observado nesta operação: 5 subagentes simultâneos; zero ativos às 14:29:31Z. Runtime anuncia 101 slots incluindo o principal; 100 subagentes não foram testados.
+- F01–F08 ainda não coletam/persistem todos os campos pessoais. M03 write, RBAC/RLS e endpoints permanecem fechados; protocolo legível candidato não homologado. Readiness DEV: última medição HTTP 503 às 12:32:41Z, sem revalidação.
+- Sem migration hospedada, acesso institucional, merge, mudança em main ou Production.
+
+# SIGS — acompanhamento externo
+
+Atualizado: 2026-12-14T13:46:14Z (checagem remota).
+Draft PR #1 permanece aberto. HEAD remoto `f69666150f4424589e7ab07e70a310d5801d32e2` é ledger-only; último código `232be5c6aa3fe28410cffefae1d082d4aca3c0a5`. `main` permanece em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+
+## CI
+- #55 SUCCESS em `232be5c`: aplicação, lint/typecheck/build; migrations/pgTAP/Auth/MFA/recuperação/01B; Gitleaks. [Execução](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751).
+- #53 SUCCESS em `c0aac9f`; #47/#46 em `7eccf35`; #45 em `2a23119` também passaram integralmente.
+- #49 foi falha somente de EOF lint, corrigida e validada em #53.
+- 01j mantém 22 assertions, snapshots restritos a name/code/status, seleção code=null inequívoca e rollback em falha da auditoria; passou em #45/#53/#55.
+- 01r tem 32 assertions; migration CPF usa verificador de checksum. Revisão independente aprovou algoritmo, search_path vazio e ACL revogada.
+- Nenhum CI de código pendente; HEAD posterior é documentação [skip ci].
+
+## Verificação
+- Vitest focal anterior: 97/97 em 7 arquivos; Biome 11 arquivos; diff-check aprovado.
+- pgTAP 01r validado no CI #55. Execução local de pgTAP indisponível.
+
+## Estado funcional
+- M03 normaliza CPF/telefone e valida checksum no schema candidato. A busca/escrita de CPF/telefone continua sujeita aos gates; sem grants ou acesso operacional.
+- M05/F01–F08 vinculados à identidade central, sem duplicação de PII em requests. Persistência operacional permanece bloqueada até homologação de finalidade, auditoria before/after, retenção e permissões.
+- M07 formatter legível continua isolado até homologação.
+- M06 grants fechados; M08 API fail-closed (403); M09–M11 em preparação documental.
+- Readiness DEV: última medição HTTP 503 por cadastro público habilitado; não revalidada.
+
+Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração de main ou Production.

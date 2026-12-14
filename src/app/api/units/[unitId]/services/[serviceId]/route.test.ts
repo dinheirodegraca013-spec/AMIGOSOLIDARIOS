@@ -192,29 +192,80 @@ describe("PATCH /api/units/[unitId]/services/[serviceId]", () => {
     expect(response.status).not.toBe(200);
   });
 
-  it("returns 409 with the current version when the expected version is stale", async () => {
-    const updateQuery = makeQuery({ data: null, error: null });
-    const currentQuery = makeQuery({
-      data: { id: serviceId, version: 3 },
-      error: null,
-    });
-    const serviceQueries = [updateQuery, currentQuery];
-    mocks.from.mockImplementation((table: string) =>
-      table === "units" ? unitsQuery : serviceQueries.shift(),
-    );
+  it("prevents the second editor from overwriting a change made at the same version", async () => {
+    const stored = {
+      id: serviceId,
+      unit_id: unitId,
+      name: "Serviço original",
+      status: "active",
+      version: 7,
+    };
+    const serviceQueries: ReturnType<typeof makeQuery>[] = [];
+    mocks.from.mockImplementation((table: string) => {
+      if (table === "units") return unitsQuery;
 
-    const response = await PATCH(
-      request({ version: 2, status: "inactive" }),
+      const query = makeQuery({ data: null, error: null });
+      serviceQueries.push(query);
+      query.maybeSingle.mockImplementation(async () => {
+        if (query.update.mock.calls.length) {
+          const filters = new Map(
+            query.eq.mock.calls.map(([column, value]) => [column, value]),
+          );
+          if (
+            filters.get("id") !== stored.id ||
+            filters.get("unit_id") !== stored.unit_id ||
+            filters.get("version") !== stored.version
+          ) {
+            return { data: null, error: null };
+          }
+          Object.assign(stored, query.update.mock.calls[0][0]);
+          stored.version += 1;
+          return {
+            data: { id: stored.id, version: stored.version },
+            error: null,
+          };
+        }
+        return {
+          data: { id: stored.id, version: stored.version },
+          error: null,
+        };
+      });
+      return query;
+    });
+
+    // Both editors loaded version 7 before either saved.
+    const firstEditor = await PATCH(
+      request({ version: 7, name: "Nome do primeiro editor" }),
+      context(),
+    );
+    const secondEditor = await PATCH(
+      request({ version: 7, status: "inactive" }),
       context(),
     );
 
-    expect(response.status).toBe(409);
-    expect(updateQuery.eq).toHaveBeenCalledWith("version", 2);
-    expect(await response.json()).toEqual({
+    expect(firstEditor.status).toBe(200);
+    expect(await firstEditor.json()).toEqual({
+      ok: true,
+      serviceId,
+      version: 8,
+    });
+    expect(secondEditor.status).toBe(409);
+    expect(await secondEditor.json()).toEqual({
       ok: false,
       conflict: true,
-      currentVersion: 3,
+      currentVersion: 8,
     });
+    expect(stored).toEqual({
+      id: serviceId,
+      unit_id: unitId,
+      name: "Nome do primeiro editor",
+      status: "active",
+      version: 8,
+    });
+    expect(serviceQueries[1].update).toHaveBeenCalledWith({
+      status: "inactive",
+    });
+    expect(serviceQueries[1].eq).toHaveBeenCalledWith("version", 7);
   });
 
   it("returns not found when no current row exists after a zero-row update", async () => {

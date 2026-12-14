@@ -1,4 +1,4 @@
-# Roadmap canônico — SIGS 2.1
+# Roadmap canônico — SIGS 2.2 (adendo proposto)
 
 **Estado:** proposta para homologação. **Contagem oficial:** Etapa 00 + Partes 01–17 = 18 marcos principais.
 
@@ -9,21 +9,29 @@ No documento mestre, “Fase 1–9” são agrupadores de várias partes, e letr
 | 00 | Engenharia de requisitos: baseline, PRD/SRS, perguntas, regras, fluxos, DER, dicionários, RBAC/RLS, arquitetura, segurança, testes, aceite e backlog | Todos como requisitos | Etapa Zero |
 | 01 | Fundação: instituição, unidades, autenticação, usuários, funções, permissões e auditoria | M01 | Fase 1 — MVP |
 | 02 | Configurações operacionais | M02 | Fase 1 — MVP |
-| 03 | CRM social, cadastro único, contatos, endereços, origens e duplicidades | M03–M04 | Fase 1 — MVP |
-| 04 | Recepção, visitas, entradas/saídas, triagem e filas | M05–M06 | Fase 1 — MVP |
-| 05 | Solicitações, protocolos, encaminhamentos, responsáveis, prazos e pendências | M07–M08; M10: acompanhamento manual de solicitação, responsável, prazo e histórico, sem cálculo automático de SLA | Fase 1 — MVP |
+| 03 | CRM social, cadastro único, contatos, endereços, origens e duplicidades | M03–M04; formulário começa sempre pela busca da identidade central | Fase 1 — MVP |
+| 04 | Recepção, visitas, entradas/saídas, triagem, filas e formulários F01–F08 | M05–M06; dados oficiais da equipe integram Partes 02–05, sem duplicar beneficiários | Fase 1 — MVP |
+| 05 | Solicitações, protocolos, encaminhamentos, responsáveis, prazos e pendências | M07–M08; M10: acompanhamento manual de solicitação, responsável, prazo e histórico, sem cálculo automático de SLA; solicitações institucionais seguem protocolo próprio candidato | Fase 1 — MVP |
 | 06 | Atendimentos administrativos, resultados e acompanhamentos básicos | M09; M10: registrar retorno/resultado do acompanhamento vinculado ao atendimento administrativo, conforme estados homologados | Fase 1 — MVP |
 | 07 | Agenda presencial e externa básica, conflitos e cancelamentos | M11 | Fase 1 — MVP |
 | 08 | Gestão operacional, histórico, qualidade dos dados, notificações internas e indicadores básicos | M33: notificações internas no SIGS; M34: indicadores operacionais agregados aprovados, inclusive prazo apenas com calendário, estados e fórmulas homologados. Sem comunicação externa/automação avançada (15) nem BI avançado/impacto (16) | Fase 1 — MVP |
-| 09 | Núcleos familiares, assistência, estoque, doações e benefícios | M19–M22 | Fase 2 — Assistência |
+| 09 | Núcleos familiares, assistência, estoque, doações, benefícios e equipamentos assistivos | M19–M22; M37 Equipamentos Hospitalares e Assistivos (candidato) | Fase 2 — Assistência |
 | 10 | Medicina, enfermagem, psicologia e fisioterapia, cada especialidade homologada com responsável habilitado | M12–M14 | Fase 3 — Saúde |
 | 11 | Home Care e gestão de equipes externas | M15–M16 | Fase 4 — Operações externas |
 | 12 | Motoristas, deslocamentos, frota, manutenção e logística | M17–M18 | Fase 4 — Operações externas |
-| 13 | Cursos, professores, turmas, matrículas, frequência e certificação | M23 | Fase 5 — Educação |
+| 13 | Cursos, professores, turmas, matrículas, frequência, certificação e empregabilidade | M23; M36 Currículos e Empregabilidade (candidato) | Fase 5 — Educação |
 | 14 | RH, processos internos, patrimônio, financeiro, documentos, ocorrências, ouvidoria, eventos e ações sociais | M24–M31 | Fase 6 — ERP administrativo |
 | 15 | Comunicação institucional e integrações autorizadas | M32–M33 | Fase 7 — Comunicação |
 | 16 | BI avançado, capacidade, metas, relatórios personalizados e impacto social | M34 | Fase 8 — BI |
 | 17 | IA gerencial exclusivamente autorizada, com avaliação própria de privacidade e qualidade | M35 | Fase 9 — IA |
+
+### Adendo de escopo 2.2 — formulários e módulos candidatos
+
+Os 18 marcos acima permanecem inalterados. Os formulários oficiais F01–F08 foram informados pela equipe do Amigos Solidários em 03/12/2026 e se integram às Partes 02–05: M02 mantém configurações versionadas; M03 mantém a identidade central; M05/M07 recebem os formulários e solicitações; M06/M08 tratam fila e encaminhamento conforme autorização. A tela deve pesquisar o beneficiário antes de criar identidade e reaproveitar dados permitidos, sem duplicar cadastros por serviço.
+
+M36 — Currículos e Empregabilidade e M37 — Equipamentos Hospitalares e Assistivos são **propostas de ampliação**, ainda sujeitas à homologação (D00-25/27/28). M36 fica no marco 13 (Educação e empregabilidade); M37 fica no marco 09 (Assistência, benefícios, estoque e doações). Isso atualiza a contagem proposta de 35 para 37 módulos sem criar marcos adicionais. Campos complementares, compartilhamento de currículos, entrevistas/resultados, doações/empréstimos, manutenção/higienização e Q251–Q280 não estão aprovados por esta inclusão.
+
+Os formulários e módulos permanecem candidatos até decisão de requisitos, finalidade, minimização, campos necessários por serviço, papéis, vínculos, RLS, armazenamento, retenção e testes. Campos RG, CPF, Cartão SUS e saúde não devem ser coletados nem expostos até aprovação aplicável; a interface de protótipo não armazena dados. F01–F08 e RN081–RN100 não habilitam acesso real, comunicação externa ou uso eleitoral.
 
 ## Checkpoints internos candidatos da Parte 02
 
@@ -222,7 +230,7 @@ Cada marco tem escopo, perfis, dados, regras, riscos, critérios e evidências p
 
 ## Ambientes
 
-- O solicitante esclareceu em 2026-12-05 que `ephujmowttoqckmlizpm` é DEV e está reservado à Vercel Preview. Snapshots: em 2026-12-06, `dpl_7CXo6XjuEGBBTcR7C9pKxeADcxni` respondeu 200; em 2026-12-09, `dpl_C67W1u9Nu14bL5Xpt1BC6xcfgY3B` estava em `staging` e `/api/ready` 503; smoke anterior de 12/12 para `dpl_EK67aAyniFY5qG2fMubD2xhHZchr` registrou `/` e `/api/health` 200 e `/api/ready` 503 por cadastro público habilitado. Revalidação Vercel atual de 12/12: `dpl_6grWju41Vpg1HKub6dQTgxziUii3` READY, `target=null`, sem aliases; SSO ativo e projeto `live=false`. Metadados não confirmam target Preview, acesso público, status do domínio ou Production; rotas não foram testadas nesta revalidação. Production Supabase separado não está selecionado; os gates da 01B continuam pendentes.
+- O solicitante esclareceu em 2026-12-05 que `ephujmowttoqckmlizpm` é DEV e está reservado à Vercel Preview. Snapshots: em 2026-12-06, `[identificador de deployment omitido]` respondeu 200; em 2026-12-09, `[identificador de deployment omitido]` estava em `staging` e `/api/ready` 503; smoke anterior de 12/12 para `[identificador de deployment omitido]` registrou `/` e `/api/health` 200 e `/api/ready` 503 por cadastro público habilitado. Revalidação Vercel atual de 12/12: `[identificador de deployment omitido]` READY, `target=null`, sem aliases; SSO ativo e projeto `live=false`. Metadados não confirmam target Preview, acesso público, status do domínio ou Production; rotas não foram testadas nesta revalidação. Production Supabase separado não está selecionado; os gates da 01B continuam pendentes.
 - Hospedagem de desenvolvimento/preview selecionada: Vercel `amigosolidariosofc`.
 - Produção: projeto e credenciais separados; não provisionar nem publicar até autorização específica e gate institucional de privacidade/operação.
 

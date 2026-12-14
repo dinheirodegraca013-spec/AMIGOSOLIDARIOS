@@ -1,3 +1,79 @@
+## Adendo SIGS 2.2 — escopo recebido e propostas aguardando homologação
+
+**Origem:** formulários F01–F08 enviados pela equipe Amigos Solidários em 03/12/2026. A equipe informou os campos de cadastro/atendimento; o cadastro único deve ser pesquisado antes de criar nova identidade e reutilizar apenas dados permitidos para a finalidade do serviço.
+
+**Entrega documental pendente:** atualizar baseline, PRD/SRS, catálogo, dicionário, RBAC/RLS candidata, rastreabilidade e casos de aceite com os oito formulários. Formulários abrangem equipe institucional (F01), profissional designada (F02), currículo (F03), Psicologia/Fisioterapia presenciais (F04/F05), Psicologia/Fisioterapia Home Care (F06/F07) e equipamentos (F08). Integração respeita Partes 02–05 e mantém identidade única central.
+
+**Propostas sem homologação:** M36 Empregabilidade, M37 Equipamentos, campos complementares, Q251–Q280 e RN081–RN100. Incluir no planejamento mantendo 18 marcos; M36 fica no marco 13 e M37 no marco 09, sujeitos à aprovação D00-25–29. Não iniciar os dois módulos completos antes de homologar seus requisitos.
+
+**Gates:** D00-03/04/06/14/15/16/18 e D00-25–29; não coletar RG/CPF/Cartão SUS/dados clínicos, anexar/compartilhar currículo, usar indicação para elegibilidade/prioridade, ativar atendimento, conceder papéis ou liberar Production sem aprovação correspondente. Os critérios candidatos foram adicionados ao Plano de Testes; os casos permanecem TODO até implementação e evidência.
+
+**Status:** documentação do escopo em atualização; implementação completa F01–F08 não confirmada; M36/M37 ainda não homologados; não há aceite institucional.
+
+### Perguntas gerenciais propostas Q251–Q280
+
+Todas aguardam fórmula, fonte, janela temporal, deduplicação, escopo de acesso e homologação (D00-02/29); não calcular ou exibir enquanto esses itens estiverem abertos.
+
+| ID | Pergunta proposta |
+|---|---|
+| Q251 | Quantas pessoas solicitaram atendimento institucional (F01)? |
+| Q252 | Quantas aguardam atendimento institucional? |
+| Q253 | Quais assuntos administrativos são mais recorrentes? |
+| Q254 | Quantos atendimentos institucionais foram realizados? |
+| Q255 | Quantas solicitações institucionais foram resolvidas? |
+| Q256 | Quantas pessoas solicitaram atendimento profissional (F02)? |
+| Q257 | Quantas aguardam atendimento com profissional designada? |
+| Q258 | Quantas foram atendidas? |
+| Q259 | Quantas foram encaminhadas para outros serviços? |
+| Q260 | Quantas precisam de retorno? |
+| Q261 | Quantos currículos foram cadastrados? |
+| Q262 | Quantas pessoas procuram oportunidades de emprego? |
+| Q263 | Quais áreas profissionais são mais procuradas? |
+| Q264 | Quantos currículos foram encaminhados? |
+| Q265 | Quantas oportunidades foram identificadas? |
+| Q266 | Quantas entrevistas foram realizadas? |
+| Q267 | Quantas pessoas conseguiram emprego? |
+| Q268 | Quantas ainda aguardam oportunidades? |
+| Q269 | Quantos currículos precisam de atualização? |
+| Q270 | Qual é a taxa de encaminhamento para oportunidades? |
+| Q271 | Quantos equipamentos hospitalares foram solicitados? |
+| Q272 | Quais equipamentos são mais procurados? |
+| Q273 | Quantos equipamentos estão disponíveis? |
+| Q274 | Quantos estão emprestados, se aplicável? |
+| Q275 | Quantos foram doados? |
+| Q276 | Quantos aguardam devolução? |
+| Q277 | Quantos precisam de manutenção? |
+| Q278 | Quantos beneficiários aguardam equipamentos? |
+| Q279 | Qual é o tempo médio de espera por equipamento? |
+| Q280 | Quais equipamentos precisam ser adquiridos? |
+
+### Regras de negócio propostas RN081–RN100
+
+Regras propostas pelo solicitante, ainda não homologadas; D00-25–29 e os gates de privacidade, clínicos e acesso continuam aplicáveis.
+
+| ID | Regra proposta |
+|---|---|
+| RN081 | Cada serviço possuirá formulário específico e versionado. |
+| RN082 | Dados existentes deverão ser reaproveitados. |
+| RN083 | A data de registro será gerada automaticamente. |
+| RN084 | A origem da solicitação será registrada separadamente da origem cadastral. |
+| RN085 | Uma pessoa poderá possuir múltiplas solicitações simultâneas. |
+| RN086 | Campos obrigatórios dependerão do serviço solicitado. |
+| RN087 | Campos clínicos serão exibidos somente para perfis autorizados. |
+| RN088 | O profissional designado deverá possuir vínculo funcional ativo. |
+| RN089 | Alterações de profissional preservarão o histórico. |
+| RN090 | Solicitações de atendimento institucional possuirão protocolo próprio. |
+| RN091 | Currículos serão armazenados em ambiente privado. |
+| RN092 | Encaminhamentos profissionais possuirão finalidade autorizada. |
+| RN093 | Contratação somente será contabilizada mediante confirmação. |
+| RN094 | Equipamentos reutilizáveis possuirão identificadores individuais. |
+| RN095 | Equipamentos indisponíveis não poderão ser reservados. |
+| RN096 | Empréstimos possuirão responsável e registro de entrega. |
+| RN097 | Devoluções deverão registrar as condições do equipamento. |
+| RN098 | Equipamentos que necessitem de higienização ou manutenção não estarão disponíveis. |
+| RN099 | A indicação não será critério de preferência política ou concessão de benefícios. |
+| RN100 | Alterações nos formulários deverão preservar registros históricos. |
+
 ## Auditoria 1356 — validar logout por Server Action e proteger segredo enviado (2026-12-13)
 
 O solicitante pediu guardar a senha enviada e atribuir `SUPER_ADMIN` à conta indicada. A senha não foi persistida em arquivos, documentação, Notion ou memória, nem usada em testes; por ter sido compartilhada na conversa, deve ser trocada antes do uso real. O estado anterior registra conta Auth confirmada em DEV, sem papel; não houve promoção nem escrita remota nesta auditoria. A conexão disponível não oferece gestão Auth Admin, e D00-14/15/16/24 ainda exigem autoridade/homologação, identidade verificada, bootstrap auditável e MFA. Localmente, o logout foi migrado para Server Action com cliente de cookies próprio e erros não ocultados. Revisão independente encontrou que a Action dizia `local-only` sem confirmar remoção do cookie; RED reproduziu e a correção agora falha de forma genérica sem redirecionar, com teste de UI/API. Também há testes de gravação/propagação de falha/cabeçalhos em Action/Handler e rota MFA sem cookies quando a persistência falha. `npm test` 421/421 + regressão Node 1/1, lint (78 arquivos), build, typecheck e `npm run test:e2e:local-auth` passaram; limpeza da conta sintética/Mailpit 200. **Snapshot superado:** depois desta auditoria, a Auditoria 1357 e o checklist atual registraram login/Auth em navegador sob CSP, logout pela Server Action e refresh no Route Handler. TC472 segue TODO pela falha de gravação em runtime e pela homologação Preview/Production e gates institucionais. Nenhum serviço remoto foi alterado.

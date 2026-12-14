@@ -1,0 +1,296 @@
+{
+  "updated_at": "2026-12-14T16:05:41Z",
+  "count": 37,
+  "status_values": [
+    "PLANNED",
+    "SPECIFIED",
+    "IN_PROGRESS",
+    "IMPLEMENTED",
+    "TESTED",
+    "INTEGRATED",
+    "HOMOLOGATED"
+  ],
+  "checkpoint": {
+    "pr": 1,
+    "code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
+    "ci_run": 73,
+    "ci_state": "SUCCESS",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
+    "verified_at": "2026-12-14T16:05:41Z",
+    "preview_state": "READY registrado anteriormente; readiness última medição HTTP 503 por cadastro público habilitado (não revalidada)",
+    "production": "not changed",
+    "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
+    "previous_green_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+    "previous_green_ci_run": 53,
+    "ci_run_id": 49328920523
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Fundação, autenticação e segurança",
+      "status": "IN_PROGRESS",
+      "code_state": "partial_candidate",
+      "evidence": "CI #69 SUCCESS; 01j passou com 22 assertions, snapshots limitados e rollback auditável; grants permanecem fechados."
+    },
+    {
+      "id": "M02",
+      "name": "Configurações operacionais",
+      "status": "IN_PROGRESS",
+      "code_state": "partial_candidate",
+      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending."
+    },
+    {
+      "id": "M03",
+      "name": "CRM Social",
+      "status": "IN_PROGRESS",
+      "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
+      "evidence": "Normalização CPF/telefone e checksum SQL são candidatos; 52 testes de regressão do parser de perfil passaram localmente e CI #71 passou. Escrita e acesso operacional continuam fechados."
+    },
+    {
+      "id": "M04",
+      "name": "Origens e indicações",
+      "status": "BLOCKED",
+      "code_state": "not_verified",
+      "evidence": "Persistência bloqueada até D00-02/03/16; sem registro de origem."
+    },
+    {
+      "id": "M05",
+      "name": "Recepção",
+      "status": "IN_PROGRESS",
+      "code_state": "forms_preview_fail_closed; central_field_persistence_pending",
+      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos."
+    },
+    {
+      "id": "M06",
+      "name": "Filas de atendimento",
+      "status": "IN_PROGRESS",
+      "code_state": "scoped_write_rpc_candidate_tested_access_closed",
+      "evidence": "Commit 41289d9; CI #71 SUCCESS incluiu migrations/pgTAP e app. RPCs de associação exigem AAL2, permissão específica e vínculo ativo exato; pgTAP 01o/01v/01y 50/50 local e teste concorrente manual. Grants/API RLS continuam fechados; sem homologação."
+    },
+    {
+      "id": "M07",
+      "name": "Solicitações e protocolos",
+      "status": "IN_PROGRESS",
+      "code_state": "atomic_request_candidate_tested_protocol_blocked",
+      "evidence": "Formatter de código legível segue candidato; interface não o publica como protocolo oficial até homologação."
+    },
+    {
+      "id": "M08",
+      "name": "Encaminhamentos",
+      "status": "BLOCKED",
+      "code_state": "fail_closed_candidate",
+      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso."
+    },
+    {
+      "id": "M09",
+      "name": "Atendimentos e resultados",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M10",
+      "name": "Acompanhamentos e SLA",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "parâmetros e homologação pendentes"
+    },
+    {
+      "id": "M11",
+      "name": "Agenda integrada",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M12",
+      "name": "Medicina e enfermagem",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "requer homologação clínica"
+    },
+    {
+      "id": "M13",
+      "name": "Psicologia",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "requer homologação clínica e privacidade"
+    },
+    {
+      "id": "M14",
+      "name": "Fisioterapia",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "requer homologação clínica e privacidade"
+    },
+    {
+      "id": "M15",
+      "name": "Home Care",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M16",
+      "name": "Equipes externas",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M17",
+      "name": "Motoristas",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M18",
+      "name": "Frota e logística",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M19",
+      "name": "Assistência e núcleos familiares",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M20",
+      "name": "Benefícios e cestas básicas",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M21",
+      "name": "Estoque e almoxarifado",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M22",
+      "name": "Doações e parceiros",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M23",
+      "name": "Cursos e educação",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M24",
+      "name": "Eventos e ações sociais",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M25",
+      "name": "Recursos humanos",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M26",
+      "name": "Tarefas e processos internos",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M27",
+      "name": "Patrimônio e manutenção",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M28",
+      "name": "Financeiro",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M29",
+      "name": "Documentos",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M30",
+      "name": "Ocorrências e incidentes",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M31",
+      "name": "Ouvidoria e satisfação",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M32",
+      "name": "Comunicação institucional",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M33",
+      "name": "Automações e notificações",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M34",
+      "name": "Business Intelligence",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M35",
+      "name": "Inteligência artificial gerencial",
+      "status": "PLANNED",
+      "code_state": "not_verified",
+      "evidence": "sem aceite verificado neste checkpoint"
+    },
+    {
+      "id": "M36",
+      "name": "Currículos e empregabilidade",
+      "status": "SPECIFIED",
+      "code_state": "proposal_not_approved",
+      "evidence": "proposta; implementação integral não iniciada"
+    },
+    {
+      "id": "M37",
+      "name": "Equipamentos hospitalares e assistivos",
+      "status": "SPECIFIED",
+      "code_state": "proposal_not_approved",
+      "evidence": "proposta; implementação integral não iniciada"
+    }
+  ],
+  "question_inventory": {
+    "q001_q250": "baseline; requires item-level implementation traceability",
+    "q251_q280": "adendo 2.2 proposals awaiting approval"
+  },
+  "rules_inventory": {
+    "rn001_rn080": "baseline; map each rule to implementation and test",
+    "rn081_rn100": "adendo proposals awaiting approval"
+  }
+}

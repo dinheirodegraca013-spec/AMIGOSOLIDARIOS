@@ -70,3 +70,31 @@ Nomes homônimos em domínios diferentes (por exemplo `category_id`, `completed_
 ## Pendências
 
 Dicionário final por coluna, obrigatoriedade, enumerações, máscara/normalização, criptografia, retenção, descarte e acesso por perfil ficam para homologação do DER e políticas institucionais. Campos de saúde, dados de criança/adolescente e endereço domiciliar não podem ser habilitados por mero formulário genérico.
+
+## Adendo SIGS 2.2 — formulários recebidos da equipe
+
+**Proveniência:** formulários de recepção encaminhados diretamente pela equipe do Projeto Social Amigos Solidários em 03/12/2026. A lista F01–F08 abaixo registra os campos solicitados; não comprova que estejam implementados, que cada campo seja obrigatório ou que a coleta esteja autorizada. A implementação depende da finalidade, necessidade, privacidade e acesso aprovados para cada fluxo.
+
+| Formulário | Campos solicitados pela equipe | Tratamento de dados / estado |
+|---|---|---|
+| F01 — atendimento institucional (F01) | Data do cadastro, indicação, nome, endereço, bairro, nascimento e telefone | Solicitação administrativa separada dos prontuários; não usar para finalidade eleitoral. Endereço/nascimento exigem necessidade aprovada. |
+| F02 — atendimento profissional (F02) | Data do cadastro, indicação, nome, RG, CPF, nascimento, Cartão SUS, endereço, bairro, CEP e telefone | Identificadores de saúde e outros identificadores só podem ser exibidos/coletados para necessidade e finalidade aprovadas, por profissional/perfil autorizado; nada fica habilitado por esta lista. |
+| F03 — currículo | Data do cadastro, indicação, nome, endereço, bairro, nascimento e telefone | Cadastro central do beneficiário; dados de endereço/nascimento sujeitos à minimização. Campos complementares de currículo e compartilhamento empresarial são propostas M36 separadas. |
+| F04 — psicologia presencial | Data do cadastro, indicação, nome, RG, CPF, nascimento, Cartão SUS, endereço, bairro, CEP, telefone e profissional designado | Campos clínicos/identificadores protegidos; profissional depende de vínculo funcional ativo e autorização aprovados. |
+| F05 — fisioterapia presencial | Mesma relação solicitada para F04 | Mesmas restrições clínicas e de vínculo profissional de F04. |
+| F06 — psicologia Home Care | Mesma relação solicitada para F04 | Endereço domiciliar de visita exige finalidade, minimização, escopo temporário e acesso aprovados; fluxo clínico continua segregado. |
+| F07 — fisioterapia Home Care | Mesma relação solicitada para F04 | Mesmas restrições clínicas e de endereço domiciliar de F06. |
+| F08 — equipamentos hospitalares | Data do cadastro, indicação, nome, endereço, telefone e equipamento solicitado | Solicitação vinculada ao cadastro central. Inventário, reserva, entrega, empréstimo, manutenção e devolução são escopo candidato M37, sem catálogo ou estoque real presumidos. |
+
+**Núcleo comum proposto:** reutilizar uma identidade central do beneficiário e vincular cada formulário a uma solicitação e ao serviço. Pesquisar antes do cadastro; reaproveitar somente atributos autorizados e ainda válidos; complementar dados sem criar outra identidade. A autoria e a data/horário do registro devem vir do servidor. A origem da solicitação não deve ser confundida com origem cadastral. Essa arquitetura é proposta e não substitui aprovação dos dados, chaves de busca, deduplicação, acesso ou retenção.
+
+| Entidade/campos candidatos SIGS 2.2 | Requisito de origem | Gate e limites |
+|---|---|---|
+| `service_form_versions`: serviço, número/estado de versão, campos, regras de validação, vigência e autoria | RN081, RN100; formulários F01–F08 | Versionamento de configuração é candidato; alteração deve preservar respostas históricas. Não publicar formulários nem criar campos obrigatórios antes de homologar. |
+| `service_requests`: beneficiário, serviço, formulário/versão, protocolo quando aprovado, motivo, status e eventos | F01–F08; RN084–RN090 | Uma pessoa pode ter solicitações distintas; dados cadastrais e da solicitação permanecem separados. Protocolo, estados e encaminhamento dependem de homologação. |
+| `indication_events`: dimensão de origem, tipo de indicação, instituição/referência opcional, data, serviço e ator | Campo “Indicação” dos F01–F08; RN084, RN099 | Vocabulário, finalidade, base, acesso e retenção não definidos. Não identificar terceiro por padrão, não criar ranking/inferência política e nunca usar indicação como critério de atendimento/benefício. |
+| `employment_profiles`: escolaridade, formação, interesse, experiência, disponibilidade, cursos, atualização e estado | Proposta M36; Q261–Q270; RN091–RN093 | Campos complementares não fazem parte dos campos oficiais F03; finalidade e acesso devem ser aprovados. PDF apenas em Storage privado com política aprovada; compartilhamento com empresa exige autorização e finalidade de empregabilidade. |
+| `employment_referrals` e `employment_outcomes` | Proposta M36; Q264–Q270; RN092–RN093 | Encaminhamento externo e contagem de contratação exigem autorização e confirmação documentada; sem consentimento/configuração aprovada, manter inativos. |
+| `assistive_equipment`, `equipment_requests`, `equipment_events` | Proposta M37; Q271–Q280; RN094–RN100 | Código individual, condição, origem, estado, vínculo a solicitação/beneficiário e eventos de reserva/entrega/devolução/higienização/manutenção são candidatos. Empréstimo, doação, baixas e alçadas não estão presumidos. Indisponível, manutenção, higienização ou baixado não pode ser reservado. |
+
+Os campos de profissional designada, os campos clínicos, profissionais designados, currículo/documentos, dados de indicação e vínculo de equipamento a uma pessoa permanecem **bloqueados** até aprovação institucional das finalidades, necessidade, papéis, escopos, retenção e critérios de aceite. Nenhum destes registros autoriza uso eleitoral, acesso de beneficiários ao sistema ou compartilhamento automático entre unidades.

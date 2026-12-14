@@ -1,5 +1,5 @@
-const QUESTION_COUNT = 250;
-const TEST_CASE_COUNT = 524;
+const QUESTION_COUNT = 280;
+const TEST_CASE_COUNT = 574;
 const CANDIDATE_CASE_ID_PATTERN = /^TC-Q\d{3}$/;
 const ESSENTIAL_SUMMARY_COUNT = 45;
 const QUESTION_HEADERS = [
@@ -154,7 +154,7 @@ export function validateRequirementDocuments(
     expectedQuestionIds.some((id) => !questionSet.has(id))
   ) {
     errors.push(
-      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q250.",
+      "Os IDs de perguntas devem ser únicos e contínuos de Q001 a Q280.",
     );
   }
   if (
@@ -178,7 +178,7 @@ export function validateRequirementDocuments(
     })
   ) {
     errors.push(
-      "QuestionStatus deve refletir a faixa: Q001–Q215 baseline e Q216–Q250 proposta.",
+      "QuestionStatus deve refletir as faixas: Q001–Q215 baseline, Q216–Q250 proposta da equipe e Q251–Q280 proposta do solicitante.",
     );
   }
   if (
@@ -318,13 +318,21 @@ export function validateRequirementDocuments(
           !origin.includes("ausente do SIGS 2.0")
         );
       }
+      if (questionNumber <= 250) {
+        return !(
+          origin.includes(`Proposta ${questionId} elaborada pela equipe`) &&
+          origin.includes("análise do escopo SIGS 2.1") &&
+          origin.includes("não consta como enunciado na fonte") &&
+          origin.includes("pendente de homologação") &&
+          !origin.includes("SIGS 2.0") &&
+          !origin.includes("Baseline")
+        );
+      }
       return !(
-        origin.includes(`Proposta ${questionId} elaborada pela equipe`) &&
-        origin.includes("análise do escopo SIGS 2.1") &&
-        origin.includes("não consta como enunciado na fonte") &&
+        origin.includes(`Proposta ${questionId} elaborada pelo solicitante`) &&
+        origin.includes("adendo SIGS 2.2 de 14/12/2026") &&
         origin.includes("pendente de homologação") &&
-        !origin.includes("SIGS 2.0") &&
-        !origin.includes("Baseline")
+        !origin.includes("elaborada pela equipe")
       );
     })
   ) {
@@ -415,7 +423,7 @@ export function validateRequirementDocuments(
     expectedTestIds.some((id) => !detailedStatuses.has(id))
   ) {
     errors.push(
-      "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC524.",
+      "Os casos de teste devem ter IDs únicos e contínuos de TC001 a TC574.",
     );
   }
 
@@ -504,16 +512,16 @@ export function validateRequirementDocuments(
     JSON.stringify(summaryHeaders[0]?.cells) !==
       JSON.stringify(["ID", "Cenário", "Estado"]) ||
     detailedHeaders.length === 0 ||
-    detailedHeaders.some(
-      ({ cells }) =>
-        JSON.stringify(cells) !==
-        JSON.stringify([
-          "ID",
-          "Preparação e ação",
-          "Resultado esperado",
-          "Estado",
-        ]),
-    )
+    detailedHeaders.some(({ cells }) => {
+      const acceptedHeaders = [
+        ["ID", "Preparação e ação", "Resultado esperado", "Estado"],
+        ["ID", "Requisito", "Cenário e critério de aceite candidato", "Estado"],
+        ["ID", "Cenário", "Resultado esperado", "Estado"],
+      ];
+      return !acceptedHeaders.some(
+        (header) => JSON.stringify(cells) === JSON.stringify(header),
+      );
+    })
   ) {
     errors.push(
       "As tabelas de teste devem ter cabeçalhos correspondentes às colunas esperadas.",

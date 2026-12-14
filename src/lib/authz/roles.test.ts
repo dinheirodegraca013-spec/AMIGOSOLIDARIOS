@@ -10,7 +10,7 @@ const rbacMatrix = readFileSync(
 describe("SIGS RBAC role catalog", () => {
   it("matches the 20 role codes in the approved proposal exactly", () => {
     const matrixCodes = [
-      ...rbacMatrix.matchAll(/^\| `([A-Z_]+)`[^|]*\|/gm),
+      ...rbacMatrix.matchAll(/^\s+`([A-Z_]+)`(?:\s+\([^)]*\))?\s{2,}/gm),
     ].map(([, code]) => code);
     const catalogCodes = roleCatalog.map(({ code }) => code);
 

@@ -1,0 +1,105 @@
+{
+  "updated_at": "2026-12-14T14:48:33Z",
+  "items": [
+    {
+      "id": "INT-006",
+      "scope": "M03 CPF checksum SQL candidate + pgTAP 01r",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "status": "CI_SUCCESS",
+      "checks": [
+        "Revisão independente de algoritmo/ACL PASS",
+        "Plan 32 consistente",
+        "01j CI #45/#53 SUCCESS",
+        "CI #55 SUCCESS: app/DB/pgTAP/Auth/MFA/01B/Gitleaks"
+      ],
+      "pending": [
+        "Nenhuma pendência técnica para esta migration candidata; persistência operacional ainda requer gate institucional."
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main/Production intactas"
+    },
+    {
+      "id": "INT-005",
+      "scope": "testes CPF/telefone M03 e correção Biome EOF",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+      "status": "CI_SUCCESS",
+      "checks": [
+        "CI #61: application SUCCESS",
+        "CI #61: DB/pgTAP/Auth/MFA/01B SUCCESS; 691 assertions/32 arquivos",
+        "CI #61: Gitleaks SUCCESS",
+        "CI #60 push: todos os jobs SUCCESS",
+        "01j (22), 01r (32), 01x (21) aprovados"
+      ],
+      "pending": [],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main e Production inalteradas",
+      "head_sha": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49311826378"
+    },
+    {
+      "id": "INT-004",
+      "scope": "corrigir EOF no teste M03 após CI #49",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+      "status": "CI_PENDING",
+      "checks": [
+        "#49: app tests PASS",
+        "novo fix publicado: c0aac9f",
+        "Biome local PASS",
+        "DB/pgTAP/Auth/MFA/01B/Gitleaks #49 PASS"
+      ],
+      "pending": [
+        "aguardar CI #53 concluir lint/typecheck/build e suite integrada"
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main/Production inalterados"
+    },
+    {
+      "id": "INT-003",
+      "scope": "testes de normalização M03 e verificação de status corrente",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "status": "CI_PENDING_NO_RUN_LISTED",
+      "checks": [
+        "Vitest focal 97/97 em 7 arquivos",
+        "Biome 11 arquivos PASS",
+        "git diff --check PASS",
+        "CI #45/#47 anteriores SUCCESS; 01j passou em #45/#47"
+      ],
+      "pending": [
+        "aguardar workflow do commit f1fe583; não confundir checks anteriores com head atual"
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main e Production intactas"
+    },
+    {
+      "production": "main and Production untouched",
+      "head_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
+      "scope": "baseline + escopo SIGS 2.2 + M01-M08 candidates + ledgers",
+      "checks": [
+        "CI #27 app PASS",
+        "CI #27 secret scan PASS",
+        "CI #27 pgTAP stopped only at 01j duplicate-row assertion",
+        "01j now filters exact null-code event; diff-check PASS",
+        "CI #29 SUCCESS: app, DB/pgTAP/Auth/MFA/01B and Gitleaks"
+      ],
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "status": "CI_SUCCESS_PENDING_LEDGER_CHECKPOINT",
+      "pending": [
+        "continue M05 integration and update after focused validation"
+      ],
+      "id": "INT-001",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "changed_files": null
+    },
+    {
+      "id": "INT-002",
+      "scope": "old M02 channels/M01 departments",
+      "status": "historical_snapshot_not_revalidated",
+      "branch": "historical worktrees"
+    }
+  ],
+  "merge_policy": "no force push; candidate remains Draft; no main or Production update in this checkpoint"
+}

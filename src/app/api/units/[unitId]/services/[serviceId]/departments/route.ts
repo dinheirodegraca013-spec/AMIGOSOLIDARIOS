@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { hasCurrentAal2Session } from "../../../../../../../lib/auth/assurance";
 import {
@@ -99,51 +98,32 @@ export async function GET(request: NextRequest, context: Context) {
     if (!canRead && !canManage)
       return authResponse(403, { ok: false }, response);
 
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-    const { data: service, error: serviceError } = await client
-      .from("services")
-      .select("id,status")
-      .eq("id", ids.serviceId)
-      .eq("unit_id", ids.unitId)
-      .maybeSingle();
-    if (serviceError) return authResponse(503, { ok: false }, response);
-    if (!service || (!canManage && service.status !== "active"))
-      return authResponse(404, { ok: false }, response);
-    const { data: departments, error: departmentError } = await client
-      .from("departments")
-      .select("id,name")
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .order("name", { ascending: true })
-      .order("id", { ascending: true });
+    const { data, error } = await client.rpc(
+      "sigs_service_department_catalog",
+      {
+        p_unit_id: ids.unitId,
+        p_service_id: ids.serviceId,
+        p_include_inactive: canManage,
+      },
+    );
     if (
-      departmentError ||
+      error ||
+      typeof data !== "object" ||
+      data === null ||
+      Array.isArray(data)
+    )
+      return authResponse(503, { ok: false }, response);
+    const catalog = data as Record<string, unknown>;
+    const departments = catalog.departments;
+    const associations = catalog.associations;
+    if (
       !Array.isArray(departments) ||
       !departments.every(
         (row) =>
           typeof row?.id === "string" &&
           uuidPattern.test(row.id) &&
           typeof row?.name === "string",
-      )
-    )
-      return authResponse(503, { ok: false }, response);
-    const { data: associations, error: associationError } = await client
-      .from("service_departments")
-      .select("id,department_id,assigned_at,version")
-      .eq("unit_id", ids.unitId)
-      .eq("service_id", ids.serviceId)
-      .is("ended_at", null)
-      .order("assigned_at", { ascending: true })
-      .order("id", { ascending: true });
-    if (
-      associationError ||
+      ) ||
       !Array.isArray(associations) ||
       !associations.every(isRow)
     )
@@ -194,56 +174,24 @@ export async function POST(request: NextRequest, context: Context) {
       "config.services.departments.manage",
     );
     if (!principal) return authResponse(403, { ok: false }, response);
-    const { data: unit, error: unitError } = await client
-      .from("units")
-      .select("id")
-      .eq("id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (unitError) return authResponse(503, { ok: false }, response);
-    if (!unit) return authResponse(404, { ok: false }, response);
-    const { data: service, error: serviceError } = await client
-      .from("services")
-      .select("id")
-      .eq("id", ids.serviceId)
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (serviceError) return authResponse(503, { ok: false }, response);
-    if (!service) return authResponse(404, { ok: false }, response);
-    const { data: department, error: departmentError } = await client
-      .from("departments")
-      .select("id")
-      .eq("id", departmentId)
-      .eq("unit_id", ids.unitId)
-      .eq("status", "active")
-      .maybeSingle();
-    if (departmentError) return authResponse(503, { ok: false }, response);
-    if (!department) return authResponse(404, { ok: false }, response);
-    const id = randomUUID();
-    const { data, error } = await client
-      .from("service_departments")
-      .insert({
-        id,
-        unit_id: ids.unitId,
-        service_id: ids.serviceId,
-        department_id: departmentId,
-      })
-      .select("id")
-      .maybeSingle();
+    const { data, error } = await client.rpc("sigs_service_department_assign", {
+      p_unit_id: ids.unitId,
+      p_service_id: ids.serviceId,
+      p_department_id: departmentId,
+    });
     if (error)
       return authResponse(
-        error.code === "23505" ? 409 : 503,
+        error.code === "23505" ? 409 : error.code === "P0002" ? 404 : 503,
         { ok: false },
         response,
       );
-    if (
-      typeof data?.id !== "string" ||
-      data.id.toLowerCase() !== id ||
-      !uuidPattern.test(data.id)
-    )
+    if (typeof data !== "string" || !uuidPattern.test(data))
       return authResponse(503, { ok: false }, response);
-    return authResponse(201, { ok: true, associationId: id }, response);
+    return authResponse(
+      201,
+      { ok: true, associationId: data.toLowerCase() },
+      response,
+    );
   } catch {
     return response
       ? authResponse(503, { ok: false }, response)

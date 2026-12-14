@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(79);
+SELECT plan(82);
 
 CREATE TEMP TABLE whitespace_constraint_failures (
   field_name text NOT NULL,
@@ -41,9 +41,34 @@ SELECT throws_ok(
 );
 SELECT throws_ok(
   $$TRUNCATE TABLE public.organizations, public.units, public.user_unit_assignments, public.user_department_assignments, public.role_permissions, public.user_roles, public.queue_passage_events, public.queue_passages, public.queue_cases, public.service_departments, public.beneficiaries, public.services, public.service_versions, public.department_versions, public.departments, public.contact_channels, public.contact_channel_versions, public.config_categories, public.config_category_versions$$,
+  '0A000',
+  NULL,
+  'foreign-key dependencies reject root truncation before its trigger runs'
+);
+SELECT is(
+  (SELECT count(*)::integer FROM public.organizations),
+  1,
+  'the failed root truncation leaves the institution row intact'
+);
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.organizations'::regclass
+      AND tgname = 'organizations_prevent_root_truncate'
+      AND NOT tgisinternal
+  ),
+  'the organization root has its before-truncate protection trigger'
+);
+CREATE TEMP TABLE organization_truncate_guard_probe (id integer);
+CREATE TRIGGER organization_truncate_guard_probe_before_truncate
+  BEFORE TRUNCATE ON organization_truncate_guard_probe
+  FOR EACH STATEMENT
+  EXECUTE FUNCTION public.prevent_organization_root_truncation();
+SELECT throws_ok(
+  $$TRUNCATE TABLE organization_truncate_guard_probe$$,
   '23514',
   NULL,
-  'the institution root cannot be truncated with its child tables'
+  'the root-protection trigger function rejects truncation when foreign keys do not preempt it'
 );
 INSERT INTO public.organizations (name)
 VALUES ('Amigos Solidários')

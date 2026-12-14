@@ -1,0 +1,496 @@
+{
+  "capacity": {
+    "source": "runtime capability reported",
+    "total_slots": 101,
+    "root_included": true,
+    "max_subagents": 100
+  },
+  "unavailable": [
+    "tempo individual",
+    "créditos e limites",
+    "histórico completo de agentes",
+    "filas internas",
+    "throughput",
+    "histórico global e pico total de agentes não verificáveis no runtime atual"
+  ],
+  "recent_completed": [
+    {
+      "id": "protocol_candidate_review",
+      "task": "revisar protocolo M07 sem exposição prematura",
+      "status": "COMPLETED",
+      "result": "5 testes; formatter UUID aleatório determinístico segue isolado, sem exposição API/UI; formato aguarda homologação."
+    },
+    {
+      "id": "identity_normalization_review",
+      "task": "revisar CPF/telefone e cobrir entradas-limite",
+      "status": "COMPLETED",
+      "result": "41 focais; checksum incorreto, espaços, Unicode e extensão rejeitados; Biome/diff-check passaram; nenhuma gravação habilitada."
+    },
+    {
+      "id": "forms_f01_f08_tests",
+      "task": "ampliar testes F01–F08 e rejeição de PII em requests",
+      "status": "COMPLETED",
+      "result": "43 focais; API conserva vínculo central e rejeita payload pessoal sem aprovação; gates inalterados; Biome e diff-check passaram."
+    },
+    {
+      "id": "audit_01j_pgtap",
+      "task": "revisar 01j e controles de auditoria",
+      "status": "COMPLETED",
+      "result": "22 assertions; seleção code=null inequívoca; allowlist name/code/status; rollback em falha de auditoria; diff-check passou; CI #45 passou; sem runner local."
+    },
+    {
+      "id": "fix_audit_snapshot_ci",
+      "task": "fix pgTAP 01j query",
+      "status": "COMPLETED",
+      "result": "22 assertions; no weakening; CI #29 SUCCESS; full checkpoint also CI #37 SUCCESS."
+    },
+    {
+      "id": "review_m03_persistence",
+      "task": "M03 privacy gate for CPF/phone search",
+      "status": "COMPLETED",
+      "result": "gate fail-closed local; 53/53 focal tests, Biome, diff-check; pending publication/CI."
+    },
+    {
+      "id": "review_form_protocol",
+      "task": "review forms/protocol integration",
+      "status": "COMPLETED",
+      "result": "protocol formatter isolated; no API integration; M07 strict payload reviewed."
+    },
+    {
+      "id": "review_m08_contract",
+      "task": "review M07/M08/M09-M11 contracts",
+      "status": "COMPLETED",
+      "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
+    },
+    {
+      "id": "ci_audit_tests",
+      "task": "alinhar 01h/01i ao schema",
+      "status": "COMPLETED",
+      "result": "Expectativa exata de 11 campos; nenhuma asserção de segurança removida."
+    },
+    {
+      "id": "ci_01r",
+      "task": "corrigir fixture CEP",
+      "status": "COMPLETED",
+      "result": "12345678; plano 32 mantido."
+    },
+    {
+      "id": "ci_01x",
+      "task": "corrigir claim do ator",
+      "status": "COMPLETED",
+      "result": "Ator JWT sintético definido antes de INSERT unidade; migration/ACL/RLS intactos."
+    },
+    {
+      "id": "review_ci_security",
+      "task": "revisão independente das correções",
+      "status": "COMPLETED",
+      "result": "Confirmou causas e segurança mantida; diff-check PASS."
+    },
+    {
+      "id": "fix_01x_utf8",
+      "task": "corrigir blob 01x truncado na publicação",
+      "status": "COMPLETED",
+      "result": "Blob íntegro conferido byte-a-byte via SHA; CI #61 passou plan(21)."
+    },
+    {
+      "id": "check_sql_utf8",
+      "task": "verificar codificação SQL",
+      "status": "COMPLETED",
+      "result": "82 arquivos SQL válidos em UTF-8 localmente; falha 01x isolada ao blob remoto anterior."
+    },
+    {
+      "id": "forms_ui_candidate",
+      "task": "bloquear submissão de F01–F08 até homologação",
+      "status": "COMPLETED",
+      "result": "Prévia preservada; botão desabilitado e handler não chama API de requests. Teste focal 12/12, typecheck, Biome e diff-check passaram antes da parametrização.",
+      "branch": "shared workspace; integrado ao PR #1",
+      "started_at": "unavailable",
+      "specialty": "frontend/forms",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "m03_persistence_review",
+      "task": "revisão somente leitura da persistência M03",
+      "status": "COMPLETED",
+      "result": "Normalização CPF/telefone e PATCH auditável existem como candidatos; F01–F08 ainda não é fluxo end-to-end. Campos sensíveis e escrita seguem gated.",
+      "branch": "shared workspace; sem alterações",
+      "started_at": "unavailable",
+      "specialty": "M03 persistence/security",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "forms_matrix_review",
+      "task": "revisar e testar matriz F01–F08",
+      "status": "COMPLETED",
+      "result": "Acrescentou teste parametrizado para os oito formulários: botão desabilitado e submit programático sem chamada à API. Vitest 20/20, Biome PASS e CI #69 SUCCESS.",
+      "branch": "shared workspace; commit 19866368f22d86760218f6a19daa8ab3b04a9f5a",
+      "started_at": "unavailable",
+      "specialty": "forms QA",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "audit_01j",
+      "task": "validar correção pgTAP 01j sem enfraquecer auditoria",
+      "status": "COMPLETED",
+      "result": "CI #69 22 assertions; snapshots restritos, grants revogados, policy zero e rollback preservados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "audit/pgTAP",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "cpf_phone_normalization",
+      "task": "regressão do parser de CPF/telefone por formulário",
+      "status": "COMPLETED",
+      "result": "52 testes focados e Biome; código de normalização existente preservado, sem abrir coleta.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M03 validation",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "ci_timeline_review",
+      "task": "distinguir CI histórico/atual e sincronizar checkpoint",
+      "status": "COMPLETED",
+      "result": "CI #71 SUCCESS no commit 41289d9; #69 histórico no commit 1986636; docs skip-ci separados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "GitHub CI",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "beneficiary_persistence",
+      "task": "revisar persistência central M03",
+      "status": "COMPLETED",
+      "result": "Identificou que a API direta não funciona com grants revogados; persistência institucional permanece bloqueada por gates D00.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "M03 privacy",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_rpc_sql_review",
+      "task": "implementar RPCs M06 de associação serviço-setor",
+      "status": "COMPLETED",
+      "result": "Migration + pgTAP; 50/50 em cluster PG18.6 temporário, concorrência validada com duas sessões.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M06 SQL",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_rpc_route_tests",
+      "task": "cobrir rotas API M06 de RPC",
+      "status": "COMPLETED",
+      "result": "17 testes focados, P0002→404, fail-closed, autorização e ausência de acesso direto; CI #71 SUCCESS.",
+      "branch": "codex/sigs-m06-continuation",
+      "started_at": "unavailable",
+      "specialty": "M06 API tests",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "m06_write_rpc_review",
+      "task": "revisão independente de segurança das RPCs M06",
+      "status": "COMPLETED",
+      "result": "Sem achado crítico; confirma grants revogados e escopos. Não verificou independentemente a sessão concorrente.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "M06 security review",
+      "observed_at": "2026-12-14T15:36:16Z"
+    },
+    {
+      "id": "ci_checkpoint_4c9",
+      "task": "validar CI do commit 4c9ce8b",
+      "status": "COMPLETED",
+      "result": "CI #67 SUCCESS; job de aplicação, migrations/pgTAP/01B e Gitleaks aprovados; histórico apenas.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m03_audit_candidate",
+      "task": "revisar candidato de atualização cadastral M03",
+      "status": "COMPLETED",
+      "result": "Auditoria mínima sem snapshots PII; rollback/ACL fail-closed; identificou falta de controle otimista de concorrência; sem alteração.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "file_transfer_root_cause",
+      "task": "investigar truncamento e transferência",
+      "status": "COMPLETED",
+      "result": "CI #59 sofreu truncamento Base64/UTF-8 em 01x; upload integral validado em #61; recomendar hash e byte-length antes de mover ref.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "f01_f08_acceptance",
+      "task": "revisar formulários F01–F08",
+      "status": "COMPLETED",
+      "result": "Prévia sem coleta/envio; apresentou critérios de aceite sintéticos e fail-closed.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m09_m11_prep",
+      "task": "preparar dependências M09–M11",
+      "status": "COMPLETED",
+      "result": "Contratos candidatos existentes; TC135–TC183 TODO; dependências e preparação sintética reportadas.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m06_read_architecture",
+      "task": "revisar leituras M06 em worktree antigo",
+      "status": "COMPLETED",
+      "result": "Branch antiga tem acessos diretos que falham fechados; mocks não comprovam integração SQL.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "ci_race_integrity",
+      "task": "revisar guard de concorrência 01B",
+      "status": "COMPLETED",
+      "result": "CI fixa loopback 127.0.0.1:54322; corrida em duas sessões permanece no workflow.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m06_feature_contracts",
+      "task": "mapear contratos de fila M06",
+      "status": "COMPLETED",
+      "result": "Branch antiga possui leituras diretas incompatíveis com grants fechados; testes mock não provam DB.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m02_function_trace",
+      "task": "mapear 17 funções M02",
+      "status": "COMPLETED",
+      "result": "Serviços/canais/categorias candidatos; 02E e TC073–084 pendentes; gates mantidos.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "dev_readiness",
+      "task": "revisar readiness DEV",
+      "status": "COMPLETED",
+      "result": "503 devido a cadastro público habilitado na última medição; requer ação administrativa e revalidação.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "test_plan_gaps",
+      "task": "mapear TC085–117 e sequência",
+      "status": "COMPLETED",
+      "result": "Testes negativos/auditoria/rollback avançáveis localmente; aceite depende de decisão institucional.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "storage_upload_paths",
+      "task": "investigar meios de upload GitHub",
+      "status": "COMPLETED",
+      "result": "Base64 copiado como texto pode truncar; obter blob e fazer readback antes de atualizar ref.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "integrity_design_review",
+      "task": "revisar desenho de integridade",
+      "status": "COMPLETED",
+      "result": "Manifesto com tamanho/SHA256/OID, validação de bytes, fast-forward e roundtrip sugeridos.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "m05_request_contract",
+      "task": "revisar M05/M07",
+      "status": "COMPLETED",
+      "result": "Formulários sem persistência operacional; payload rejeita PII duplicada, acessos fechados.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "security_diff_audit",
+      "task": "auditar gates M03–M08 em worktree dirty",
+      "status": "COMPLETED",
+      "result": "Sem policies/grants encontrados; observou PATCH cadastral fail-closed sem trigger auditável naquele worktree.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "remote_blob_integrity",
+      "task": "validar leitura de blobs remotos",
+      "status": "COMPLETED",
+      "result": "fetch_file Base64 e OID do blob podem confirmar identidade antes de publicar referência.",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "SIGS acceleration 09",
+      "observed_at": "2026-12-14T16:05:41Z"
+    }
+  ],
+  "updated_at": "2026-12-14T16:05:41Z",
+  "agents": [
+    {
+      "id": "root",
+      "status": "IN_PROGRESS",
+      "task": "preflight de publicação, checkpoint íntegro e CI #73",
+      "branch": "PR #1; head 070f307ea794b71f7ef8663569b43ee382b88c62",
+      "started_at": "not exposed",
+      "specialty": "orchestration/integration"
+    },
+    {
+      "id": "m03_persistence_tests",
+      "status": "COMPLETED",
+      "task": "CPF/phone candidate DB constraints and pgTAP",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M03 persistence",
+      "result": "01r passed CI #47/#46; API writes remain blocked."
+    },
+    {
+      "id": "forms_contract_review",
+      "status": "COMPLETED",
+      "task": "review F01–F08 registry/UI/API/contracts",
+      "branch": "shared workspace; no code changes",
+      "specialty": "forms/privacy QA",
+      "result": "30/30 focused tests; no safe code change; personal-field collection remains gated."
+    },
+    {
+      "id": "m07_protocol_integration",
+      "status": "COMPLETED",
+      "task": "prevent display of unapproved protocol",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M07 protocol",
+      "result": "Added UI regression assertion; 17 focused tests, Biome, diff-check; formatter not integrated."
+    },
+    {
+      "id": "m06_candidate_tests",
+      "status": "COMPLETED",
+      "task": "enforce approved role bound to active unit in M06 read RPCs",
+      "branch": "shared workspace; checkpoint 7ecc",
+      "specialty": "M06 authorization/pgTAP",
+      "result": "01u–01w passed CI #47/#46; grants closed."
+    },
+    {
+      "id": "audit_01j_pgtap",
+      "task": "revisar 01j e controles de auditoria",
+      "status": "COMPLETED",
+      "result": "22 assertions; seleção code=null inequívoca; allowlist name/code/status; rollback em falha de auditoria; diff-check passou; CI #45 passou; sem runner local.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "audit_01j_pgtap",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "forms_f01_f08_tests",
+      "task": "ampliar testes F01–F08 e rejeição de PII em requests",
+      "status": "COMPLETED",
+      "result": "43 focais; API conserva vínculo central e rejeita payload pessoal sem aprovação; gates inalterados; Biome e diff-check passaram.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "forms_f01_f08_tests",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "identity_normalization_review",
+      "task": "revisar CPF/telefone e cobrir entradas-limite",
+      "status": "COMPLETED",
+      "result": "Revisão independente confirmou algoritmo, search_path vazio, ACL revogada e plano 32; CI #55 SUCCESS.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "identity_normalization_review",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "protocol_candidate_review",
+      "task": "revisar protocolo M07 sem exposição prematura",
+      "status": "COMPLETED",
+      "result": "5 testes; formatter UUID aleatório determinístico segue isolado, sem exposição API/UI; formato aguarda homologação.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "protocol_candidate_review",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "cpf_sql_checksum",
+      "status": "COMPLETED",
+      "task": "alinhar constraint CPF candidata e pgTAP ao checksum",
+      "branch": "shared workspace; não incluído em checkpoint remoto",
+      "started_at": "not exposed",
+      "specialty": "M03 PostgreSQL/pgTAP",
+      "result": "Função SQL checksum CPF + 32 assertions pgTAP; CI #55 SUCCESS; sem grants/acesso operacional."
+    },
+    {
+      "id": "forms_ui_candidate",
+      "task": "bloquear submissão de F01–F08 até homologação",
+      "status": "COMPLETED",
+      "result": "Prévia preservada; botão desabilitado e handler não chama API de requests. Teste focal 12/12, typecheck, Biome e diff-check passaram antes da parametrização.",
+      "branch": "shared workspace; integrado ao PR #1",
+      "started_at": "unavailable",
+      "specialty": "frontend/forms",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "m03_persistence_review",
+      "task": "revisão somente leitura da persistência M03",
+      "status": "COMPLETED",
+      "result": "Normalização CPF/telefone e PATCH auditável existem como candidatos; F01–F08 ainda não é fluxo end-to-end. Campos sensíveis e escrita seguem gated.",
+      "branch": "shared workspace; sem alterações",
+      "started_at": "unavailable",
+      "specialty": "M03 persistence/security",
+      "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "forms_matrix_review",
+      "task": "revisar e testar matriz F01–F08",
+      "status": "COMPLETED",
+      "result": "Acrescentou teste parametrizado para os oito formulários: botão desabilitado e submit programático sem chamada à API. Vitest 20/20, Biome PASS e CI #69 SUCCESS.",
+      "branch": "shared workspace; commit 19866368f22d86760218f6a19daa8ab3b04a9f5a",
+      "started_at": "unavailable",
+      "specialty": "forms QA",
+      "observed_at": "2026-12-14T15:15:58Z"
+    }
+  ],
+  "snapshot": {
+    "observed_at": "2026-12-14T16:05:41Z",
+    "active_subagents": 0,
+    "root_included": true,
+    "capacity_available": 100,
+    "total_slots": 101,
+    "peak_concurrent_subagents_this_wave": null,
+    "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
+    "note": "16 tarefas de subagente concluídas. O pico simultâneo desta onda não foi medido; não afirmar 15 ou 30 ativos.",
+    "dispatched_tasks_this_wave": 16,
+    "completed_tasks_this_wave": 16
+  }
+}

@@ -1,8 +1,10 @@
-# Catálogo de funcionalidades por módulo — SIGS 2.1
+# Catálogo de funcionalidades por módulo — SIGS 2.1 + adendo 2.2
 
 **Base de referência:** capítulos V do documento mestre SIGS 2.1. **Estado:** catálogo reestruturado e complementado com salvaguardas, limites e gates; não é transcrição literal nem homologação institucional. Funcionalidades futuras não estão autorizadas antes da sua parte e o texto não confirma implementação.
 
 Cada módulo é entregue somente nos marcos e recortes de escopo indicados em `docs/00-governanca/ROADMAP.md` e nesta seção. M33 e M34 têm entregas divididas: Parte 08 cobre apenas notificações internas e indicadores operacionais básicos; Parte 15 cobre comunicação externa/integrações autorizadas; Parte 16 cobre BI avançado e impacto social. A divisão não antecipa funcionalidades nem altera os gates de homologação.
+
+**Adendo 2.2:** informações operacionais de formulários recebidas da equipe Amigos Solidários em 03/12/2026. São requisitos candidatos à homologação; a documentação não confirma que estejam implementados nem autoriza coleta ou acesso.
 
 ## M01 — FUNDAÇÃO, AUTENTICAÇÃO E SEGURANÇA
 
@@ -1357,3 +1359,82 @@ Não realizará diagnósticos, decisões clínicas, classificação eleitoral ou
 | M33 Automações e notificações | Gatilho elegível produz no máximo o envio previsto, registra falha e evita duplicidade; destinatário e conteúdo obedecem às permissões atuais no momento do envio. |
 | M34 Business Intelligence | Métrica reproduz fonte, período, filtros e denominador aprovados; agregação respeita limiar de privacidade e exportação/linha individual permanece negada por padrão. |
 | M35 Inteligência Artificial gerencial | Resposta usa apenas fontes e permissões autorizadas, distingue dado de estimativa e permite revisão humana; não executa decisão clínica, política ou concessão automática. |
+
+## Adendo SIGS 2.2 — formulários informados pela equipe
+
+### Formulários e campos recebidos
+
+Os nomes e campos abaixo foram encaminhados pela equipe em 03/12/2026. `Data do cadastro` é registrada automaticamente pelo servidor. F01–F08 devem compartilhar a identidade central M03 e abrir solicitações vinculadas ao serviço; não se cria uma ficha de beneficiário por formulário.
+
+| ID | Formulário | Campos informados |
+|---|---|---|
+| F01 | Atendimento institucional | Data automática, indicação, nome, endereço, bairro, data de nascimento, telefone |
+| F02 | Atendimento profissional | Data automática, indicação, nome, RG, CPF, data de nascimento, Cartão SUS, endereço, bairro, CEP, telefone |
+| F03 | Currículo | Data automática, indicação, nome, endereço, bairro, data de nascimento, telefone |
+| F04 | Psicologia presencial | Data automática, indicação, nome, RG, CPF, data de nascimento, Cartão SUS, endereço, bairro, CEP, telefone, profissional designado |
+| F05 | Fisioterapia presencial | Mesmos campos informados para F04 |
+| F06 | Psicologia Home Care | Mesmos campos informados para F04 |
+| F07 | Fisioterapia Home Care | Mesmos campos informados para F04 |
+| F08 | Equipamentos hospitalares | Data automática, indicação, nome, endereço, telefone, equipamento solicitado |
+
+| Campo | F01 institucional | F02 profissional | Currículo | Saúde/Home Care | Equipamentos |
+|---|---:|---:|---:|---:|---:|
+| Data do cadastro (automática) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Indicação | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Nome | ✓ | ✓ | ✓ | ✓ | ✓ |
+| RG | — | ✓ | — | ✓ | — |
+| CPF | — | ✓ | — | ✓ | — |
+| Data de nascimento | ✓ | ✓ | ✓ | ✓ | — |
+| Cartão SUS | — | ✓ | — | ✓ | — |
+| Endereço | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Bairro | ✓ | ✓ | ✓ | ✓ | — |
+| CEP | — | ✓ | — | ✓ | — |
+| Telefone | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Profissional designado | — | — | — | ✓ | — |
+| Equipamento solicitado | — | — | — | — | ✓ |
+
+### Regras comuns de implementação candidatas
+
+- Pesquisar a pessoa antes do cadastro e reutilizar os dados centrais já existentes, conforme campos e método de pesquisa autorizados.
+- Permitir múltiplas solicitações para o mesmo beneficiário sem criar identidade duplicada.
+- Carregar formulário segundo serviço e versão vigente; campos de versões antigas continuam interpretados conforme sua versão original.
+- Solicitar apenas os campos necessários à finalidade e ainda não disponíveis com qualidade suficiente.
+- Persistir autoria, horário e unidade de origem no servidor.
+- Separar dados cadastrais/administrativos de conteúdo clínico.
+- Não criar conta, portal, pré-cadastro ou autoatendimento para beneficiários.
+- Não utilizar indicação para prioridade, acesso a benefício, ranking de influência política ou finalidade eleitoral.
+
+RG, CPF, Cartão SUS, nascimento, endereço, telefone e campos clínicos não podem ser coletados só porque constam do formulário. Necessidade, finalidade, base legal, acesso por campo, retenção e salvaguardas precisam ser homologados antes de ativá-los. Profissional designado deve ter vínculo funcional ativo e permissão explícita. Quando necessário à finalidade, os campos de saúde do F02 são exibidos apenas a usuários autorizados; as decisões de dados/permissão permanecem pendentes.
+
+### M36 e M37 — propostas de expansão ainda não homologadas
+
+**M36 — Currículos e Empregabilidade (proposto):** receber currículo; escolaridade, formação, área de interesse, experiência, disponibilidade e cursos; armazenar eventual PDF em local privado; acompanhar análise, oportunidade, encaminhamento autorizado, entrevista e retorno. Encaminhamento a empresa exige autorização específica e finalidade de empregabilidade. Contratação só conta após confirmação. Campos complementares e documento são candidatos, não parte do formulário oficial F03 até aprovação.
+
+**M37 — Equipamentos Hospitalares e Assistivos (proposto):** receber pedido conforme F08. Controle patrimonial individual, código, tipo, marca/modelo, estado, origem, estoque, beneficiário vinculado, entrega, empréstimo, devolução, higienização, manutenção e baixa são propostas adicionais. Equipamento indisponível não pode ser reservado; itens aguardando higienização/manutenção ficam indisponíveis; devolução deve registrar condição e a destinação exige alçada aprovada. Não presumir que todos os equipamentos serão reutilizáveis ou emprestados.
+
+### Regras novas do adendo (propostas; pendentes de homologação)
+
+| ID | Regra candidata |
+|---|---|
+| RN081 | Cada serviço possuirá formulário específico e versionado. |
+| RN082 | Dados existentes deverão ser reaproveitados. |
+| RN083 | A data de registro será gerada automaticamente. |
+| RN084 | A origem da solicitação será registrada separadamente da origem cadastral. |
+| RN085 | Uma pessoa poderá possuir múltiplas solicitações simultâneas. |
+| RN086 | Campos obrigatórios dependerão do serviço solicitado. |
+| RN087 | Campos clínicos serão exibidos somente para perfis autorizados. |
+| RN088 | O profissional designado deverá possuir vínculo funcional ativo. |
+| RN089 | Alterações de profissional preservarão o histórico. |
+| RN090 | Solicitações de atendimento institucional possuirão protocolo próprio. |
+| RN091 | Currículos serão armazenados em ambiente privado. |
+| RN092 | Encaminhamentos profissionais possuirão finalidade autorizada. |
+| RN093 | Contratação somente será contabilizada mediante confirmação. |
+| RN094 | Equipamentos reutilizáveis possuirão identificadores individuais. |
+| RN095 | Equipamentos indisponíveis não poderão ser reservados. |
+| RN096 | Empréstimos possuirão responsável e registro de entrega. |
+| RN097 | Devoluções deverão registrar as condições do equipamento. |
+| RN098 | Equipamentos que necessitem de higienização ou manutenção não estarão disponíveis. |
+| RN099 | A indicação não será critério de preferência política ou concessão de benefícios. |
+| RN100 | Alterações nos formulários deverão preservar registros históricos. |
+
+O baseline passa a registrar 37 módulos, 280 questionamentos gerenciais e 100 regras candidatas, mantendo os 18 marcos. Q251–Q280 são propostas do solicitante em 14/12/2026; seus indicadores/fórmulas e os novos módulos exigem homologação; o registro não significa implementação nem liberação de acesso.
