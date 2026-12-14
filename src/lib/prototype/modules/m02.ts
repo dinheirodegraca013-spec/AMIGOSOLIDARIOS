@@ -1,0 +1,155 @@
+import type { PrototypeModule } from "../types";
+
+export const m02: PrototypeModule = {
+  id: "M02",
+  name: "Configurações operacionais",
+  group: "Fundação e cadastros",
+  description:
+    "Protótipo em memória para visualizar os 17 grupos funcionais de M02 e os parâmetros operacionais que dependem de homologação.",
+  maturity: "candidate",
+  screens: [
+    "Visão geral",
+    "Catálogos",
+    "Parâmetros operacionais",
+    "Nova simulação",
+    "Histórico e versões",
+  ],
+  metrics: [
+    {
+      label: "Funções-base previstas",
+      value: "17",
+      note: "Grupos funcionais do escopo; conteúdo e alçadas seguem os gates institucionais",
+    },
+    {
+      label: "Parâmetros D00-09",
+      value: "Candidatos",
+      note: "Calendário, expediente, capacidade, fila e prazos não têm valores definidos aqui",
+    },
+    {
+      label: "Integração e persistência",
+      value: "Desativadas",
+      note: "Demonstração local em memória; nenhum dado é enviado ou salvo",
+    },
+    {
+      label: "Homologação",
+      value: "Pendente",
+      note: "Uso institucional não liberado",
+    },
+  ],
+  fields: [
+    {
+      id: "resource",
+      label: "Função de M02",
+      kind: "select",
+      options: [
+        "Unidade ativa — referência M01; não gerida no M02",
+        "Setor existente — referência M01; não gerido no M02",
+        "Serviços",
+        "Especialidades",
+        "Categorias",
+        "Motivos de visita",
+        "Origens",
+        "Canais de contato disponíveis",
+        "Tipos de solicitação",
+        "Prioridades",
+        "Prazos",
+        "Horários",
+        "Motivos de cancelamento",
+        "Motivos de desistência",
+        "Tipos de resultado",
+        "Documentos necessários",
+        "Campos administrativos adicionais allowlisted",
+      ],
+      proposed: true,
+    },
+    {
+      id: "operationalParameter",
+      label: "Parâmetro operacional D00-09 (tipo candidato)",
+      kind: "select",
+      options: [
+        "Calendário e fuso IANA",
+        "Dias úteis, feriados e fechamentos",
+        "Expediente, virada de dia e horário civil",
+        "Capacidade e recursos",
+        "Fila sem atribuição e critérios de desempate",
+        "Unidade e relógio de prazo",
+        "Pausas, retomadas e reaberturas",
+        "Escalonamento e SLA",
+      ],
+      proposed: true,
+    },
+    {
+      id: "unitScope",
+      label: "Unidade de escopo (simulação)",
+      kind: "text",
+      placeholder: "Ex.: UNIDADE-SINTÉTICA-A",
+      proposed: true,
+    },
+    {
+      id: "serviceScope",
+      label: "Serviço de escopo, quando aplicável (simulação)",
+      kind: "text",
+      placeholder: "Ex.: SERVIÇO-SINTÉTICO-01",
+      proposed: true,
+    },
+    {
+      id: "candidateValue",
+      label: "Conteúdo candidato para revisão",
+      kind: "textarea",
+      placeholder: "Não use valores institucionais ou dados pessoais",
+      proposed: true,
+    },
+    {
+      id: "effectiveFrom",
+      label: "Início de vigência (proposta)",
+      kind: "date",
+      proposed: true,
+    },
+    {
+      id: "effectiveUntil",
+      label: "Fim de vigência (proposta)",
+      kind: "date",
+      proposed: true,
+    },
+  ],
+  columns: [
+    { id: "resource", label: "Função / parâmetro" },
+    { id: "scope", label: "Escopo fictício" },
+    { id: "review", label: "Validação institucional" },
+    { id: "version", label: "Versão demonstrativa" },
+  ],
+  records: [
+    {
+      id: "M02-demo-1",
+      values: {
+        resource: "Serviços",
+        scope: "UNIDADE-SINTÉTICA-A",
+        review: "Candidato — não homologado",
+        version: "Demonstração 1",
+      },
+    },
+    {
+      id: "M02-demo-2",
+      values: {
+        resource: "Parâmetro temporal D00-09",
+        scope: "SERVIÇO-SINTÉTICO-01",
+        review: "Sem valor definido",
+        version: "Demonstração 1",
+      },
+    },
+  ],
+  flow: [
+    "Selecionar uma função prevista no escopo M02",
+    "Escolher unidade e, quando aplicável, serviço fictícios para a simulação",
+    "Rascunhar um conteúdo candidato sem cadastrar valores institucionais",
+    "Revisar vigência, versão e possíveis efeitos sobre referências históricas",
+    "Manter alterações sem efeito operacional até decisão e homologação",
+  ],
+  actions: [
+    "Simular configuração em memória",
+    "Filtrar por função",
+    "Visualizar histórico demonstrativo",
+  ],
+  notice:
+    "Protótipo apenas visual e em memória. Valores, ciclos de vida, vigência, calendários, fuso, capacidade, fila, prioridades, prazos, SLA, campos adicionais, permissões e responsáveis continuam candidatos quando não homologados. Não há API, persistência nem liberação de acesso institucional.",
+};

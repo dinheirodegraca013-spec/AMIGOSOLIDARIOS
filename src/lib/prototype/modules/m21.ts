@@ -1,0 +1,161 @@
+import type { PrototypeModule } from "../types";
+
+export const m21: PrototypeModule = {
+  id: "M21",
+  name: "Estoque e almoxarifado",
+  group: "Programas e recursos",
+  description:
+    "Protótipo local para visualizar cadastro de itens, movimentações e inventário físico.",
+  maturity: "base",
+  screens: [
+    "Visão geral",
+    "Itens e locais",
+    "Movimentações",
+    "Lotes e validade",
+    "Inventário físico",
+    "Histórico",
+  ],
+  metrics: [
+    {
+      label: "Dados reais",
+      value: "Nenhum",
+      note: "A tela usa somente registros fictícios",
+    },
+    {
+      label: "Integração",
+      value: "Desativada",
+      note: "Sem API ou persistência",
+    },
+    {
+      label: "Homologação",
+      value: "Pendente",
+      note: "Regras de estoque aguardam definição institucional",
+    },
+  ],
+  fields: [
+    {
+      id: "itemName",
+      label: "Produto",
+      kind: "text",
+      placeholder: "Simulação local, sem salvar",
+    },
+    {
+      id: "category",
+      label: "Categoria",
+      kind: "text",
+      placeholder: "A definir",
+    },
+    {
+      id: "internalCode",
+      label: "Código interno",
+      kind: "text",
+      placeholder: "A definir",
+    },
+    {
+      id: "measureUnit",
+      label: "Unidade de medida",
+      kind: "text",
+      placeholder: "Aguardando homologação",
+    },
+    {
+      id: "location",
+      label: "Localização",
+      kind: "text",
+      placeholder: "Aguardando definição",
+    },
+    {
+      id: "batch",
+      label: "Lote",
+      kind: "text",
+      placeholder: "Quando aplicável; regra pendente",
+    },
+    {
+      id: "expiryDate",
+      label: "Validade",
+      kind: "date",
+      placeholder: "Quando aplicável; regra pendente",
+    },
+    {
+      id: "movementType",
+      label: "Tipo de movimentação",
+      kind: "select",
+      options: ["Selecionar para demonstração"],
+      placeholder: "Tipos aguardam homologação",
+    },
+    {
+      id: "quantity",
+      label: "Quantidade demonstrativa",
+      kind: "number",
+      placeholder: "Não informa saldo nem registra movimento",
+    },
+    {
+      id: "reason",
+      label: "Motivo",
+      kind: "textarea",
+      placeholder: "Campo demonstrativo; regras pendentes",
+    },
+    {
+      id: "responsible",
+      label: "Responsável",
+      kind: "text",
+      placeholder: "Vínculo e alçada aguardam homologação",
+    },
+  ],
+  columns: [
+    { id: "item", label: "Produto" },
+    { id: "category", label: "Categoria" },
+    { id: "internalCode", label: "Código interno" },
+    { id: "measureUnit", label: "Unidade" },
+    { id: "location", label: "Localização" },
+    { id: "physical", label: "Estoque físico" },
+    { id: "reserved", label: "Estoque reservado" },
+    { id: "available", label: "Estoque disponível" },
+    { id: "batch", label: "Lote / validade" },
+    { id: "status", label: "Situação" },
+  ],
+  records: [
+    {
+      id: "M21-demo-item-a",
+      values: {
+        item: "Item fictício A",
+        category: "Exemplo",
+        internalCode: "—",
+        measureUnit: "Não definida",
+        location: "Não definida",
+        physical: "Sem dado",
+        reserved: "Sem dado",
+        available: "Sem dado",
+        batch: "Não informado",
+        status: "Demonstração",
+      },
+    },
+    {
+      id: "M21-demo-item-b",
+      values: {
+        item: "Item fictício B",
+        category: "Exemplo",
+        internalCode: "—",
+        measureUnit: "Não definida",
+        location: "Não definida",
+        physical: "Sem dado",
+        reserved: "Sem dado",
+        available: "Sem dado",
+        batch: "Não informado",
+        status: "Demonstração",
+      },
+    },
+  ],
+  flow: [
+    "Consultar item (demonstração)",
+    "Visualizar movimentação (sem registro)",
+    "Conferir inventário físico (sem saldo calculado)",
+    "Consultar histórico (fictício)",
+  ],
+  actions: [
+    "Simular cadastro de item",
+    "Simular movimentação",
+    "Filtrar demonstração",
+  ],
+  notice:
+    "Protótipo visual local: não consulta nem grava dados. Não exibe quantidades reais, não calcula saldo e não processa compras. Unidades, conversões, lotes, reservas, ajustes, movimentos e permissões aguardam homologação institucional.",
+};
