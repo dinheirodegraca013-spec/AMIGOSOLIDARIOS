@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:17:25Z",
+  "updated_at": "2026-12-14T13:29:37Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,12 +7,12 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
+      "head_sha": "f1fe583e380fe75e89b692baa94771795f7e0d51",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 99,
-      "observed_at": "2026-12-14T13:17:25Z",
-      "latest_code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "note": "tip observado antes deste checkpoint documental de escopo e ledger; nenhuma mudança de código após 7ecc."
+      "observed_at": "2026-12-14T13:29:37Z",
+      "latest_code_sha": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "note": "HEAD do PR observado antes do checkpoint documental; f1fe contém apenas ampliação de testes M03, não muda o comportamento da aplicação."
     },
     "ci": {
       "current": {
@@ -91,7 +91,7 @@
           "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
         }
       ],
-      "pending": "Nenhuma execução pendente para o código 7ecc; este checkpoint contém apenas documentação e usa [skip ci].",
+      "pending": "CI do commit f1fe583 ainda não aparece na API na observação registrada; #47 é o último CI verde, em 7eccf35.",
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -99,6 +99,12 @@
         "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608",
         "note": "execução repetida do evento de push; todos os jobs passaram",
         "observed_at": "2026-12-14T13:06:30Z"
+      },
+      "pending_checkpoint": {
+        "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+        "state": "PENDING_NO_RUN_LISTED",
+        "observed_at": "2026-12-14T13:29:37Z",
+        "note": "A consulta ao GitHub Actions retornou zero runs associados; aguardar a indexação/execução deste commit."
       }
     },
     "preview": {
@@ -123,10 +129,10 @@
       "pgTap": "CI #47 e #46 SUCCESS; localmente não executado"
     },
     "local_progress": {
-      "M03": "CPF/telefone normalizados para busca; busca por CPF/telefone permanece bloqueada até D00. Migração candidata de forma canônica e teste 01r publicados no 7ecc; CI #47/#46 SUCCESS. API não grava esses campos.",
-      "M05": "F01-F08 versionados e fluxo candidato. Correção de privacidade/anti-duplicação passou no CI #45; os campos cadastrais não são coletados nem persistidos até aprovação do caminho central auditável. Protocolo legível segue oculto.",
+      "M03": "CPF/telefone normalizados e testados; novo commit f1fe amplia casos inválidos/checksum/Unicode; CI pendente. API de gravação continua bloqueada; constraint SQL ainda sem checksum completo.",
+      "M05": "F01-F08 vinculados ao cadastro central; 97/97 testes integrados focados passaram localmente. Campos pessoais não são coletados/persistidos até aprovação do fluxo auditável.",
       "M06": "RPCs candidatas validam papel aprovado ligado à atribuição ativa; testes 01u–01w passaram em #47/#46. Grants fechados e sem homologação.",
-      "M07": "Criação atômica candidata e pgTAP passaram em CI #45; teste de protocolo impede exposição de formato não homologado no commit 7ecc.",
+      "M07": "Formatter legível permanece candidato isolado; nunca exposto na API/UI antes de homologar o formato.",
       "M08": "endpoint 403 fail-closed; sem acesso.",
       "M09_M11": "documentação candidata, sem implementação/aceite.",
       "M04": "bloqueado por D00-02/03/16."
@@ -140,17 +146,19 @@
       "remote_ci": "#37 SUCCESS no head 6352257."
     },
     "execution_split": {
-      "historical_ci": "CI #21/#29/#31/#37/#39/#45 SUCCESS; #33/#35/#41/#43 falharam em lint/sintaxe e foram corrigidos.",
-      "current_ci": "#47 SUCCESS e #46 SUCCESS no commit de código 7eccf351eb69e011b610610be34a375aaa3405a4; este checkpoint documental não altera esse código.",
-      "pending_ci": "Nenhuma execução pendente para o HEAD atual."
+      "historical_ci": "CI #21/#29/#37/#39/#45 SUCCESS; #33/#35/#41/#43 tiveram falhas corrigidas depois.",
+      "current_ci": "#47 SUCCESS no commit de código 7eccf351eb69e011b610610be34a375aaa3405a4; CI #45 SUCCESS também validou 01j no commit 2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591.",
+      "pending_ci": "Commit de testes f1fe583e380fe75e89b692baa94771795f7e0d51 publicado; nenhum run listado às 13:29:37Z."
     },
     "local_focused_validation": {
-      "observed_at": "2026-12-14T13:01:37Z",
-      "vitest": "159/159 em 10 arquivos",
-      "lint": "pass; 180 arquivos",
-      "typecheck": "pass",
+      "observed_at": "2026-12-14T13:29:37Z",
+      "vitest": "97/97 em 7 arquivos",
+      "biome": "pass; 11 arquivos",
       "diff_check": "pass",
-      "scope": "M03/M05/M06/M07 formulários/filas; não é execução da suíte completa"
+      "scope": "normalização M03, definições F01–F08, M05 recepção, M07 API e formatter candidato de protocolo",
+      "typecheck": "não repetido nesta rodada",
+      "build": "não repetido nesta rodada",
+      "pgTap": "não executado localmente; 01j passou em CI #45 e #47"
     }
   },
   "unavailable": [

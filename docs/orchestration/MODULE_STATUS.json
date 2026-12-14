@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:17:25Z",
+  "updated_at": "2026-12-14T13:29:37Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,14 +12,16 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
-    "ci_run": 47,
-    "ci_state": "SUCCESS",
+    "code_sha": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+    "ci_run": null,
+    "ci_state": "PENDING_NO_RUN_LISTED",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096",
-    "verified_at": "2026-12-14T13:06:30Z",
+    "verified_at": "2026-12-14T13:29:37Z",
     "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed",
-    "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0"
+    "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
+    "previous_green_code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
+    "previous_green_ci_run": 47
   },
   "modules": [
     {
@@ -27,7 +29,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate",
-      "evidence": "01j passou nos CI #29 (22 assertions) e #45/#47; controles de auditoria mantidos, grants fechados. M01 ainda depende dos gates/homologação."
+      "evidence": "01j passou em CI #45 (22 assertions) e #47; snapshots restritos, rollback preservado, grants fechados. M01 ainda depende dos gates/homologação."
     },
     {
       "id": "M02",
@@ -41,7 +43,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "Busca CPF/telefone fail-closed até D00; migration candidata e 01r aprovadas em CI #47/#46. Sem escrita de CPF/telefone na API; Parte 03 depende de M02/02E e homologação."
+      "evidence": "Normalizadores CPF/telefone; 41 focais e suíte integrada 97/97 em 7 arquivos passaram localmente. Commit f1fe pendente de CI. Busca/gravação restritas até aprovação; migration SQL candidata ainda não valida checksum CPF."
     },
     {
       "id": "M04",
@@ -55,7 +57,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "privacy_corrected_forms_incomplete",
-      "evidence": "Correção anti-duplicação passou CI #45; suite integrada local 159/159. F01–F08 ainda não coletam/persistem os campos pessoais; aprovação do fluxo central auditável pendente. Protocolo legível não homologado nem exibido."
+      "evidence": "F01–F08 vinculados ao beneficiário central; testes locais 97/97 em 7 arquivos, sem persistência de PII em requests. Fluxo de atualização central auditável e permissões ainda pendentes de homologação."
     },
     {
       "id": "M06",
@@ -69,7 +71,7 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "atomic_request_candidate_tested_protocol_blocked",
-      "evidence": "Fluxo e pgTAP passaram CI #45; teste que impede expor formato de protocolo não aprovado passou CI #47/#46. Módulo candidato, sem homologação/acesso."
+      "evidence": "Formatter de protocolo legível permanece isolado; cinco testes e contrato verificados. Não expor até homologar o formato. Commit de testes f1fe aguarda CI."
     },
     {
       "id": "M08",

@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-14T12:12:34Z",
+  "updated_at": "2026-12-14T13:29:37Z",
   "items": [
+    {
+      "id": "INT-003",
+      "scope": "testes de normalização M03 e verificação de status corrente",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "status": "CI_PENDING_NO_RUN_LISTED",
+      "checks": [
+        "Vitest focal 97/97 em 7 arquivos",
+        "Biome 11 arquivos PASS",
+        "git diff --check PASS",
+        "CI #45/#47 anteriores SUCCESS; 01j passou em #45/#47"
+      ],
+      "pending": [
+        "aguardar workflow do commit f1fe583; não confundir checks anteriores com head atual"
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main e Production intactas"
+    },
     {
       "production": "main and Production untouched",
       "head_sha": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",

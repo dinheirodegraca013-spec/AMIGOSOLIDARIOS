@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:17:25Z",
+  "updated_at": "2026-12-14T13:29:37Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -447,6 +447,43 @@
       "commit": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
       "tests": "verificação documental de diff semântico: apenas adendo de 76 linhas; CI de código #47 continua válido."
+    },
+    {
+      "id": "M03-NORM-TEST-002",
+      "module": "M03",
+      "requirement": "validar normalização CPF/telefone em entradas válidas, checksum inválido, Unicode e formatos malformados",
+      "priority": "P1",
+      "owner": "identity_normalization_review",
+      "status": "TESTING",
+      "depends_on": [],
+      "files": [
+        "src/lib/beneficiaries/identity-input.test.ts"
+      ],
+      "acceptance": "testes focados e formatador aprovados; CI do commit corrente verde antes de aceite técnico",
+      "evidence": "41/41 focais passaram; Biome e diff-check passaram; publicado em f1fe583e380fe75e89b692baa94771795f7e0d51.",
+      "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "CI remoto ainda não listado na consulta de 2026-12-14T13:29:37Z."
+    },
+    {
+      "id": "CI-CURRENT-002",
+      "module": "CI",
+      "requirement": "validar checkpoint de testes M03 no CI remoto integral",
+      "priority": "P0",
+      "owner": "root",
+      "status": "TESTING",
+      "depends_on": [
+        "M03-NORM-TEST-002"
+      ],
+      "files": [
+        ".github/workflows/ci.yml",
+        "src/lib/beneficiaries/identity-input.test.ts"
+      ],
+      "acceptance": "todos os jobs aplicacionais, DB/pgTAP/Auth/01B e Gitleaks concluídos com sucesso no commit f1fe583",
+      "evidence": "CI #47 continua sendo último verde; #45 validou 01j; a consulta do novo commit ainda não retornou run.",
+      "commit": "f1fe583e380fe75e89b692baa94771795f7e0d51",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "tests": "pendente de execução/indexação GitHub Actions."
     }
   ]
 }

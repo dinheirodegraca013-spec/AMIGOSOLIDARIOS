@@ -15,6 +15,30 @@
   ],
   "recent_completed": [
     {
+      "id": "protocol_candidate_review",
+      "task": "revisar protocolo M07 sem exposição prematura",
+      "status": "COMPLETED",
+      "result": "5 testes; formatter UUID aleatório determinístico segue isolado, sem exposição API/UI; formato aguarda homologação."
+    },
+    {
+      "id": "identity_normalization_review",
+      "task": "revisar CPF/telefone e cobrir entradas-limite",
+      "status": "COMPLETED",
+      "result": "41 focais; checksum incorreto, espaços, Unicode e extensão rejeitados; Biome/diff-check passaram; nenhuma gravação habilitada."
+    },
+    {
+      "id": "forms_f01_f08_tests",
+      "task": "ampliar testes F01–F08 e rejeição de PII em requests",
+      "status": "COMPLETED",
+      "result": "43 focais; API conserva vínculo central e rejeita payload pessoal sem aprovação; gates inalterados; Biome e diff-check passaram."
+    },
+    {
+      "id": "audit_01j_pgtap",
+      "task": "revisar 01j e controles de auditoria",
+      "status": "COMPLETED",
+      "result": "22 assertions; seleção code=null inequívoca; allowlist name/code/status; rollback em falha de auditoria; diff-check passou; CI #45 passou; sem runner local."
+    },
+    {
       "id": "fix_audit_snapshot_ci",
       "task": "fix pgTAP 01j query",
       "status": "COMPLETED",
@@ -39,13 +63,13 @@
       "result": "M08 403; M09-M11 docs only; TC135-183 TODO."
     }
   ],
-  "updated_at": "2026-12-14T13:17:25Z",
+  "updated_at": "2026-12-14T13:29:37Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "integrar os gates M03/M06, verificar CI e sincronizar registros",
-      "branch": "remote PR head 7eccf351eb69e011b610610be34a375aaa3405a4",
+      "task": "integrar checkpoint M03/F01–F08, atualizar evidências e acompanhar CI",
+      "branch": "PR #1; head f1fe583e380fe75e89b692baa94771795f7e0d51",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
@@ -80,14 +104,56 @@
       "branch": "shared workspace; checkpoint 7ecc",
       "specialty": "M06 authorization/pgTAP",
       "result": "01u–01w passed CI #47/#46; grants closed."
+    },
+    {
+      "id": "audit_01j_pgtap",
+      "task": "revisar 01j e controles de auditoria",
+      "status": "COMPLETED",
+      "result": "22 assertions; seleção code=null inequívoca; allowlist name/code/status; rollback em falha de auditoria; diff-check passou; CI #45 passou; sem runner local.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "audit_01j_pgtap",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "forms_f01_f08_tests",
+      "task": "ampliar testes F01–F08 e rejeição de PII em requests",
+      "status": "COMPLETED",
+      "result": "43 focais; API conserva vínculo central e rejeita payload pessoal sem aprovação; gates inalterados; Biome e diff-check passaram.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "forms_f01_f08_tests",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "identity_normalization_review",
+      "task": "revisar CPF/telefone e cobrir entradas-limite",
+      "status": "COMPLETED",
+      "result": "41 focais; checksum incorreto, espaços, Unicode e extensão rejeitados; Biome/diff-check passaram; nenhuma gravação habilitada.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "identity_normalization_review",
+      "completed_at": "2026-12-14T13:29:37Z"
+    },
+    {
+      "id": "protocol_candidate_review",
+      "task": "revisar protocolo M07 sem exposição prematura",
+      "status": "COMPLETED",
+      "result": "5 testes; formatter UUID aleatório determinístico segue isolado, sem exposição API/UI; formato aguarda homologação.",
+      "branch": "shared workspace / PR #1",
+      "started_at": "not exposed",
+      "specialty": "protocol_candidate_review",
+      "completed_at": "2026-12-14T13:29:37Z"
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T13:17:25Z",
+    "observed_at": "2026-12-14T13:29:37Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
-    "capacity_source": "runtime reports capacity for up to 100 subagents; snapshot observes zero subagents active, all four workers in this wave completed. Maximum is not active use.",
-    "note": "Onda focada concluída; quatro agentes especializados finalizaram; snapshot sem subagentes ativos antes deste commit documental."
+    "total_slots": 101,
+    "peak_concurrent_subagents_this_wave": 4,
+    "capacity_source": "Runtime expõe até 100 subagentes (101 slots contando o agente principal); quatro foram usados em paralelo nesta onda. Máximo anunciado não equivale a uso ativo.",
+    "note": "Todos os quatro subagentes desta onda concluíram; zero ativos no momento do registro."
   }
 }
