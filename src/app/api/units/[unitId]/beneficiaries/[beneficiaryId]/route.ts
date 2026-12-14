@@ -8,7 +8,7 @@ import {
   readAuthJson,
 } from "../../../../../../lib/auth/http";
 import { resolveCurrentUserAuthorizationWithClient } from "../../../../../../lib/authz/authorization-resolver";
-import { parseBeneficiaryIdentityInput } from "../../../../../../lib/beneficiaries/identity-input";
+import { parseBeneficiaryProfilePatch } from "../../../../../../lib/beneficiaries/profile-patch";
 import { createSupabaseRouteHandlerClient } from "../../../../../../lib/supabase/server";
 
 const uuidPattern =
@@ -126,8 +126,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     const parsed = await readAuthJson(request, 4096);
     if (!parsed.ok) return authResponse(parsed.status, { ok: false });
-    const identity = parseBeneficiaryIdentityInput(parsed.value);
-    if (!identity) return authResponse(400, { ok: false });
+    const profilePatch = parseBeneficiaryProfilePatch(parsed.value);
+    if (!profilePatch) return authResponse(400, { ok: false });
 
     response = new NextResponse();
     const client = createSupabaseRouteHandlerClient(request, response);
@@ -140,20 +140,49 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     });
     if (!principal) return authResponse(403, { ok: false }, response);
 
-    const update: { full_name: string; social_name?: string | null } = {
-      full_name: identity.fullName,
-    };
-    if (
-      typeof parsed.value === "object" &&
-      parsed.value !== null &&
-      Object.hasOwn(parsed.value, "socialName")
-    ) {
-      update.social_name = identity.socialName;
+    // No role mapping exists for this candidate capability; identity.update
+    // alone must never enable any central profile write.
+    const profilePrincipal = await resolveCurrentUserAuthorizationWithClient(
+      client,
+      {
+        permissionCode: "beneficiary.profile.update",
+        scope: { type: "unit", unitId },
+      },
+    );
+    if (!profilePrincipal) {
+      return authResponse(403, { ok: false }, response);
+    }
+
+    // D00-03/04/16 remain open; birth-date collection is explicitly blocked.
+    if (Object.hasOwn(profilePatch.update, "birth_date")) {
+      return authResponse(403, { ok: false }, response);
+    }
+
+    const requiredFieldPermissions = [
+      ...(Object.hasOwn(profilePatch.update, "rg") ||
+      Object.hasOwn(profilePatch.update, "cpf")
+        ? ["beneficiary.identity.update.restricted"]
+        : []),
+      ...(Object.hasOwn(profilePatch.update, "sus_card_number")
+        ? ["beneficiary.health.identity.update"]
+        : []),
+    ];
+    for (const permissionCode of requiredFieldPermissions) {
+      const fieldPrincipal = await resolveCurrentUserAuthorizationWithClient(
+        client,
+        {
+          permissionCode,
+          scope: { type: "unit", unitId },
+        },
+      );
+      if (!fieldPrincipal) {
+        return authResponse(403, { ok: false }, response);
+      }
     }
 
     const { data, error } = await client
       .from("beneficiaries")
-      .update(update)
+      .update(profilePatch.update)
       .eq("id", beneficiaryId)
       .eq("origin_unit_id", unitId)
       .select("id")

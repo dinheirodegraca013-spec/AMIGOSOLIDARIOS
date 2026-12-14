@@ -86,6 +86,10 @@ function patchRequest(
   );
 }
 
+function profilePatchBody(fields: Record<string, unknown>, formId = "F01") {
+  return JSON.stringify({ formId, formVersion: 1, ...fields });
+}
+
 function context(
   unit = unitId,
   beneficiary = beneficiaryId,
@@ -265,7 +269,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     "rejects malformed %s UUID before authorization",
     async (_kind, unit, beneficiary) => {
       const response = await PATCH(
-        patchRequest('{"fullName":"Nome Atualizado"}'),
+        patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
         context(unit, beneficiary),
       );
 
@@ -276,7 +280,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     },
   );
 
-  it("rejects non-JSON and extra identity or provenance fields before auth", async () => {
+  it("rejects non-JSON and fields outside F01-F08 or forged provenance before auth", async () => {
     const wrongContentType = await PATCH(
       patchRequest(
         "fullName=Nome",
@@ -286,12 +290,18 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
       context(),
     );
     const extraField = await PATCH(
-      patchRequest('{"fullName":"Nome","cpf":"000"}'),
+      patchRequest(
+        profilePatchBody({ fullName: "Nome", socialName: "Nome social" }),
+      ),
       context(),
     );
     const forgedProvenance = await PATCH(
       patchRequest(
-        '{"fullName":"Nome","createdBy":"11111111-1111-4111-8111-111111111111","originUnitId":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"}',
+        profilePatchBody({
+          fullName: "Nome",
+          createdBy: "11111111-1111-4111-8111-111111111111",
+          originUnitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        }),
       ),
       context(),
     );
@@ -308,7 +318,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     mocks.hasAal2.mockResolvedValueOnce(false);
 
     const response = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado"}'),
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
 
@@ -322,12 +332,12 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     mocks.authorize.mockResolvedValueOnce(null);
 
     const response = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado"}'),
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
 
     expect(response.status).toBe(403);
-    expect(mocks.authorize).toHaveBeenCalledExactlyOnceWith(routeClient, {
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, routeClient, {
       permissionCode: "beneficiary.identity.update",
       scope: { type: "unit", unitId },
     });
@@ -335,22 +345,54 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     expect(mocks.update).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["address", { address: "Rua Sintética" }],
+    ["phone", { phone: "11999999999" }],
+  ])(
+    "fails closed for common %s writes unless beneficiary.profile.update is approved",
+    async (_field, fields) => {
+      mocks.authorize
+        .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
+        .mockResolvedValueOnce(null);
+
+      const response = await PATCH(
+        patchRequest(profilePatchBody(fields)),
+        context(),
+      );
+
+      expect(response.status).toBe(403);
+      expect(mocks.authorize).toHaveBeenNthCalledWith(1, routeClient, {
+        permissionCode: "beneficiary.identity.update",
+        scope: { type: "unit", unitId },
+      });
+      expect(mocks.authorize).toHaveBeenNthCalledWith(2, routeClient, {
+        permissionCode: "beneficiary.profile.update",
+        scope: { type: "unit", unitId },
+      });
+      expect(mocks.from).not.toHaveBeenCalled();
+      expect(mocks.update).not.toHaveBeenCalled();
+    },
+  );
+
   it("updates only permitted identity fields for the requested beneficiary in that unit", async () => {
     const response = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado","socialName":"Nome Social"}'),
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
-    expect(mocks.authorize).toHaveBeenCalledExactlyOnceWith(routeClient, {
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, routeClient, {
       permissionCode: "beneficiary.identity.update",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(2, routeClient, {
+      permissionCode: "beneficiary.profile.update",
       scope: { type: "unit", unitId },
     });
     expect(mocks.from).toHaveBeenCalledExactlyOnceWith("beneficiaries");
     expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
       full_name: "Nome Atualizado",
-      social_name: "Nome Social",
     });
     expect(mocks.eq).toHaveBeenCalledWith("id", beneficiaryId);
     expect(mocks.eq).toHaveBeenCalledWith("origin_unit_id", unitId);
@@ -358,9 +400,359 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
-  it("leaves social name unchanged when the optional field is omitted", async () => {
+  it("normalizes and persists only the central fields listed by F01-F08", async () => {
     const response = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado"}'),
+      patchRequest(
+        profilePatchBody(
+          {
+            fullName: "  Pessoa Sintética Atualizada ",
+            rg: " RG-SINTETICO-42 ",
+            cpf: "529.982.247-25",
+            susCard: "123 456 789 012 345",
+            address: "  Rua Sintética, 10 ",
+            neighborhood: " Centro ",
+            postalCode: "12345-678",
+            phone: "+55 (11) 99999-9999",
+          },
+          "F02",
+        ),
+      ),
+      context(),
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
+      full_name: "Pessoa Sintética Atualizada",
+      rg: "RG-SINTETICO-42",
+      cpf: "52998224725",
+      sus_card_number: "123456789012345",
+      address: "Rua Sintética, 10",
+      neighborhood: "Centro",
+      postal_code: "12345678",
+      phone: "5511999999999",
+    });
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+  });
+
+  it.each([
+    ["bad checksum CPF", { cpf: "52998224724" }, "F02"],
+    ["formatted but malformed CPF", { cpf: "529-982-247-25" }, "F02"],
+    ["impossible birth date", { birthDate: "2001-02-29" }, "F02"],
+    ["future birth date", { birthDate: "2999-01-01" }, "F02"],
+    ["invalid SUS card", { susCard: "CNS-SINTETICO-001" }, "F02"],
+    ["invalid postal code", { postalCode: "1234-567" }, "F02"],
+    ["invalid phone", { phone: "1234567" }, "F01"],
+    ["blank address", { address: "   " }, "F01"],
+    [
+      "registration date is server-generated",
+      { registrationDate: "2026-12-14" },
+      "F01",
+    ],
+    [
+      "referral belongs to the request",
+      { referral: "indicação sintética" },
+      "F01",
+    ],
+    [
+      "professional belongs to the service request",
+      { professional: "Profissional" },
+      "F04",
+    ],
+    [
+      "equipment belongs to F08 request data",
+      { equipmentRequested: "Andador" },
+      "F08",
+    ],
+  ])(
+    "rejects invalid or non-profile F01-F08 input: %s before auth",
+    async (_label, fields, formId) => {
+      const response = await PATCH(
+        patchRequest(profilePatchBody(fields, formId)),
+        context(),
+      );
+
+      expect(response.status).toBe(400);
+      expect(mocks.hasAal2).not.toHaveBeenCalled();
+      expect(mocks.authorize).not.toHaveBeenCalled();
+      expect(mocks.from).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    [
+      "F01",
+      {
+        fullName: "Pessoa",
+        address: "Rua",
+        neighborhood: "Centro",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        address: "Rua",
+        neighborhood: "Centro",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F02",
+      {
+        fullName: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        susCard: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postalCode: "12345678",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        sus_card_number: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postal_code: "12345678",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F03",
+      {
+        fullName: "Pessoa",
+        address: "Rua",
+        neighborhood: "Centro",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        address: "Rua",
+        neighborhood: "Centro",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F04",
+      {
+        fullName: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        susCard: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postalCode: "12345678",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        sus_card_number: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postal_code: "12345678",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F05",
+      {
+        fullName: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        susCard: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postalCode: "12345678",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        sus_card_number: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postal_code: "12345678",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F06",
+      {
+        fullName: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        susCard: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postalCode: "12345678",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        sus_card_number: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postal_code: "12345678",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F07",
+      {
+        fullName: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        susCard: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postalCode: "12345678",
+        phone: "11999999999",
+      },
+      {
+        full_name: "Pessoa",
+        rg: "RG-1",
+        cpf: "52998224725",
+        sus_card_number: "123456789012345",
+        address: "Rua",
+        neighborhood: "Centro",
+        postal_code: "12345678",
+        phone: "11999999999",
+      },
+    ],
+    [
+      "F08",
+      { fullName: "Pessoa", address: "Rua", phone: "11999999999" },
+      {
+        full_name: "Pessoa",
+        address: "Rua",
+        phone: "11999999999",
+      },
+    ],
+  ])(
+    "accepts only the central-profile fields allowed by %s",
+    async (formId, fields, expectedUpdate) => {
+      const response = await PATCH(
+        patchRequest(profilePatchBody(fields, formId)),
+        context(),
+      );
+
+      expect(response.status).toBe(200);
+      expect(mocks.update).toHaveBeenCalledExactlyOnceWith(expectedUpdate);
+    },
+  );
+
+  it("rejects a valid F01 field when the selected form is F08", async () => {
+    const response = await PATCH(
+      patchRequest(profilePatchBody({ neighborhood: "Centro" }, "F08")),
+      context(),
+    );
+
+    expect(response.status).toBe(400);
+    expect(mocks.hasAal2).not.toHaveBeenCalled();
+    expect(mocks.authorize).not.toHaveBeenCalled();
+  });
+
+  it("requires additional field capabilities for restricted and health identifiers", async () => {
+    mocks.authorize
+      .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
+      .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
+      .mockResolvedValueOnce(null);
+
+    const restricted = await PATCH(
+      patchRequest(profilePatchBody({ cpf: "52998224725" }, "F02")),
+      context(),
+    );
+
+    expect(restricted.status).toBe(403);
+    expect(mocks.authorize).toHaveBeenNthCalledWith(3, routeClient, {
+      permissionCode: "beneficiary.identity.update.restricted",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+
+    mocks.authorize
+      .mockReset()
+      .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
+      .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })
+      .mockResolvedValueOnce(null);
+    const health = await PATCH(
+      patchRequest(profilePatchBody({ susCard: "123456789012345" }, "F02")),
+      context(),
+    );
+
+    expect(health.status).toBe(403);
+    expect(mocks.authorize).toHaveBeenNthCalledWith(3, routeClient, {
+      permissionCode: "beneficiary.health.identity.update",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("keeps birth-date writes blocked until D00-03/04/16 approval", async () => {
+    const response = await PATCH(
+      patchRequest(profilePatchBody({ birthDate: "2000-01-01" }, "F02")),
+      context(),
+    );
+
+    expect(response.status).toBe(403);
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, routeClient, {
+      permissionCode: "beneficiary.identity.update",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(2, routeClient, {
+      permissionCode: "beneficiary.profile.update",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("rejects an unsupported form version before authentication", async () => {
+    const response = await PATCH(
+      patchRequest('{"formId":"F01","formVersion":2,"fullName":"Pessoa"}'),
+      context(),
+    );
+
+    expect(response.status).toBe(400);
+    expect(mocks.hasAal2).not.toHaveBeenCalled();
+    expect(mocks.authorize).not.toHaveBeenCalled();
+  });
+
+  it("allows explicitly clearing a nullable central field", async () => {
+    const response = await PATCH(
+      patchRequest(profilePatchBody({ phone: null })),
+      context(),
+    );
+
+    expect(response.status).toBe(200);
+    expect(mocks.update).toHaveBeenCalledExactlyOnceWith({ phone: null });
+  });
+
+  it("rejects an empty patch and a nullable full name", async () => {
+    const empty = await PATCH(
+      patchRequest('{"formId":"F01","formVersion":1}'),
+      context(),
+    );
+    const nullName = await PATCH(
+      patchRequest(profilePatchBody({ fullName: null })),
+      context(),
+    );
+
+    expect(empty.status).toBe(400);
+    expect(nullName.status).toBe(400);
+    expect(mocks.hasAal2).not.toHaveBeenCalled();
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("updates only submitted fields and leaves omitted profile fields unchanged", async () => {
+    const response = await PATCH(
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
 
@@ -373,7 +765,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
   it("does not claim success when the scoped row is absent or the database rejects the update", async () => {
     mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
     const absent = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado"}'),
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
     mocks.maybeSingle.mockResolvedValueOnce({
@@ -381,7 +773,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
       error: { code: "42501", message: "update denied" },
     });
     const rejected = await PATCH(
-      patchRequest('{"fullName":"Nome Atualizado"}'),
+      patchRequest(profilePatchBody({ fullName: "Nome Atualizado" })),
       context(),
     );
 

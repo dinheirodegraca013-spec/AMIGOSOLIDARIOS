@@ -111,6 +111,11 @@ describe("M07 candidate API", () => {
       { params: Promise.resolve({ unitId }) },
     );
     expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({
+      requestId,
+      protocolCode: "REQ-CCCCCCCCCCCC4CCC8CCCCCCCCCCCCCCC",
+      protocolCodeStatus: "provisional",
+    });
     expect(mocks.rpc).toHaveBeenCalledWith("sigs_request_create", {
       p_unit_id: unitId,
       p_beneficiary_id: beneficiaryId,
@@ -234,5 +239,46 @@ describe("M07 candidate API", () => {
     expect(mocks.authorize).not.toHaveBeenCalled();
     expect(mocks.from).not.toHaveBeenCalled();
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("never returns a protocol code when request creation fails", async () => {
+    mocks.from.mockImplementation((table: string) =>
+      query({ id: table === "units" ? unitId : beneficiaryId }),
+    );
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "42501", message: "denied" },
+    });
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).not.toHaveProperty("protocolCode");
+  });
+
+  it("does not return a protocol code for a malformed database request ID", async () => {
+    mocks.from.mockImplementation((table: string) =>
+      query({ id: table === "units" ? unitId : beneficiaryId }),
+    );
+    mocks.rpc.mockResolvedValueOnce({ data: "invalid-id", error: null });
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).not.toHaveProperty("protocolCode");
   });
 });

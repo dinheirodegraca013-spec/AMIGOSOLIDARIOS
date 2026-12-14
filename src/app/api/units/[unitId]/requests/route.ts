@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
+import { formatCandidateProtocolCode } from "../../../../../lib/requests/protocol-code";
 import {
   authJson,
   authorizeRequests,
@@ -120,7 +121,12 @@ export async function POST(request: NextRequest, context: RouteContext) {
       return authResponse(503, { ok: false }, checked.response);
     return authResponse(
       201,
-      { ok: true, requestId: data.toLowerCase() },
+      {
+        ok: true,
+        requestId: data.toLowerCase(),
+        protocolCode: formatCandidateProtocolCode(data),
+        protocolCodeStatus: "provisional",
+      },
       checked.response,
     );
   } catch {

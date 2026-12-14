@@ -103,6 +103,22 @@ const expectedFields: Record<ReceptionFormId, string[]> = {
   ],
 };
 
+const officialLabels: Record<string, string> = {
+  registrationDate: "Data do cadastro",
+  referral: "Indicação",
+  fullName: "Nome",
+  rg: "RG",
+  cpf: "CPF",
+  birthDate: "Data de nascimento",
+  susCard: "Cartão SUS",
+  address: "Endereço",
+  neighborhood: "Bairro",
+  postalCode: "CEP",
+  phone: "Telefone",
+  professional: "Profissional designado",
+  equipmentRequested: "Equipamento solicitado",
+};
+
 describe("reception form definitions", () => {
   it("defines exactly F01–F08 and only their official fields", () => {
     expect(receptionFormDefinitions.map(({ id }) => id)).toEqual([
@@ -119,6 +135,9 @@ describe("reception form definitions", () => {
     for (const form of receptionFormDefinitions) {
       const ids = form.fields.map(({ id }) => id);
       expect(ids).toEqual(expectedFields[form.id]);
+      expect(form.fields.map(({ id, label }) => [id, label])).toEqual(
+        expectedFields[form.id].map((id) => [id, officialLabels[id]]),
+      );
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
@@ -150,6 +169,21 @@ describe("reception form definitions", () => {
             visibleByDefault: false,
           });
         }
+      }
+    }
+  });
+
+  it("keeps every nonrestricted official field visible and nonrestricted", () => {
+    for (const form of receptionFormDefinitions) {
+      for (const field of form.fields) {
+        if (["rg", "cpf", "susCard"].includes(field.id)) continue;
+        if (field.id === "registrationDate") {
+          expect(field.serverGenerated).toBe(true);
+          continue;
+        }
+        expect(field).toMatchObject({ visibleByDefault: true });
+        expect(field.restricted).toBeUndefined();
+        expect(field.requiresApprovedAccess).toBeUndefined();
       }
     }
   });

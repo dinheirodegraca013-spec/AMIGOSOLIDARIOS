@@ -6,6 +6,7 @@ import {
   type ReceptionFormId,
   receptionFormDefinitions,
 } from "../../../../../lib/reception/form-definitions";
+import { formatCandidateProtocolCode } from "../../../../../lib/requests/protocol-code";
 
 type Beneficiary = { id: string; fullName: string; socialName: string | null };
 type SearchMode = "name" | "cpf" | "phone" | "id";
@@ -225,9 +226,16 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
         uuidPattern.test(payload.requestId)
           ? payload.requestId.toLowerCase()
           : null;
-      if (!requestId) throw new Error("Solicitação não confirmada.");
+      const protocolCode =
+        requestId &&
+        typeof payload.protocolCode === "string" &&
+        payload.protocolCode === formatCandidateProtocolCode(requestId) &&
+        payload.protocolCodeStatus === "provisional"
+          ? payload.protocolCode
+          : null;
+      if (!protocolCode) throw new Error("Solicitação não confirmada.");
       setRequestStatus(
-        `Solicitação registrada. Identificador: ${requestId}. O número de protocolo legível ainda não é emitido.`,
+        `Solicitação registrada. Referência técnica provisória: ${protocolCode}. Não é protocolo oficial; o formato aguarda homologação institucional.`,
       );
       setFormStatus("");
       setFormValues({});

@@ -54,7 +54,12 @@ beforeEach(() => {
         });
       if (url.endsWith("/requests") && init?.method === "POST")
         return Response.json(
-          { ok: true, requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" },
+          {
+            ok: true,
+            requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            protocolCode: "REQ-DDDDDDDDDDDD4DDD8DDDDDDDDDDDDDDD",
+            protocolCodeStatus: "provisional",
+          },
           { status: 201 },
         );
       if (init?.method === "POST")
@@ -250,9 +255,49 @@ it("creates an F08 request using only the selected central identity and equipmen
   );
   expect(container.textContent).toContain("Solicitação registrada.");
   expect(container.textContent).toContain(
-    "O número de protocolo legível ainda não é emitido.",
+    "Referência técnica provisória: REQ-DDDDDDDDDDDD4DDD8DDDDDDDDDDDDDDD.",
   );
-  expect(container.textContent).not.toContain("REQ-");
+  expect(container.textContent).toContain("Não é protocolo oficial");
+  expect(container.textContent).toContain(
+    "o formato aguarda homologação institucional.",
+  );
+  expect(container.textContent).not.toContain(
+    "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  );
+});
+
+it("does not display a protocol when request creation fails", async () => {
+  await render();
+  await selectBeneficiary();
+  await selectOfficialForm("F01");
+  fetchMock.mockImplementation(async (input, init) => {
+    if (String(input).endsWith("/requests") && init?.method === "POST")
+      return Response.json(
+        {
+          ok: false,
+          protocolCode: "REQ-SHOULDNEVERDISPLAY",
+          requestId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+        },
+        { status: 503 },
+      );
+    return Response.json({ ok: true, visits: currentVisits });
+  });
+  const form = container.querySelector(
+    '[aria-labelledby="official-form-heading"] form',
+  ) as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+
+  expect(container.textContent).toContain(
+    "Solicitação não autorizada ou indisponível.",
+  );
+  expect(container.textContent).not.toContain("REQ-SHOULDNEVERDISPLAY");
+  expect(container.textContent).not.toContain(
+    "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  );
 });
 
 it("keeps central F01 fields out of request data and submits only indication", async () => {
