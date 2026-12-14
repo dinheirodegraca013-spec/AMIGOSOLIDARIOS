@@ -1,25 +1,13 @@
 # Bloqueios e pendências atuais
 
-Atualizado: 2026-12-14T11:52:00Z.
+Atualizado: 2026-12-14T12:05:00Z.
 
-## Evidência concluída
-- CI remoto #21 SUCCESS no commit 21102b591fa8af0af482fd256a6e81a27aeca4a: aplicação, migrations/pgTAP/Auth/MFA/recuperação/corrida 01B e secret scan. https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625
-- Validação local após integrações: 877/877 Vitest, 15/15 Node, typecheck, lint, build Next.js e diff-check passaram. Código novo ainda aguarda CI remoto.
-- M03 busca exata: 53/53; M05 UI: 5/5; M06 associação setor/serviço via RPC: rota 4/4; M07 POST F01-F08: API 11/11; M08 payload: 9/9.
-- M05 segue incompleto: campos demográficos/profissional da prévia não são persistidos, cadastro central não foi criado pelo fluxo e protocolo legível não existe.
-- M07 pgTAP (33 asserts) e M06 pgTAP novos não rodaram localmente; CI remoto precisa validar o checkpoint.
+## CI
+- Baseline #21 SUCCESS no commit 21102b5: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625
+- CI #25 no commit d184f58: app e Gitleaks passaram; banco/pgTAP falhou somente na constraint de snapshots e nas assertions 01h/01i incompatíveis com duas colunas novas. 01n/01o truncaram como consequência da falha do update.
+- Correção local reviewed: exige ambos snapshots, chaves exatas name/code/status, aceita code JSON null; 01h/01i usam 9 colunas e 01j adiciona teste. pgTAP local não disponível; próximo CI é o gate.
+- Localmente: 877 Vitest, 15 Node, typecheck, lint, build e diff-check passaram antes deste ajuste SQL.
 
-## Técnicos e ambiente
-- Readiness DEV: último registro /api/ready 503; Auth/signup hospedado não foi alterado.
-- M06 e M07 API/DB permanecem fail-closed; M08 endpoint continua 403.
-- M04 não grava indicações até D00-02/03/16. M09-M11 ainda não implementados.
-- Preview READY não significa Production nem readiness operacional.
-
-## Institucionais
-- Matriz RBAC/RLS, alçadas, papéis, homologador, finalidade e retenção aguardam aprovação; privilégios permanecem fechados.
-- M01/M02 e TC073-TC084 sem aceite institucional.
-- F01-F08 têm proveniência da equipe; os dados devem respeitar finalidade e acesso mínimo.
-- M36/M37 e RN081-RN100 permanecem propostas.
-- main, Supabase hospedado, Vercel Production e acessos institucionais não foram alterados.
-
-Sem prazo confiável: throughput aprovado e esforço restante não mensurados.
+## Produto/ambiente
+M05 não persiste todos os campos nem tem protocolo legível. M08 endpoint permanece 403. Readiness DEV último registro 503. M01/M02 e TC073-TC084 aguardam aceite. Privilégios seguem fechados.
+Sem migration hospedada, acesso institucional, mudança em main ou Production.

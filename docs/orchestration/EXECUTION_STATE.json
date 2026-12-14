@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:50:00Z",
+  "updated_at": "2026-12-14T12:05:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -55,7 +55,6 @@
     "state": "success",
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625"
   },
-  "active_work": [],
   "latest_local_verification": {
     "vitest": "877/877",
     "node": "15/15",
@@ -63,5 +62,17 @@
     "lint": "pass",
     "build": "pass",
     "pgTap": "awaiting remote CI"
-  }
+  },
+  "active_work": [],
+  "latest_ci_result": {
+    "commit": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
+    "run": 25,
+    "state": "partial_failure",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49280697915",
+    "application": "success",
+    "database": "failure",
+    "secret_scan": "success",
+    "root_cause": "nullable unit code rejected; stale assertions 01h/01i"
+  },
+  "fix_review": "Reviewed; exact restricted keys and closed grants preserved; local pgTAP unavailable"
 }

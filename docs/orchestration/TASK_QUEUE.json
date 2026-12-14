@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:50:00Z",
+  "updated_at": "2026-12-14T12:05:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -245,6 +245,27 @@
       "commit": "local only",
       "pr": null,
       "tests": "pending"
+    },
+    {
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "owner": "fix_audit_snapshot_ci",
+      "evidence": "Constraint now requires both restricted snapshots and permits code JSON null; 01h/01i expect 9 fields; 01j covers nullable code, missing snapshots and rollback. diff-check passes; no local pgTAP runtime.",
+      "requirement": "fix snapshot constraint regression from migration 01F",
+      "status": "REVIEW",
+      "commit": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
+      "id": "CI-002",
+      "acceptance": "allow nullable unit code only while restricting snapshots to name/code/status; existing and new pgTAP pass",
+      "priority": "P0",
+      "depends_on": [
+        "CI-001"
+      ],
+      "module": "CI/DB",
+      "files": [
+        "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql",
+        "supabase/tests/01h_sigs_security_audit_draft.test.sql",
+        "supabase/tests/01i_unit_creation_audit_draft.test.sql"
+      ],
+      "tests": "pending local CI rerun"
     }
   ]
 }

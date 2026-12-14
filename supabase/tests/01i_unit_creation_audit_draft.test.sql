@@ -96,8 +96,8 @@ SELECT is(
    FROM information_schema.columns
    WHERE table_schema = 'private'
      AND table_name = 'sigs_security_audit_events'),
-  7,
-  'the audit event shape contains no unit name, code, or payload columns'
+  9,
+  'the audit event shape contains only typed fields and before/after snapshots, with no general payload'
 );
 
 SELECT set_config('request.jwt.claim.sub', '', true);

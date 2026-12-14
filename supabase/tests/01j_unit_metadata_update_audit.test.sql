@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(20);
+SELECT plan(22);
 
 SELECT is(
   (SELECT description FROM public.permissions
@@ -166,6 +166,29 @@ SELECT is(
     'status', 'inactive'
   ),
   'the audit snapshot records only the three allowed new values'
+);
+UPDATE public.units
+SET code = NULL
+WHERE id = 'faca1d00-0000-4000-8000-000000000022'; -- gitleaks:allow: synthetic target UUID for pgTAP only
+SELECT ok(
+  (SELECT audit_before ? 'code'
+      AND audit_after ? 'code'
+      AND jsonb_typeof(audit_after->'code') = 'null'
+    FROM private.sigs_security_audit_events
+    WHERE event_code = 'institution.unit.updated'
+      AND target_id = 'faca1d00-0000-4000-8000-000000000022'::uuid
+      AND audit_after->>'name' = 'Unidade sintética atualizada'),
+  'the optional unit code may be null while remaining explicitly present in both snapshots'
+);
+SELECT throws_ok(
+  $$INSERT INTO private.sigs_security_audit_events (
+       event_code, target_type, target_id, result
+     ) VALUES (
+       'institution.unit.updated', 'unit',
+       'faca1d00-0000-4000-8000-000000000022', 'success'
+     )$$,
+  '23514', NULL,
+  'unit update audit events require both before and after snapshots'
 );
 SELECT is(
   (SELECT count(*)::integer FROM public.user_unit_assignments

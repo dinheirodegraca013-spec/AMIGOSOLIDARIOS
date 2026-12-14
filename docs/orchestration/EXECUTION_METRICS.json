@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:50:00Z",
+  "updated_at": "2026-12-14T12:05:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,17 +7,20 @@
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
+      "head_sha": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
       "changed_files": 72,
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a"
     },
     "ci": {
-      "run": 21,
-      "state": "success",
+      "run": 25,
+      "state": "partial_failure",
       "failures": [],
       "fixes": "CI #21 passou integralmente no checkpoint remoto.",
       "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49231992625",
-      "code_sha": "21102b591fa8af0af482fd256a6e81a27aeca4a"
+      "code_sha": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
+      "failure": "DB/pgTAP: nullable unit code rejected by audit snapshot constraint; 01h/01i expected old seven-column shape",
+      "run_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49280697915",
+      "fix_status": "local fix reviewed; remote revalidation pending"
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -30,7 +33,6 @@
     "m06_migration": "in remote Draft PR branch; hosted Supabase application not established",
     "readiness": "DEV /api/ready last recorded 503; Auth gate not changed",
     "safety": "No institutional access, grants/policies, hosted migrations, or Production changes",
-    "active_agents": [],
     "local_full_verification": {
       "vitest": "877/877",
       "node": "15/15",
@@ -47,7 +49,9 @@
       "M07": "POST 11/11; typecheck/Biome; pgTAP pending CI",
       "M08": "payload validation 9/9; API remains blocked",
       "M04": "blocked by D00-02/03/16"
-    }
+    },
+    "active_agents": [],
+    "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found"
   },
   "unavailable": [
     "Plus usage limits",

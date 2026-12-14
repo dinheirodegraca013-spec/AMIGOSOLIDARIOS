@@ -12,8 +12,8 @@ SELECT is(
    FROM information_schema.columns
    WHERE table_schema = 'private'
      AND table_name = 'sigs_security_audit_events'),
-  ARRAY['event_id', 'actor_id', 'event_code', 'target_type', 'target_id', 'occurred_at', 'result']::text[],
-  'audit events store only actor, format-checked event code, typed target, database time, and result'
+  ARRAY['event_id', 'actor_id', 'event_code', 'target_type', 'target_id', 'occurred_at', 'result', 'audit_before', 'audit_after']::text[],
+  'audit events store typed server fields and only the two restricted unit snapshots'
 );
 SELECT is(
   (SELECT data_type FROM information_schema.columns

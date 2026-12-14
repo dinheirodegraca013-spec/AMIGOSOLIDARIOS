@@ -8,17 +8,19 @@ ALTER TABLE private.sigs_security_audit_events
     CHECK (
       event_code <> 'institution.unit.updated'
       OR (
-        jsonb_typeof(audit_before) = 'object'
+        audit_before IS NOT NULL
+        AND audit_after IS NOT NULL
+        AND jsonb_typeof(audit_before) = 'object'
         AND audit_before ?& ARRAY['name', 'code', 'status']
         AND audit_before - ARRAY['name', 'code', 'status'] = '{}'::jsonb
         AND jsonb_typeof(audit_before->'name') = 'string'
-        AND jsonb_typeof(audit_before->'code') = 'string'
+        AND jsonb_typeof(audit_before->'code') IN ('string', 'null')
         AND jsonb_typeof(audit_before->'status') = 'string'
         AND jsonb_typeof(audit_after) = 'object'
         AND audit_after ?& ARRAY['name', 'code', 'status']
         AND audit_after - ARRAY['name', 'code', 'status'] = '{}'::jsonb
         AND jsonb_typeof(audit_after->'name') = 'string'
-        AND jsonb_typeof(audit_after->'code') = 'string'
+        AND jsonb_typeof(audit_after->'code') IN ('string', 'null')
         AND jsonb_typeof(audit_after->'status') = 'string'
       )
     ) NOT VALID;

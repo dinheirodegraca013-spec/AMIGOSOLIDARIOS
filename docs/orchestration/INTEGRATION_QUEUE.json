@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T11:52:00Z",
+  "updated_at": "2026-12-14T12:05:00Z",
   "items": [
     {
       "production": "main and Production untouched",
-      "head_sha": "a606bd18fe042ac7dde6633aaa0c87e5655b86de",
+      "head_sha": "d184f584a50944ebb7b6aad5ecca7075efedba5e",
       "scope": "baseline + escopo SIGS 2.2 + M01-M08 candidates + ledgers",
       "checks": [
-        "CI #21 SUCCESS no commit 21102b5",
-        "local 877 Vitest + 15 Node + typecheck + lint + build + diff-check passed",
-        "new local code not remotely verified"
+        "CI #25 app PASS",
+        "CI #25 secret scan PASS",
+        "CI #25 DB failure isolated to audit snapshot constraint and stale shape assertions",
+        "local SQL correction reviewed; diff-check pass; pgTAP unavailable"
       ],
       "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "status": "LOCAL_CHECKPOINT_READY_CI_PENDING",
+      "status": "FIX_CANDIDATE_READY_CI_PENDING",
       "pending": [
-        "publish sanitized tree with expected-head guard",
-        "verify full CI including pgTAP and secret scan",
-        "refresh readiness only through supported DEV configuration"
+        "publish narrow SQL/test/ledger fix to Draft PR",
+        "rerun full remote CI and confirm migration plus all pgTAP"
       ],
       "id": "INT-001",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",

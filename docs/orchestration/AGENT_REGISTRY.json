@@ -14,51 +14,39 @@
   ],
   "recent_completed": [
     {
-      "id": "m03_existing_code",
-      "result": "53/53 focal + Biome; local only",
-      "task": "M03 exact beneficiary search",
-      "status": "COMPLETED"
+      "result": "patch reviewed; git diff --check; pgTAP unavailable local",
+      "task": "fix 01F nullable code and snapshot shape tests",
+      "status": "COMPLETED",
+      "id": "fix_audit_snapshot_ci"
     },
     {
-      "id": "m05_reception_submit_flow",
-      "result": "5/5 focal; local only; fields/profile persistence remain incomplete",
-      "task": "M05 UI search and submit integration",
-      "status": "COMPLETED"
+      "result": "only audit snapshot failure; other jobs successful",
+      "task": "diagnose CI #25 DB failure",
+      "status": "COMPLETED",
+      "id": "ci25_failure_review"
     },
     {
-      "id": "m06_secure_read",
-      "result": "route 4/4, typecheck/Biome; pgTAP pending CI",
-      "task": "M06 scoped service-department read RPC",
-      "status": "COMPLETED"
-    },
-    {
-      "id": "m07_requests_candidate",
-      "result": "API 11/11, typecheck/Biome; pgTAP pending CI",
-      "task": "M07 atomic request POST F01-F08",
-      "status": "COMPLETED"
-    },
-    {
-      "id": "m08_referrals_endpoint",
-      "result": "9/9; endpoint still blocked",
-      "task": "M08 input validation candidate",
-      "status": "COMPLETED"
+      "result": "restricted snapshots, no grant changes; CI pending",
+      "task": "independent review of SQL fix",
+      "status": "COMPLETED",
+      "id": "review_audit_fix"
     }
   ],
-  "updated_at": "2026-12-14T11:52:00Z",
+  "updated_at": "2026-12-14T12:05:00Z",
   "agents": [
     {
-      "task": "integrar e publicar checkpoint validado em Draft PR",
-      "id": "root",
       "branch": "codex/sigs-foundation-preview",
-      "specialty": "orchestration/integration",
       "started_at": "not exposed",
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS",
+      "id": "root",
+      "task": "integrar fix CI e atualizar checkpoint Draft",
+      "specialty": "orchestration/integration"
     }
   ],
   "snapshot": {
     "idle": null,
     "blocked": null,
-    "observed_at": "2026-12-14T11:52:00Z",
+    "observed_at": "2026-12-14T12:05:00Z",
     "historical_total": null,
     "waiting": null,
     "root_active": true,
