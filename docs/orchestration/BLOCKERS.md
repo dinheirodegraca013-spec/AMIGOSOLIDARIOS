@@ -1,14 +1,14 @@
 # Bloqueios atuais
 
-Atualizado: 2026-12-14 06:15 UTC.
+Atualizado: 2026-12-14T06:40:05Z.
 
 ## Técnicos
 
-- CI run #11 falhou: 01u testes 9–12 e expectativas antigas em 01c, 01l e 01s. Correções estão locais e aguardam novo workflow.
-- Preview amigosolidariosofc está READY, target=null. /api/health 200; /api/ready 503 por publicSignupPolicy=enabled.
-- A migration M06 está na branch remota do Draft PR; não há evidência neste registro de aplicação ao Supabase hospedado.
-- M05–M08 são candidatos no PR Draft; o workflow falho impede aceite técnico do conjunto.
-- Validação pgTAP M06 e casos formais ainda precisam de execução/evidência.
+- CI run #13 falhou: 11 testes de aplicação porque a matriz CSV e o plano estavam desatualizados e as duas matrizes RBAC não estavam no PR. No teste 01b, a expectativa era 23514, mas o bloqueio por FK de TRUNCATE retornou 0A000.
+- As correções relacionadas estão neste checkpoint local. Vitest focado passou 53/53; pgTAP local não foi executado porque a stack Supabase local não estava ativa.
+- CI #14 está pendente da publicação e execução do próximo SHA; não há resultado a afirmar ainda.
+- Preview amigosolidariosofc foi registrado anteriormente como READY, target=null; /api/health 200 e /api/ready 503 por publicSignupPolicy=enabled. Não revalidado neste checkpoint.
+- M05–M08 são candidatos sem aceite técnico ou homologação; nenhum acesso foi liberado.
 
 ## Institucionais e segurança
 
@@ -17,5 +17,6 @@ Atualizado: 2026-12-14 06:15 UTC.
 - F01–F08 vieram da equipe; complementos, M36/M37 e RN081–RN100 são propostas.
 - TC073–TC084 e homologação institucional permanecem pendentes.
 - Login/MFA autenticado em Preview, backup/restauração, rate limit e prontidão operacional continuam pendentes.
+- main, Production e Supabase hospedado não foram alterados.
 
 Não há percentual global nem data de conclusão sustentados por throughput medido. Preview não equivale a Production.
