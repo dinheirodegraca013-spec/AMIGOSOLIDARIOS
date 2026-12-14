@@ -293,3 +293,65 @@ it("submits the visible F01 fields instead of dropping them", async () => {
   );
 });
 
+it.each(["F02", "F03", "F04", "F05", "F06", "F07"])(
+  "submits only the visible, non-restricted fields for %s",
+  async (formId) => {
+    await render();
+    await selectBeneficiary();
+    await selectOfficialForm(formId);
+
+    const definition = receptionFormDefinitions.find(
+      (form) => form.id === formId,
+    );
+    expect(definition).toBeDefined();
+    const visibleFields = definition?.fields.filter(
+      (field) =>
+        field.visibleByDefault &&
+        !field.serverGenerated &&
+        !field.requiresApprovedAccess &&
+        !["fullName", "equipmentRequested"].includes(field.id),
+    );
+    const formData: Record<string, string> = {};
+
+    for (const field of visibleFields ?? []) {
+      const input = container.querySelector(
+        `#${formId}-${field.id}`,
+      ) as HTMLInputElement;
+      expect(input).not.toBeNull();
+      const value =
+        field.id === "birthDate"
+          ? "1990-01-02"
+          : field.id === "phone"
+            ? "11999999999"
+            : `Synthetic ${field.id}`;
+      setValue(input, value);
+      if (field.id !== "referral") formData[field.id] = value;
+    }
+
+    const form = container.querySelector(
+      '[aria-labelledby="official-form-heading"] form',
+    ) as HTMLFormElement;
+    await act(async () =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      `/api/units/${unitId}/requests`,
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          beneficiaryId,
+          formId,
+          formVersion: 1,
+          referral: `Synthetic referral`,
+          formData,
+        }),
+      }),
+    );
+    expect(formData).not.toHaveProperty("rg");
+    expect(formData).not.toHaveProperty("cpf");
+    expect(formData).not.toHaveProperty("susCard");
+  },
+);

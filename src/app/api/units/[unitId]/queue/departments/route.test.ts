@@ -113,4 +113,3 @@ describe("GET /api/units/[unitId]/queue/departments", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 });
-

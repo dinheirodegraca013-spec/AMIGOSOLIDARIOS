@@ -9,7 +9,11 @@ import {
   readAuthJson,
 } from "../../../../../lib/auth/http";
 import { resolveCurrentUserAuthorizationWithClient } from "../../../../../lib/authz/authorization-resolver";
-import { parseBeneficiaryIdentityInput } from "../../../../../lib/beneficiaries/identity-input";
+import {
+  normalizeCpfDigits,
+  normalizePhoneDigits,
+  parseBeneficiaryIdentityInput,
+} from "../../../../../lib/beneficiaries/identity-input";
 import { createSupabaseRouteHandlerClient } from "../../../../../lib/supabase/server";
 
 const uuidPattern =
@@ -48,37 +52,6 @@ type ParsedIdentityQuery = {
   mode: IdentitySearchMode;
   q: string | null;
 };
-
-function normalizeCpf(value: string): string | null {
-  const trimmed = value.trim();
-  if (!/^(?:\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/.test(trimmed)) return null;
-  const digits = trimmed.replaceAll(/\D/g, "");
-  if (/^(\d)\1{10}$/.test(digits)) return null;
-
-  const checkDigit = (length: number, initialWeight: number) => {
-    let sum = 0;
-    for (let index = 0; index < length; index += 1) {
-      sum += Number(digits[index]) * (initialWeight - index);
-    }
-    const remainder = (sum * 10) % 11;
-    return remainder === 10 ? 0 : remainder;
-  };
-
-  if (
-    checkDigit(9, 10) !== Number(digits[9]) ||
-    checkDigit(10, 11) !== Number(digits[10])
-  ) {
-    return null;
-  }
-  return digits;
-}
-
-function normalizePhone(value: string): string | null {
-  const trimmed = value.trim();
-  if (!/^\+?[\d().\-\s]+$/.test(trimmed)) return null;
-  const digits = trimmed.replaceAll(/\D/g, "");
-  return digits.length >= 8 && digits.length <= 15 ? digits : null;
-}
 
 function readIdentityQuery(request: NextRequest): ParsedIdentityQuery | null {
   const params = request.nextUrl.searchParams;
@@ -132,11 +105,11 @@ function readIdentityQuery(request: NextRequest): ParsedIdentityQuery | null {
   }
 
   if (mode === "cpf") {
-    const normalized = normalizeCpf(q);
+    const normalized = normalizeCpfDigits(q);
     return normalized ? { page, mode, q: normalized } : null;
   }
   if (mode === "phone") {
-    const normalized = normalizePhone(q);
+    const normalized = normalizePhoneDigits(q);
     return normalized ? { page, mode, q: normalized } : null;
   }
   if (!uuidPattern.test(q)) return null;

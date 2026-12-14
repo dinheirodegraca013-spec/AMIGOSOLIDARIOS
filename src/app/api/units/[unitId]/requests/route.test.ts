@@ -262,4 +262,3 @@ describe("M07 candidate API", () => {
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });
-

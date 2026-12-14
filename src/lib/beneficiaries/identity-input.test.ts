@@ -1,5 +1,43 @@
 import { describe, expect, it } from "vitest";
-import { parseBeneficiaryIdentityInput } from "./identity-input";
+import {
+  normalizeCpfDigits,
+  normalizePhoneDigits,
+  parseBeneficiaryIdentityInput,
+} from "./identity-input";
+
+describe("normalizeCpfDigits", () => {
+  it.each(["52998224725", "529.982.247-25", " 529.982.247-25 "])(
+    "normalizes a valid CPF input to canonical digits: %s",
+    (value) => {
+      expect(normalizeCpfDigits(value)).toBe("52998224725");
+    },
+  );
+
+  it.each(["123.456.789-01", "11111111111", "529-982-247-25", "123"])(
+    "rejects invalid CPF input: %s",
+    (value) => {
+      expect(normalizeCpfDigits(value)).toBeNull();
+    },
+  );
+});
+
+describe("normalizePhoneDigits", () => {
+  it.each([
+    ["11999999999", "11999999999"],
+    ["(11) 99999-9999", "11999999999"],
+    ["+55 (11) 99999-9999", "5511999999999"],
+    ["  +1 202.555.0123  ", "12025550123"],
+  ])("normalizes phone input to digits-only: %s", (value, expected) => {
+    expect(normalizePhoneDigits(value)).toBe(expected);
+  });
+
+  it.each(["1234567", "(11) CALL-ME", "", "++12345678", "1".repeat(16)])(
+    "rejects invalid phone input: %s",
+    (value) => {
+      expect(normalizePhoneDigits(value)).toBeNull();
+    },
+  );
+});
 
 describe("parseBeneficiaryIdentityInput", () => {
   it("accepts and trims the required name and optional social name", () => {

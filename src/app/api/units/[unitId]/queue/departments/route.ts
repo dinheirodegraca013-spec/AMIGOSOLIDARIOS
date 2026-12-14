@@ -72,4 +72,3 @@ export async function GET(
       : authResponse(503, { ok: false });
   }
 }
-
