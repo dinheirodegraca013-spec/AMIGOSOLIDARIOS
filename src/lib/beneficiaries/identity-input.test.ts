@@ -130,4 +130,3 @@ describe("parseBeneficiaryIdentityInput", () => {
     expect(getterCalled).toBe(false);
   });
 });
-
