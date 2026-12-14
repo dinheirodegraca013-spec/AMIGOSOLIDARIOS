@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:53:09Z",
+  "updated_at": "2026-12-14T06:57:37Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,21 +12,20 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "ea4c7f145d7bb50fbf6f21afb71faefe9bffe3a5",
-    "checkpoint_files": 71,
+    "checkpoint_head": "9e6aa16ac7d1b0a25c4657004acf40c300d03d28",
+    "checkpoint_files": 72,
     "pull_request": 1,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false
   },
   "ci": {
-    "run": 15,
-    "state": "failed; UTF-8 CSV repair and 01B synthetic actor-claim fixture correction pending publication",
+    "run": 17,
+    "state": "DB and Gitleaks passed; application tests passed; Biome lint failed on secure-rpc.test.ts; formatting correction local; next CI pending publication",
     "failed": [
-      "Application tests: 215 CSV fixtures not parsed because remote CSV content was unreadable",
-      "01B concurrency regression setup failed because actor JWT claims were missing"
+      "Application lint: formatting in src/app/api/units/[unitId]/queue/secure-rpc.test.ts"
     ],
-    "fixes": "CSV UTF-8 blobs reconstructed and compared exactly with local files; 01B fixture transaction now sets synthetic actor JWT claims before unit inserts; bash -n and diff-check passed, DB run not performed locally; focused Vitest 53/53 passed"
+    "fixes": "CSV UTF-8 content verified exact remotely; 01B actor-claim fix passed in CI race test; run 17 DB/pgTAP/Auth E2E/Gitleaks succeeded; local Biome format/check passed; app test step succeeded"
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -44,7 +43,7 @@
     "active_subagents_observed": 1,
     "root_active": true,
     "timing_and_cost": "unavailable",
-    "note": "Snapshot 2026-12-14T06:53:09Z: root and github_checkpoint_manager active; remaining observed agents completed or interrupted."
+    "note": "Snapshot 2026-12-14T06:57:37Z: root and github_checkpoint_manager active; remaining observed agents completed or interrupted."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",

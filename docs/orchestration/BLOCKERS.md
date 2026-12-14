@@ -1,15 +1,13 @@
 # Bloqueios atuais
 
-Atualizado: 2026-12-14T06:53:09Z.
+Atualizado: 2026-12-14T06:57:37Z.
 
 ## Técnicos
 
-- CI run #15 falhou. O job de aplicação encontrou a matriz CSV Q001–Q280 ilegível no head anterior, deixando 215 fixtures sem parse. Blobs substitutos em UTF-8 foram reconstruídos e a leitura remota foi comparada exatamente com o conteúdo local.
-- O job de banco falhou durante setup da regressão 01B: inserção de unidades sem os claims de ator (equest.jwt.claim.sub/equest.jwt.claims) exigidos pela auditoria. Setup corrigido localmente para usar ator sintético em transação; trigger/auditoria não foram enfraquecidos. ash -n e diff-check passaram, mas não houve execução da regressão contra PostgreSQL local.
-- Vitest local focado passou 53/53. pgTAP local não executado: stack Supabase local parada.
-- A branch ainda precisa receber os blobs corrigidos e executar novo CI; nenhum resultado deve ser presumido.
-- Preview amigosolidariosofc foi registrado READY, target=null; /api/health 200 e /api/ready 503 por cadastro público habilitado. Não revalidado.
-- M05–M08 são candidatos sem aceite técnico ou homologação.
+- CI run #17: testes de aplicação SUCCESS; lint falhou somente pela formatação Biome de src/app/api/units/[unitId]/queue/secure-rpc.test.ts. A correção local passou iome format e iome check; ainda precisa CI remoto no novo head.
+- CI run #17: job de banco SUCCESS — migrations, pgTAP, Auth E2E e regressão concorrente 01B passaram; Gitleaks SUCCESS.
+- CSV Q001–Q280 remoto está agora em UTF-8 legível, comparado exatamente ao conteúdo local.
+- M05–M08 continuam candidatos, sem aceite técnico ou homologação. Preview registrado READY, target=null; /api/health 200 e /api/ready 503 por cadastro público habilitado; não revalidado.
 
 ## Institucionais e segurança
 
