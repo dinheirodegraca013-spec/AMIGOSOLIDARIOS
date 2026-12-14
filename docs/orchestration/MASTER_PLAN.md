@@ -1,8 +1,8 @@
 # Orquestração do SIGS
 
-Atualização mais recente: 2026-12-14T18:49:43Z.
+Atualização mais recente: 2026-12-14T19:03:15Z.
 
-O Draft PR #2 permanece aberto; o head remoto `fba5e72` aguarda o candidato local `ae40bb3`. Verificações locais deste candidato: 1.074 Vitest, 31 testes Node, lint, typecheck, integridade 16/16 e build Webpack passaram. CI remoto, banco/pgTAP, readiness e homologação ainda pendentes. Os módulos continuam em estados mistos; relatório de agente não equivale a entrega integrada.
+O Draft PR #2 permanece aberto, head remoto `ad49a0a6`. CI #79 passou aplicação e Gitleaks, mas falhou no startup Supabase (`unclassified`); migrations/pgTAP/Auth/MFA/races não rodaram. O candidato local usa `supabase --debug` capturado em arquivo privado; teste de rastreabilidade 49/49, lint e typecheck passaram. Novo CI pendente. Os módulos continuam em estados mistos; relatório de agente não equivale a entrega integrada.
 
 Atualizado: 2026-12-14 18:34 UTC.
 

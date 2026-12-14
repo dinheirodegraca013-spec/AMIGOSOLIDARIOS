@@ -1,4 +1,6 @@
-# Bloqueios atualizados — Aceleração 09, checkpoint `ae40bb3` — 2026-12-14T18:49:43Z
+# Bloqueios atualizados — Aceleração 09, CI #79 — 2026-12-14T19:03:15Z
+
+- **Startup Supabase:** CI #79 falhou de novo com categoria `unclassified`; logs brutos não estão disponíveis e não podemos deduzir a causa. O app e o Gitleaks passaram. A próxima execução terá `--debug` capturado e sanitizado; migrations/pgTAP/Auth/MFA/races continuam sem resultado neste checkpoint.
 
 - **CI do banco:** o run 49347560223 falhou ao iniciar a stack Supabase; diagnóstico sanitizado marcou `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não rodaram. O log bruto foi descartado, então não há causa recuperável. Novo run precisa trazer diagnóstico de ambiente sem log cru.
 - **Gitleaks:** três detecções `generic-api-key` são UUIDs sintéticos da fixture `01b_organization_units.test.sql`; não há evidência de credenciais operacionais. A correção local registra fingerprints exatos das ocorrências históricas e anota as fixtures atuais. O CI novo ainda precisa comprovar a supressão.

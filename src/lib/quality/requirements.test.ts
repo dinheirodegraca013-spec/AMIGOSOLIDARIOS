@@ -667,7 +667,7 @@ describe("document traceability validation", () => {
 
     if (!databaseJob) throw new Error("Database job not found in CI workflow");
     expect(databaseJob).toContain(
-      'if supabase start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then',
+      'if supabase --debug start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then',
     );
     expect(databaseJob).toContain(
       'node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status"',

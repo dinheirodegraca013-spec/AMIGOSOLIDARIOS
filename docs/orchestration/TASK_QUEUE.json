@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T18:49:43Z",
+  "updated_at": "2026-12-14T19:03:15Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -741,7 +741,7 @@
       "requirement": "exibir metadados sanitizados dos achados Gitleaks sem expor Secret/Match/fingerprint",
       "priority": "P0",
       "owner": "root",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -750,7 +750,7 @@
         "package.json"
       ],
       "acceptance": "scan completo gera relatório privado temporário; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
-      "evidence": "3/3 testes locais do sanitizador; npm test 1074/1074 Vitest + 31/31 Node; lint/typecheck/integridade/build Webpack PASS. Checkpoint ae40bb3 aguarda publicação/CI.",
+      "evidence": "Gitleaks SUCCESS no CI #79 após relatório JSON sanitizado; testes locais 3/3; nenhum Secret/Match/Fingerprint é exibido.",
       "commit": null,
       "pr": "Draft PR #2",
       "tests": "npm run test:integrity 16/16; próximo CI valida fluxo Gitleaks e supressões exatas dos UUIDs sintéticos."
@@ -773,6 +773,24 @@
       "commit": null,
       "pr": "Draft PR #2",
       "tests": "full npm test 1074 Vitest/31 Node; lint/typecheck PASS; pgTAP aguarda CI."
+    },
+    {
+      "id": "CI-STARTUP-DIAG-005",
+      "module": "CI/Supabase",
+      "requirement": "diagnosticar com segurança falha no início da stack Supabase",
+      "priority": "P0",
+      "owner": "root",
+      "status": "IN_PROGRESS",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "src/lib/quality/requirements.test.ts"
+      ],
+      "acceptance": "CI expõe somente categoria sanitizada; boot e migrações passam ou a falha raiz fica identificada sem log bruto",
+      "evidence": "CI #79: aplicação e Gitleaks SUCCESS; Supabase startup FAILURE/unclassified. Hipótese única: --debug dá assinatura diagnóstica reconhecível; teste focado local 49/49.",
+      "commit": null,
+      "pr": "Draft PR #2",
+      "tests": "requirements.test.ts; CI novo após publicação"
     }
   ]
 }

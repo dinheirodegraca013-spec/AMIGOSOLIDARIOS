@@ -170,7 +170,7 @@ jobs:
           SUPABASE_DB_PORT: "54322"
         run: |
           start_log="$RUNNER_TEMP/supabase-start.log"
-          if supabase start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then
+          if supabase --debug start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then
             rm -f "$start_log"
           else
             start_status=$?

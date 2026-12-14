@@ -115,3 +115,8 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Candidato local `ae40bb3`, baseado no head remoto `fba5e72` do Draft PR #2. A revisão de CI não encontrou vazamento de senha ou log; revisão do diff não encontrou credenciais/dados reais. O PR ainda não recebeu este commit.
 - Verificações: 1.074/1.074 Vitest, 31/31 Node, Biome (208 arquivos), typecheck, integridade (16/16) e build Webpack passaram. SQL/pgTAP não foi executado localmente.
 - CI remoto mais recente continua sendo o run 49347560223, com falha no startup do Supabase e no Gitleaks; o novo CI só começa após publicar o checkpoint.
+## CI #79 e diagnóstico do startup — 2026-12-14T19:03:15Z
+
+- Commit publicado: `ad49a0a6b3f38d866268ddb2306a6cb6997f2bef`; PR #2 segue Draft. Preflight confirmou os 40 arquivos remotos por bytes/OID.
+- CI #79: aplicação e Gitleaks SUCCESS; stack Supabase falhou no startup com categoria `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não executaram. [Execução #79](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910).
+- Instrumentação local agora invoca `supabase --debug`, mantendo a saída capturada e sanitizada; teste de rastreabilidade 49/49, lint, typecheck e diff-check passaram. Aguarda novo CI para identificar a causa; não há correção de raiz confirmada.

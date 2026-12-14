@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T18:49:43Z",
+  "updated_at": "2026-12-14T19:03:15Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,10 +12,10 @@
   ],
   "checkpoint": {
     "pr": 2,
-    "code_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
-    "ci_run": 77,
-    "ci_state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
+    "code_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
+    "ci_run": 79,
+    "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
     "verified_at": "2026-12-14T18:34:21Z",
     "preview_state": "Vercel amigosolidariosofc READY no commit de código 39ecd91 (target=null/Preview); API readiness não revalidada, última medição 503 por cadastro público habilitado",
     "production": "not changed",
@@ -308,6 +308,13 @@
       "integrity_tests": "16/16",
       "next_build_webpack": "PASS",
       "pgtap_and_race": "not run locally; CI pending"
+    },
+    "diagnostic_followup": {
+      "observed_at": "2026-12-14T19:03:15Z",
+      "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
+      "change": "supabase --debug no startup, log continua privado e somente classificador sanitizado publica resultado",
+      "targeted_test": "requirements.test.ts 49/49",
+      "publication_and_ci": "pendentes"
     }
   }
 }

@@ -52,3 +52,8 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Testes locais: Vitest 1074/1074, Node 31/31, Biome 208, typecheck, integridade 16/16 e build Webpack PASS.
 - Revisão de CI e higiene sem achados bloqueantes. SQL/pgTAP e corrida Supabase continuam sem validação porque o runtime local não está instalado; aguardar o novo CI.
 - Nenhum merge, mudança em main, migration hospedada, acesso institucional ou Production.
+## Handoff — CI #79 — 2026-12-14T19:03:15Z
+
+- CI #79 no commit `ad49a0a6`: aplicação e Gitleaks passaram; Supabase local falhou no startup com categoria `unclassified`. Nenhuma migration, pgTAP, Auth/MFA ou corrida rodou.
+- Alteração diagnóstica local: `supabase --debug` com log privado em arquivo temporário e saída por allowlist; o teste de rastreabilidade passou 49/49. Ainda não publicado.
+- Próximo passo: validar a instrumentação em novo CI; corrigir somente com base na assinatura identificada.

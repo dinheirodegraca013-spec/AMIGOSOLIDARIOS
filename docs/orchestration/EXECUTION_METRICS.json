@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T18:49:43Z",
+  "updated_at": "2026-12-14T19:03:15Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
+      "head_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 36,
-      "observed_at": "2026-12-14T18:49:43Z",
-      "latest_code_sha": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
-      "note": "PR #2 segue Draft no head remoto fba5e72; candidato local ae40bb3 está validado e aguarda publicação.",
+      "changed_files": 64,
+      "observed_at": "2026-12-14T19:03:15Z",
+      "latest_code_sha": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
+      "note": "PR #2 Draft; commit ad49a0a6 foi publicado e seu preflight verificou 40 blobs/bytes. CI #79 passou app/Gitleaks, falhou no startup Supabase unclassified.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 77,
-        "run_id": 49347560223,
-        "state": "FAILURE_GITLEAKS_AND_DATABASE_STARTUP",
-        "commit": "fba5e72ea20cbfc6ea935e68ff54b9dfffff47a4",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223",
-        "observed_at": "2026-12-14T17:24:00Z",
+        "run": 79,
+        "run_id": 49366583910,
+        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+        "commit": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
+        "observed_at": "2026-12-14T18:58:44Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED",
-          "gitleaks": "FAILURE_THREE_SYNTHETIC_UUID_FALSE_POSITIVES"
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
+          "gitleaks": "SUCCESS"
         },
-        "summary": "App passou; database stack startup falhou; três achados Gitleaks são UUIDs de fixture pgTAP, sem evidência de credencial operacional."
+        "summary": "App e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado permaneceu unclassified. Sem log bruto; não atribuir causa."
       },
       "historical": [
         {
@@ -343,7 +343,14 @@
       "typecheck": "PASS",
       "integrity": "16/16 PASS",
       "build": "Webpack PASS",
-      "pending": "novo CI remoto e SQL/pgTAP"
+      "pending": "novo CI remoto e SQL/pgTAP",
+      "targeted_after_ci_diagnostic_change": {
+        "observed_at": "2026-12-14T19:03:15Z",
+        "requirements_test": "49/49",
+        "lint": "Biome 208 arquivos PASS",
+        "typecheck": "PASS",
+        "diff_check": "PASS"
+      }
     }
   },
   "unavailable": [
