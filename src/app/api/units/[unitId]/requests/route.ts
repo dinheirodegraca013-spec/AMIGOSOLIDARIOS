@@ -28,6 +28,46 @@ type RequestInput = {
   formVersion: number;
   referral: string | null;
   equipmentRequested?: string;
+  formData: Record<string, string>;
+};
+
+const formDataFields: Record<string, readonly string[]> = {
+  F01: ["address", "neighborhood", "birthDate", "phone"],
+  F02: ["address", "neighborhood", "birthDate", "phone", "postalCode"],
+  F03: ["address", "neighborhood", "birthDate", "phone"],
+  F04: [
+    "address",
+    "neighborhood",
+    "birthDate",
+    "phone",
+    "postalCode",
+    "professional",
+  ],
+  F05: [
+    "address",
+    "neighborhood",
+    "birthDate",
+    "phone",
+    "postalCode",
+    "professional",
+  ],
+  F06: [
+    "address",
+    "neighborhood",
+    "birthDate",
+    "phone",
+    "postalCode",
+    "professional",
+  ],
+  F07: [
+    "address",
+    "neighborhood",
+    "birthDate",
+    "phone",
+    "postalCode",
+    "professional",
+  ],
+  F08: [],
 };
 
 function parseRequestInput(value: unknown): RequestInput | null {
@@ -40,6 +80,9 @@ function parseRequestInput(value: unknown): RequestInput | null {
   if (!form) return null;
   const keys = ["beneficiaryId", "formId", "formVersion", "referral"];
   if (form.id === "F08") keys.push("equipmentRequested");
+  keys.push("formData");
+  const allowedFields = formDataFields[form.id];
+  const formData = row.formData;
   if (
     !exactObject(value, keys) ||
     !validUuid(row.beneficiaryId) ||
@@ -55,7 +98,18 @@ function parseRequestInput(value: unknown): RequestInput | null {
         typeof row.equipmentRequested === "string" &&
         row.equipmentRequested.trim().length > 0 &&
         row.equipmentRequested === row.equipmentRequested.trim()
-      ))
+      )) ||
+    typeof formData !== "object" ||
+    formData === null ||
+    Array.isArray(formData) ||
+    Object.keys(formData).some((key) => !allowedFields.includes(key)) ||
+    Object.values(formData).some(
+      (field) =>
+        typeof field !== "string" ||
+        field !== field.trim() ||
+        field.length < 1 ||
+        field.length > 500,
+    )
   )
     return null;
   return {
@@ -66,6 +120,7 @@ function parseRequestInput(value: unknown): RequestInput | null {
     ...(form.id === "F08"
       ? { equipmentRequested: row.equipmentRequested as string }
       : {}),
+    formData: formData as Record<string, string>,
   };
 }
 
@@ -114,6 +169,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       p_form_version: input.formVersion,
       p_referral: input.referral,
       p_equipment_requested: input.equipmentRequested ?? null,
+      p_form_data: input.formData,
     });
     if (error) return dbFailure(error, checked.response);
     if (!validUuid(data))
@@ -127,3 +183,4 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return authResponse(503, { ok: false }, checked.response);
   }
 }
+

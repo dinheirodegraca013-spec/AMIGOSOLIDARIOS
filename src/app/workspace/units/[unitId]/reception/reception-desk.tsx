@@ -210,7 +210,21 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
           beneficiaryId: selectedId,
           formId: selectedForm.id,
           formVersion: selectedForm.version,
-          referral: null,
+          referral: (formValues.referral ?? "").trim() || null,
+          formData: Object.fromEntries(
+            selectedForm.fields
+              .filter(
+                (field) =>
+                  !field.serverGenerated &&
+                  !field.restricted &&
+                  !field.requiresApprovedAccess &&
+                  !["referral", "fullName", "equipmentRequested"].includes(
+                    field.id,
+                  ),
+              )
+              .filter((field) => (formValues[field.id] ?? "").trim().length > 0)
+              .map((field) => [field.id, formValues[field.id].trim()]),
+          ),
           ...(selectedForm.id === "F08"
             ? { equipmentRequested: formValues.equipmentRequested.trim() }
             : {}),
@@ -525,3 +539,4 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
     </main>
   );
 }
+

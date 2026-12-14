@@ -243,6 +243,7 @@ it("creates an F08 request using only the selected central identity and equipmen
         formId: "F08",
         formVersion: 1,
         referral: null,
+        formData: {},
         equipmentRequested: "Andador (item sintético)",
       }),
     }),
@@ -252,3 +253,43 @@ it("creates an F08 request using only the selected central identity and equipmen
     "O número de protocolo legível ainda não é emitido.",
   );
 });
+
+it("submits the visible F01 fields instead of dropping them", async () => {
+  await render();
+  await selectBeneficiary();
+  await selectOfficialForm("F01");
+  setValue(
+    container.querySelector("#F01-address") as HTMLInputElement,
+    "Rua sintética",
+  );
+  setValue(
+    container.querySelector("#F01-phone") as HTMLInputElement,
+    "11999999999",
+  );
+  setValue(
+    container.querySelector("#F01-referral") as HTMLInputElement,
+    "Procura espontânea",
+  );
+  const form = container.querySelector(
+    '[aria-labelledby="official-form-heading"] form',
+  ) as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/requests`,
+    expect.objectContaining({
+      method: "POST",
+      body: JSON.stringify({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: "Procura espontânea",
+        formData: { address: "Rua sintética", phone: "11999999999" },
+      }),
+    }),
+  );
+});
+

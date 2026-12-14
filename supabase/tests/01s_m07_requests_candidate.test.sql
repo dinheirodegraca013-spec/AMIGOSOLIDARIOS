@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(33);
+SELECT plan(36);
 SELECT has_table('public','requests','M07 request candidate table exists');
 SELECT has_table('public','request_events','M07 append-only event candidate exists');
 SELECT has_column('public','requests','unit_id','request carries explicit unit scope');
@@ -31,12 +31,18 @@ SELECT has_column('public','requests','form_id','request records its canonical f
 SELECT has_column('public','requests','form_version','request records the submitted form version');
 SELECT has_column('public','requests','referral','indication belongs to the request');
 SELECT has_column('public','requests','equipment_requested','F08 equipment is request data');
+SELECT has_column('public','requests','form_data','visible non-restricted form fields are persisted with the request');
 SELECT ok(to_regprocedure('public.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL
- AND to_regprocedure('private.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL,
+ AND to_regprocedure('private.sigs_request_create(uuid,uuid,text,integer,text,text)') IS NOT NULL
+ AND to_regprocedure('public.sigs_request_create(uuid,uuid,text,integer,text,text,jsonb)') IS NOT NULL
+ AND to_regprocedure('private.sigs_request_create(uuid,uuid,text,integer,text,text,jsonb)') IS NOT NULL,
  'atomic create wrapper and private implementation exist');
 SELECT ok(NOT has_function_privilege('anon','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
  AND NOT has_function_privilege('authenticated','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
- AND NOT has_function_privilege('service_role','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE'),
+ AND NOT has_function_privilege('service_role','public.sigs_request_create(uuid,uuid,text,integer,text,text)','EXECUTE')
+ AND NOT has_function_privilege('anon','public.sigs_request_create(uuid,uuid,text,integer,text,text,jsonb)','EXECUTE')
+ AND NOT has_function_privilege('authenticated','public.sigs_request_create(uuid,uuid,text,integer,text,text,jsonb)','EXECUTE')
+ AND NOT has_function_privilege('service_role','public.sigs_request_create(uuid,uuid,text,integer,text,text,jsonb)','EXECUTE'),
  'atomic create RPC remains unavailable to API roles');
 
 INSERT INTO auth.users(id) VALUES ('faca1d00-0000-4000-8000-000000000072'); -- gitleaks:allow: synthetic pgTAP actor
@@ -72,7 +78,8 @@ SELECT is((SELECT count(*)::integer FROM public.requests),0,'failed event leaves
 SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
-  'F01',1,'Encaminhamento sintético',NULL) AS request_id \gset m07_f01_
+  'F01',1,'Encaminhamento sintético',NULL,
+  '{"address":"Rua sintética","phone":"11999999999"}'::jsonb) AS request_id \gset m07_f01_
 SELECT is((SELECT count(*)::integer FROM public.requests r
   JOIN public.units u ON u.id=r.unit_id JOIN public.beneficiaries b ON b.id=r.beneficiary_id
   WHERE r.id=:'m07_f01_request_id'::uuid AND u.name='M07 atomic request unit A'
@@ -81,6 +88,9 @@ SELECT is((SELECT count(*)::integer FROM public.requests r
     AND r.created_by='faca1d00-0000-4000-8000-000000000072'),1,'F01 submission records only same-unit identity reference and request fields');
 SELECT is((SELECT count(*)::integer FROM public.request_events e WHERE e.request_id=:'m07_f01_request_id'::uuid
   AND e.event_type='created' AND e.next_status='open' AND e.actor_id='faca1d00-0000-4000-8000-000000000072'),1,'request and initial event are committed together with server actor');
+SELECT is((SELECT form_data FROM public.requests WHERE id=:'m07_f01_request_id'::uuid),
+  '{"address":"Rua sintética","phone":"11999999999"}'::jsonb,
+  'only supplied allowlisted form fields persist with the request');
 SELECT throws_ok($$SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary B'),
@@ -99,6 +109,10 @@ SELECT throws_ok($$SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
   'F08',1,NULL,NULL)$$,'23514',NULL,'F08 requires its equipment field');
+SELECT throws_ok($$SELECT public.sigs_request_create(
+  (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
+  'F01',1,NULL,NULL,'{"cpf":"restricted"}'::jsonb)$$,'23514',NULL,'restricted fields are rejected from reception form persistence');
 SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
@@ -110,3 +124,4 @@ SELECT ok(NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schem
   'request does not duplicate personal fields from central beneficiary identity');
 SELECT * FROM finish();
 ROLLBACK;
+
