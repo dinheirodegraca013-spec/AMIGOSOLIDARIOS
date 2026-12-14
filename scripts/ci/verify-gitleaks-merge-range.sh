@@ -109,4 +109,3 @@ if [[ "$new_status" -ne 1 ]] \
 fi
 
 echo "Gitleaks merge-range regression passed: old scan missed; full-range scan detected second-parent and merge-resolution fixtures."
-
