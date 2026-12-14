@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(12);
+SELECT plan(13);
 
 SELECT has_function('private', 'sigs_queue_list', ARRAY['uuid','uuid'], 'private queue list RPC exists');
 SELECT has_function('private', 'sigs_queue_case_detail', ARRAY['uuid','uuid','uuid'], 'private case detail RPC exists');
@@ -38,6 +38,12 @@ SELECT ok(NOT has_table_privilege('anon','public.queue_passages','SELECT')
   AND NOT has_table_privilege('authenticated','public.service_departments','SELECT')
   AND NOT has_table_privilege('service_role','public.service_departments','SELECT'),
   'RPC implementation does not require exposing underlying tables');
+SELECT ok(
+  position('user_role.is_approved' IN pg_get_functiondef('private.sigs_assert_queue_read_scope(uuid,uuid,uuid)'::regprocedure)) > 0
+  AND position('role_assignment.assignment_id = user_role.unit_assignment_id' IN pg_get_functiondef('private.sigs_assert_queue_read_scope(uuid,uuid,uuid)'::regprocedure)) > 0
+  AND position('user_role.is_approved' IN pg_get_functiondef('private.sigs_services_for_department(uuid,uuid)'::regprocedure)) > 0
+  AND position('role_assignment.assignment_id = user_role.unit_assignment_id' IN pg_get_functiondef('private.sigs_services_for_department(uuid,uuid)'::regprocedure)) > 0,
+  'queue RPCs require an approved role bound to the same active unit assignment');
 SELECT throws_ok('SELECT * FROM public.sigs_queue_list(NULL,NULL)', '42501', 'AAL2 actor required.', 'queue list denies missing AAL2 actor');
 SELECT throws_ok('SELECT public.sigs_queue_case_detail(NULL,NULL,NULL)', '42501', 'AAL2 actor required.', 'case detail denies missing AAL2 actor');
 SELECT throws_ok('SELECT * FROM public.sigs_services_for_department(NULL,NULL)', '42501', 'AAL2 actor required.', 'department selector denies missing AAL2 actor');

@@ -43,8 +43,17 @@ BEGIN
       ON role_permission.role_code = user_role.role_code
     WHERE user_role.auth_user_id = p_actor_id
       AND user_role.scope_type = 'unit' AND user_role.unit_id = p_unit_id
+      AND user_role.is_approved
       AND user_role.valid_from <= statement_timestamp()
       AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
+      AND EXISTS (
+        SELECT 1 FROM public.user_unit_assignments AS role_assignment
+        WHERE role_assignment.assignment_id = user_role.unit_assignment_id
+          AND role_assignment.auth_user_id = p_actor_id
+          AND role_assignment.unit_id = p_unit_id
+          AND role_assignment.assigned_at <= statement_timestamp()
+          AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
+      )
       AND role_permission.scope_type = 'unit' AND role_permission.unit_id = p_unit_id
       AND role_permission.is_approved
       AND role_permission.permission_code IN ('queue.entries.read', 'beneficiary.identity.read')
@@ -122,8 +131,17 @@ BEGIN
     SELECT 1 FROM public.user_roles AS user_role
     JOIN public.role_permissions AS role_permission ON role_permission.role_code = user_role.role_code
     WHERE user_role.auth_user_id = actor AND user_role.scope_type = 'unit' AND user_role.unit_id = p_unit_id
+      AND user_role.is_approved
       AND user_role.valid_from <= statement_timestamp()
       AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
+      AND EXISTS (
+        SELECT 1 FROM public.user_unit_assignments AS role_assignment
+        WHERE role_assignment.assignment_id = user_role.unit_assignment_id
+          AND role_assignment.auth_user_id = actor
+          AND role_assignment.unit_id = p_unit_id
+          AND role_assignment.assigned_at <= statement_timestamp()
+          AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
+      )
       AND role_permission.permission_code = 'config.services.read_active'
       AND role_permission.scope_type = 'unit' AND role_permission.unit_id = p_unit_id
       AND role_permission.is_approved

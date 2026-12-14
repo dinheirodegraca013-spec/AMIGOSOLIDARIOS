@@ -45,9 +45,16 @@ BEGIN
    AND permission.scope_type = 'unit'
    AND permission.unit_id = p_unit_id
    AND permission.is_approved
+  JOIN public.user_unit_assignments AS role_assignment
+    ON role_assignment.assignment_id = user_role.unit_assignment_id
+   AND role_assignment.auth_user_id = actor
+   AND role_assignment.unit_id = p_unit_id
+   AND role_assignment.assigned_at <= statement_timestamp()
+   AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
   WHERE user_role.auth_user_id = actor
     AND user_role.scope_type = 'unit'
     AND user_role.unit_id = p_unit_id
+    AND user_role.is_approved
     AND user_role.valid_from <= statement_timestamp()
     AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
     AND permission.permission_code IN ('config.services.read_active', 'config.services.manage');

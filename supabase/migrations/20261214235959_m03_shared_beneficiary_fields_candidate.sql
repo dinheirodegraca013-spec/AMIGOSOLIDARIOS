@@ -28,9 +28,8 @@ ALTER TABLE public.beneficiaries
     )),
   ADD CONSTRAINT beneficiaries_cpf_nonblank_check
     CHECK (cpf IS NULL OR (
-      cpf = btrim(cpf)
-      AND cpf ~ '[^[:space:]]'
-      AND cpf !~ '^[[:space:]]|[[:space:]]$'
+      cpf ~ '^[0-9]{11}$'
+      AND cpf !~ '^([0-9])\1{10}$'
     )),
   ADD CONSTRAINT beneficiaries_sus_card_number_nonblank_check
     CHECK (sus_card_number IS NULL OR (
@@ -58,9 +57,7 @@ ALTER TABLE public.beneficiaries
     )),
   ADD CONSTRAINT beneficiaries_phone_nonblank_check
     CHECK (phone IS NULL OR (
-      phone = btrim(phone)
-      AND phone ~ '[^[:space:]]'
-      AND phone !~ '^[[:space:]]|[[:space:]]$'
+      phone ~ '^[0-9]{8,15}$'
     ));
 
 COMMENT ON TABLE public.beneficiaries IS
@@ -70,7 +67,7 @@ COMMENT ON COLUMN public.beneficiaries.birth_date IS
 COMMENT ON COLUMN public.beneficiaries.rg IS
   'Candidate external identifier; collection, validation, retention and field-level access remain subject to D00-03/16 and institutional LGPD review. No uniqueness or search rule is inferred.';
 COMMENT ON COLUMN public.beneficiaries.cpf IS
-  'Candidate restricted personal identifier; D00-03/16 and institutional LGPD review may veto collection. No uniqueness, search, normalization or authorization rule is inferred.';
+  'Candidate restricted personal identifier; when an approved path exists, storage is digits-only with 11 digits and repeated-digit values rejected. D00-03/16 and institutional LGPD review may veto collection. No uniqueness, search or authorization is inferred.';
 COMMENT ON COLUMN public.beneficiaries.sus_card_number IS
   'Candidate health identifier; collection is blocked until an approved health purpose, retention and professional/field access are defined under D00-03/06/16 and LGPD review. No uniqueness or search rule is inferred.';
 COMMENT ON COLUMN public.beneficiaries.address IS
@@ -80,7 +77,7 @@ COMMENT ON COLUMN public.beneficiaries.neighborhood IS
 COMMENT ON COLUMN public.beneficiaries.postal_code IS
   'Candidate personal address component; collect only when necessary and approved under D00-03/16. Format and normalization remain undecided.';
 COMMENT ON COLUMN public.beneficiaries.phone IS
-  'Candidate personal contact field; a stored number does not imply preference, consent, or authorization to contact. Purpose-specific access and retention remain subject to D00-03/16.';
+  'Candidate personal contact field; approved writes must store 8–15 digits only. A stored number does not imply preference, consent, or authorization to contact. Purpose-specific access and retention remain subject to D00-03/16.';
 
 -- Keep all access closed even if future database defaults change.
 REVOKE ALL PRIVILEGES ON TABLE public.beneficiaries

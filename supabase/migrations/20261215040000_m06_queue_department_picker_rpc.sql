@@ -12,8 +12,15 @@ BEGIN
     SELECT count(DISTINCT permission.permission_code)
     FROM public.user_roles AS user_role
     JOIN public.role_permissions AS permission ON permission.role_code = user_role.role_code
+    JOIN public.user_unit_assignments AS role_assignment
+      ON role_assignment.assignment_id = user_role.unit_assignment_id
+     AND role_assignment.auth_user_id = actor
+     AND role_assignment.unit_id = p_unit_id
+     AND role_assignment.assigned_at <= statement_timestamp()
+     AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
     WHERE user_role.auth_user_id = actor
       AND user_role.scope_type = 'unit' AND user_role.unit_id = p_unit_id
+      AND user_role.is_approved
       AND user_role.valid_from <= statement_timestamp()
       AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
       AND permission.scope_type = 'unit' AND permission.unit_id = p_unit_id
@@ -53,4 +60,3 @@ $function$;
 REVOKE ALL PRIVILEGES ON FUNCTION private.sigs_queue_departments_for_actor(uuid),
   public.sigs_queue_departments_for_actor(uuid)
   FROM PUBLIC, anon, authenticated, service_role;
-

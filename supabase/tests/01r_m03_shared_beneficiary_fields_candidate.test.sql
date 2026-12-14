@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(27);
+SELECT plan(29);
 
 SELECT has_table('public', 'beneficiaries', 'F01-F08 share the central beneficiary table');
 SELECT has_column('public', 'beneficiaries', 'id', 'the central identity has a stable UUID');
@@ -88,12 +88,12 @@ SELECT
   'f8a4b1d2-0c33-4e66-9f01-000000000001', -- gitleaks:allow: deterministic synthetic UUID for pgTAP only
   '2000-01-02'::date,
   'RG-SINTETICO-001',
-  'CPF-SINTETICO-001',
+  '52998224725',
   'CNS-SINTETICO-001',
   'Endereço sintético 001',
   'Bairro sintético 001',
   'CEP-SINTETICO-001',
-  'Telefone sintético 001'
+  '5511999999999'
 FROM public.units AS unit
 WHERE unit.name = 'F01-F08 unidade sintética'
 RETURNING id \gset beneficiary_
@@ -101,12 +101,12 @@ RETURNING id \gset beneficiary_
 SELECT is(
   (SELECT count(*)::integer FROM public.beneficiaries
    WHERE id = :'beneficiary_id'::uuid AND birth_date = '2000-01-02'::date
-     AND rg = 'RG-SINTETICO-001' AND cpf = 'CPF-SINTETICO-001'
+     AND rg = 'RG-SINTETICO-001' AND cpf = '52998224725'
      AND sus_card_number = 'CNS-SINTETICO-001'
      AND address = 'Endereço sintético 001'
      AND neighborhood = 'Bairro sintético 001'
      AND postal_code = 'CEP-SINTETICO-001'
-     AND phone = 'Telefone sintético 001'),
+     AND phone = '5511999999999'),
   1,
   'synthetic shared fields persist on one central identity'
 );
@@ -122,8 +122,12 @@ SELECT throws_ok(
   '23514', NULL, 'blank RG is rejected'
 );
 SELECT throws_ok(
-  format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '   ', :'beneficiary_id'),
-  '23514', NULL, 'blank CPF is rejected'
+  format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '529.982.247-25', :'beneficiary_id'),
+  '23514', NULL, 'formatted CPF is rejected so approved write paths store canonical digits'
+);
+SELECT throws_ok(
+  format('UPDATE public.beneficiaries SET cpf = %L WHERE id = %L', '11111111111', :'beneficiary_id'),
+  '23514', NULL, 'repeated-digit CPF is rejected'
 );
 SELECT throws_ok(
   format('UPDATE public.beneficiaries SET sus_card_number = %L WHERE id = %L', '   ', :'beneficiary_id'),
@@ -142,8 +146,12 @@ SELECT throws_ok(
   '23514', NULL, 'blank postal code is rejected'
 );
 SELECT throws_ok(
-  format('UPDATE public.beneficiaries SET phone = %L WHERE id = %L', '   ', :'beneficiary_id'),
-  '23514', NULL, 'blank phone is rejected'
+  format('UPDATE public.beneficiaries SET phone = %L WHERE id = %L', '(11) 99999-9999', :'beneficiary_id'),
+  '23514', NULL, 'formatted phone is rejected so approved write paths store canonical digits'
+);
+SELECT throws_ok(
+  format('UPDATE public.beneficiaries SET phone = %L WHERE id = %L', '1234567', :'beneficiary_id'),
+  '23514', NULL, 'phone shorter than eight digits is rejected'
 );
 
 SELECT * FROM finish();

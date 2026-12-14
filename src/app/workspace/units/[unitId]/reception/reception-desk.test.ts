@@ -252,6 +252,7 @@ it("creates an F08 request using only the selected central identity and equipmen
   expect(container.textContent).toContain(
     "O número de protocolo legível ainda não é emitido.",
   );
+  expect(container.textContent).not.toContain("REQ-");
 });
 
 it("keeps central F01 fields out of request data and submits only indication", async () => {
