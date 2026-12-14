@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:17:08Z",
+  "updated_at": "2026-12-14T19:22:07Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,7 +12,7 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
-    "checkpoint_head": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
+    "checkpoint_head": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
     "checkpoint_files": 15,
     "pull_request": 2,
     "pull_request_state": "open_draft",
@@ -20,7 +20,7 @@
     "main_modified": false,
     "code_files": 9,
     "working_head": "ecf9618667befe0163fb5a6fa5c7dd8f228bcfdd",
-    "remote_head_observed_at": "2026-12-14T19:17:08Z"
+    "remote_head_observed_at": "2026-12-14T19:22:07Z"
   },
   "ci": {
     "latest_green": {
@@ -188,34 +188,20 @@
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 79,
-    "run_id": 49366583910,
+    "run": 83,
+    "run_id": 49371359404,
+    "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
     "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "commit": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
-    "observed_at": "2026-12-14T18:58:44Z",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
+      "database": "FAILURE at Start isolated local Supabase stack; migrations/pgTAP/Auth/MFA/races NOT_RUN",
       "gitleaks": "SUCCESS"
     },
-    "summary": "App e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado permaneceu unclassified. Sem log bruto; não atribuir causa."
+    "observed_at": "2026-12-14T19:22:07Z"
   },
-  "latest_ci_result": {
-    "run": 79,
-    "run_id": 49366583910,
-    "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "commit": "ad49a0a6b3f38d866268ddb2306a6cb6997f2bef",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910",
-    "observed_at": "2026-12-14T18:58:44Z",
-    "jobs": {
-      "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
-      "gitleaks": "SUCCESS"
-    },
-    "summary": "App e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado permaneceu unclassified. Sem log bruto; não atribuir causa."
-  },
-  "pending_ci": "Publicar as alterações revisadas no Draft PR #2 e executar CI. Run #81 passou app/Gitleaks, mas a stack Supabase falhou antes de migrations/pgTAP/Auth/MFA/corrida; categoria sanitizada unclassified.",
+  "latest_ci_result": "CI #83: aplicação e Gitleaks SUCCESS; Supabase local falhou no startup com resumo sanitizado unclassified; banco/pgTAP/Auth/MFA/corridas não executaram.",
+  "pending_ci": "Diagnosticar o motivo de falha do startup Supabase sem expor logs; depois executar migrations, pgTAP, Auth/MFA e corridas. Run #83 confirma que app/Gitleaks estão verdes, mas não valida banco.",
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",

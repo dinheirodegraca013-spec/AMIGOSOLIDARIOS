@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:17:08Z",
+  "updated_at": "2026-12-14T19:22:07Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -798,7 +798,7 @@
       "requirement": "M01-M37 assigned one module agent each; consolidate safe test/correction follow-ups",
       "priority": "P1",
       "owner": "root + sigs_m01/sigs_m03/sigs_m04/sigs_m13/sigs_m18",
-      "status": "INTEGRATION",
+      "status": "TESTING",
       "depends_on": [],
       "files": [
         "src/app/api/units/[unitId]/route.test.ts",
@@ -809,10 +809,10 @@
         "src/lib/fleet/vehicle-identity.test.ts"
       ],
       "acceptance": "Focused Vitest, Biome, typecheck and diff-check pass; publish coherent checkpoint and confirm CI without changing permissions/Production.",
-      "evidence": "37/37 agents returned; focused Vitest 88/88, Biome PASS, typecheck PASS, diff-check PASS. New local edits remain uncommitted.",
-      "commit": null,
+      "evidence": "11 file blobs matched locally/remotely; CI #83 run https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
+      "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "CI pending; latest run #81 failed at local Supabase stack startup before DB gates."
+      "tests": "Local focused suite 88/88, Biome/typecheck/diff-check PASS; CI #83 app and Gitleaks PASS, DB startup FAILURE; pgTAP/Auth/MFA/races NOT_RUN."
     }
   ]
 }

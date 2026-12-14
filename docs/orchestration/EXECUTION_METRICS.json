@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:17:08Z",
+  "updated_at": "2026-12-14T19:22:07Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -18,18 +18,18 @@
     },
     "ci": {
       "current": {
-        "run": 81,
-        "run_id": 49368484631,
+        "run": 83,
+        "run_id": 49371359404,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49368484631",
-        "observed_at": "2026-12-14T19:17:08Z",
+        "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404",
+        "observed_at": "2026-12-14T19:22:07Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP_UNCLASSIFIED; migrations/pgTAP/Auth/MFA/races NOT_RUN",
           "gitleaks": "SUCCESS"
         },
-        "summary": "App e Gitleaks passaram. O start do Supabase falhou; diagnóstico sanitizado permaneceu unclassified. Não atribuir causa sem evidência."
+        "summary": "Run #83: aplicação (tests/lint/typecheck/build/headers) e Gitleaks passaram; startup Supabase local falhou. Sem causa identificada no resumo; gates de banco não executaram."
       },
       "historical": [
         {

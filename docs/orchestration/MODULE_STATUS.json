@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:17:08Z",
+  "updated_at": "2026-12-14T19:22:07Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -295,17 +295,24 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T19:17:08Z",
+    "observed_at": "2026-12-14T19:22:07Z",
     "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "local_head": "ecf9618",
     "remote_head_before_module_changes": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-    "state": "mudanças de teste/correção locais, sem commit/publicação; integração local verificada, CI pendente",
+    "state": "checkpoint publicado no Draft PR #2; testes locais focados passaram; CI #83 app/Gitleaks PASS, banco bloqueado no startup Supabase",
     "local_validation": {
       "focused_vitest": "88/88 (5 arquivos)",
       "biome": "PASS (6 arquivos)",
       "typecheck": "PASS",
       "diff_check": "PASS com core.whitespace=cr-at-eol",
       "pgtap_and_database_race": "not run; CI #81 failed at Supabase stack startup"
+    },
+    "remote_head": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
+    "ci": {
+      "run": 83,
+      "run_id": 49371359404,
+      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404"
     }
   }
 }
