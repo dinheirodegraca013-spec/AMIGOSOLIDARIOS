@@ -15,6 +15,11 @@ export const m05: PrototypeModule = {
   ],
   metrics: [
     {
+      label: "Formulários oficiais",
+      value: "8",
+      note: "F01–F08 em prévia; sem envio",
+    },
+    {
       label: "Cadastros reais",
       value: "0",
       note: "Somente pessoas demonstrativas",
@@ -36,10 +41,9 @@ export const m05: PrototypeModule = {
       label: "Localizar cadastro existente por",
       kind: "select",
       options: [
-        "Nome",
-        "CPF exato (acesso condicionado)",
-        "Telefone",
-        "Número interno",
+        "Nome — demonstração fictícia",
+        "Telefone — demonstração fictícia",
+        "Número interno — demonstração fictícia",
       ],
     },
     {
@@ -121,26 +125,81 @@ export const m05: PrototypeModule = {
       values: {
         title: "Pessoa demonstrativa A",
         form: "F01 — Falar com Santiago",
-        status: "Prévia local",
+        status: "Simulação local — não enviada",
         updatedAt: "—",
       },
     },
     {
       id: "M05-demo-2",
       values: {
+        title: "Pessoa demonstrativa A",
+        form: "F04 — Psicologia",
+        status: "Mesmo cadastro central — exemplo fictício",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-3",
+      values: {
+        title: "Pessoa demonstrativa B",
+        form: "F02 — Falar com Márcia",
+        status: "Campos restritos bloqueados",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-4",
+      values: {
+        title: "Pessoa demonstrativa B",
+        form: "F03 — Currículos",
+        status: "Mesmo cadastro central — exemplo fictício",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-5",
+      values: {
+        title: "Pessoa demonstrativa B",
+        form: "F05 — Fisioterapia",
+        status: "Campos restritos bloqueados",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-6",
+      values: {
+        title: "Pessoa demonstrativa A",
+        form: "F06 — Psicologia Home Care",
+        status: "Campos restritos bloqueados",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-7",
+      values: {
+        title: "Pessoa demonstrativa B",
+        form: "F07 — Fisioterapia Home Care",
+        status: "Campos restritos bloqueados",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M05-demo-8",
+      values: {
         title: "Pessoa demonstrativa B",
         form: "F08 — Equipamentos hospitalares",
-        status: "Envio bloqueado",
+        status: "Prévia local — sem reserva ou envio",
         updatedAt: "—",
       },
     },
   ],
   flow: [
-    "Pesquisar primeiro no cadastro central; busca nominal começa após três caracteres e outras buscas usam o identificador escolhido.",
+    "Pesquisar primeiro no cadastro central; este protótipo aceita apenas conteúdo fictício e não pesquisa CPF. A busca operacional depende de autorização, validação de acesso e proteção contra enumeração.",
     "Selecionar uma pessoa já cadastrada; os dados de identidade e contato são reaproveitados, sem criar cópias no formulário.",
     "Selecionar um formulário: F01 Santiago, F02 Márcia, F03 Currículos, F04 Psicologia, F05 Fisioterapia, F06 Psicologia Home Care, F07 Fisioterapia Home Care ou F08 Equipamentos hospitalares.",
     "Prévia dos campos oficiais: F01/F03 usam data do cadastro, indicação, nome, endereço, bairro, nascimento e telefone; F02 acrescenta RG, CPF, Cartão SUS e CEP; F04–F07 acrescentam os identificadores e profissional designado; F08 acrescenta equipamento solicitado.",
-    "Data de cadastro é gerada pelo servidor; campos cadastrais vêm do cadastro central. Campos clínicos e identificadores restritos permanecem ocultos até autorização aprovada.",
+    "A data do cadastro deverá ser gerada pelo servidor; os campos de identidade e contato deverão ser reutilizados do cadastro central. Esta prévia não coleta nem exibe dados pessoais.",
+    "RG, CPF, Cartão SUS e seleção de profissional nos F02/F04–F07 continuam bloqueados nesta demonstração; qualquer habilitação exige finalidade, autorização profissional e homologação institucional.",
     "Sem resultado, a criação de novo cadastro permanece indisponível neste protótipo.",
     "Nenhuma solicitação é enviada, persistida ou transformada em protocolo nesta simulação.",
   ],

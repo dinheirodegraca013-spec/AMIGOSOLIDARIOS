@@ -8,9 +8,10 @@ export const m27: PrototypeModule = {
     "Protótipo visual para organizar informações candidatas de patrimônio, custódia e manutenção.",
   maturity: "proposed",
   screens: [
-    "Visão geral",
-    "Cadastro demonstrativo",
-    "Inventário demonstrativo",
+    "Visão geral demonstrativa",
+    "Bens e identificação (candidato)",
+    "Custódia e localização (pendentes)",
+    "Manutenção e histórico (não operacionais)",
     "Definições pendentes",
   ],
   metrics: [
@@ -81,12 +82,32 @@ export const m27: PrototypeModule = {
       options: ["Não definida", "Exemplo — sem classificação"],
       proposed: true,
     },
+    {
+      id: "custodianRole",
+      label: "Responsável pela custódia (papel — proposta)",
+      kind: "text",
+      placeholder: "Não informe nome real; vínculo e alçada não homologados",
+      proposed: true,
+    },
+    {
+      id: "maintenanceStatus",
+      label: "Situação de manutenção (proposta)",
+      kind: "select",
+      options: [
+        "Não definida",
+        "Sem registro demonstrativo",
+        "Aguardando avaliação (exemplo)",
+      ],
+      proposed: true,
+    },
   ],
   columns: [
     { id: "title", label: "Item fictício" },
     { id: "assetClass", label: "Classe (proposta)" },
     { id: "custodyBasis", label: "Posse/custódia (pendente)" },
-    { id: "location", label: "Localização (não definida)" },
+    { id: "location", label: "Localização (fictícia/pendente)" },
+    { id: "condition", label: "Condição (não homologada)" },
+    { id: "maintenance", label: "Manutenção (demonstrativa)" },
   ],
   records: [
     {
@@ -96,6 +117,8 @@ export const m27: PrototypeModule = {
         assetClass: "Não classificada",
         custodyBasis: "Não definida",
         location: "Não definida",
+        condition: "Não avaliada",
+        maintenance: "Sem dados",
       },
     },
     {
@@ -105,16 +128,24 @@ export const m27: PrototypeModule = {
         assetClass: "Não classificada",
         custodyBasis: "Não definida",
         location: "Não definida",
+        condition: "Não avaliada",
+        maintenance: "Sem dados",
       },
     },
   ],
   flow: [
-    "Cadastro e identificação patrimonial — proposta",
-    "Classe, posse/custódia e localização — aguardam homologação",
-    "Transferências, empréstimos, manutenção e baixa — não operacionais",
-    "Relação de veículos com M18 — pendente de definição canônica",
+    "Identificar o bem e registrar origem documental — proposta; código, comprovantes e responsável ainda não têm padrão aprovado.",
+    "Classificar tipo, estado e localização por unidade — valores e critérios aguardam homologação.",
+    "Registrar custódia e movimentações com autoria e datas — apenas o fluxo visual; nenhuma transferência ou empréstimo acontece.",
+    "Solicitar avaliação e manutenção; manter o item indisponível enquanto estiver em avaliação — regra candidata, sem execução.",
+    "Registrar baixa e preservar histórico — não operacional até definir alçada, justificativa e retenção.",
+    "Compatibilizar a fonte patrimonial de veículos com M18 antes de integrar; evitar cadastro duplicado.",
   ],
-  actions: ["Visualizar campos candidatos", "Consultar decisões pendentes"],
+  actions: [
+    "Visualizar ficha patrimonial demonstrativa",
+    "Revisar histórico candidato",
+    "Consultar decisões pendentes",
+  ],
   notice:
-    "Protótipo visual local com exemplos fictícios. Não coleta nem persiste dados, não consulta API e não executa cadastro, empréstimo, transferência, manutenção ou baixa. Classes, campos, alçadas, histórico e relação com M18 aguardam homologação institucional (D00-19 e D00-21).",
+    "Protótipo visual local com exemplos fictícios. Não coleta nem persiste dados, não consulta API e não executa cadastro, empréstimo, transferência, manutenção ou baixa. Campos de custódia, responsáveis, documentos, retenção, alçadas, histórico, regras de indisponibilidade e relação canônica com M18 aguardam definição e homologação institucional (D00-19 e D00-21).",
 };

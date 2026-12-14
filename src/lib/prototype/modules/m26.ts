@@ -5,12 +5,13 @@ export const m26: PrototypeModule = {
   name: "Tarefas e processos internos",
   group: "Programas e recursos",
   description:
-    "Protótipo visual de tarefas internas com registros fictícios; não cria nem persiste tarefas.",
+    "Protótipo visual para organizar demandas administrativas internas. Os exemplos são fictícios e não criam nem persistem tarefas.",
   maturity: "proposed",
   screens: [
     "Visão geral demonstrativa",
-    "Quadro de tarefas (estático)",
-    "Detalhes demonstrativos",
+    "Quadro por etapa (demonstrativo)",
+    "Dependências e responsáveis (fictícios)",
+    "Histórico e aprovações (indisponíveis)",
     "Definições pendentes",
   ],
   metrics: [
@@ -40,8 +41,8 @@ export const m26: PrototypeModule = {
   columns: [
     { id: "title", label: "Tarefa demonstrativa" },
     { id: "status", label: "Situação candidata" },
-    { id: "priority", label: "Prioridade" },
-    { id: "dueDate", label: "Prazo" },
+    { id: "area", label: "Área fictícia" },
+    { id: "dependency", label: "Dependência demonstrativa" },
   ],
   records: [
     {
@@ -49,8 +50,8 @@ export const m26: PrototypeModule = {
       values: {
         title: "Revisar procedimento interno (exemplo)",
         status: "A fazer — candidato",
-        priority: "Não definida",
-        dueDate: "Não homologado",
+        area: "Recepção — cenário sintético",
+        dependency: "Aguardando definição institucional",
       },
     },
     {
@@ -58,8 +59,8 @@ export const m26: PrototypeModule = {
       values: {
         title: "Organizar materiais de reunião (exemplo)",
         status: "Em andamento — candidato",
-        priority: "Não definida",
-        dueDate: "Não homologado",
+        area: "Administração — cenário sintético",
+        dependency: "Nenhuma definida",
       },
     },
     {
@@ -67,8 +68,8 @@ export const m26: PrototypeModule = {
       values: {
         title: "Conferir lista de itens (exemplo)",
         status: "Aguardando terceiros — candidato",
-        priority: "Não definida",
-        dueDate: "Não homologado",
+        area: "Estoque — cenário sintético",
+        dependency: "Retorno fictício de outra equipe",
       },
     },
     {
@@ -76,19 +77,24 @@ export const m26: PrototypeModule = {
       values: {
         title: "Concluir atividade de demonstração",
         status: "Concluída — candidato",
-        priority: "Não definida",
-        dueDate: "Não homologado",
+        area: "Processo interno — cenário sintético",
+        dependency: "Concluída somente na ilustração",
       },
     },
   ],
   flow: [
-    "Escopo previsto: tarefas, subtarefas e checklists",
-    "Escopo previsto: responsáveis, prazos, prioridades e dependências",
-    "Escopo previsto: comentários, anexos, aprovações e recorrência",
-    "Estados listados no catálogo são candidatos; transições aguardam homologação",
-    "Notificações dependerão de M33 e não concederão acesso ao conteúdo",
+    "Abrir o quadro demonstrativo e localizar uma tarefa por etapa ou área; os registros não correspondem a trabalho real.",
+    "Examinar a relação ilustrativa entre tarefa e dependência, sem atribuir responsável ou prazo institucional.",
+    "Revisar a proposta de escopo: tarefas, subtarefas, checklists, responsáveis, prazos, prioridades e dependências.",
+    "Comentários, anexos, aprovações, recorrência e transições de estado permanecem desativados até definição de regras, alçadas e retenção.",
+    "Uma futura notificação dependerá da homologação de M33 e não poderá expor conteúdo fora das permissões existentes.",
   ],
-  actions: ["Visualizar quadro demonstrativo", "Filtrar exemplos"],
+  actions: [
+    "Visualizar quadro demonstrativo",
+    "Filtrar exemplos sintéticos",
+    "Revisar dependências candidatas",
+    "Consultar definições pendentes",
+  ],
   notice:
     "Protótipo somente visual, com dados fictícios e sem coleta ou armazenamento. Responsáveis, delegações, prazos/calendário, transições, aprovações, recorrência, anexos, retenção e permissões dependem de homologação institucional. Nenhuma ação executa fluxo real.",
 };

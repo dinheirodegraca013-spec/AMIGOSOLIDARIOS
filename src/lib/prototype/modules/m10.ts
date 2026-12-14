@@ -9,9 +9,10 @@ export const m10: PrototypeModule = {
   maturity: "candidate",
   screens: [
     "Visão geral",
-    "Acompanhamentos manuais",
+    "Pendências por solicitação",
     "Novo acompanhamento (simulação)",
-    "Histórico demonstrativo",
+    "Linha do tempo demonstrativa",
+    "Prazos e SLA (bloqueados)",
   ],
   metrics: [
     {
@@ -28,6 +29,11 @@ export const m10: PrototypeModule = {
       label: "Cálculo de SLA",
       value: "Bloqueado",
       note: "Aguardando calendário, estados e regras homologados",
+    },
+    {
+      label: "Atrasos calculados",
+      value: "—",
+      note: "Não há cálculo enquanto prazo e calendário não forem aprovados",
     },
   ],
   fields: [
@@ -46,10 +52,28 @@ export const m10: PrototypeModule = {
       proposed: true,
     },
     {
+      id: "followUpStatus",
+      label: "Situação do acompanhamento (proposta)",
+      kind: "select",
+      options: [
+        "Aguardando definição institucional",
+        "Aguardando retorno (proposta)",
+        "Concluído (proposta)",
+      ],
+      proposed: true,
+    },
+    {
       id: "responsibleUser",
       label: "Responsável",
       kind: "select",
       options: ["Selecionar responsável (simulação)"],
+      proposed: true,
+    },
+    {
+      id: "nextAction",
+      label: "Próxima providência (proposta)",
+      kind: "text",
+      placeholder: "Exemplo fictício; sem automatização",
       proposed: true,
     },
     {
@@ -73,8 +97,16 @@ export const m10: PrototypeModule = {
       label: "Responsável (não atribuído)",
     },
     {
+      id: "followUpStatus",
+      label: "Situação (demonstrativa)",
+    },
+    {
       id: "dueAt",
       label: "Prazo (sem cálculo automático)",
+    },
+    {
+      id: "nextAction",
+      label: "Próxima providência (fictícia)",
     },
     {
       id: "updatedAt",
@@ -88,7 +120,9 @@ export const m10: PrototypeModule = {
         requestReference: "SOL-EXEMPLO-01",
         followUpItem: "Aguardar documento (exemplo fictício)",
         responsibleUser: "Não atribuído",
+        followUpStatus: "Aguardando definição institucional",
         dueAt: "Não definido",
+        nextAction: "Revisar pendência (exemplo fictício)",
         updatedAt: "Sem eventos reais",
       },
     },
@@ -98,19 +132,28 @@ export const m10: PrototypeModule = {
         requestReference: "SOL-EXEMPLO-02",
         followUpItem: "Registrar retorno (exemplo fictício)",
         responsibleUser: "Não atribuído",
+        followUpStatus: "Aguardando definição institucional",
         dueAt: "Não definido",
+        nextAction: "Registrar retorno (exemplo fictício)",
         updatedAt: "Sem eventos reais",
       },
     },
   ],
   flow: [
-    "Parte 05: vincular acompanhamento manual a uma solicitação",
-    "Parte 05: registrar responsável, pendência, prazo informado e histórico",
-    "Parte 06: relacionar retorno e resultado ao atendimento administrativo",
-    "Cálculo de atraso/SLA e alertas: bloqueados até homologação de calendário, estados e regras",
-    "Pausas, dias úteis e escalonamentos: não definidos neste protótipo",
+    "Localizar uma solicitação fictícia e conferir o vínculo antes de iniciar o acompanhamento",
+    "Registrar a pendência e a próxima providência como rascunho demonstrativo",
+    "Responsável, situação e prazo são apenas campos candidatos; nenhuma atribuição real é feita",
+    "Consultar a linha do tempo demonstrativa sem alterar solicitações ou atendimentos",
+    "Relacionar retorno e resultado ao atendimento administrativo somente após definição do contrato M06",
+    "Cálculo de atraso/SLA, alertas e escalonamentos permanecem bloqueados até homologação de calendário, estados, pausa e regras",
+    "Dias úteis, fuso horário, prazo inicial e efeitos de reabertura ainda não estão definidos",
   ],
-  actions: ["Nova simulação (sem salvar)", "Consultar histórico demonstrativo"],
+  actions: [
+    "Localizar solicitação fictícia",
+    "Criar rascunho de acompanhamento (somente nesta tela)",
+    "Consultar linha do tempo demonstrativa",
+    "Revisar critérios pendentes de SLA",
+  ],
   notice:
     "Candidato visual do M10. Exibe somente exemplos fictícios: não coleta PII, não acessa dados, não persiste registros e não calcula prazos, atrasos ou SLA. Responsáveis, permissões, estados e regras aguardam homologação institucional.",
 };

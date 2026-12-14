@@ -11,6 +11,14 @@ const purposes = [
   "Solicitação de documentação",
   "Retorno de protocolo",
   "Pesquisa de satisfação",
+  "Aviso de alteração operacional",
+  "Lembrete de atendimento",
+] as const;
+
+const templates = [
+  "Lembrete demonstrativo — sem pessoa, data ou endereço real",
+  "Atualização de protocolo demonstrativo — sem conteúdo pessoal",
+  "Aviso institucional demonstrativo — texto neutro",
 ] as const;
 
 export const m32: PrototypeModule = {
@@ -22,8 +30,9 @@ export const m32: PrototypeModule = {
   maturity: "proposed",
   screens: [
     "Visão geral",
-    "Finalidades candidatas",
-    "Nova simulação local",
+    "Finalidades e canais candidatos",
+    "Modelos demonstrativos",
+    "Fila local — não enviada",
     "Controles e gates",
   ],
   metrics: [
@@ -36,6 +45,11 @@ export const m32: PrototypeModule = {
       label: "Finalidades listadas",
       value: String(purposes.length),
       note: "Candidatas documentadas; ainda não homologadas",
+    },
+    {
+      label: "Destinatários reais",
+      value: "Nenhum",
+      note: "A demonstração não consulta nem mantém destinatários",
     },
     {
       label: "Provedor",
@@ -67,10 +81,25 @@ export const m32: PrototypeModule = {
     },
     {
       id: "sourceReference",
-      label: "Referência sintética do fluxo de origem",
+      label: "Referência demonstrativa do fluxo de origem",
       kind: "text",
-      placeholder: "Ex.: DEMO-001 — não informe identificadores reais",
+      placeholder: "Ex.: DEMO-001 — não informe protocolos reais",
+      required: true,
+    },
+    {
+      id: "templatePreview",
+      label: "Modelo de conteúdo (somente prévia)",
+      kind: "select",
+      options: templates,
+      required: true,
       proposed: true,
+    },
+    {
+      id: "recipientPreview",
+      label: "Destinatário",
+      kind: "select",
+      options: ["Nenhum — envio desativado"],
+      required: true,
     },
     {
       id: "authorizationState",
@@ -88,6 +117,8 @@ export const m32: PrototypeModule = {
   columns: [
     { id: "purpose", label: "Finalidade candidata" },
     { id: "channel", label: "Canal" },
+    { id: "recipient", label: "Destinatário" },
+    { id: "content", label: "Conteúdo" },
     { id: "status", label: "Situação" },
     { id: "updatedAt", label: "Atualização" },
   ],
@@ -96,8 +127,10 @@ export const m32: PrototypeModule = {
       id: "M32-demo-1",
       values: {
         purpose: "Confirmação de agendamento",
-        channel: "Não definido",
-        status: "Pendente de homologação",
+        channel: "E-mail — candidato",
+        recipient: "Nenhum destinatário",
+        content: "Modelo fictício; sem dados pessoais",
+        status: "Prévia local; não enviada",
         updatedAt: "—",
       },
     },
@@ -105,20 +138,38 @@ export const m32: PrototypeModule = {
       id: "M32-demo-2",
       values: {
         purpose: "Retorno de protocolo",
-        channel: "Não definido",
-        status: "Somente visualização local",
+        channel: "Notificação interna — candidata",
+        recipient: "Nenhum destinatário",
+        content: "Modelo fictício; sem dados pessoais",
+        status: "Pendente de homologação",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M32-demo-3",
+      values: {
+        purpose: "Aviso de benefício",
+        channel: "WhatsApp Business — candidato",
+        recipient: "Nenhum destinatário",
+        content: "Conteúdo não composto nem transmitido",
+        status: "Canal externo bloqueado",
         updatedAt: "—",
       },
     },
   ],
   flow: [
-    "Selecionar uma finalidade candidata documentada",
-    "Escolher um canal apenas para visualização local",
-    "Usar somente referência sintética, sem pessoa ou destinatário real",
-    "Revisar a indicação de que o envio está bloqueado",
-    "Aguardar homologação de finalidade, base legal, canal, retenção, destinatário e supervisão",
+    "Revisar a finalidade e o serviço de origem; ambos continuam candidatos",
+    "Selecionar um modelo neutro apenas para visualizar a interface",
+    "A referência deve ser fictícia; o protótipo não procura nem carrega destinatários",
+    "A prévia não cria fila de envio, agendamento ou registro persistente",
+    "Notificações internas e canais externos permanecem desativados",
+    "Antes de uso real, homologar finalidade, base legal, conteúdo, canal, destinatário, retenção, opt-out e supervisão",
   ],
-  actions: ["Simular prévia local", "Revisar controles candidatos"],
+  actions: [
+    "Pré-visualizar modelo fictício",
+    "Revisar finalidade e canal candidatos",
+    "Consultar gate institucional",
+  ],
   notice:
-    "Protótipo demonstrativo: interações não enviam mensagens, não acessam provedores e não persistem dados. Finalidades, canais, conteúdo, destinatários e retenção seguem candidatos; comunicação externa depende de homologação institucional e do gate da Parte 15.",
+    "Protótipo demonstrativo: não compõe mensagem livre, não consulta pessoas, não cria fila, não agenda nem envia comunicação. Nenhum provedor está conectado e os dados não persistem. Finalidades, modelos, canais, consentimento/base legal, destinatários, retenção, opt-out e supervisão aguardam homologação institucional e o gate da Parte 15.",
 };

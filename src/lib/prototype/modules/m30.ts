@@ -8,10 +8,11 @@ export const m30: PrototypeModule = {
     "Prévia visual de registros operacionais, sem abertura de ocorrência ou investigação.",
   maturity: "candidate",
   screens: [
-    "Painel ilustrativo",
-    "Exemplos sintéticos",
-    "Estrutura do registro",
-    "Pendências de homologação",
+    "Visão geral demonstrativa",
+    "Registro — estrutura candidata",
+    "Triagem e encaminhamento — bloqueados",
+    "Acompanhamento e encerramento — bloqueados",
+    "Homologação e controles",
   ],
   metrics: [
     {
@@ -22,49 +23,68 @@ export const m30: PrototypeModule = {
     {
       label: "Registro e investigação",
       value: "Desativados",
-      note: "Esta tela não recebe relatos nem atribui responsáveis",
+      note: "Não recebe relatos, cria protocolos ou atribui responsáveis",
     },
     {
       label: "Homologação",
       value: "Pendente",
-      note: "Taxonomia, alçadas, acesso e retenção precisam de aprovação",
+      note: "Escopo, classificação, alçadas, acesso e retenção precisam de aprovação",
     },
   ],
   fields: [],
   columns: [
     {
-      id: "reference",
-      label: "Referência ilustrativa",
+      id: "scenario",
+      label: "Cenário fictício",
     },
     {
-      id: "classification",
-      label: "Classificação",
+      id: "step",
+      label: "Etapa demonstrativa",
     },
     {
-      id: "access",
-      label: "Acesso",
+      id: "status",
+      label: "Disponibilidade",
     },
   ],
   records: [
     {
-      id: "M30-example-1",
+      id: "M30-demo-process",
       values: {
-        reference: "Exemplo sintético A",
-        classification: "A definir após homologação",
-        access: "Não operacional",
+        scenario: "Exercício de evacuação sem pessoa identificável",
+        step: "Registro e triagem",
+        status: "Somente estrutura; sem gravação",
       },
     },
     {
-      id: "M30-example-2",
+      id: "M30-demo-privacy",
       values: {
-        reference: "Exemplo sintético B",
-        classification: "A definir após homologação",
-        access: "Não operacional",
+        scenario: "Simulação de falha em equipamento compartilhado",
+        step: "Encaminhamento e acompanhamento",
+        status: "Responsáveis e prazos não definidos",
+      },
+    },
+    {
+      id: "M30-demo-close",
+      values: {
+        scenario: "Simulação de incidente de privacidade",
+        step: "Revisão e encerramento",
+        status: "Acesso restrito e retenção pendentes",
       },
     },
   ],
-  flow: [],
-  actions: ["Ver estrutura demonstrativa", "Consultar pendências"],
+  flow: [
+    "Identificar a natureza do evento e confirmar se esta área está no escopo aprovado.",
+    "Registrar somente os campos mínimos definidos e a origem do relato; formulário ainda indisponível.",
+    "Aplicar classificação e severidade após homologar taxonomia, critérios e alçadas.",
+    "Encaminhar apenas a responsável com vínculo e autorização compatíveis; atribuição não está habilitada.",
+    "Acompanhar providências, evidências e prazos com trilha de auditoria aprovada.",
+    "Revisar o resultado e encerrar conforme política de retenção e eventual contestação homologadas.",
+  ],
+  actions: [
+    "Visualizar cenário sintético",
+    "Revisar campos candidatos",
+    "Consultar controles pendentes",
+  ],
   notice:
-    "Protótipo visual somente leitura, sem API ou persistência. Não registra relatos, denúncias ou dados pessoais. Taxonomia, severidade, responsáveis, acesso, resposta e retenção dependem de homologação institucional; o fluxo operacional permanece bloqueado.",
+    "Protótipo exclusivamente demonstrativo, sem API ou persistência. Não envie relatos reais nem inclua dados pessoais, clínicos, de denunciantes ou de pessoas envolvidas. Os cenários são sintéticos. Escopo do módulo, taxonomia, severidade, resposta, evidências, acesso, prazos, proteção contra retaliação e retenção dependem de decisão institucional; registro, investigação e atribuição seguem bloqueados.",
 };

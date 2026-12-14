@@ -8,10 +8,10 @@ export const m14: PrototypeModule = {
     "Protótipo candidato de fisioterapia. Campos e fluxos ainda dependem de aprovação profissional e institucional.",
   maturity: "candidate",
   screens: [
-    "Visão geral",
-    "Avaliação e plano (candidatos)",
-    "Sessões e evolução (candidatos)",
-    "Fluxo demonstrativo",
+    "Visão geral demonstrativa",
+    "Fila administrativa (sintética)",
+    "Área clínica (bloqueada)",
+    "Critérios candidatos",
   ],
   metrics: [
     {
@@ -25,9 +25,19 @@ export const m14: PrototypeModule = {
       note: "Sem API, banco ou persistência",
     },
     {
+      label: "Fluxo administrativo",
+      value: "Demonstrativo",
+      note: "Não contém cadastro ou atendimento real",
+    },
+    {
+      label: "Área clínica",
+      value: "Bloqueada",
+      note: "Sem prontuário, avaliação, plano ou evolução clínica acessíveis",
+    },
+    {
       label: "Gate profissional",
       value: "Fechado",
-      note: "Uso futuro exige profissional habilitado, vínculo e autorização",
+      note: "Exige profissional habilitado, vínculo ativo, finalidade e autorização homologados",
     },
     {
       label: "Homologação",
@@ -117,21 +127,34 @@ export const m14: PrototypeModule = {
     },
   ],
   columns: [
-    { id: "item", label: "Item demonstrativo" },
-    { id: "modality", label: "Modalidade" },
-    { id: "gate", label: "Situação do gate" },
+    { id: "request", label: "Solicitação (exemplo sintético)" },
+    { id: "administrativeStatus", label: "Status administrativo" },
+    { id: "clinicalStatus", label: "Status clínico" },
+    { id: "gate", label: "Autorização profissional" },
   ],
-  records: [],
+  records: [
+    {
+      id: "M14-demo-request",
+      values: {
+        request: "Solicitação sintética de fisioterapia",
+        administrativeStatus: "Aguardando validação de vínculo",
+        clinicalStatus: "Sem registro clínico",
+        gate: "Bloqueado — sem acesso ao conteúdo",
+      },
+    },
+  ],
   flow: [
-    "Avaliação inicial e funcional",
-    "Plano terapêutico",
-    "Sessões previstas e realizadas",
-    "Procedimentos, materiais e evolução",
-    "Reavaliações, faltas e retornos",
-    "Alta",
-    "Sequência e regras candidatas; dependem de homologação profissional",
+    "Recepção administrativa da solicitação — demonstração sem dados pessoais",
+    "Validar unidade, vínculo funcional ativo e escopo da função — não executado no protótipo",
+    "Confirmar autorização e finalidade profissional — gate fechado",
+    "Acessar área clínica apenas após homologação — indisponível nesta demonstração",
+    "Avaliação, plano, sessões, evolução e alta permanecem critérios candidatos; não registrar conteúdo clínico aqui",
   ],
-  actions: ["Visualizar campos candidatos", "Simular navegação sem salvar"],
+  actions: [
+    "Visualizar campos clínicos candidatos",
+    "Revisar gate profissional",
+    "Simular navegação sem salvar",
+  ],
   notice:
-    "Protótipo visual apenas: não coleta nem persiste dados. Não incluir diagnóstico, conduta ou valores clínicos fictícios. Acesso futuro exige profissional habilitado, vínculo assistencial, finalidade e permissões aprovados; critérios de protocolos, autoria, retenção, materiais e alta permanecem pendentes.",
+    "Protótipo visual apenas, com exemplos sintéticos administrativos; não coleta nem persiste dados. A tabela separa status administrativo de status clínico e não contém conteúdo clínico. Acesso futuro exige profissional habilitado, vínculo funcional ativo, finalidade e autorização aprovados. Avaliação, plano, materiais, evolução, retenção e alta continuam candidatos pendentes de homologação profissional e institucional.",
 };

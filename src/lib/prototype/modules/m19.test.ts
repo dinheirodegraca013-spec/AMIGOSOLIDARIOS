@@ -41,8 +41,10 @@ describe("M19 — Assistência e núcleos familiares", () => {
     );
   });
 
-  it("deixa explícito que o protótipo não concede benefícios reais", () => {
-    expect(m19.notice).toMatch(/não concede benefícios/i);
+  it("deixa explícito que elegibilidade e concessão não são automatizadas", () => {
+    expect(m19.flow.join(" ")).toMatch(
+      /não calcula elegibilidade, prioridade ou concessão de benefício/i,
+    );
     expect(m19.notice).toMatch(/protótipo candidato/i);
   });
 });

@@ -17,6 +17,11 @@ export const m15: PrototypeModule = {
   ],
   metrics: [
     {
+      label: "Visitas no exemplo",
+      value: "2",
+      note: "Registros inteiramente fictícios; não representam agenda real",
+    },
+    {
       label: "Dados reais",
       value: "0",
       note: "Nenhum beneficiário ou endereço é carregado",
@@ -43,10 +48,27 @@ export const m15: PrototypeModule = {
   ],
   columns: [
     { id: "request", label: "Solicitação demonstrativa" },
-    { id: "location", label: "Endereço" },
+    { id: "location", label: "Localização fictícia" },
     { id: "status", label: "Situação logística" },
   ],
-  records: [],
+  records: [
+    {
+      id: "M15-demo-01",
+      values: {
+        request: "HC-DEMO-01 · Fisioterapia domiciliar",
+        location: "Região fictícia A · endereço não exibido",
+        status: "Aguardando designação profissional",
+      },
+    },
+    {
+      id: "M15-demo-02",
+      values: {
+        request: "HC-DEMO-02 · Psicologia domiciliar",
+        location: "Região fictícia B · endereço não exibido",
+        status: "Rota não criada · critérios pendentes",
+      },
+    },
+  ],
   flow: [
     "Solicitação domiciliar — critérios de entrada aguardam homologação.",
     "Avaliação profissional — necessidade e responsável aguardam definição.",
@@ -55,7 +77,11 @@ export const m15: PrototypeModule = {
     "Ocorrência e fechamento logístico — não representam conclusão clínica ou alta.",
     "Registro clínico — separado e restrito aos módulos profissionais M13/M14.",
   ],
-  actions: ["Prévia visual", "Consultar gates"],
+  actions: [
+    "Pré-visualizar fila domiciliar fictícia",
+    "Revisar disponibilidade sem atribuir profissional",
+    "Consultar gates de autorização e segurança",
+  ],
   notice:
     "Protótipo não operacional com dados fictícios. Não contém nomes, endereços ou coordenadas reais; não envia nem armazena dados. Situações, transições, autorização de visita, acesso temporário ao endereço, exceções, retenção e tratamento de ocorrências dependem de homologação institucional. O fechamento em M15 é apenas logístico e não confirma atendimento clínico.",
 };

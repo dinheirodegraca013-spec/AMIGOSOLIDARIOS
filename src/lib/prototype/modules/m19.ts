@@ -5,27 +5,27 @@ export const m19: PrototypeModule = {
   name: "Assistência e núcleos familiares",
   group: "Programas e recursos",
   description:
-    "Protótipo visual do fluxo assistencial, sem cadastro ou decisão real.",
+    "Demonstração do acompanhamento assistencial por núcleo familiar, sem identificar pessoas nem avaliar elegibilidade ou conceder benefícios.",
   maturity: "candidate",
   screens: [
-    "Visão geral",
-    "Acompanhamento demonstrativo",
-    "Nova simulação",
-    "Fluxo candidato",
+    "Visão geral demonstrativa",
+    "Acompanhamentos fictícios",
+    "Programas e serviços candidatos",
+    "Salvaguardas e pendências",
   ],
   metrics: [
     {
-      label: "Dados pessoais",
+      label: "Pessoas ou famílias identificadas",
       value: "0",
       note: "Não há pessoas ou famílias cadastradas",
     },
     {
-      label: "Decisões automáticas",
+      label: "Elegibilidade ou concessões calculadas",
       value: "0",
       note: "Elegibilidade e concessão não são calculadas",
     },
     {
-      label: "Homologação",
+      label: "Regras e formulários institucionais",
       value: "Pendente",
       note: "Finalidade, campos e salvaguardas aguardam aprovação",
     },
@@ -49,26 +49,44 @@ export const m19: PrototypeModule = {
     {
       id: "M19-demo-1",
       values: {
-        service: "Solicitação fictícia",
-        status: "Revisão humana",
-        updatedAt: "—",
+        service: "Apoio familiar — exemplo demonstrativo",
+        status: "Aguardando análise humana; sem decisão registrada",
+        updatedAt: "Data fictícia: 10/12/2026",
       },
     },
     {
       id: "M19-demo-2",
       values: {
-        service: "Acompanhamento fictício",
-        status: "Critérios pendentes",
-        updatedAt: "—",
+        service: "Acompanhamento social — exemplo demonstrativo",
+        status: "Retorno pendente; responsável não designado",
+        updatedAt: "Data fictícia: 12/12/2026",
+      },
+    },
+    {
+      id: "M19-demo-3",
+      values: {
+        service: "Encaminhamento a serviço — exemplo demonstrativo",
+        status: "Aguardando confirmação; sem contato externo",
+        updatedAt: "Data fictícia: 13/12/2026",
       },
     },
   ],
   flow: [
-    "Simulação sem identificação pessoal",
-    "Revisão humana conforme regras aprovadas",
-    "Registro de decisão e autoria após homologação",
+    "Localizar ou criar o cadastro central autorizado, sem duplicar beneficiários; nenhuma identidade é exibida nesta demonstração.",
+    "Registrar a necessidade social e o serviço procurado com os campos mínimos que forem homologados.",
+    "Verificar unidade responsável e vínculo ativo; compartilhamento entre unidades exige autorização caso a caso, motivo, prazo e auditoria.",
+    "Encaminhar para avaliação humana; o sistema não calcula elegibilidade, prioridade ou concessão de benefício.",
+    "Registrar decisão, responsável, fundamento institucional e histórico somente depois da homologação das regras e permissões.",
+    "Acompanhar retorno ou encaminhamento sem expor conteúdo clínico e sem usar indicação como critério de preferência.",
+    "Aplicar salvaguardas específicas para crianças e adolescentes antes de qualquer coleta ou acesso.",
+    "Encerrar e auditar a solicitação conforme retenção e ciclo de vida aprovados.",
   ],
-  actions: ["Nova simulação", "Filtrar etapas"],
+  actions: [
+    "Consultar acompanhamentos fictícios",
+    "Revisar programas candidatos",
+    "Verificar unidade responsável",
+    "Revisar pendências de homologação",
+  ],
   notice:
-    "Protótipo candidato: não coleta nem persiste dados, não avalia elegibilidade e não concede benefícios. Finalidade, campos mínimos, salvaguardas para menores, acesso por caso e revisão humana aguardam homologação institucional.",
+    "M19 é um protótipo candidato. Os exemplos são fictícios; esta tela não coleta nem persiste dados e não aciona serviços. Elegibilidade, concessão, prioridade e encaminhamentos não são automatizados. Finalidade, campos mínimos, papéis, acesso entre unidades, retenção e salvaguardas para menores aguardam homologação institucional.",
 };

@@ -5,13 +5,13 @@ export const m12: PrototypeModule = {
   name: "Medicina e enfermagem",
   group: "Saúde e logística",
   description:
-    "Protótipo visual do escopo candidato de medicina e enfermagem; não registra atendimentos.",
+    "Prévia dos espaços de medicina e enfermagem. Cada área tem gate próprio; nenhum atendimento ou dado clínico é registrado.",
   maturity: "candidate",
   screens: [
-    "Visão geral",
-    "Escopo candidato",
-    "Gate profissional",
-    "Homologação",
+    "Visão geral demonstrativa",
+    "Medicina — gate fechado",
+    "Enfermagem — gate fechado",
+    "Requisitos para homologação",
   ],
   metrics: [
     {
@@ -58,14 +58,38 @@ export const m12: PrototypeModule = {
     { id: "gate", label: "Gate de acesso" },
     { id: "status", label: "Situação do protótipo" },
   ],
-  records: [],
-  flow: [
-    "Homologar protocolo institucional e campos mínimos",
-    "Confirmar habilitação e vínculo profissional",
-    "Definir permissões explícitas e escopo da unidade",
-    "Manter acesso bloqueado até validação e autorização",
+  records: [
+    {
+      id: "M12-demo-medicina",
+      values: {
+        area: "Medicina — exemplo demonstrativo",
+        gate: "Habilitação, vínculo e permissão não verificados",
+        status: "Bloqueado; sem prontuário",
+      },
+    },
+    {
+      id: "M12-demo-enfermagem",
+      values: {
+        area: "Enfermagem — exemplo demonstrativo",
+        gate: "Habilitação, vínculo e permissão não verificados",
+        status: "Bloqueado; sem prontuário",
+      },
+    },
   ],
-  actions: ["Revisar campos candidatos", "Consultar gate profissional"],
+  flow: [
+    "Definir e homologar separadamente o escopo de medicina e enfermagem",
+    "Homologar protocolo e campos mínimos com responsáveis profissionais",
+    "Confirmar habilitação vigente e vínculo funcional ativo do profissional",
+    "Aprovar permissões explícitas e escopo da unidade; não herdar acesso automaticamente",
+    "Validar segregação clínica, auditoria, retenção e acesso entre unidades",
+    "Manter atendimentos, prontuários e acesso bloqueados até homologação e autorização",
+  ],
+  actions: [
+    "Revisar campos candidatos",
+    "Consultar gate de medicina",
+    "Consultar gate de enfermagem",
+    "Revisar requisitos de homologação",
+  ],
   notice:
     "Protótipo visual somente. Medicina e enfermagem permanecem segregadas; sem API, persistência, prontuário, notas clínicas, diagnóstico, sinais vitais, prescrição, exames ou conduta. Campos e capacidades são candidatos, sujeitos à homologação institucional e profissional. Nenhuma permissão está concedida.",
 };

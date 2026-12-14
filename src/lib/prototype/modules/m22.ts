@@ -5,13 +5,14 @@ export const m22: PrototypeModule = {
   name: "Doações e parceiros",
   group: "Programas e recursos",
   description:
-    "Protótipo visual para organizar propostas de doações e parcerias. Não registra compromissos, recebimentos ou pagamentos.",
+    "Demonstração da jornada candidata de doações e parcerias: proposta, análise institucional e eventual integração com estoque. Não registra compromissos, recebimentos ou pagamentos.",
   maturity: "proposed",
   screens: [
-    "Visão geral",
-    "Doadores e parceiros (proposta)",
-    "Contribuições (proposta)",
-    "Destinação e histórico (proposta)",
+    "Resumo demonstrativo",
+    "Doadores e parceiros — candidato",
+    "Propostas de contribuição — candidato",
+    "Recebimento e estoque — depende de M21",
+    "Destinação e histórico — candidato",
   ],
   metrics: [
     {
@@ -134,8 +135,8 @@ export const m22: PrototypeModule = {
       values: {
         reference: "Organização demonstrativa A",
         contributionType: "Material — exemplo",
-        destination: "Estoque demonstrativo",
-        status: "Rascunho; não recebido",
+        destination: "Estoque demonstrativo — não lançado",
+        status: "Proposta fictícia; não recebida",
         updatedAt: "—",
       },
     },
@@ -145,18 +146,35 @@ export const m22: PrototypeModule = {
         reference: "Parceiro demonstrativo B",
         contributionType: "Projeto em parceria — exemplo",
         destination: "Não definida",
-        status: "Proposta não homologada",
+        status: "Análise institucional pendente",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M22-demo-3",
+      values: {
+        reference: "Doador demonstrativo C",
+        contributionType: "Financeira — exemplo desativado",
+        destination: "Não definida",
+        status: "Sem recebimento ou lançamento financeiro",
         updatedAt: "—",
       },
     },
   ],
   flow: [
-    "Rascunho visual com referência fictícia",
-    "Revisão institucional de contato, termos e restrições (proposta)",
-    "Recebimento material somente após aceite e integração com M21",
-    "Qualquer escrituração financeira permanece no gate de M28",
+    "Registrar uma proposta usando somente uma referência e valores fictícios; este protótipo não coleta contato real.",
+    "A equipe institucional revisaria finalidade, condições e autorização de contato; critérios e alçadas ainda dependem de homologação.",
+    "Aceite, termo, recorrência e compromisso não são formalizados nesta demonstração.",
+    "Se a contribuição for material, recebimento, conferência, quantidade/unidade, estoque e destinação dependem do fluxo aprovado e da integração com M21.",
+    "Contribuições financeiras, recibos, pagamentos e escrituração permanecem desativados até definição e gate de M28.",
+    "O histórico institucional deverá preservar autoria e alterações; regras de retenção e acesso ainda precisam de aprovação.",
   ],
-  actions: ["Filtrar exemplos", "Visualizar proposta fictícia"],
+  actions: [
+    "Filtrar propostas demonstrativas",
+    "Revisar condições candidatas",
+    "Consultar recebimento — bloqueado até M21",
+    "Consultar financeiro — bloqueado até M28",
+  ],
   notice:
-    "Protótipo demonstrativo, sem API, persistência, anexos, envio, transferência ou compromisso real. Não insira nomes, contatos, documentos, dados financeiros ou informações de beneficiários. Campos e regras são candidatos sujeitos à homologação institucional; doadores e parceiros não recebem login nem acesso a dados de beneficiários.",
+    "Protótipo demonstrativo, sem API, persistência, anexos, envio, transferência ou compromisso real. Use somente dados sintéticos; não informe nomes, contatos, documentos, valores reais nem dados de beneficiários. Recebimentos materiais dependem de M21 e operações financeiras de M28. Campos, papéis, critérios de aceite, termos e retenção são candidatos sujeitos à homologação; doadores e parceiros não recebem login nem acesso a dados de beneficiários.",
 };

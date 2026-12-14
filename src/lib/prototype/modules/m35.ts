@@ -5,12 +5,13 @@ export const m35: PrototypeModule = {
   name: "Inteligência artificial gerencial",
   group: "Administração e inteligência",
   description:
-    "Painel visual para futura análise gerencial assistida, ainda sem processamento de IA.",
+    "Área demonstrativa para revisar governança de análises gerenciais assistidas. Nenhuma IA está conectada ou executando processamento.",
   maturity: "base",
   screens: [
-    "Visão geral demonstrativa",
-    "Fontes autorizadas (pendente)",
-    "Saídas e revisão humana (desativado)",
+    "Visão geral — desativada",
+    "Fontes e finalidade — pendentes",
+    "Revisão humana — fluxo proposto",
+    "Riscos e homologação — pendentes",
   ],
   metrics: [
     {
@@ -19,14 +20,14 @@ export const m35: PrototypeModule = {
       note: "Nenhum modelo ou provedor está integrado",
     },
     {
-      label: "Fontes de dados",
+      label: "Fontes autorizadas",
       value: "0",
       note: "Nenhuma fonte institucional configurada",
     },
     {
-      label: "Processamentos",
-      value: "0",
-      note: "Prompts e dados não são enviados nem processados",
+      label: "Processamentos executados",
+      value: "Nenhum",
+      note: "Esta demonstração não envia prompts nem dados",
     },
     {
       label: "Homologação",
@@ -37,41 +38,64 @@ export const m35: PrototypeModule = {
   fields: [],
   columns: [
     {
-      id: "area",
-      label: "Área",
+      id: "control",
+      label: "Controle de governança",
     },
     {
-      id: "status",
-      label: "Situação",
+      id: "decision",
+      label: "Decisão / status",
     },
     {
-      id: "availability",
-      label: "Disponibilidade",
+      id: "safeguard",
+      label: "Salvaguarda demonstrativa",
     },
   ],
   records: [
     {
       id: "M35-demo-fontes",
       values: {
-        area: "Fontes autorizadas",
-        status: "Aguardando homologação",
-        availability: "Não configuradas",
+        control: "Fontes de dados institucionais",
+        decision: "Nenhuma autorizada ou conectada",
+        safeguard: "Não há acesso a banco, arquivos ou prontuários",
       },
     },
     {
       id: "M35-demo-saidas",
       values: {
-        area: "Relatórios assistidos",
-        status: "Desativado",
-        availability: "Nenhuma saída gerada",
+        control: "Geração de análises e relatórios",
+        decision: "Desativada",
+        safeguard: "Nenhum prompt ou resultado é gerado ou armazenado",
+      },
+    },
+    {
+      id: "M35-demo-review",
+      values: {
+        control: "Revisão humana de eventual saída",
+        decision: "Fluxo proposto — não operacional",
+        safeguard: "A pessoa revisora não pode delegar decisão à IA",
+      },
+    },
+    {
+      id: "M35-demo-prohibited",
+      values: {
+        control: "Decisões sobre elegibilidade, benefícios ou prioridade",
+        decision: "Proibidas nesta demonstração",
+        safeguard: "Não usar perfilamento nem dados para finalidade eleitoral",
       },
     },
   ],
-  flow: [],
+  flow: [
+    "Definir finalidade institucional específica, base legal, necessidade e responsável; nenhum dado está disponível neste protótipo.",
+    "Inventariar e aprovar cada fonte e campo permitido. Prontuários, dados clínicos e arquivos pessoais não estão conectados.",
+    "Validar segurança, privacidade, retenção, minimização, viés e risco de reidentificação antes de qualquer piloto.",
+    "Se institucionalmente aprovado no futuro, exigir revisão humana documentada e permitir contestação; a ferramenta não decide atendimento, elegibilidade, benefício ou prioridade.",
+    "Homologar por responsáveis autorizados e registrar controles, auditoria e procedimento de interrupção antes de habilitar qualquer processamento.",
+  ],
   actions: [
-    "Gerar relatório (desativado)",
-    "Configurar fontes (pendente de aprovação)",
+    "Gerar análise (desativado)",
+    "Conectar fonte (desativado)",
+    "Revisar salvaguardas pendentes",
   ],
   notice:
-    "Protótipo visual com dados demonstrativos. Nenhuma IA ou fonte de dados está conectada; prompts, prontuários e dados institucionais não são enviados nem processados. Uso depende de homologação institucional, incluindo fontes autorizadas e revisão humana.",
+    "Protótipo visual exclusivamente sintético. Não há modelo, provedor, fonte de dados, API, prompt, resultado ou persistência. Nunca insira dados reais. A eventual implementação depende de finalidade, fontes, dados permitidos, base legal, retenção, revisão de privacidade e segurança, homologação institucional e revisão humana. IA não pode decidir elegibilidade, acesso a serviços, benefícios, prioridade ou encaminhamento; é vedado uso eleitoral dos dados assistenciais.",
 };

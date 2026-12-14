@@ -9,9 +9,10 @@ export const m25: PrototypeModule = {
   maturity: "proposed",
   screens: [
     "Visão geral",
-    "Vínculos funcionais (proposta)",
-    "Jornada (proposta)",
-    "Fluxo demonstrativo",
+    "Equipe sintética",
+    "Vínculos funcionais — proposta",
+    "Jornada e ausências — proposta",
+    "Homologação e bloqueios",
   ],
   metrics: [
     {
@@ -28,6 +29,11 @@ export const m25: PrototypeModule = {
       label: "Homologação",
       value: "Pendente",
       note: "D00-21 e regras funcionais ainda não aprovadas",
+    },
+    {
+      label: "Acesso ao sistema",
+      value: "Separado",
+      note: "Contas e permissões são administradas no M01",
     },
   ],
   fields: [
@@ -46,6 +52,20 @@ export const m25: PrototypeModule = {
       proposed: true,
     },
     {
+      id: "functionalTitle",
+      label: "Função institucional (proposta)",
+      kind: "text",
+      placeholder: "Título funcional; não define papel nem acesso ao sistema",
+      proposed: true,
+    },
+    {
+      id: "employmentRelationship",
+      label: "Tipo de vínculo (proposta)",
+      kind: "select",
+      options: ["A definir na homologação"],
+      proposed: true,
+    },
+    {
       id: "functionalStatus",
       label: "Situação funcional (proposta)",
       kind: "select",
@@ -54,9 +74,23 @@ export const m25: PrototypeModule = {
     },
     {
       id: "period",
-      label: "Período ou evento (proposta)",
+      label: "Período ou evento de jornada (proposta)",
       kind: "text",
-      placeholder: "Regras e campos dependem de aprovação",
+      placeholder: "Sem escala ou jornada real; regras dependem de aprovação",
+      proposed: true,
+    },
+    {
+      id: "functionalStartDate",
+      label: "Início do vínculo (proposta)",
+      kind: "date",
+      placeholder: "Campo e retenção dependem de homologação",
+      proposed: true,
+    },
+    {
+      id: "functionalEndDate",
+      label: "Fim do vínculo (proposta)",
+      kind: "date",
+      placeholder: "Campo e efeitos dependem de homologação",
       proposed: true,
     },
   ],
@@ -82,30 +116,41 @@ export const m25: PrototypeModule = {
     {
       id: "M25-demo-1",
       values: {
-        title: "Ficha funcional — exemplo sintético",
-        scope: "Vínculo funcional",
-        status: "Somente demonstração",
+        title: "Pessoa de demonstração A",
+        scope: "Ficha funcional proposta",
+        status: "Exemplo sintético — sem vínculo real",
         updatedAt: "—",
       },
     },
     {
       id: "M25-demo-2",
       values: {
-        title: "Registro de jornada — exemplo sintético",
-        scope: "Jornada",
-        status: "Regras não homologadas",
+        title: "Pessoa de demonstração B",
+        scope: "Jornada proposta",
+        status: "Sem escala ou horário real",
+        updatedAt: "—",
+      },
+    },
+    {
+      id: "M25-demo-3",
+      values: {
+        title: "Vínculo institucional de demonstração",
+        scope: "Unidade e função (candidatas)",
+        status: "Aguardando definição institucional",
         updatedAt: "—",
       },
     },
   ],
   flow: [
-    "Conta, papel e sessão pertencem ao M01; este módulo não os altera.",
-    "A ficha funcional é separada dos dados de autenticação.",
-    "Escalas, jornada e ausências são categorias propostas; eventos e regras ainda precisam de homologação.",
-    "A interface não coleta motivo clínico, diagnóstico, atestado, salário ou documentos confidenciais.",
-    "Desligamento não presume revogação: depende do fluxo autorizado de M01.",
+    "Revisar a ficha funcional sintética e confirmar quais campos e documentos são necessários à finalidade de RH.",
+    "Definir unidade, função institucional e tipo de vínculo; esses dados não atribuem papel ou permissão no SIGS.",
+    "Homologar regras de início, alteração e encerramento do vínculo, com autoria, histórico e retenção definidos.",
+    "Definir escalas, jornada, ausências e aprovações institucionais antes de qualquer registro operacional.",
+    "Contas, papéis, MFA, sessões e permissões são tratados no M01 por fluxo próprio; RH não concede acesso automaticamente.",
+    "A demonstração não coleta motivo clínico, diagnóstico, atestado, salário, documento pessoal ou dado de beneficiário.",
+    "Nenhum afastamento ou encerramento funcional revoga credenciais por si só; efeitos em acesso dependem de ação autorizada no M01.",
   ],
   actions: ["Visualizar proposta", "Simular registro sintético"],
   notice:
-    "Protótipo sem API ou armazenamento. D00-21 está pendente; campos, perfis, vínculo, jornada, retenção e fluxos permanecem candidatos. Nenhuma ação salva dados ou concede acesso.",
+    "Protótipo visual sem API, armazenamento ou cadastro de funcionários. D00-21 está pendente; campos, perfis de RH, vínculos, jornada, ausências, aprovações, documentos, retenção e efeitos de desligamento permanecem candidatos. Nenhuma ação salva dados, altera vínculo ou concede acesso.",
 };

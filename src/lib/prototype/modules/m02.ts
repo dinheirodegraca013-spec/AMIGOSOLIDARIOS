@@ -9,10 +9,11 @@ export const m02: PrototypeModule = {
   maturity: "candidate",
   screens: [
     "Visão geral",
-    "Catálogos",
+    "Catálogos e itens",
+    "Serviços e vínculos",
     "Parâmetros operacionais",
     "Nova simulação",
-    "Histórico e versões",
+    "Histórico de versões",
   ],
   metrics: [
     {
@@ -24,6 +25,11 @@ export const m02: PrototypeModule = {
       label: "Parâmetros D00-09",
       value: "Candidatos",
       note: "Calendário, expediente, capacidade, fila e prazos não têm valores definidos aqui",
+    },
+    {
+      label: "Catálogos do escopo",
+      value: "17 funções-base",
+      note: "Itens de exemplo não representam catálogo institucional aprovado",
     },
     {
       label: "Integração e persistência",
@@ -94,9 +100,22 @@ export const m02: PrototypeModule = {
     },
     {
       id: "candidateValue",
-      label: "Conteúdo candidato para revisão",
+      label: "Nome ou conteúdo do item (apenas exemplo sintético)",
       kind: "textarea",
-      placeholder: "Não use valores institucionais ou dados pessoais",
+      placeholder:
+        "Ex.: ITEM-DEMONSTRATIVO-01 — não use conteúdo institucional",
+      proposed: true,
+    },
+    {
+      id: "candidateChange",
+      label: "Alteração simulada (proposta)",
+      kind: "select",
+      options: [
+        "Criar rascunho de item",
+        "Revisar rascunho",
+        "Inativar em cenário demonstrativo",
+        "Reativar em cenário demonstrativo",
+      ],
       proposed: true,
     },
     {
@@ -122,33 +141,99 @@ export const m02: PrototypeModule = {
     {
       id: "M02-demo-1",
       values: {
-        resource: "Serviços",
+        resource: "Catálogo: serviços",
         scope: "UNIDADE-SINTÉTICA-A",
         review: "Candidato — não homologado",
-        version: "Demonstração 1",
+        version: "Exemplo sintético v1",
       },
     },
     {
       id: "M02-demo-2",
       values: {
-        resource: "Parâmetro temporal D00-09",
+        resource: "Catálogo: especialidades",
+        scope: "Sem escopo institucional",
+        review: "Item não definido",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-3",
+      values: {
+        resource: "Catálogo: categorias e motivos",
+        scope: "Sem escopo institucional",
+        review: "Conteúdo depende de homologação",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-4",
+      values: {
+        resource: "Catálogo: origens e canais",
+        scope: "Sem escopo institucional",
+        review: "Conteúdo depende de homologação",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-5",
+      values: {
+        resource: "Catálogo: solicitações e prioridades",
+        scope: "Sem escopo institucional",
+        review: "Regras e alçadas não aprovadas",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-6",
+      values: {
+        resource: "Catálogo: cancelamentos e desistências",
+        scope: "Sem escopo institucional",
+        review: "Conteúdo depende de homologação",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-7",
+      values: {
+        resource: "Catálogo: resultados e documentos necessários",
+        scope: "Sem escopo institucional",
+        review: "Finalidade e conteúdo não aprovados",
+        version: "Exemplo sintético v1",
+      },
+    },
+    {
+      id: "M02-demo-8",
+      values: {
+        resource: "Vínculo serviço–setor",
+        scope: "Serviço/Setor sintéticos",
+        review: "Sem efeito operacional; sem regra homologada",
+        version: "Proposta D00-09",
+      },
+    },
+    {
+      id: "M02-demo-9",
+      values: {
+        resource: "Parâmetros de calendário, fila e prazo",
         scope: "SERVIÇO-SINTÉTICO-01",
-        review: "Sem valor definido",
-        version: "Demonstração 1",
+        review: "Sem valores, fórmula ou fuso definidos",
+        version: "Proposta D00-09",
       },
     },
   ],
   flow: [
-    "Selecionar uma função prevista no escopo M02",
-    "Escolher unidade e, quando aplicável, serviço fictícios para a simulação",
-    "Rascunhar um conteúdo candidato sem cadastrar valores institucionais",
-    "Revisar vigência, versão e possíveis efeitos sobre referências históricas",
-    "Manter alterações sem efeito operacional até decisão e homologação",
+    "Escolher um dos 17 grupos funcionais de M02; unidade e setor são referências de M01",
+    "Selecionar uma família de catálogo ou parâmetro sem presumir valores institucionais",
+    "Simular criação ou revisão com identificadores sintéticos; o rascunho existe apenas nesta tela",
+    "Visualizar o vínculo serviço–setor como proposta, sem habilitar fila, agenda ou encaminhamento",
+    "Revisar versão e vigência candidatas; não substituir referências históricas automaticamente",
+    "Aplicar nenhuma alteração operacional: publicação, inativação e reativação aguardam decisão e homologação",
   ],
   actions: [
-    "Simular configuração em memória",
-    "Filtrar por função",
-    "Visualizar histórico demonstrativo",
+    "Simular rascunho de catálogo em memória",
+    "Filtrar os grupos funcionais e exemplos",
+    "Comparar versões demonstrativas",
+    "Pré-visualizar vínculo serviço–setor",
+    "Revisar parâmetros operacionais candidatos",
   ],
   notice:
     "Protótipo apenas visual e em memória. Valores, ciclos de vida, vigência, calendários, fuso, capacidade, fila, prioridades, prazos, SLA, campos adicionais, permissões e responsáveis continuam candidatos quando não homologados. Não há API, persistência nem liberação de acesso institucional.",

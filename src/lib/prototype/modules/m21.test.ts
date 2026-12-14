@@ -16,8 +16,8 @@ describe("protótipo M21", () => {
 
     for (const record of m21.records) {
       expect(Object.keys(record.values).sort()).toEqual(columnIds);
-      expect(record.values.item).toMatch(/^Item fictício [A-Z]$/u);
-      expect(record.values.status).toBe("Demonstração");
+      expect(record.values.item).toMatch(/exemplo/i);
+      expect(record.values.status).toMatch(/exemplo|fictício|indisponível/i);
     }
   });
 

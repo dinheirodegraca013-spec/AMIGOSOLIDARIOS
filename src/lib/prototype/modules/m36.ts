@@ -78,76 +78,38 @@ export const m36: PrototypeModule = {
       kind: "text",
       placeholder: "Campo reaproveitado; use somente texto fictício",
     },
-    {
-      id: "education",
-      label: "Escolaridade — proposta M36",
-      kind: "text",
-      placeholder: "Candidato; não preencher até homologação",
-      proposed: true,
-    },
-    {
-      id: "professionalTraining",
-      label: "Formação profissional — proposta M36",
-      kind: "text",
-      placeholder: "Candidato; não preencher até homologação",
-      proposed: true,
-    },
-    {
-      id: "interestArea",
-      label: "Área de interesse — proposta M36",
-      kind: "text",
-      placeholder: "Candidato; não preencher até homologação",
-      proposed: true,
-    },
-    {
-      id: "experience",
-      label: "Experiência profissional — proposta M36",
-      kind: "textarea",
-      placeholder: "Candidato; não inserir dados reais neste protótipo",
-      proposed: true,
-    },
-    {
-      id: "availability",
-      label: "Disponibilidade — proposta M36",
-      kind: "text",
-      placeholder: "Candidato; não preencher até homologação",
-      proposed: true,
-    },
-    {
-      id: "courses",
-      label: "Cursos realizados — proposta M36",
-      kind: "textarea",
-      placeholder: "Candidato; não inserir dados reais neste protótipo",
-      proposed: true,
-    },
-    {
-      id: "lastUpdatedAt",
-      label: "Data da última atualização — proposta M36",
-      kind: "date",
-      placeholder: "Critério candidato; ainda sem definição",
-      proposed: true,
-    },
   ],
   columns: [
-    { id: "section", label: "Parte do protótipo" },
+    { id: "component", label: "Campo ou componente" },
+    { id: "origin", label: "Origem" },
     { id: "status", label: "Situação" },
-    { id: "integration", label: "Integração" },
   ],
   records: [
     {
       id: "M36-demo-f03",
       values: {
-        section: "F03 — campos recebidos",
-        status: "Prévia com estrutura fictícia",
-        integration: "Sem API ou persistência",
+        component:
+          "Data, indicação, nome, endereço, bairro, nascimento e telefone",
+        origin: "Campos F03 recebidos da equipe",
+        status: "Prévia demonstrativa; cadastro central deve ser reaproveitado",
       },
     },
     {
       id: "M36-demo-candidates",
       values: {
-        section: "Complementos de empregabilidade",
-        status: "Propostos; aguardam homologação",
-        integration: "Coleta desativada",
+        component:
+          "Escolaridade, formação, interesse, experiência, disponibilidade, cursos e atualização",
+        origin: "Complementos propostos para M36",
+        status: "Não habilitados para coleta; aguardam homologação",
+      },
+    },
+    {
+      id: "M36-demo-document-sharing",
+      values: {
+        component:
+          "PDF, oportunidades, encaminhamentos, entrevistas e resultados",
+        origin: "Fluxos complementares propostos",
+        status: "Upload, compartilhamento e acompanhamento desativados",
       },
     },
   ],
