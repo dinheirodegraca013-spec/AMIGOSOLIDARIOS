@@ -170,11 +170,22 @@ jobs:
           SUPABASE_DB_PORT: "54322"
         run: |
           start_log="$RUNNER_TEMP/supabase-start.log"
+          if docker info --format '{{.ServerVersion}}' >/dev/null 2>&1; then
+            docker_state=available
+          else
+            docker_state=unavailable
+            : > "$start_log"
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" 125 "$docker_state"
+            rm -f "$start_log"
+            echo "::error::Docker daemon is unavailable; Supabase startup was skipped."
+            exit 1
+          fi
+
           if supabase --debug start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then
             rm -f "$start_log"
           else
             start_status=$?
-            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status"
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status" "$docker_state"
             rm -f "$start_log"
             echo "::error::Supabase local startup failed; CLI output was withheld from public logs."
             exit 1

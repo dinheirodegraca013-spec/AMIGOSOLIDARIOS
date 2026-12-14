@@ -66,10 +66,40 @@ test("classifies an unrecognized failure only as unclassified", () => {
       "utf8",
     ),
     3,
+    "available",
   );
 
   assert.deepEqual(result.categories, ["unclassified"]);
+  assert.equal(result.dockerDaemon, "available");
   assert.equal(JSON.stringify(result).includes("personal data"), false);
+});
+
+test("reports an unavailable Docker daemon from an allowlisted state only", () => {
+  const result = summarize(
+    Buffer.from(
+      "arbitrary private runner output: bearer=never-print-this",
+      "utf8",
+    ),
+    125,
+    "unavailable",
+  );
+
+  assert.deepEqual(result.categories, ["docker_daemon_unavailable"]);
+  assert.equal(result.dockerDaemon, "unavailable");
+  assert.equal(JSON.stringify(result).includes("never-print-this"), false);
+  assert.equal(JSON.stringify(result).includes("runner output"), false);
+});
+
+test("rejects arbitrary daemon-state text instead of echoing it", () => {
+  const result = summarize(
+    Buffer.from("unknown failure"),
+    1,
+    "available bearer=secret",
+  );
+
+  assert.equal(result.dockerDaemon, "unknown");
+  assert.deepEqual(result.categories, ["unclassified"]);
+  assert.equal(JSON.stringify(result).includes("secret"), false);
 });
 
 test("CLI emits only the structured summary", async (t) => {
@@ -81,12 +111,17 @@ test("CLI emits only the structured summary", async (t) => {
     "failed to pull image: private/image:secret-tag\n",
     "utf8",
   );
-  const result = spawnSync(process.execPath, [script, logPath, "1"], {
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    process.execPath,
+    [script, logPath, "1", "available"],
+    {
+      encoding: "utf8",
+    },
+  );
 
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout).categories, ["image_pull"]);
+  assert.equal(JSON.parse(result.stdout).dockerDaemon, "available");
   assert.equal(result.stdout.includes("private/image"), false);
   assert.equal(result.stdout.includes("secret-tag"), false);
 });

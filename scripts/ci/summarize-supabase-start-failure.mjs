@@ -34,7 +34,7 @@ const categories = [
   ],
 ];
 
-function summarize(bytes, exitCode) {
+function summarize(bytes, exitCode, dockerDaemon = "unknown") {
   let log;
   let utf8Valid = true;
   try {
@@ -54,6 +54,12 @@ function summarize(bytes, exitCode) {
         .filter(([, pattern]) => pattern.test(inspectedText))
         .map(([name]) => name)
     : [];
+  if (
+    dockerDaemon === "unavailable" &&
+    !matched.includes("docker_daemon_unavailable")
+  ) {
+    matched.push("docker_daemon_unavailable");
+  }
 
   return {
     schemaVersion: 1,
@@ -61,19 +67,24 @@ function summarize(bytes, exitCode) {
     logBytes: bytes.length,
     logTruncatedForClassification: bytes.length > MAX_LOG_BYTES,
     utf8Valid,
-    categories: utf8Valid
-      ? matched.length
+    categories: !utf8Valid
+      ? dockerDaemon === "unavailable"
+        ? ["invalid_utf8_log", "docker_daemon_unavailable"]
+        : ["invalid_utf8_log"]
+      : matched.length
         ? matched
-        : ["unclassified"]
-      : ["invalid_utf8_log"],
+        : ["unclassified"],
+    dockerDaemon: ["available", "unavailable"].includes(dockerDaemon)
+      ? dockerDaemon
+      : "unknown",
   };
 }
 
 async function main(args) {
-  const [logPath, rawExitCode] = args;
-  if (!logPath || rawExitCode === undefined || args.length !== 2) {
+  const [logPath, rawExitCode, rawDaemonState = "unknown"] = args;
+  if (!logPath || rawExitCode === undefined || args.length > 3) {
     process.stderr.write(
-      "Uso: node summarize-supabase-start-failure.mjs <log-path> <exit-code>\n",
+      "Uso: node summarize-supabase-start-failure.mjs <log-path> <exit-code> [<docker-state>]\n",
     );
     process.exitCode = 2;
     return;
@@ -84,7 +95,7 @@ async function main(args) {
     bytes = await readFile(logPath);
   } catch {
     process.stdout.write(
-      `${JSON.stringify({ schemaVersion: 1, exitCode: Number(rawExitCode) || null, logBytes: null, logTruncatedForClassification: false, utf8Valid: null, categories: ["log_unavailable"] })}\n`,
+      `${JSON.stringify({ schemaVersion: 1, exitCode: Number(rawExitCode) || null, logBytes: null, logTruncatedForClassification: false, utf8Valid: null, categories: ["log_unavailable"], dockerDaemon: ["available", "unavailable"].includes(rawDaemonState) ? rawDaemonState : "unknown" })}\n`,
     );
     return;
   }
@@ -92,7 +103,9 @@ async function main(args) {
   const parsedExitCode = /^\d{1,3}$/.test(rawExitCode)
     ? Number(rawExitCode)
     : null;
-  process.stdout.write(`${JSON.stringify(summarize(bytes, parsedExitCode))}\n`);
+  process.stdout.write(
+    `${JSON.stringify(summarize(bytes, parsedExitCode, rawDaemonState))}\n`,
+  );
 }
 
 if (
