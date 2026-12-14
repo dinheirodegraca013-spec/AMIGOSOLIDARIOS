@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:40:05Z",
+  "updated_at": "2026-12-14T06:53:09Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,21 +12,21 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "codex/sigs-foundation-preview",
     "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "8b73717d9c57b582bc06aec88e081ee5e07d6794",
-    "checkpoint_files": 65,
+    "checkpoint_head": "ea4c7f145d7bb50fbf6f21afb71faefe9bffe3a5",
+    "checkpoint_files": 71,
     "pull_request": 1,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false
   },
   "ci": {
-    "run": 13,
-    "state": "failed; run 14 pending publication",
+    "run": 15,
+    "state": "failed; UTF-8 CSV repair and 01B synthetic actor-claim fixture correction pending publication",
     "failed": [
-      "11 application tests: stale CSV/test plan and missing RBAC matrices",
-      "01b expected SQLSTATE 23514; FK TRUNCATE returned 0A000"
+      "Application tests: 215 CSV fixtures not parsed because remote CSV content was unreadable",
+      "01B concurrency regression setup failed because actor JWT claims were missing"
     ],
-    "fixes": "local; focused Vitest 53/53 passed; local pgTAP not run because Supabase local stack was not running"
+    "fixes": "CSV UTF-8 blobs reconstructed and compared exactly with local files; 01B fixture transaction now sets synthetic actor JWT claims before unit inserts; bash -n and diff-check passed, DB run not performed locally; focused Vitest 53/53 passed"
   },
   "preview": {
     "project": "amigosolidariosofc",
@@ -44,7 +44,7 @@
     "active_subagents_observed": 1,
     "root_active": true,
     "timing_and_cost": "unavailable",
-    "note": "Snapshot 2026-12-14T06:40:05Z: root and github_checkpoint_manager active; remaining observed agents completed or interrupted."
+    "note": "Snapshot 2026-12-14T06:53:09Z: root and github_checkpoint_manager active; remaining observed agents completed or interrupted."
   },
   "gates": {
     "RBAC_RLS": "closed_pending_institutional_approval",
