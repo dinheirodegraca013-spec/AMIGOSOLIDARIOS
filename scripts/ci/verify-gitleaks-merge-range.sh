@@ -66,19 +66,33 @@ run_gitleaks() {
       --report-path "$report_path" --log-opts="$log_opts" /repo
 }
 
+summarize_report() {
+  local report_path="$1"
+  local scan_status="$2"
+  node scripts/ci/summarize-gitleaks-report.mjs "$report_path" "$scan_status"
+}
+
 old_output="$temp_root/old-scan.log"
+old_report="$temp_root/old-scan.json"
 if run_gitleaks "--no-merges --first-parent ${base_sha}..${head_sha}" \
   "/reports/old-scan.json" > "$old_output" 2>&1; then
   old_status=0
 else
   old_status=$?
 fi
-if [[ "$old_status" -ne 0 ]] || ! grep --quiet --fixed-strings "no leaks found" "$old_output"; then
-  echo "::error::The old first-parent scan did not produce the expected clean result."
+if [[ "$old_status" -ne 0 ]]; then
+  summarize_report "$old_report" "$old_status" || true
+  echo "::error::The old first-parent scan exited non-zero (exit=$old_status)."
+  exit 1
+fi
+if ! grep --quiet --fixed-strings "no leaks found" "$old_output"; then
+  summarize_report "$old_report" "$old_status" || true
+  echo "::error::The old first-parent scan omitted its clean marker (exit=$old_status)."
   exit 1
 fi
 
 new_output="$temp_root/new-scan.log"
+new_report="$temp_root/new-scan.json"
 if run_gitleaks "--diff-merges=first-parent ${base_sha}..${head_sha}" \
   "/reports/new-scan.json" > "$new_output" 2>&1; then
   new_status=0
@@ -89,10 +103,10 @@ if [[ "$new_status" -ne 1 ]] \
   || ! grep --quiet --extended-regexp "leaks found: [1-9][0-9]*" "$new_output" \
   || ! grep --quiet --fixed-strings "synthetic-secret.txt" "$temp_root/new-scan.json" \
   || ! grep --quiet --fixed-strings "merge-resolution.txt" "$temp_root/new-scan.json"; then
-  cat "$new_output"
-  cat "$temp_root/new-scan.json"
-  echo "::error::The full-range scan did not detect both synthetic merge fixtures."
+  summarize_report "$new_report" "$new_status" || true
+  echo "::error::The full-range scan verification failed (exit=$new_status)."
   exit 1
 fi
 
 echo "Gitleaks merge-range regression passed: old scan missed; full-range scan detected second-parent and merge-resolution fixtures."
+
