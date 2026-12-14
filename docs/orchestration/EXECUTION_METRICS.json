@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-14T13:38:43Z",
+  "updated_at": "2026-12-14T13:42:54Z",
   "verified": {
-    "active_subagents": 1,
+    "active_subagents": 0,
     "root_active": true,
     "github": {
       "pr": 1,
       "state": "open_draft",
       "head_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-      "head_sha": "908ac85a47a32701de62bccbf78ddc88ecf343e4",
+      "head_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 99,
-      "observed_at": "2026-12-14T13:38:43Z",
-      "latest_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "note": "HEAD remoto é ledger [skip ci]; último commit de código c0aac9f teve CI #53 verde."
+      "observed_at": "2026-12-14T13:42:54Z",
+      "latest_code_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "note": "Nova migration M03 de checksum CPF no PR; CI #55 em execução."
     },
     "ci": {
       "current": {
@@ -91,7 +91,7 @@
           "note": "app, lint, typecheck, builds, migrations/pgTAP, Auth/MFA, 01B e Gitleaks"
         }
       ],
-      "pending": "Nenhuma execução de código pendente; HEAD 908ac é documentação-only [skip ci].",
+      "pending": "CI #55 em andamento para migration/checksum CPF; pgTAP local indisponível.",
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -100,7 +100,13 @@
         "note": "execução repetida do evento de push; todos os jobs passaram",
         "observed_at": "2026-12-14T13:06:30Z"
       },
-      "pending_checkpoint": null,
+      "pending_checkpoint": {
+        "run": 55,
+        "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+        "state": "IN_PROGRESS",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
+        "observed_at": "2026-12-14T13:42:54Z"
+      },
       "latest_completed": {
         "run": 53,
         "state": "SUCCESS",
@@ -144,9 +150,7 @@
       "M09_M11": "documentação candidata, sem implementação/aceite.",
       "M04": "bloqueado por D00-02/03/16."
     },
-    "active_agents": [
-      "cpf_sql_checksum"
-    ],
+    "active_agents": [],
     "ci25_other_jobs": "application SUCCESS; Gitleaks SUCCESS; no other independent DB failure found",
     "local_verification": {
       "last_targeted": "70/70 em 5 arquivos de teste antes das correções locais em andamento; deve ser repetido após integração.",
@@ -155,9 +159,9 @@
       "remote_ci": "#37 SUCCESS no head 6352257."
     },
     "execution_split": {
-      "historical_ci": "CI #21/#29/#37/#39/#45/#46/#47 SUCCESS; falhas #33/#35/#41/#43 foram corrigidas; #49 foi lint-only failure corrigida em c0aac9f.",
-      "current_ci": "#53 SUCCESS em c0aac9f; todos os jobs passaram.",
-      "pending_ci": "Nenhuma execução de código pendente; docs checkpoint [skip ci]."
+      "historical_ci": "CI #21/#29/#37/#39/#45/#46/#47/#53 SUCCESS; #49 falhou somente lint EOF e foi corrigido.",
+      "current_ci": "#53 SUCCESS em c0aac9f.",
+      "pending_ci": "#55 IN_PROGRESS em 232be5c; nova migration CPF ainda não validada."
     },
     "local_focused_validation": {
       "observed_at": "2026-12-14T13:29:37Z",
@@ -165,9 +169,9 @@
       "biome": "pass; 11 arquivos",
       "diff_check": "pass",
       "scope": "M03 identidade, F01–F08, M05 recepção, M07 API/protocolo",
-      "typecheck": "pass no CI #53",
-      "build": "pass no CI #53",
-      "pgTap": "pass no CI #53; inclui 01j"
+      "typecheck": "pass CI #53",
+      "build": "pass CI #53",
+      "pgTap": "01j passou #53; 01r nova migration aguarda #55"
     }
   },
   "unavailable": [

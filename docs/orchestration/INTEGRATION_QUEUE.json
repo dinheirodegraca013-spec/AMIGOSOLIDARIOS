@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-14T13:38:43Z",
+  "updated_at": "2026-12-14T13:42:54Z",
   "items": [
+    {
+      "id": "INT-006",
+      "scope": "M03 CPF checksum SQL candidate + pgTAP 01r",
+      "branch": "codex/sigs-2.2-checkpoint-2026-12-14",
+      "head_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+      "status": "CI_IN_PROGRESS",
+      "checks": [
+        "Revisão independente de algoritmo/ACL PASS",
+        "Plan 32 consistente",
+        "01j CI #45/#53 SUCCESS"
+      ],
+      "pending": [
+        "CI #55 valida migration e pgTAP; não aplicar Supabase hospedado"
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
+      "production": "main/Production intactas"
+    },
     {
       "id": "INT-005",
       "scope": "testes CPF/telefone M03 e correção Biome EOF",

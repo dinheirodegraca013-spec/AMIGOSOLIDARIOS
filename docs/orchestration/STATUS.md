@@ -1,28 +1,23 @@
 # SIGS — acompanhamento externo
 
-Atualizado: 2026-12-14T13:38:43Z (checagem remota).
-Draft PR #1 aberto; HEAD remoto `908ac85a47a32701de62bccbf78ddc88ecf343e4` é atualização somente documental. Último commit de código validado: `c0aac9fed5034366253ab1bf164fcb3d2261000a` (13:34:10Z). `main` permanece em `9c9dbf97f8697b712f8923d2898bfefb8e21ec4a`.
+Atualizado: 2026-12-14T13:42:54Z (checagem remota).
+Draft PR #1 aberto; último commit de código 232be5c6aa3fe28410cffefae1d082d4aca3c0a5. CI #55 está em andamento. main permanece em 9c9dbf97f8697b712f8923d2898bfefb8e21ec4a.
 
-## CI histórico
-- #21, #29, #37, #39, #45, #46 e #47: SUCCESS nos respectivos commits.
-- #45 validou 01j com 22 assertions; snapshots limitados a `name/code/status`, seleção inequívoca do evento `code=null` e rollback se a auditoria falhar.
-- #45/#47 passaram aplicação, migrations/pgTAP, Auth/MFA/recuperação, corrida 01B e Gitleaks; #47 também lint/typecheck/build.
-- #33/#35/#41/#43 tiveram falhas anteriores corrigidas.
-- #49 em `f1fe583` falhou somente no lint por linha extra no EOF; app tests, DB/pgTAP/Auth/MFA/01B e Gitleaks passaram. Corrigido em `c0aac9f`.
-
-## CI atual
-- #53 SUCCESS no commit `c0aac9fed5034366253ab1bf164fcb3d2261000a`: aplicação (tests, lint, typecheck/build), DB/migrations/pgTAP/Auth/MFA/recuperação/01B e Gitleaks passaram.
-- [Execução #53](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451).
-- Nenhum CI de código pendente no momento. O HEAD remoto posterior é somente documentação com `[skip ci]`.
+## CI
+- #45 SUCCESS em 2a23119, incluindo migrations/pgTAP e teste 01j; 01j mantém 22 assertions, snapshots limitados a name/code/status, seleção inequívoca de code=null e rollback sob falha de auditoria.
+- #46/#47 SUCCESS em 7eccf35.
+- #49 falhou apenas no lint EOF de teste M03; corrigido em c0aac9f; #53 passou integralmente.
+- #55 IN_PROGRESS no commit 232be5c para migration candidata de CPF. [Execução](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751).
+- Revisão independente confirmou algoritmo, search_path vazio, ACL revogada e contagem 32 assertions; grants/RLS fechados.
 
 ## Verificação local
-Vitest focado: 97/97 em 7 arquivos; Biome 11 arquivos; `git diff --check` passou. O CI #53 também cobriu a suíte integrada e pgTAP.
+Vitest focado 97/97 em 7 arquivos, Biome 11 arquivos e diff-check aprovados antes da migration CPF. pgTAP local indisponível (CLI/psql/Docker ausentes); validação da migration aguarda #55.
 
 ## Estado funcional
-- **M03:** CPF/telefone normalizados em código candidato; cobertura local incluiu entradas inválidas/checksum/Unicode. Busca desses identificadores e gravação ficam fechadas até os gates. Constraint SQL candidata ainda não valida checksum CPF; correção está em preparação local, não publicada.
-- **M05/F01–F08:** ligados ao cadastro central e protegidos contra duplicação de dados pessoais nos requests. Persistência operacional ainda bloqueada até homologar finalidade, auditoria before/after, retenção e permissões.
-- **M07:** formatter de protocolo legível permanece candidato, sem exposição em API/UI até homologação do formato.
-- **M06:** grants fechados. **M08:** API fail-closed (403). **M09–M11:** preparação documental.
-- Readiness DEV: última medição registrada HTTP 503 por cadastro público habilitado; não revalidada.
+- M03: normalizadores de CPF/telefone; constraint candidata valida dígitos verificadores. pgTAP 01r tem 32 assertions; ainda sem validação CI, escrita ou acesso.
+- M05/F01–F08: ligados ao cadastro central; testes impedem duplicação de dados pessoais em requests. Persistência operacional bloqueada até homologar finalidade, auditoria before/after, retenção e permissões.
+- M07: formatter legível candidato, sem exposição à API/UI até homologação.
+- M06 grants fechados; M08 API fail-closed (403); M09–M11 preparação documental.
+- Readiness DEV: último HTTP 503 por cadastro público habilitado; não revalidado.
 
-Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração de `main` ou Production.
+Sem migration hospedada, grants/RLS abertos, acesso institucional, main ou Production.

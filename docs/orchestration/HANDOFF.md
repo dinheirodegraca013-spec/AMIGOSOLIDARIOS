@@ -1,12 +1,11 @@
 # Handoff SIGS
 
-Atualizado: 2026-12-14T13:38:43Z.
+Atualizado: 2026-12-14T13:42:54Z.
 
-- Draft PR #1: HEAD documental `908ac85a47a32701de62bccbf78ddc88ecf343e4`; último código `c0aac9fed5034366253ab1bf164fcb3d2261000a`.
-- CI #53 SUCCESS em todos os jobs: aplicação, lint/typecheck/build; migrations/pgTAP/Auth/MFA/recuperação/01B; Gitleaks.
-- CI #49 foi falha somente de EOF lint; corrigido no código validado pelo #53.
-- 01j confirmado: 22 assertions, snapshots restritos e rollback testado, CI #45 e #53.
-- Local: 97/97 focais, Biome 11 arquivos e diff-check aprovados.
-- Um subagente está trabalhando em checksum CPF para constraint/pgTAP candidato; não publicado nem aplicado hospedado.
-- Persistência pessoal F01–F08 continua bloqueada até homologação. M06 grants fechados, M08 403, protocolo sem aprovação.
-- Readiness DEV último 503 não revalidado. Sem mudança em Supabase hospedado, main ou Production.
+- PR #1, código 232be5c; CI #55 em andamento.
+- CI #53 SUCCESS em c0aac9f; 01j validado em #45/#53 com 22 assertions e rollback.
+- Migration candidata M03 valida CPF por checksum; pgTAP 01r tem 32 assertions. Revisão independente aprovou algoritmo, search_path vazio e ACL fechada.
+- pgTAP local indisponível; aguardar CI #55.
+- Quatro subagentes em paralelo na onda, todos concluídos; zero ativos no snapshot.
+- F01–F08 sem persistência operacional PII até homologação. M06 grants fechados; M08 403; protocolo aguarda aprovação.
+- Sem migration hospedada, acesso institucional, alteração em main ou Production.

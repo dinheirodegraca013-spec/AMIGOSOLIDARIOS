@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:38:43Z",
+  "updated_at": "2026-12-14T13:42:54Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,16 +12,16 @@
   ],
   "checkpoint": {
     "pr": 1,
-    "code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-    "ci_run": 53,
-    "ci_state": "SUCCESS",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451",
-    "verified_at": "2026-12-14T13:38:10Z",
+    "code_sha": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
+    "ci_run": 55,
+    "ci_state": "IN_PROGRESS",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751",
+    "verified_at": "2026-12-14T13:42:54Z",
     "preview_state": "READY preview; readiness última medição HTTP 503 às 12:32:41Z (cadastro público habilitado; sem revalidação)",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
-    "previous_green_code_sha": "7eccf351eb69e011b610610be34a375aaa3405a4",
-    "previous_green_ci_run": 47
+    "previous_green_code_sha": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
+    "previous_green_ci_run": 53
   },
   "modules": [
     {
@@ -43,7 +43,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "candidate_schema_and_search_gate_tested_not_homologated",
-      "evidence": "Normalização CPF/telefone validada no CI #53; 41 unitários e 97 testes focais localmente. Constraint SQL candidata ainda sem checksum completo; patch local em andamento, acesso/gravação fechados."
+      "evidence": "CPF/telefone normalizados; constraint candidate agora confere dígitos verificadores; 32 assertions pgTAP; revisão independente passou; CI #55 em andamento; acesso/gravação fechados."
     },
     {
       "id": "M04",
@@ -57,7 +57,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "privacy_corrected_forms_incomplete",
-      "evidence": "F01–F08 ligados ao cadastro central; 97/97 focais e CI #53 verde. Dados pessoais não são duplicados em requests; fluxo central auditável ainda bloqueia persistência operacional."
+      "evidence": "F01–F08 ligados ao cadastro central; persistência de dados pessoais bloqueada até homologação do fluxo auditável."
     },
     {
       "id": "M06",
