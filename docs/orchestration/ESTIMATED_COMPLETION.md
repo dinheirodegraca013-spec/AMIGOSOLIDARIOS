@@ -6,6 +6,12 @@ O checkpoint dbccd01a554d761a09e5ee67a980c8a35beb2d52 (14:40:33Z) passou integra
 
 CI run ID 49307635485 (#57) para o commit 974839849450f75132c5370975b38aa321eb1421 terminou FAILED no job DB/pgTAP às 14:21:38Z. As quatro causas foram identificadas e os arquivos de teste corrigidos localmente; novo CI ainda não foi executado e não há prazo confiável. O checkpoint só poderá ser aceito após CI integral verde. CI #55 no commit 232be5c é histórico, não valida este commit.
 
+# Estimativa e escopo atual — 2026-12-15T01:10:00Z
+
+- O protótipo visual navegável M01–M37 está no Draft PR #2, commit `1064045`; CI #109 passou na aplicação/Gitleaks, mas falhou no startup Supabase; Preview Vercel READY, protegido.
+- Isso não significa que o SIGS completo esteja pronto: integração real com backend, persistência, segurança operacional, decisões institucionais, testes de banco após o bloqueio Supabase, homologação e Production continuam pendentes.
+- Prazo total não estimável com evidência atual: não há throughput histórico confiável nem inventário completo de esforço restante aprovado. O build das telas não permite extrapolar duração do backend ou homologação.
+
 # Estimativa de conclusão
 
 Atualizado: 2026-12-14T12:15:00Z.

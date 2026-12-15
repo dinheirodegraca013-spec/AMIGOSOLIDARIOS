@@ -1,3 +1,11 @@
+# Handoff — front-end M01–M37 — 2026-12-15T01:10:00Z
+
+- Um componente demonstrativo dedicado por módulo foi integrado às rotas `/prototype/m01`–`/prototype/m37`; M05 usa o fluxo separado de recepção. Dados fictícios, sem API, persistência ou operação institucional.
+- Publicado no Draft PR #2: `10640451f70670c6f7b0497dfc833165a07dbe30`; árvore remota confere com a árvore local do código. CI #109 concluiu: aplicação e Gitleaks SUCCESS; Supabase falhou no startup (unclassified). Preview está READY, protegido.
+- Verificações: 1157 Vitest, 44 focados, 33 Node, Biome em 40 arquivos, typecheck e build Webpack com 69 rotas passaram.
+- CI #109 no checkpoint publicado: aplicação e Gitleaks SUCCESS; Supabase local falhou no startup (Docker disponível; unclassified), então migrations/pgTAP/Auth/MFA/corridas não executaram.
+- Próximo: acompanhar CI #109 e Preview, depois retomar integração backend e readiness DEV. Nenhum acesso institucional, Supabase hospedado, `main` ou Production foi alterado.
+
 ## Handoff — Aceleração 09, checkpoint local — 2026-12-14T18:34:21Z
 
 - PR #2 permanece Draft no head remoto `fba5e72`; mudanças novas estão locais e ainda não publicadas.

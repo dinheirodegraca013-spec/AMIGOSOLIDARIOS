@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:52:00Z",
+  "updated_at": "2026-12-15T01:10:00Z",
   "nodes": [
     "CI-001",
     "M01/M02 gates",
@@ -10,7 +10,9 @@
     "M08",
     "formal tests",
     "institutional homologation",
-    "Production release"
+    "Production release",
+    "M01-M37 frontend prototype screens",
+    "frontend local verification"
   ],
   "edges": [
     [
@@ -44,6 +46,10 @@
     [
       "institutional homologation",
       "Production release"
+    ],
+    [
+      "M01-M37 frontend prototype screens",
+      "frontend local verification"
     ]
   ],
   "critical_path": [

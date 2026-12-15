@@ -1,6 +1,16 @@
 # Orquestração do SIGS
 
-Atualização mais recente: 2026-12-14T19:03:15Z.
+Atualização mais recente: 2026-12-15T01:10:00Z.
+
+## Onda frontend-first — protótipo de navegação
+
+- Uma tarefa por módulo concluiu telas específicas em M01–M37; M05 mantém o fluxo dedicado da recepção com F01–F08.
+- Rotas `/prototype/m01`–`/prototype/m37` foram registradas; o build local estático gerou as 37 páginas demonstrativas.
+- Vitest 1157/1157, Node 33/33, typecheck, Biome (40 arquivos) e build Webpack (69 rotas) passaram localmente.
+- O commit `1064045` foi publicado por fast-forward no Draft PR #2. CI #109 concluiu: aplicação/Gitleaks SUCCESS, falha startup Supabase unclassified; Preview Vercel READY, protegido.
+- Esses protótipos são uma camada visual com dados sintéticos, sem backend/persistência, e não elevam o status de homologação dos módulos.
+
+Snapshot histórico: 2026-12-14T19:03:15Z.
 
 O Draft PR #2 permanece aberto, head remoto `ad49a0a6`. CI #79 passou aplicação e Gitleaks, mas falhou no startup Supabase (`unclassified`); migrations/pgTAP/Auth/MFA/races não rodaram. O candidato local usa `supabase --debug` capturado em arquivo privado; teste de rastreabilidade 49/49, lint e typecheck passaram. Novo CI pendente. Os módulos continuam em estados mistos; relatório de agente não equivale a entrega integrada.
 

@@ -1,873 +1,5 @@
-{
-  "updated_at": "2026-12-15T00:34:20Z",
-  "statuses": [
-    "BACKLOG",
-    "READY",
-    "IN_PROGRESS",
-    "BLOCKED",
-    "REVIEW",
-    "TESTING",
-    "INTEGRATION",
-    "TECHNICALLY_ACCEPTED",
-    "HOMOLOGATED"
-  ],
-  "tasks": [
-    {
-      "id": "CI-001",
-      "module": "CI",
-      "requirement": "workflow verifies candidate checkpoint",
-      "priority": "P0",
-      "owner": "ci_race_failure",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [],
-      "acceptance": "fix failures without weakening controls",
-      "evidence": "CI #69 SUCCESS no commit 19866368f22d86760218f6a19daa8ab3b04a9f5a; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
-    },
-    {
-      "id": "GITHUB-001",
-      "module": "governance",
-      "requirement": "sanitized external checkpoint",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "CI-001"
-      ],
-      "files": [
-        "docs/orchestration/**",
-        "scope 2.2",
-        "candidate M05-M08"
-      ],
-      "acceptance": "maintain accurate Draft PR; do not promote main",
-      "evidence": "Draft PR #1 atualizado ao commit 19866368f22d86760218f6a19daa8ab3b04a9f5a; CI #69 SUCCESS; registros publicados em checkpoint documental.",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M06-001",
-      "module": "M06 queue",
-      "requirement": "scoped queue RPCs",
-      "priority": "P0",
-      "owner": "m06_secure_read",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/queue/**",
-        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
-        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
-      ],
-      "acceptance": "scoped behavior and SQL tests pass with grants closed",
-      "evidence": "01u‚Äì01w passaram no CI #47/#46 com papel aprovado vinculado √† atribui√ß√£o da unidade ativa; grants fechados, homologa√ß√£o institucional pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096 ; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608"
-    },
-    {
-      "id": "M05-001",
-      "module": "M05 reception",
-      "requirement": "candidate reception flow",
-      "priority": "P1",
-      "owner": "m05_reception_candidate",
-      "status": "IN_PROGRESS",
-      "depends_on": [
-        "M01",
-        "M02",
-        "M03"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/reception/**",
-        "src/app/workspace/units/[unitId]/reception/**",
-        "supabase/migrations/20261214100000_m05_reception_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "Pr√©via F01‚ÄìF08 bloqueia envio at√© homologa√ß√£o; teste parametrizado 20/20 e CI #69 verde; persist√™ncia dos campos continua pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #45 SUCCESS; 159/159 testes focados integrados localmente; crit√©rios completos de homologa√ß√£o pendentes."
-    },
-    {
-      "id": "M07-001",
-      "module": "M07 requests",
-      "requirement": "candidate request/protocol flow",
-      "priority": "P1",
-      "owner": "m07_requests_candidate",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01",
-        "M02",
-        "M03"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/requests/**",
-        "src/app/workspace/units/[unitId]/requests/**",
-        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "CI #45 aprovou app e pgTAP para fluxo candidato at√¥mico; acesso e homologa√ß√£o ainda fechados.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M08-001",
-      "module": "M08 referrals",
-      "requirement": "candidate referral flow",
-      "priority": "P1",
-      "owner": "m08_referrals_endpoint",
-      "status": "BLOCKED",
-      "depends_on": [
-        "M07-001",
-        "M01",
-        "M02"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/referrals/**",
-        "src/app/workspace/units/[unitId]/referrals/**",
-        "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
-    },
-    {
-      "id": "GATES-001",
-      "module": "institutional acceptance",
-      "requirement": "M01/M02 and formal tests",
-      "priority": "P0",
-      "owner": null,
-      "status": "BLOCKED",
-      "depends_on": [
-        "D00-14/15/16/18",
-        "homologator",
-        "approved fixtures"
-      ],
-      "files": [
-        "docs/05-qualidade/PLANO_DE_TESTES.md"
-      ],
-      "acceptance": "reproducible tests and institutional sign-off",
-      "evidence": "TC073-TC084 and institutional approval pending",
-      "commit": null,
-      "pr": null,
-      "tests": "blocked by decisions and approver"
-    },
-    {
-      "id": "M03-SEARCH",
-      "module": "M03 CRM",
-      "requirement": "exact search by name, CPF, phone and internal ID",
-      "priority": "P0",
-      "owner": "m03_existing_code",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
-      ],
-      "acceptance": "exact normalized search, unit scope, minimal response, no enumeration",
-      "evidence": "Gate fail-closed para busca por CPF/telefone; CI #45 e testes focados aprovados. Modo requer D00 para libera√ß√£o.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": null,
-      "tests": "CI #45 SUCCESS; local 159/159 na su√≠te integrada."
-    },
-    {
-      "id": "M04-INDICATION",
-      "module": "M04",
-      "requirement": "separate indication/origin events",
-      "priority": "P1",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "D00-02",
-        "D00-03",
-        "D00-16"
-      ],
-      "files": [
-        "docs/00-governanca/REGISTRO_DECISOES_PENDENTES.md",
-        "docs/05-qualidade/PLANO_DE_TESTES.md"
-      ],
-      "acceptance": "approve purpose, event taxonomy, access/retention; TC096 proves scope and no third-party identity",
-      "evidence": "proposal prepared; no code/data writes; access remains closed",
-      "commit": "local only",
-      "pr": null,
-      "tests": "blocked on institutional decisions"
-    },
-    {
-      "id": "M06-READ-RPC",
-      "module": "M06 queue",
-      "requirement": "use private scoped RPCs for queue/service reads",
-      "priority": "P0",
-      "owner": "m06_secure_read",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/queue/**",
-        "src/app/api/units/[unitId]/services/**",
-        "supabase/migrations/**",
-        "supabase/tests/**"
-      ],
-      "acceptance": "scoped read RPCs, API/pgTAP pass, grants remain closed",
-      "evidence": "As RPCs exigem papel aprovado ligado √† unidade ativa; 01u‚Äì01w pgTAP passaram em CI #47/#46.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": null,
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M08-ENDPOINT",
-      "module": "M08 referrals",
-      "requirement": "create/list referrals scoped to active unit",
-      "priority": "P1",
-      "owner": "m08_referrals_endpoint",
-      "status": "BLOCKED",
-      "depends_on": [
-        "M07-001",
-        "M01",
-        "M02"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/referrals/**",
-        "supabase/migrations/**",
-        "supabase/tests/**"
-      ],
-      "acceptance": "authenticated, scoped, audited, no grants/policies opened",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
-      "pr": null,
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
-    },
-    {
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "owner": "fix_audit_snapshot_ci",
-      "evidence": "CI #29 SUCCESS validou migration e teste 01j ap√≥s filtro pelo evento code JSON null; 22 assertions.",
-      "requirement": "fix snapshot constraint regression from migration 01F",
-      "status": "TECHNICALLY_ACCEPTED",
-      "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
-      "id": "CI-002",
-      "acceptance": "allow nullable unit code only while restricting snapshots to name/code/status; existing and new pgTAP pass",
-      "priority": "P0",
-      "depends_on": [
-        "CI-001"
-      ],
-      "module": "CI/DB",
-      "files": [
-        "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql",
-        "supabase/tests/01h_sigs_security_audit_draft.test.sql",
-        "supabase/tests/01i_unit_creation_audit_draft.test.sql"
-      ],
-      "tests": "CI #29 SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685"
-    },
-    {
-      "id": "READINESS-DEV",
-      "module": "M01 / DEV readiness",
-      "requirement": "readiness reports secure DEV Auth configuration",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "Supabase DEV admin: disable public signup"
-      ],
-      "files": [
-        "src/app/api/ready/route.ts"
-      ],
-      "acceptance": "/api/ready returns 200 only after hosted DEV config has signup disabled and other checks pass",
-      "evidence": "Vercel Preview /api/ready HTTP 503 verificado √†s 12:32:41Z; publicSignupPolicy=enabled. Requer admin Supabase DEV.",
-      "commit": null,
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Preview readiness snapshot 2026-12-14T12:32:41Z"
-    },
-    {
-      "id": "CI-003",
-      "module": "CI/DB",
-      "requirement": "validate complete candidate checkpoint, including pgTAP 01j without weakening audit controls",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "supabase/tests/01j_unit_metadata_update_audit.test.sql",
-        "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql"
-      ],
-      "acceptance": "all CI jobs green; before/after snapshots restricted and no grants opened",
-      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP e todas as migrations passaram, incluindo 01j com 22 assertions e controles de auditoria preservados.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "M05-PRIVACY-001",
-      "module": "M05/F01-F08",
-      "requirement": "do not duplicate beneficiary profile fields inside per-request form data; keep profile writes blocked until central audited flow approved",
-      "priority": "P0",
-      "owner": "m05_form_flow",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03 central profile audit/approval"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/requests/route.ts",
-        "src/app/api/units/[unitId]/requests/route.test.ts",
-        "supabase/migrations/20261215030000_m05_request_form_data_candidate.sql",
-        "supabase/tests/01s_m07_requests_candidate.test.sql"
-      ],
-      "acceptance": "strict request-only payload; no profile PII persisted per request; tests reject formData; audit/RLS/grants remain closed",
-      "evidence": "CI #45 validou rejei√ß√£o de campos pessoais por solicita√ß√£o; revis√£o independente confirmou aus√™ncia de duplica√ß√£o, sem grants ou auditoria improvisada.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M03-PII-SEARCH-GATE",
-      "module": "M03",
-      "requirement": "require explicit D00 approval before CPF/phone searches regardless of generic identity.read",
-      "priority": "P0",
-      "owner": "review_m03_persistence",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00-03/16 approval"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
-      ],
-      "acceptance": "CPF/phone denied generically before client/auth/data reads until approved; name/ID continue; no enumeration",
-      "evidence": "CPF/telefone em busca bloqueados at√© aprova√ß√£o D00; M03 route tests inclu√≠dos no CI #45.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M07-PROTOCOL",
-      "module": "M07",
-      "requirement": "n√£o exibir c√≥digo de protocolo enquanto formato n√£o for aprovado",
-      "priority": "P1",
-      "owner": "m07_protocol_integration",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "aprova√ß√£o institucional do formato"
-      ],
-      "files": [
-        "src/lib/requests/protocol-code.ts",
-        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
-      ],
-      "acceptance": "formato candidato n√£o aparece antes de homologa√ß√£o",
-      "evidence": "Teste de regress√£o inclu√≠do no commit 7ecc; CI #47/#46 verde. Formatter segue isolado.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M03-IDENTITY-DB",
-      "module": "M03",
-      "requirement": "validar formato can√¥nico de CPF/telefone no schema candidato",
-      "priority": "P1",
-      "owner": "m03_persistence_tests",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00 de coleta e acesso"
-      ],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "constraints e testes pgTAP passam sem grants/RLS abertos; API n√£o coleta campos sem aprova√ß√£o",
-      "evidence": "CPF/telefone can√¥nicos e constraints candidatas; pgTAP/01j passou no CI #69; sem concess√£o de acesso.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M06-AUTH-GATE",
-      "module": "M06",
-      "requirement": "RPC exige papel aprovado ligado √† unidade ativa",
-      "priority": "P0",
-      "owner": "m06_candidate_tests",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "homologa√ß√£o M01/M02"
-      ],
-      "files": [
-        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
-        "supabase/migrations/20261215020000_m06_service_department_read_rpc.sql",
-        "supabase/migrations/20261215040000_m06_queue_department_picker_rpc.sql",
-        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql",
-        "supabase/tests/01v_m06_service_department_read_rpc.test.sql",
-        "supabase/tests/01w_m06_queue_department_picker_rpc.test.sql"
-      ],
-      "acceptance": "papel aprovado e v√≠nculo ativo exato obrigat√≥rios; casos positivos/negativos passam, grants fechados",
-      "evidence": "01u‚Äì01w passaram em CI #47/#46; nenhuma autoriza√ß√£o foi concedida.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "F01-F08-COLLECTION",
-      "module": "M05",
-      "requirement": "capturar e persistir campos oficiais no benefici√°rio central com autoriza√ß√£o e auditoria",
-      "priority": "P0",
-      "owner": null,
-      "status": "BLOCKED",
-      "depends_on": [
-        "aprova√ß√£o institucional do fluxo cadastral central audit√°vel"
-      ],
-      "files": [
-        "src/lib/reception/**",
-        "src/app/api/units/[unitId]/beneficiaries/**",
-        "src/app/api/units/[unitId]/requests/**"
-      ],
-      "acceptance": "campos por formul√°rio salvos uma √∫nica vez no cadastro central, com autoria, finalidade, permiss√£o, auditoria e testes",
-      "evidence": "Pr√©via din√¢mica e teste de bloqueio F01‚ÄìF08 passaram em CI #69; coleta/persist√™ncia aguarda homologa√ß√£o de finalidade, auditoria, reten√ß√£o e permiss√µes.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "pendente de decis√£o D00 e implementa√ß√£o ap√≥s aprova√ß√£o"
-    },
-    {
-      "id": "SCOPE-2.2-001",
-      "module": "governance",
-      "requirement": "incorporar proveni√™ncia dos formul√°rios da equipe e propostas de expans√£o ao backlog oficial",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "docs/00-governanca/BACKLOG.md"
-      ],
-      "acceptance": "F01‚ÄìF08, Q251‚ÄìQ280 e RN081‚ÄìRN100 documentados como propostas, gates e homologa√ß√£o pendentes, sem mudan√ßa funcional",
-      "evidence": "Adendo SIGS 2.2 publicado neste checkpoint documental; propostas explicitamente n√£o homologadas.",
-      "commit": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "verifica√ß√£o documental de diff sem√¢ntico: apenas adendo de 76 linhas; CI de c√≥digo #47 continua v√°lido."
-    },
-    {
-      "id": "M03-NORM-TEST-002",
-      "module": "M03",
-      "requirement": "validar normaliza√ß√£o CPF/telefone em entradas v√°lidas, checksum inv√°lido, Unicode e formatos malformados",
-      "priority": "P1",
-      "owner": "identity_normalization_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "testes focados e formatador aprovados; CI do commit corrente verde antes de aceite t√©cnico",
-      "evidence": "41/41 testes unit√°rios; Biome/diff-check pass; CI #53 passou integralmente.",
-      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    },
-    {
-      "id": "CI-CURRENT-002",
-      "module": "CI",
-      "requirement": "validar checkpoint de testes M03 no CI remoto integral",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03-NORM-TEST-002"
-      ],
-      "files": [
-        ".github/workflows/ci.yml",
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "todos os jobs aplicacionais, DB/pgTAP/Auth/01B e Gitleaks conclu√≠dos com sucesso no commit f1fe583",
-      "evidence": "CI #53 SUCCESS em todos os jobs; #49 failure de EOF corrigida em c0aac9f.",
-      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    },
-    {
-      "id": "M03-SQL-CPF-CHECK",
-      "module": "M03",
-      "requirement": "constraint SQL candidata valida CPF conforme checksum can√¥nico",
-      "priority": "P1",
-      "owner": "cpf_sql_checksum",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "casos SQL v√°lidos e inv√°lidos; grants/RLS permanecem fechados; CI pgTAP verde antes de aceitar",
-      "evidence": "Constraint checksum CPF e ACL fechada; revis√£o independente passou; CI #55 validou 32 assertions 01r.",
-      "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-    },
-    {
-      "id": "CI-CURRENT-003",
-      "module": "CI",
-      "requirement": "validar migration CPF e pgTAP 01r",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03-SQL-CPF-CHECK"
-      ],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "app/DB pgTAP/secret scan passam no commit 232be5c",
-      "evidence": "CI #61 passou 01r e toda su√≠te pgTAP; corre√ß√£o da fixture CEP validada.",
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-    },
-    {
-      "id": "CI-CURRENT-004",
-      "module": "CI/pgTAP",
-      "requirement": "corrigir e revalidar pgTAP 01h/01i/01r/01x sem enfraquecer auditoria",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "CI #57 failure; quatro causas identificadas"
-      ],
-      "files": [
-        "supabase/tests/01h_sigs_security_audit_draft.test.sql",
-        "supabase/tests/01i_unit_creation_audit_draft.test.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql",
-        "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
-      ],
-      "acceptance": "schema exato com 11 campos, fixture CEP can√¥nica, ator sint√©tico autenticado, planos preservados e CI integral verde",
-      "evidence": "Corre√ß√µes 01h/01i/01r/01x publicadas; CI #61 e push CI #60 SUCCESS. pgTAP 691 assertions/32 arquivos; app e Gitleaks PASS.",
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #61: 49311826378 SUCCESS; push CI #60: 49311809165 SUCCESS."
-    },
-    {
-      "id": "M05-FORM-GATE-TEST",
-      "module": "M05/F01‚ÄìF08",
-      "requirement": "formul√°rios da recep√ß√£o permanecem em pr√©via sem submiss√£o antes de homologa√ß√£o",
-      "priority": "P0",
-      "owner": "forms_matrix_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "F01-F08-COLLECTION"
-      ],
-      "files": [
-        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
-        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
-      ],
-      "acceptance": "bot√£o desabilitado e submiss√£o program√°tica n√£o chama API de solicita√ß√µes para F01‚ÄìF08",
-      "evidence": "Vitest local 20/20, Biome PASS; CI #69 SUCCESS",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
-    },
-    {
-      "id": "M06-WRITE-RPC",
-      "module": "M06",
-      "requirement": "criar e encerrar associa√ß√£o servi√ßo-setor via RPC transacional e controle de vers√£o",
-      "priority": "P0",
-      "owner": "m06_rpc_sql_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 homologa√ß√£o institucional"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/services/[serviceId]/departments/route.ts",
-        "src/app/api/units/[unitId]/services/[serviceId]/departments/[associationId]/route.ts",
-        "supabase/migrations/20261215050000_m06_service_department_write_rpcs.sql",
-        "supabase/tests/01y_m06_service_department_write_rpcs.test.sql"
-      ],
-      "acceptance": "AAL2, permiss√£o expl√≠cita aprovada/vigente, v√≠nculo exato ativo, pais ativos, CAS/version e autoria DB; grants da API continuam revogados",
-      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP local 01o/01v/01y 50/50 e concorr√™ncia com duas sess√µes: updated + conflict; revis√£o independente sem achado cr√≠tico. Acesso e homologa√ß√£o continuam bloqueados.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "M03-PROFILE-PATCH-NORMALIZATION",
-      "module": "M03",
-      "requirement": "garantir normaliza√ß√£o CPF/telefone no parser de patch cadastral por formul√°rio",
-      "priority": "P1",
-      "owner": "cpf_phone_normalization",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00 autoriza√ß√£o de coleta/acesso"
-      ],
-      "files": [
-        "src/lib/beneficiaries/profile-patch.test.ts",
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "CPF e telefone armazenados como d√≠gitos can√¥nicos no parser permitido para F02; CPF inv√°lido e campos fora do formul√°rio rejeitados; sem habilitar coleta",
-      "evidence": "52 testes focados e CI #71 SUCCESS; nenhum grant ou fluxo de coleta foi habilitado.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "GOV-PUBLICATION-INTEGRITY-001",
-      "module": "GOV",
-      "requirement": "comparar bytes locais e remotos e bloquear ref update em caso de truncamento, corrup√ß√£o, desvio de base ou UTF-8 inv√°lido",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "scripts/ci/verify-git-publication.mjs",
-        "scripts/ci/verify-git-publication.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "OID Git, tamanho e SHA-256 locais; valida UTF-8; compara√ß√£o do remote base; readback de blobs e commit em Base64 byte a byte antes de mover branch; verifica√ß√£o p√≥s-atualiza√ß√£o; sem force push",
-      "evidence": "4 testes de integridade, 975/975 Vitest, 19/19 Node, Biome e diff-check PASS; readback remoto exato; CI #73 SUCCESS",
-      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523"
-    },
-    {
-      "id": "M03-PROFILE-OPTIMISTIC-CONCURRENCY-001",
-      "module": "M03",
-      "requirement": "prevenir sobrescrita concorrente de dados do perfil central sem duplicar PII nem abrir permiss√µes",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "CI local Supabase start/replay migration"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
-        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
-        "supabase/migrations/20261215010000_m03_beneficiary_profile_version_candidate.sql",
-        "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
-      ],
-      "acceptance": "duas atualiza√ß√µes concorrentes com a mesma vers√£o n√£o sobrescrevem dados; resposta obsoleta 412 e UI atualiz√°vel; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudan√ßa",
-      "evidence": "C√≥digo candidato publicado em fba5e72; controles 412/auditoria m√≠nima preservados. Local: 1074 Vitest, 31 Node, lint/typecheck e build webpack passaram; SQL aguarda novo CI.",
-      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-      "blocker": "CI run 49347560223 falhou no startup Supabase; a causa foi unclassified. Pr√≥ximo CI precisa executar 01x/01B e validar migra√ß√µes.",
-      "next_step": "Recuperar diagn√≥stico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
-    },
-    {
-      "id": "CI-STARTUP-DIAGNOSTIC-002",
-      "module": "CI",
-      "requirement": "diagn√≥stico seguro da falha de inicializa√ß√£o Supabase em CI",
-      "priority": "P0",
-      "owner": "root",
-      "status": "INTEGRATION",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-supabase-start-failure.mjs",
-        "scripts/ci/summarize-supabase-start-failure.test.mjs"
-      ],
-      "acceptance": "em falha publica somente categorias allowlisted, c√≥digo e metadados; nunca log bruto; CI futuro identifica categoria",
-      "evidence": "Resumo sanitizado foi exercitado no CI 49347560223, que retornou categoria unclassified; startup root cause continua desconhecida. Nova coleta s√≥ de diagn√≥stico deve continuar sem log bruto.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "summarize-supabase-start-failure local tests PASS; CI new run pending."
-    },
-    {
-      "id": "M03-PROFILE-RACE-001",
-      "module": "M03",
-      "requirement": "provar atualiza√ß√£o otimista simult√¢nea em duas sess√µes com auditoria m√≠nima",
-      "priority": "P0",
-      "owner": "m03_concurrency_test",
-      "status": "INTEGRATION",
-      "depends_on": [
-        "CI-STARTUP-DIAGNOSTIC-002"
-      ],
-      "files": [
-        "scripts/e2e/03-m03-profile-update-race.sh",
-        ".github/workflows/ci.yml"
-      ],
-      "acceptance": "uma escrita v1‚Üív2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "Script agora exige SIGS_LOCAL_DB_PASSWORD; workflow extrai apenas do DB_URL do Supabase local depois de validar host/porta e mascara valor. bash -n PASS; SQL race ainda n√£o rodou.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "execu√ß√£o SQL pendente no pr√≥ximo CI"
-    },
-    {
-      "id": "GOV-CHECKPOINT-INTEGRITY-002",
-      "module": "governance",
-      "requirement": "comparar branch/base e bytes locais/remotos antes e depois da publica√ß√£o",
-      "priority": "P0",
-      "owner": "publication_preflight",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "scripts/ci/checkpoint-integrity.mjs",
-        "scripts/ci/checkpoint-integrity.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "abort on branch advance, byte/hash/OID divergence, UTF-8 invalid, truncation, or file mutation; verify remote after update",
-      "evidence": "13/13 integrity tests pass incluindo 4 testes do novo wrapper",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "npm run test:integrity 13/13"
-    },
-    {
-      "id": "SIGS-ACC09-FOLLOWUP-TESTS",
-      "module": "M01-M07",
-      "requirement": "regress√µes locais de gates, conflito M03, formul√°rios, requests, fila, auth e readiness",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TESTING",
-      "depends_on": [],
-      "files": [
-        "src/app/api/auth/mfa/challenge/route.test.ts",
-        "src/app/api/ready/route.test.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/app/api/units/[unitId]/categories/route.test.ts",
-        "src/app/api/units/[unitId]/requests/route.test.ts",
-        "src/app/api/units/[unitId]/queue/fail-closed.test.ts",
-        "src/lib/authz/department-scope.test.ts",
-        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
-        "supabase/tests/01b_organization_units.test.sql"
-      ],
-      "acceptance": "local regression passes without opening permissions, duplicate PII, or changing production",
-      "evidence": "Local npm test PASS: Vitest 1074/1074 e Node 31/31; Biome 208 arquivos, typecheck e 16 testes de integridade PASS. pgTAP ainda n√£o rodou.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "npm test; npm run lint; npm run typecheck; npm run test:integrity; build webpack PASS."
-    },
-    {
-      "id": "CI-REPORT-SANITIZER-004",
-      "module": "CI",
-      "requirement": "exibir metadados sanitizados dos achados Gitleaks sem expor Secret/Match/fingerprint",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-gitleaks-report.mjs",
-        "scripts/ci/summarize-gitleaks-report.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "scan completo gera relat√≥rio privado tempor√°rio; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
-      "evidence": "CI #99 Gitleaks SUCCESS; arquivo verificado remoto/local SHA a8acca3a3f3ecd5a637056c1bca249c1fb64ae53, LF e sanitiza√ß√£o presente.",
-      "commit": "d69c327e4c639835a1b804f52df211509519399d",
-      "pr": "Draft PR #2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
-    },
-    {
-      "id": "SIGS-ACC09-MODULE-OWNER-WAVE-37",
-      "module": "M01-M37",
-      "requirement": "um respons√°vel por m√≥dulo deve executar ou registrar bloqueio sem inventar regra institucional",
-      "priority": "P1",
-      "owner": "root",
-      "status": "INTEGRATION",
-      "depends_on": [],
-      "files": [
-        "src/**",
-        "supabase/tests/**",
-        "docs/orchestration/**"
-      ],
-      "acceptance": "37 respons√°veis concluem entrega pequena ou gate espec√≠fico; nenhuma permiss√£o/Production √© liberada; integra√ß√£o e testes consolidados",
-      "evidence": "37 respons√°veis, 37 relat√≥rios; 17 m√≥dulos tiveram candidato local, 20 sem mudan√ßa segura. Revis√£o final: 0 ativos; pico simult√¢neo indispon√≠vel. Testes locais integrados PASS; m√≥dulo n√£o homologado por relat√≥rio.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "full npm test 1074 Vitest/31 Node; lint/typecheck PASS; pgTAP aguarda CI."
-    },
-    {
-      "id": "CI-STARTUP-DIAG-005",
-      "module": "CI/Supabase",
-      "requirement": "diagnosticar com seguran√ßa falha no in√≠cio da stack Supabase",
-      "priority": "P0",
-      "owner": "root",
-      "status": "IN_PROGRESS",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "src/lib/quality/requirements.test.ts"
-      ],
-      "acceptance": "CI exp√µe somente categoria sanitizada; boot e migra√ß√µes passam ou a falha raiz fica identificada sem log bruto",
-      "evidence": "CI #79: aplica√ß√£o e Gitleaks SUCCESS; Supabase startup FAILURE/unclassified. Hip√≥tese √∫nica: --debug d√° assinatura diagn√≥stica reconhec√≠vel; teste focado local 49/49.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "requirements.test.ts; CI novo ap√≥s publica√ß√£o"
-    },
-    {
-      "id": "MODULE-WAVE-2026-12-14-FOLLOWUP",
-      "module": "M01/M03/M04/M13/M18",
-      "requirement": "M01-M37 assigned one module agent each; consolidate safe test/correction follow-ups",
-      "priority": "P1",
-      "owner": "root + sigs_m01/sigs_m03/sigs_m04/sigs_m13/sigs_m18",
-      "status": "TESTING",
-      "depends_on": [],
-      "files": [
-        "src/app/api/units/[unitId]/route.test.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/lib/origins/input.test.ts",
-        "src/lib/clinical/m13-authorization.test.ts",
-        "src/lib/fleet/vehicle-identity.ts",
-        "src/lib/fleet/vehicle-identity.test.ts"
-      ],
-      "acceptance": "Focused Vitest, Biome, typecheck and diff-check pass; publish coherent checkpoint and confirm CI without changing permissions/Production.",
-      "evidence": "37 module reports; code/test checkpoint 6734985, docs 94c1b51, CI diagnostic 84a2d20; 11 blobs module changes and 5 docs confirmed; 3 CI diagnostic blobs confirmed.",
-      "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local 88/88 focused Vitest, Biome, typecheck, diff-check PASS; CI #83 app/Gitleaks PASS, DB startup failure. CI #85 is validating new Docker preflight."
-    },
-    {
-      "id": "FE-PROTOTYPE-37",
-      "module": "M01-M37",
-      "requirement": "prot√≥tipo naveg√°vel e interativo para inspe√ß√£o visual dos m√≥dulos com dados sint√©ticos",
-      "priority": "P1",
-      "owner": "root",
-      "status": "IN_PROGRESS",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/**",
-        "src/lib/prototype/**"
-      ],
-      "acceptance": "37 rotas dispon√≠veis; controles demonstrativos funcionam sem persist√™ncia/API; invent√°rio visual revisado",
-      "evidence": "M05 recebeu tela dedicada F01‚ÄìF08; demais m√≥dulos continuam usando a demonstra√ß√£o gen√©rica. Local: 45 testes focados e su√≠te integrada 1156 Vitest + 33 Node; typecheck/lint/build PASS. Sem API/persist√™ncia.",
-      "commit": "c5a6a54aeb777eb52c267e3a6b022c02061f64f5",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "verifica√ß√µes locais j√° registradas; CI #99 n√£o valida o prot√≥tipo em navega√ß√£o manual"
-    },
-    {
-      "id": "CI-SUPABASE-STARTUP-ROOT-CAUSE",
-      "module": "CI/Supabase",
-      "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-supabase-start-failure.mjs"
-      ],
-      "acceptance": "startup Supabase passa e su√≠te de banco/pgTAP/Auth/MFA/corridas termina ou evid√™ncia sanitizada identifica falha raiz",
-      "evidence": "CI #99 falha ao iniciar stack; exit code 1, Docker dispon√≠vel, categoria unclassified; logs do CLI s√£o ocultados.",
-      "commit": "d69c327e4c639835a1b804f52df211509519399d",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
-    },
-    {
-      "id": "FE-M05-F01-F08-INTERACTIVE",
-      "module": "M05 reception",
-      "requirement": "pesquisa de cadastro central sint√©tico, sele√ß√£o, formul√°rio F01-F08, m√∫ltiplas solicita√ß√µes e protocolo de demonstra√ß√£o",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TESTING",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/m05-reception-demo.tsx",
-        "src/app/prototype/m05-reception-demo.test.ts",
-        "src/app/prototype/[moduleId]/page.tsx"
-      ],
-      "acceptance": "passos locais interativos, formul√°rio selecionado, dados exclusivamente fict√≠cios, sens√≠veis e profissionais bloqueados, protocolo ef√™mero, nenhuma API/persist√™ncia",
-      "evidence": "Matriz refinada: campos oficiais de F02/F04-F07 explicitamente listados como bloqueados; indica√ß√£o restrita a categorias fict√≠cias; F08 exige categoria demonstrativa. Local 45 focados, 1156 Vitest + 33 Node, typecheck/lint/build PASS. CI do checkpoint pendente.",
-      "commit": "checkpoint atual",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "npm exec -- vitest run src/app/prototype/m05-reception-demo.test.ts src/app/prototype/prototype-module-view.test.ts src/lib/prototype/modules/prototype-modules.test.ts"
-    }
-  ]
-}
+Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ◊é:›:-jZ.∂õ≠ñ)ﬁ≥W∞¢'WFFVEˆB#¢###b”"”UC££¢"¿¢'7FGW6W2#¢∞¢$$4¥ƒÙr"¿¢%$TEí"¿¢$îÂı$Ùu$U52"¿¢$$ƒÙ4¥TB"¿¢%$UdîUr"¿¢%DU5Dî‰r"¿¢$îÂDTu$DîÙ‚"¿¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢$ÑÙ‘ÙƒÙtDTB ¢“¿¢'F6∑2#¢∞¢∞¢&ñB#¢$dR’$ıDıEïR”"¿¢&÷ˆGV∆R#¢$”‘”3r"¿¢'&WVó&V÷VÁB#¢'&˜L;7FóÚg&ˆÁFVÊBFVFñ6FÚRÊfV|:fV¬˜"‹;6GV∆Û≤FF˜26ñÁL:óFñ6˜3≤6V“&6∂VÊB˜W'6ó7L:¶Ê6ñ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&˜'VW7G&F˜"≤&W7ˆÁ<:fV¬ñÊFófñGV¬˜"‹;6GV∆Ú"¿¢'7FGW2#¢%DU5Dî‰r"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆ˜&˜F˜GóRˆ÷ˆGV∆R◊67&VVÁ2ˆ”ÁG7Ç(
+b”3rÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRˆ÷ˆGV∆R◊67&VVÁ2ˆñÊFWÇÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRı∂÷ˆGV∆TñE“˜vRÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRˆ”R◊&V6WFñˆ‚÷FV÷ÚÁG7Ç ¢“¿¢&66WFÊ6R#¢#3r&˜F2FRFV÷ˆÁ7G&:|:6Û≤ñÁFW&:|;VW2∆ˆ6ó26W7<:◊fVó3≤6V“FF˜2&Vó2Ùí˜W'6ó7L:¶Ê6ñ≤'Vñ∆BRf∆ñF:|;VW2∆ˆ6ó2&˜fF˜2"¿¢&WfñFVÊ6R#¢%V&∆ñ6FÚV“G&gB"3"ÉcCCScscs3fcv#CìvFf3É33cVvF&S3í‚4í3ì¢∆ñ6:|:6Ú5T44U52¬vóF∆V∑25T44U53≤D"f∆Ü˜RÊÚ7F'GW7W&6RáVÊ6∆76ñfñVBí‚&WfñWr$TEí¬&˜FVvñFÚ‚"¿¢&6ˆ÷÷óB#¢#cCCScscs3fcv#CìvFf3É33cVvF&S3"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û""¿¢'FW7G2#¢$∆ˆ6√¢fóFW7BSrÛSr¬ÊˆFR32Û32¬fˆ6F˜2CBÛCB¬&ñˆ÷RC'Vóf˜2¬GóV6ÜV6≤R'Vñ∆BvV'6≤52‚4í&V÷˜FÛ¢ÙvóF∆V∑253≤D"7F'GWdî≈U$S≤÷ñw&FñˆÁ2˜FW7FW2D"Ï:6ÚWÜV7WF&“‚ ¢“¿¢∞¢&ñB#¢$4í”"¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢'v˜&∂f∆˜rfW&ñfñW26ÊFñFFR6ÜV6∑ˆñÁB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&6ï˜&6Uˆfñ«W&R"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢µ“¿¢&66WFÊ6R#¢&fóÇfñ«W&W2vóFÜ˜WBvV∂VÊñÊr6ˆÁG&ˆ«2"¿¢&WfñFVÊ6R#¢$4í3cí5T44U52ÊÚ6ˆ÷÷óBìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV≤áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ÉcSs#b"¿¢&6ˆ÷÷óB#¢#ìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ÉcSs#b ¢“¿¢∞¢&ñB#¢$tïDÖT"”"¿¢&÷ˆGV∆R#¢&v˜fW&ÊÊ6R"¿¢'&WVó&V÷VÁB#¢'6ÊóFó¶VBWáFW&Ê¬6ÜV6∑ˆñÁB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í” ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72ˆ˜&6ÜW7G&Fñˆ‚Ú¢¢"¿¢'66˜R"„""¿¢&6ÊFñFFR”R‘”Ç ¢“¿¢&66WFÊ6R#¢&÷ñÁFñ‚67W&FRG&gB#≤FÚÊ˜B&ˆ÷˜FR÷ñ‚"¿¢&WfñFVÊ6R#¢$G&gB"3GV∆ó¶FÚÚ6ˆ÷÷óBìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV≤4í3cí5T44U53≤&Vvó7G&˜2V&∆ñ6F˜2V“6ÜV6∑ˆñÁBFˆ7V÷VÁF¬‚"¿¢&6ˆ÷÷óB#¢#ìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”b”"¿¢&÷ˆGV∆R#¢$”bVWVR"¿¢'&WVó&V÷VÁB#¢'66˜VBVWVR%72"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”e˜6V7W&U˜&VB"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜VWVRÚ¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C3ˆ”e˜VWVU˜66˜VE˜&VE˜'72Á7¬"¿¢'7W&6R˜FW7G2ÛUˆ”e˜66˜VE˜VWVU˜'72ÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢'66˜VB&VÜfñ˜"ÊB5¬FW7G272vóFÇw&ÁG26∆˜6VB"¿¢&WfñFVÊ6R#¢#^(	3r76&“ÊÚ4í3CrÚ3Cb6ˆ“V¬&˜fFÚfñÊ7V∆FÚ:G&ñ'Vú:|:6ÚFVÊñFFRFóf≤w&ÁG2fV6ÜF˜2¬Üˆ÷ˆ∆ˆv:|:6ÚñÁ7FóGV6ñˆÊ¬VÊFVÁFR‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb≤áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#3ì3cÇ ¢“¿¢∞¢&ñB#¢$”R”"¿¢&÷ˆGV∆R#¢$”R&V6WFñˆ‚"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&V6WFñˆ‚f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”U˜&V6WFñˆÂˆ6ÊFñFFR"¿¢'7FGW2#¢$îÂı$Ùu$U52"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”"¿¢$”""¿¢$”2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Cˆ”U˜&V6WFñˆÂˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢%,:ófñc(	4cÇ&∆˜VVñVÁfñÚL:íÜˆ÷ˆ∆ˆv:|:6Û≤FW7FR&÷WG&ó¶FÚ#Û#R4í3cífW&FS≤W'6ó7L:¶Ê6ñF˜26◊˜26ˆÁFñÁVVÊFVÁFR‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢$4í3CR5T44U53≤SíÛSíFW7FW2fˆ6F˜2ñÁFVw&F˜2∆ˆ6∆÷VÁFS≤7&óL:ó&ñ˜26ˆ◊∆WF˜2FRÜˆ÷ˆ∆ˆv:|:6ÚVÊFVÁFW2‚ ¢“¿¢∞¢&ñB#¢$”r”"¿¢&÷ˆGV∆R#¢$”r&WVW7G2"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&WVW7B˜&˜Fˆ6ˆ¬f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”u˜&WVW7G5ˆ6ÊFñFFR"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”"¿¢$”""¿¢$”2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&WVW7G2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Cˆ”u˜&WVW7G5ˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢$4í3CR&˜f˜RRuD&f«WÜÚ6ÊFñFFÚL;F÷ñ6Û≤6W76ÚRÜˆ÷ˆ∆ˆv:|:6ÚñÊFfV6ÜF˜2‚"¿¢&6ˆ÷÷óB#¢#&#3ìÉvfFcf#ñ&cVCCscñFfFVc3fcSì"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ìccc ¢“¿¢∞¢&ñB#¢$”Ç”"¿¢&÷ˆGV∆R#¢$”Ç&VfW'&«2"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&VfW'&¬f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”Ö˜&VfW'&«5ˆVÊGˆñÁB"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”r”"¿¢$”"¿¢$”" ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C#ˆ”Ö˜&VfW'&«5ˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢$VÊGˆñÁB&V÷ñÁ2fñ¬÷6∆˜6VBÉC2ì≤”Ù”"¬$$2¬7FFW2¬”r6ˆÁG&7BÊBñÁ7FóGWFñˆÊ¬&˜f«2&R&W&WVó6óFW2‚"¿¢&6ˆ÷÷óB#¢#c3S##SsscS6Cff&ììs3ÜcsS3s&&CcÉsìí"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢$4í33rf∆ñFFW26ÊFñFFR'&Ê6É≤∆ˆ6¬7G'V7GW&¬FW7G2&W˜'FVB¬ÊÚ66W72w&ÁFVB‚ ¢“¿¢∞¢&ñB#¢$tDU2”"¿¢&÷ˆGV∆R#¢&ñÁ7FóGWFñˆÊ¬66WFÊ6R"¿¢'&WVó&V÷VÁB#¢$”Ù”"ÊBf˜&÷¬FW7G2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢ÁV∆¬¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$C”BÛRÛbÛÇ"¿¢&Üˆ÷ˆ∆ˆvF˜""¿¢&&˜fVBfóáGW&W2 ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72ÛR◊V∆ñFFRıƒ‰ıÙDUıDU5DU2Ê÷B ¢“¿¢&66WFÊ6R#¢'&W&ˆGV6ñ&∆RFW7G2ÊBñÁ7FóGWFñˆÊ¬6ñv‚÷ˆfb"¿¢&WfñFVÊ6R#¢%D3s2’D3ÉBÊBñÁ7FóGWFñˆÊ¬&˜f¬VÊFñÊr"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&&∆ˆ6∂VB'íFV6ó6ñˆÁ2ÊB&˜fW" ¢“¿¢∞¢&ñB#¢$”2’4T$4Ç"¿¢&÷ˆGV∆R#¢$”25$“"¿¢'&WVó&V÷VÁB#¢&WÜ7B6V&6Ç'íÊ÷R¬5b¬ÜˆÊRÊBñÁFW&Ê¬îB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”5ˆWÜó7FñÊuˆ6ˆFR"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢&WÜ7BÊ˜&÷∆ó¶VB6V&6Ç¬VÊóB66˜R¬÷ñÊñ÷¬&W7ˆÁ6R¬ÊÚVÁV÷W&Fñˆ‚"¿¢&WfñFVÊ6R#¢$vFRfñ¬÷6∆˜6VB&'W66˜"5b˜FV∆VfˆÊS≤4í3CRRFW7FW2fˆ6F˜2&˜fF˜2‚÷ˆFÚ&WVW"C&∆ñ&W&:|:6Ú‚"¿¢&6ˆ÷÷óB#¢#&#3ìÉvfFcf#ñ&cVCCscñFfFVc3fcSì"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢$4í3CR5T44U53≤∆ˆ6¬SíÛSíÊ7\:◊FRñÁFVw&F‚ ¢“¿¢∞¢&ñB#¢$”B‘î‰Dî4DîÙ‚"¿¢&÷ˆGV∆R#¢$”B"¿¢'&WVó&V÷VÁB#¢'6W&FRñÊFñ6Fñˆ‚ˆ˜&ñvñ‚WfVÁG2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$C”""¿¢$C”2"¿¢$C”b ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72Û÷v˜fW&ÊÊ6ı$Ttï5E$ıÙDT4ï4ÙU5ıT‰DTÂDU2Ê÷B"¿¢&Fˆ72ÛR◊V∆ñFFRıƒ‰ıÙDUıDU5DU2Ê÷B ¢“¿¢&66WFÊ6R#¢&&˜fRW'˜6R¬WfVÁBFÜˆÊˆ◊í¬66W72˜&WFVÁFñˆ„≤D3ìb&˜fW266˜RÊBÊÚFÜó&B◊'GíñFVÁFóGí"¿¢&WfñFVÊ6R#¢'&˜˜6¬&W&VC≤ÊÚ6ˆFRˆFFw&óFW3≤66W72&V÷ñÁ26∆˜6VB"¿¢&6ˆ÷÷óB#¢&∆ˆ6¬ˆÊ«í"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&&∆ˆ6∂VBˆ‚ñÁ7FóGWFñˆÊ¬FV6ó6ñˆÁ2 ¢“¿¢∞¢&ñB#¢$”b’$TB’%2"¿¢&÷ˆGV∆R#¢$”bVWVR"¿¢'&WVó&V÷VÁB#¢'W6R&ófFR66˜VB%72f˜"VWVR˜6W'fñ6R&VG2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”e˜6V7W&U˜&VB"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜VWVRÚ¢¢"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Ú¢¢"¿¢'7W&6R˜FW7G2Ú¢¢ ¢“¿¢&66WFÊ6R#¢'66˜VB&VB%72¬í˜uD72¬w&ÁG2&V÷ñ‚6∆˜6VB"¿¢&WfñFVÊ6R#¢$2%72WÜñvV“V¬&˜fFÚ∆ñvFÚ:VÊñFFRFóf≤^(	3ruD76&“V“4í3CrÚ3Cb‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”Ç‘T‰EÙîÂB"¿¢&÷ˆGV∆R#¢$”Ç&VfW'&«2"¿¢'&WVó&V÷VÁB#¢&7&VFRˆ∆ó7B&VfW'&«266˜VBFÚ7FófRVÊóB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”Ö˜&VfW'&«5ˆVÊGˆñÁB"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”r”"¿¢$”"¿¢$”" ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Ú¢¢"¿¢'7W&6R˜FW7G2Ú¢¢ ¢“¿¢&66WFÊ6R#¢&WFÜVÁFñ6FVB¬66˜VB¬VFóFVB¬ÊÚw&ÁG2˜ˆ∆ñ6ñW2˜VÊVB"¿¢&WfñFVÊ6R#¢$VÊGˆñÁB&V÷ñÁ2fñ¬÷6∆˜6VBÉC2ì≤”Ù”"¬$$2¬7FFW2¬”r6ˆÁG&7BÊBñÁ7FóGWFñˆÊ¬&˜f«2&R&W&WVó6óFW2‚"¿¢&6ˆ÷÷óB#¢#c3S##SsscS6Cff&ììs3ÜcsS3s&&CcÉsìí"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢$4í33rf∆ñFFW26ÊFñFFR'&Ê6É≤∆ˆ6¬7G'V7GW&¬FW7G2&W˜'FVB¬ÊÚ66W72w&ÁFVB‚ ¢“¿¢∞¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢&˜vÊW"#¢&fóÖˆVFóE˜6Ê6Ü˜Eˆ6í"¿¢&WfñFVÊ6R#¢$4í3#í5T44U52f∆ñF˜R÷ñw&Fñˆ‚RFW7FR¢;72fñ«G&ÚV∆ÚWfVÁFÚ6ˆFR•4Ù‚ÁV∆√≤#"76W'FñˆÁ2‚"¿¢'&WVó&V÷VÁB#¢&fóÇ6Ê6Ü˜B6ˆÁ7G&ñÁB&Vw&W76ñˆ‚g&ˆ“÷ñw&Fñˆ‚b"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&6ˆ÷÷óB#¢#É#6F#ìcìV3scñ63SSì3#vvf&&CÉ3S"¿¢&ñB#¢$4í”""¿¢&66WFÊ6R#¢&∆∆˜rÁV∆∆&∆RVÊóB6ˆFRˆÊ«ívÜñ∆R&W7G&ñ7FñÊr6Ê6Ü˜G2FÚÊ÷Rˆ6ˆFR˜7FGW3≤WÜó7FñÊrÊBÊWruD72"¿¢'&ñ˜&óGí#¢%"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í” ¢“¿¢&÷ˆGV∆R#¢$4íÙD""¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#CS˜VÊóEˆ÷WFFFˆVFóEˆ&Vf˜&UˆgFW%ˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2ÛÖ˜6ñw5˜6V7W&óGïˆVFóEˆG&gBÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Ûï˜VÊóEˆ7&VFñˆÂˆVFóEˆG&gBÁFW7BÁ7¬ ¢“¿¢'FW7G2#¢$4í3#í5T44U53¢áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#É#SìCcÉR ¢“¿¢∞¢&ñB#¢%$TDî‰U52‘DUb"¿¢&÷ˆGV∆R#¢$”ÚDUb&VFñÊW72"¿¢'&WVó&V÷^∏Î{hëÈÏ∂ªßq´^u[HòòMYMÃé»€€ùõ€\»Lãÿ]Y]‹öXHpÎ[ö[XHô\Ÿ\ùòY‹Ààÿÿ[àLÕö]\›ÃHõŸK[ù›\X⁄X⁄»HùZ[ŸXúX⁄»\‹ÿ\ò[N»‘SY›X\ôHõ›õ»“Kàãàò€€[Z]éàåŒYXŸLNXåçÕçMåÃÿLŸMMŸéXMÃÿÿéNXLŸLÃãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Ãàãàù\›»éàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘ÀÿX›[€úÀ‹ù[úÀÕLÃŒLÕÃÕÕ»ãàòõÿ⁄Ÿ\àéàê“Hù[àLÕÕMååå»ò[›Hõ»›\ù\›\Xò\ŸN»Hÿ]\ÿHõ⁄H[ò€\‹⁄YöYYà∞Ïﬁ[[»“HôX⁄\ÿH^X›]\à^ÃPàHò[Y\àZY‹òpÈÌY\Ààãàõô^‹›\éàîôX›\\ò\àXY€∞Ï‹›X€»ÿ[ö]^òY»»õÿãò[Y\àZY‹ò][€úÀÃ^ÃPàõ»“HH]X[^ò\à»›]\»€€H»ô\›[YŒ»X[ù\àÿ]\»ôX⁄Y‹ÀàÇàKà¬àöYéàê“KT’TïTQPQ”ì‘’PÀLàãàõ[Ÿ[Héàê“Hãàúô\]Z\ô[Y[ùéàôXY€∞Ï‹›X€»ŸY›\õ»Hò[HH[öX⁄X[^òpÈË€»›\Xò\ŸH[H“Hãàúö[‹ö]Héàîãàõ›€ô\àéàúõ€›ãàú›]\»éàíSïQ‘êUS”àãàô\[ô◊€€àéà◊Kàôö[\»éà¬àãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ãàúÿ‹ö\Àÿ⁄K‹›[[X\ö^ôK\›\Xò\ŸK\›\ùYòZ[\ôKõZú»ãàúÿ‹ö\Àÿ⁄K‹›[[X\ö^ôK\›\Xò\ŸK\›\ùYòZ[\ôKù\›õZú»ÇàKàòXÿŸ\[òŸHéàô[Hò[HXõXÿH€€Y[ùHÿ]Y€‹öX\»[›€\›YÏŸY€»HY]YY‹Œ»ù[òÿHŸ»úù]Œ»“Hù]\õ»Y[ùYöXÿHÿ]Y€‹öXHãàô]öY[òŸHéàîô\›[[»ÿ[ö]^òY»õ⁄H^\ò⁄]Y»õ»“HLÕÕMåååÀ]YHô]‹õõ›Hÿ]Y€‹öXH[ò€\‹⁄YöYY»›\ù\õ€›ÿ]\ŸH€€ù[ùXH\ÿ€€öX⁄YKàõ›òH€€]HÏ»HXY€∞Ï‹›X€»]ôH€€ù[ùX\àŸ[HŸ»úù]Ààãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàú›[[X\ö^ôK\›\Xò\ŸK\›\ùYòZ[\ôHÿÿ[\›»T‘Œ»“Hô]»ù[à[ô[ôÀàÇàKà¬àöYéàìLÀTì—íSKTêP—KLHãàõ[Ÿ[HéàìL»ãàúô\]Z\ô[Y[ùéàúõ›ò\à]X[^òpÈË€»›[Z\›H⁄[][0ËõôXH[HX\»Ÿ\‹ÌY\»€€H]Y]‹öXHpÎ[ö[XHãàúö[‹ö]Héàîãàõ›€ô\àéàõL◊ÿ€€ò›\úô[òﬁW›\›ãàú›]\»éàíSïQ‘êUS”àãàô\[ô◊€€àéà¬àê“KT’TïTQPQ”ì‘’PÀLàÇàKàôö[\»éà¬àúÿ‹ö\ÀŸLôKÃÀ[LÀ\õŸö[K]\]K\òXŸKú⁄ãàãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ÇàKàòXÿŸ\[òŸHéàù[XH\ÿ‹ö]Håx°§ùåã[XH›[HŸ[H€ÿúô\ÿ‹ö]K^][Y[ùH[XH]Y]‹öXHŸ[H€ò\⁄›»ãàô]öY[òŸHéàîÿ‹ö\Y€‹òH^YŸH“Q‘◊”––S—ó‘T‘’”‘ë»€‹öŸõ›»^òZH\[ò\»»ó’Tì»›\Xò\ŸHÿÿ[\⁄\»Hò[Y\à‹›‹‹ùHHX\ÿÿ\òHò[‹ãàò\⁄[àT‘Œ»‘SòXŸHZ[ôH∞Ë€»õŸ›Kàãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàô^X›pÈË€»‘S[ô[ùHõ»∞Ïﬁ[[»“HÇàKà¬àöYéàë”’ãP“P“‘“SïRSïQ‘íUKLàãàõ[Ÿ[Héàô€›ô\õò[òŸHãàúô\]Z\ô[Y[ùéàò€€\\ò\àúò[ò⁄ÿò\ŸHHû]\»ÿÿZ\À‹ô[[›‹»[ù\»H\⁄\»HXõXÿpÈË€»ãàúö[‹ö]Héàîãàõ›€ô\àéàúXõXÿ][€ó‹ôYõY⁄ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àúÿ‹ö\Àÿ⁄Kÿ⁄X⁄‹⁄[ùZ[ùY‹ö]KõZú»ãàúÿ‹ö\Àÿ⁄Kÿ⁄X⁄‹⁄[ùZ[ùY‹ö]Kù\›õZú»ãàúX⁄ÿYŸKöú€€àÇàKàòXÿŸ\[òŸHéàòXõ‹ù€àúò[ò⁄Yò[òŸKû]K⁄\⁄”“Q]ô\ôŸ[òŸKUãN[ùò[Yù[òÿ][€ã‹àö[H]]][€é»ô\öYûHô[[›HYù\à\]Hãàô]öY[òŸHéàåLÀÃL»[ùY‹ö]H\›»\‹»[ò€Z[ô»\›\»»õ›õ»‹ò\\àãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàõúHù[à\›ö[ùY‹ö]HLÀÃL»ÇàKà¬àöYéàî“Q‘ÀPP–ÃKQì”’’TUT’»ãàõ[Ÿ[HéàìLKSL»ãàúô\]Z\ô[Y[ùéàúôY‹ô\‹ÌY\»ÿÿZ\»Hÿ]\À€€ôõ]»LÀõ‹õ][0Ë\ö[‹Àô\]Y\›Àö[K]]HôXY[ô\‹»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïT’Së»ãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\ÿ\Kÿ]]€YòKÿ⁄[[ôŸK‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K‹ôXYK‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YKÿô[ôYöX⁄X\öY\À÷ÿô[ôYöX⁄X\ûRYK‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YKÿÿ]Y€‹öY\À‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YK‹ô\]Y\›À‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YK‹]Y]YKŸòZ[X€‹ŸYù\›ù»ãàú‹òÀ€Xãÿ]]ãŸ\\ùY[ù\ÿ€‹Kù\›ù»ãàú‹òÀÿ\›€‹ö‹‹XŸKÿô[ôYöX⁄X\öY\Àÿô[ôYöX⁄X\öY\ÀX€Y[ùù\›ù»ãàú›\Xò\ŸK›\›ÀÃXó€‹ôÿ[ö^ò][€ó›[ö]Àù\›ú‹[ÇàKàòXÿŸ\[òŸHéàõÿÿ[ôY‹ô\‹⁄[€à\‹Ÿ\»⁄]›]‹[ö[ô»\õZ\‹⁄[€úÀ\Xÿ]HRK‹à⁄[ô⁄[ô»õŸX›[€àãàô]öY[òŸHéàìÿÿ[úH\›T‘Œàö]\›LÕÃLÕHõŸHÃKÃÃN»ö[€YHå\ú]Z]õ‹À\X⁄X⁄»HMà\›\»H[ùY‹öYYHT‘Àà’TZ[ôH∞Ë€»õŸ›Kàãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàõúH\›»úHù[à[ù»úHù[à\X⁄X⁄Œ»úHù[à\›ö[ùY‹ö]N»ùZ[ŸXúX⁄»T‘ÀàÇàKà¬àöYéàê“KTëT‘ïT–SíUVëTãLãàõ[Ÿ[Héàê“Hãàúô\]Z\ô[Y[ùéàô^Xö\àY]YY‹»ÿ[ö]^òY‹»‹»X⁄Y‹»⁄]XZ‹»Ÿ[H^‹àŸX‹ô]”X]⁄Ÿö[ôŸ\úö[ùãàúö[‹ö]Héàîãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ãàúÿ‹ö\Àÿ⁄K‹›[[X\ö^ôKY⁄]XZ‹À\ô\‹ùõZú»ãàúÿ‹ö\Àÿ⁄K‹›[[X\ö^ôKY⁄]XZ‹À\ô\‹ùù\›õZú»ãàúX⁄ÿYŸKöú€€àÇàKàòXÿŸ\[òŸHéàúÿÿ[à€€\]»Ÿ\òHô[]0Ï‹ö[»ö]òY»[\‹∞Ë\ö[Œ»Ÿ‹»[‹›ò[H\[ò\»ôY‹òKÿ[Z[ö»ô[]]õÀ[öHH€€[Z]»\ú]Z]õ»ô[[›öY»Hÿÿ[õô\à€€ù[ùXHõ‹]YX[ô»ö[ô[ô‹»ãàô]öY[òŸHéàê“HŒNH⁄]XZ‹»’P–—T‘Œ»\ú]Z]õ»ô\öYöXÿY»ô[[›À€ÿÿ[“HNXÿÿLÿLŸåŸXŸXMåÕÃMòÃXòÿLçXÃYòççYMLÀàHÿ[ö]^òpÈË€»ô\Ÿ[ùKàãàò€€[Z]éàôéXÃÃçŸMÕåŒNÕXLXéçLôååLMLMLNLŒNYãàúàéàëòYùàÃàãàù\›»éàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘ÀÿX›[€úÀ‹ù[úÀÕLŒLÕÃLMHÇàKà¬àöYéàî“Q‘ÀPP–ÃKSS—SKS’”ëTãU–UëKLÕ»ãàõ[Ÿ[HéàìLKSLÕ»ãàúô\]Z\ô[Y[ùéàù[Hô\‹€úË]ô[‹àpÏŸ[»]ôH^X›]\à›HôY⁄\›ò\àõ‹]YZ[»Ÿ[H[ùô[ù\àôY‹òH[ú›]X⁄[€ò[ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàíSïQ‘êUS”àãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀ äàãàú›\Xò\ŸK›\›À äàãàôÿ‹À€‹ò⁄\›ò][€ã äàÇàKàòXÿŸ\[òŸHéàåÕ»ô\‹€úË]ôZ\»€€ò€Y[H[ùôYÿH\]Y[òH›Hÿ]H\‹XÎYöX€Œ»ô[ö[XH\õZ\‹Ë€À‘õŸX›[€à0ÍHXô\òYN»[ùY‹òpÈË€»H\›\»€€ú€€YY‹»ãàô]öY[òŸHéàåÕ»ô\‹€úË]ôZ\ÀÕ»ô[]0Ï‹ö[‹Œ»M»pÏŸ[‹»]ô\ò[Hÿ[ôY]»ÿÿ[åŸ[H]Y[∞ÈÿHŸY›\òKàô]ö\Ë€»ö[ò[à]]õ‹Œ»X€»⁄[][0Ëõô[»[ô\‹€∞Î]ô[à\›\»ÿÿZ\»[ùY‹òY‹»T‘Œ»pÏŸ[»∞Ë€»€[€ŸÿY»‹àô[]0Ï‹ö[Ààãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàôù[úH\›LÕö]\›ÃÃHõŸN»[ù›\X⁄X⁄»T‘Œ»’TY›X\ôH“KàÇàKà¬àöYéàê“KT’TïTQPQÀLHãàõ[Ÿ[Héàê“K‘›\Xò\ŸHãàúô\]Z\ô[Y[ùéàôXY€õ‹›Xÿ\à€€HŸY›\ò[∞ÈÿHò[Hõ»[∞ÎX⁄[»H›X⁄»›\Xò\ŸHãàúö[‹ö]Héàîãàõ›€ô\àéàúõ€›ãàú›]\»éàíSó‘ì—‘ëT‘»ãàô\[ô◊€€àéà◊Kàôö[\»éà¬àãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ãàú‹òÀ€Xã‹]X[]K‹ô\]Z\ô[Y[ùÀù\›ù»ÇàKàòXÿŸ\[òŸHéàê“H^0ÌYH€€Y[ùHÿ]Y€‹öXHÿ[ö]^òYN»õ€›HZY‹òpÈÌY\»\‹ÿ[H›HHò[HòZ^àöXÿHY[ùYöXÿYHŸ[HŸ»úù]»ãàô]öY[òŸHéàê“HÕŒNà\XÿpÈË€»H⁄]XZ‹»’P–—T‘Œ»›\Xò\ŸH›\ù\êRSTëK›[ò€\‹⁄YöYYà\0Ï›\ŸH0ÓõöXÿNàKYXùY»0ËH\‹⁄[ò]\òHXY€∞Ï‹›XÿHôX€€öXÎ]ô[»\›HõÿÿY»ÿÿ[KÕKàãàò€€[Z]éàù[àúàéàëòYùàÃàãàù\›»éàúô\]Z\ô[Y[ùÀù\›ùŒ»“Hõ›õ»\0Ï‹»XõXÿpÈË€»ÇàKà¬àöYéàìS—SKU–UëKLåçãLLãLMQì”’’Tãàõ[Ÿ[HéàìLK”LÀ”L”LLÀ”LNãàúô\]Z\ô[Y[ùéàìLKSLÕ»\‹⁄Y€ôY€ôH[Ÿ[HYŸ[ùXX⁄»€€ú€€Y]HÿYôH\›ÿ€‹úôX›[€àõ€›À]\»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›
+»⁄Y‹◊€LK‹⁄Y‹◊€LÀ‹⁄Y‹◊€L‹⁄Y‹◊€LLÀ‹⁄Y‹◊€LNãàú›]\»éàïT’Së»ãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YK‹õ›]Kù\›ù»ãàú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YKÿô[ôYöX⁄X\öY\À÷ÿô[ôYöX⁄X\ûRYK‹õ›]Kù\›ù»ãàú‹òÀ€Xã€‹öY⁄[úÀ⁄[ú]ù\›ù»ãàú‹òÀ€Xãÿ€[öXÿ[€LLÀX]]‹ö^ò][€ãù\›ù»ãàú‹òÀ€XãŸõY]›ôZX€KZY[ù]Kù»ãàú‹òÀ€XãŸõY]›ôZX€KZY[ù]Kù\›ù»ÇàKàòXÿŸ\[òŸHéàëõÿ›\ŸYö]\›ö[€YK\X⁄X⁄»[ôYôãX⁄X⁄»\‹Œ»Xõ\⁄€⁄\ô[ù⁄X⁄‹⁄[ù[ô€€ôö\õH“H⁄]›]⁄[ô⁄[ô»\õZ\‹⁄[€úÀ‘õŸX›[€ãàãàô]öY[òŸHéàåÕ»[Ÿ[Hô\‹ùŒ»€ŸK›\›⁄X⁄‹⁄[ùçÃÕNKÿ‹»MÃXçLK“HXY€õ‹›X»Lôå»LHõÿú»[Ÿ[H⁄[ôŸ\»[ôHÿ‹»€€ôö\õYY»»“HXY€õ‹›X»õÿú»€€ôö\õYYàãàò€€[Z]éàççÃÕNYMçÿMòçéMŒNéXYåŸôåÿÿNéôòMôàãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Ãàãàù\›»éàìÿÿ[Œõÿ›\ŸYö]\›ö[€YK\X⁄X⁄ÀYôãX⁄X⁄»T‘Œ»“HŒ»\—⁄]XZ‹»T‘Àà›\ù\òZ[\ôKà“HŒH\»ò[Y][ô»ô]»ÿ⁄Ÿ\àôYõY⁄àÇàKà¬àöYéàëëKTì’’TKLÕ»ãàõ[Ÿ[HéàìLKSLÕ»ãàúô\]Z\ô[Y[ùéàúõ›0Ï›\»ò]ôYË]ô[H[ù\ò]]õ»\òH[ú‹pÈË€»ö\›X[‹»pÏŸ[‹»€€HY‹»⁄[ù0Í]X€‹»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàíSó‘ì—‘ëT‘»ãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K äàãàú‹òÀ€Xã‹õ››\K äàÇàKàòXÿŸ\[òŸHéàåÕ»õ›\»\‹€∞Î]ôZ\Œ»€€ùõ€\»[[€ú›ò]]õ‹»ù[ò⁄[€ò[HŸ[H\ú⁄\›0Íõò⁄XK–TN»[ùô[ù0Ë\ö[»ö\›X[ô]ö\ÿY»ãàô]öY[òŸHéàìLHôXŸXô]H[HYXÿYHåx†$—å»[XZ\»pÏŸ[‹»€€ù[ùX[H\ÿ[ô»H[[€ú›òpÈË€»Ÿ[∞Í\öXÿKàÿÿ[àH\›\»õÿÿY‹»H›pÎ]H[ùY‹òYHLMMàö]\›
+»Ã»õŸN»\X⁄X⁄À€[ùÿùZ[T‘ÀàŸ[HTK‹\ú⁄\›0Íõò⁄XKàãàò€€[Z]éàòÕXMòMMYXçÕÕŸXçLòÃççŸLÿMòååòÃååYçççHãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Ãàãàù\›»éàùô\öYöXÿpÈÌY\»ÿÿZ\»∞ËHôY⁄\›òY\Œ»“HŒNH∞Ë€»ò[YH»õ›0Ï›\»[Hò]ôYÿpÈË€»X[ùX[ÇàKà¬àöYéàê“KT’TPêT—KT’TïTTì”’P–UT—Hãàõ[Ÿ[Héàê“K‘›\Xò\ŸHãàúô\]Z\ô[Y[ùéàöY[ùYöXÿ\àH€‹úöY⁄\àÿ]\ÿH»›\ù\ÿÿ[[ù\»HZY‹ò][€úÀ‹’Tãàúö[‹ö]Héàîãàõ›€ô\àéàúõ€›ãàú›]\»éàêì–“—Qãàô\[ô◊€€àéà◊Kàôö[\»éà¬àãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ãàúÿ‹ö\Àÿ⁄K‹›[[X\ö^ôK\›\Xò\ŸK\›\ùYòZ[\ôKõZú»ÇàKàòXÿŸ\[òŸHéàú›\ù\›\Xò\ŸH\‹ÿHH›pÎ]HHò[ò€À‹’T–]]”QêKÿ€‹úöY\»\õZ[òH›H]öY0Íõò⁄XHÿ[ö]^òYHY[ùYöXÿHò[HòZ^àãàô]öY[òŸHéàê“HŒNHò[H[»[öX⁄X\à›X⁄Œ»^]€ŸHKÿ⁄Ÿ\à\‹€∞Î]ô[ÿ]Y€‹öXH[ò€\‹⁄YöYY»Ÿ‹»»”HË€»ÿ›[Y‹Ààãàò€€[Z]éàôéXÃÃçŸMÕåŒNÕXLXéçLôååLMLMLNLŒNYãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Ãàãàù\›»éàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘ÀÿX›[€úÀ‹ù[úÀÕLŒLÕÃLMHÇàKà¬àöYéàëëKSLKQåKQåRSïTêP’UëHãàõ[Ÿ[HéàìLHôXŸ\[€àãàúô\]Z\ô[Y[ùéàú\‹]Z\ÿHHÿY\›õ»Ÿ[ùò[⁄[ù0Í]X€ÀŸ[pÈË€Àõ‹õ][0Ë\ö[»åKQåpÓõ\\»€€X⁄]pÈÌY\»Hõ›ÿ€€»H[[€ú›òpÈË€»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïT’Së»ãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€LK\ôXŸ\[€ãY[[Àùﬁãàú‹òÀÿ\‹õ››\K€LK\ôXŸ\[€ãY[[Àù\›ù»ãàú‹òÀÿ\‹õ››\K÷€[Ÿ[RYK‹YŸKùﬁÇàKàòXÿŸ\[òŸHéàú\‹€‹»ÿÿZ\»[ù\ò]]õ‹Àõ‹õ][0Ë\ö[»Ÿ[X⁄[€òYÀY‹»^€\⁄]ò[Y[ùHöX›0ÎX⁄[‹ÀŸ[úÎ]ôZ\»HõŸö\‹⁄[€òZ\»õ‹]YXY‹Àõ›ÿ€€»Y∞ÍõY\õÀô[ö[XHTK‹\ú⁄\›0Íõò⁄XHãàô]öY[òŸHéàìX]ö^àôYö[òYNàÿ[\‹»ŸöX⁄XZ\»Håã—åQå»^X⁄][Y[ùH\›Y‹»€€[»õ‹]YXY‹Œ»[ôXÿpÈË€»ô\›ö]HHÿ]Y€‹öX\»öX›0ÎX⁄X\Œ»å^YŸHÿ]Y€‹öXH[[€ú›ò]]òKàÿÿ[HõÿÿY‹ÀLMMàö]\›
+»Ã»õŸK\X⁄X⁄À€[ùÿùZ[T‘Àà“H»⁄X⁄‹⁄[ù[ô[ùKàãàò€€[Z]éàò⁄X⁄‹⁄[ù]X[ãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Ãàãàù\›»éàõúH^X»KHö]\›ù[à‹òÀÿ\‹õ››\K€LK\ôXŸ\[€ãY[[Àù\›ù»‹òÀÿ\‹õ››\K‹õ››\K[[Ÿ[K]öY]Àù\›ù»‹òÀ€Xã‹õ››\K€[Ÿ[\À‹õ››\K[[Ÿ[\Àù\›ù»ÇàBàBüB

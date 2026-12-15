@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T00:34:20Z",
+  "updated_at": "2026-12-15T01:10:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "d69c327e4c639835a1b804f52df211509519399d",
+      "head_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 64,
-      "observed_at": "2026-12-14T21:13:47Z",
-      "latest_code_sha": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-      "note": "Novo checkpoint inclui tela dedicada de recepção M05; mantém PR #2 Draft.",
+      "observed_at": "2026-12-15T01:00:00Z",
+      "latest_code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+      "note": "PR #2 atualizado por fast-forward; 37 telas dedicadas publicadas; contagem de arquivos totais não reconsultada.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 104,
-        "run_id": 49394339930,
-        "commit": "a02d09ac39405f521dae02507cf64b4629448d06",
+        "run": 109,
+        "run_id": 49435075055,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930",
-        "observed_at": "2026-12-15T00:34:20Z",
+        "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
+        "observed_at": "2026-12-15T01:10:00Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "summary": "CI #104 valida o commit anterior a esta revisão; startup Supabase falha com exit 1, Docker disponível, unclassified. Próximo CI deste checkpoint pendente."
+        "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
       },
       "historical": [
         {
@@ -217,7 +217,8 @@
         "run_id": 49328920523,
         "state": "SUCCESS",
         "commit": "070f307ea794b71f7ef8663569b43ee382b88c62"
-      }
+      },
+      "observed_at": "2026-12-15T01:10:00Z"
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -321,15 +322,12 @@
       "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
     },
     "vercel_preview": {
-      "project": "amigosolidariosofc",
-      "deployment_id": "dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce",
-      "url": "https://amigosolidariosofc-70k4m8hej-dinheirodegraca013-specs-projects.vercel.app",
+      "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
+      "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
       "state": "READY",
       "target": null,
-      "code_sha": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-      "observed_at": "2026-12-14T17:00:24Z",
-      "production_changed": false,
-      "api_ready": "not revalidated"
+      "observed_at": "2026-12-15T01:10:00Z",
+      "production_changed": false
     },
     "acceleration_09_followup": {
       "delegated_tasks": 20,
@@ -394,7 +392,7 @@
     "Gitleaks false positives como credenciais operacionais"
   ],
   "current_module_wave": {
-    "observed_at": "2026-12-14T21:13:47Z",
+    "observed_at": "2026-12-15T01:10:00Z",
     "assigned": 37,
     "completed": 37,
     "active": 0,
@@ -402,5 +400,23 @@
     "modules_with_candidate_changes": 18,
     "modules_without_safe_change": 19,
     "note": "37 agentes da onda anterior concluíram; nenhuma nova onda ativa durante este checkpoint. Front-end M05 foi implementado diretamente pelo orquestrador."
+  },
+  "frontend_wave": {
+    "modules_assigned": 37,
+    "modules_completed": 37,
+    "active_subagents": 0,
+    "peak_simultaneous": null,
+    "local_build_routes": 69,
+    "focused_tests_passed": 44,
+    "full_vitest_passed": 1157,
+    "node_tests_passed": 33,
+    "biome_files_passed": 40,
+    "typecheck": "PASS",
+    "publication": "published_to_draft_pr_2",
+    "note": "Não converter a conclusão do protótipo em percentual de maturidade de backend ou do sistema total.",
+    "remote_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "ci": "CI #109: aplicação SUCCESS, Gitleaks SUCCESS, falha startup Supabase unclassified",
+    "preview": "READY (target Preview; protegido)",
+    "observed_at": "2026-12-15T01:10:00Z"
   }
 }

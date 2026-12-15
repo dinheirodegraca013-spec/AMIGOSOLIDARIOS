@@ -20,6 +20,14 @@
 - Protótipo frontend: 37 rotas demonstrativas já existem; este checkpoint não acrescentou telas. A integração real/persistência e homologação permanecem pendentes.
 - Sem agentes ativos observados nesta atualização; pico histórico da onda de 37 continua desconhecido. Nenhum acesso, Production, migration hospedada ou main foi alterado.
 
+# Bloqueios atuais — 2026-12-15T01:10:00Z
+
+- **CI/Preview do front-end:** código publicado no Draft PR #2, commit `10640451f70670c6f7b0497dfc833165a07dbe30`. CI #109 concluiu: app/Gitleaks SUCCESS; falha ao iniciar Supabase local (unclassified). Preview Vercel READY, protegido.
+- **CI de banco:** run #106 falhou em `Start isolated local Supabase stack`; aplicação e Gitleaks passaram. Migrations, pgTAP, Auth/MFA e testes de corrida foram ignorados. O resumo sanitizado não identifica a causa.
+- **Readiness DEV:** último valor registrado é HTTP 503 por `publicSignupPolicy=enabled`; não revalidado nesta rodada.
+- **Protótipo vs operação:** telas usam dados sintéticos e estado local; persistência, APIs e fluxos reais permanecem pendentes por módulo.
+- **Homologação institucional:** acessos, papéis, permissões clínicas e Production permanecem bloqueados até aprovação humana.
+
 # Bloqueios atualizados — Aceleração 09, CI #79 — 2026-12-14T19:03:15Z
 
 - **Startup Supabase:** CI #79 falhou de novo com categoria `unclassified`; logs brutos não estão disponíveis e não podemos deduzir a causa. O app e o Gitleaks passaram. A próxima execução terá `--debug` capturado e sanitizado; migrations/pgTAP/Auth/MFA/races continuam sem resultado neste checkpoint.
