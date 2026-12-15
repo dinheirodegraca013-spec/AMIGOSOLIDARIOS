@@ -159,10 +159,10 @@ jobs:
       - name: Install application dependencies
         run: npx --yes npm@11.6.2 ci
 
-      - name: Set up Supabase CLI 3.5.0
+      - name: Set up Supabase CLI 3.6.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
         with:
-          version: 3.5.0
+          version: 3.6.0
 
       - name: Start isolated local Supabase stack
         shell: bash
