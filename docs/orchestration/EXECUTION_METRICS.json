@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:13:47Z",
+  "updated_at": "2026-12-15T00:34:20Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -18,10 +18,18 @@
     },
     "ci": {
       "current": {
-        "run": "pending",
-        "state": "WAITING_TRIGGER",
-        "observed_at": "2026-12-14T21:13:47Z",
-        "summary": "Aguardando CI do novo checkpoint M05; CI #102 do commit anterior não valida essa alteração."
+        "run": 104,
+        "run_id": 49394339930,
+        "commit": "a02d09ac39405f521dae02507cf64b4629448d06",
+        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930",
+        "observed_at": "2026-12-15T00:34:20Z",
+        "jobs": {
+          "application": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+          "gitleaks": "SUCCESS"
+        },
+        "summary": "CI #104 valida o commit anterior a esta revisão; startup Supabase falha com exit 1, Docker disponível, unclassified. Próximo CI deste checkpoint pendente."
       },
       "historical": [
         {
@@ -153,7 +161,11 @@
           "note": "same transfer/EOF issue; corrected in later commit."
         }
       ],
-      "pending": null,
+      "pending": {
+        "state": "WAITING_TRIGGER",
+        "observed_at": "2026-12-15T00:34:20Z",
+        "summary": "Aguardando run para a revisão final F01–F08."
+      },
       "repeated_same_head": {
         "run": 46,
         "state": "SUCCESS",
@@ -346,12 +358,12 @@
       }
     },
     "local_m05_frontend": {
+      "observed_at": "2026-12-15T00:34:20Z",
       "prototype_tests": "45/45",
       "full_suite": "1156 Vitest + 33 Node",
       "typecheck": "PASS",
       "lint": "PASS — 256 files",
-      "build": "PASS — webpack; 69 routes",
-      "observed_at": "2026-12-14T21:13:47Z"
+      "build": "PASS — webpack"
     }
   },
   "unavailable": [

@@ -36,9 +36,13 @@ const forms = [
       "Data do cadastro (automática)",
       "Indicação",
       "Nome (cadastro central)",
+      "RG (restrito; não coletado)",
+      "CPF (restrito; não coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cartão SUS (restrito; não coletado)",
       "Endereço (cadastro central)",
       "Bairro (cadastro central)",
-      "Data de nascimento (cadastro central)",
+      "CEP (restrito; não coletado)",
       "Telefone (cadastro central)",
     ],
   },
@@ -62,10 +66,15 @@ const forms = [
       "Data do cadastro (automática)",
       "Indicação",
       "Nome (cadastro central)",
+      "RG (restrito; não coletado)",
+      "CPF (restrito; não coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cartão SUS (restrito; não coletado)",
       "Endereço (cadastro central)",
       "Bairro (cadastro central)",
-      "Data de nascimento (cadastro central)",
+      "CEP (restrito; não coletado)",
       "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
     ],
   },
   {
@@ -75,10 +84,15 @@ const forms = [
       "Data do cadastro (automática)",
       "Indicação",
       "Nome (cadastro central)",
+      "RG (restrito; não coletado)",
+      "CPF (restrito; não coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cartão SUS (restrito; não coletado)",
       "Endereço (cadastro central)",
       "Bairro (cadastro central)",
-      "Data de nascimento (cadastro central)",
+      "CEP (restrito; não coletado)",
       "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
     ],
   },
   {
@@ -88,10 +102,15 @@ const forms = [
       "Data do cadastro (automática)",
       "Indicação",
       "Nome (cadastro central)",
+      "RG (restrito; não coletado)",
+      "CPF (restrito; não coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cartão SUS (restrito; não coletado)",
       "Endereço (cadastro central)",
       "Bairro (cadastro central)",
-      "Data de nascimento (cadastro central)",
+      "CEP (restrito; não coletado)",
       "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
     ],
   },
   {
@@ -101,10 +120,15 @@ const forms = [
       "Data do cadastro (automática)",
       "Indicação",
       "Nome (cadastro central)",
+      "RG (restrito; não coletado)",
+      "CPF (restrito; não coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cartão SUS (restrito; não coletado)",
       "Endereço (cadastro central)",
       "Bairro (cadastro central)",
-      "Data de nascimento (cadastro central)",
+      "CEP (restrito; não coletado)",
       "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
     ],
   },
   {
@@ -136,6 +160,7 @@ type LocalRequest = {
   protocol: string;
   person: string;
   form: string;
+  indication: string;
   extra: string;
 };
 
@@ -171,6 +196,7 @@ export function M05ReceptionDemo() {
         protocol: `DEMO-${String(sequence).padStart(4, "0")}`,
         person: selectedPerson.name,
         form: `${selectedForm.id} — ${selectedForm.name}`,
+        indication: indication || "Sem indicação informada — exemplo fictício",
         extra: selectedForm.id === "F08" ? equipment : "—",
       },
       ...current,
@@ -348,14 +374,22 @@ export function M05ReceptionDemo() {
                     className="block text-sm font-medium"
                     htmlFor="m05-indication"
                   >
-                    Indicação · texto fictício
-                    <input
+                    Indicação · categoria fictícia
+                    <select
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                       id="m05-indication"
                       onChange={(event) => setIndication(event.target.value)}
-                      placeholder="Exemplo fictício"
                       value={indication}
-                    />
+                    >
+                      <option value="">
+                        Selecione uma categoria demonstrativa
+                      </option>
+                      <option>Amigo — exemplo fictício</option>
+                      <option>Familiar — exemplo fictício</option>
+                      <option>Instituição — exemplo fictício</option>
+                      <option>Profissional — exemplo fictício</option>
+                      <option>Sem indicação — exemplo fictício</option>
+                    </select>
                   </label>
                   {isRestricted && (
                     <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
@@ -437,6 +471,7 @@ export function M05ReceptionDemo() {
                 <th className="px-5 py-3">Protocolo</th>
                 <th className="px-5 py-3">Cadastro central</th>
                 <th className="px-5 py-3">Formulário</th>
+                <th className="px-5 py-3">Indicação demonstrativa</th>
                 <th className="px-5 py-3">Complemento</th>
                 <th className="px-5 py-3">Situação</th>
               </tr>
@@ -447,6 +482,7 @@ export function M05ReceptionDemo() {
                   <td className="px-5 py-4 font-mono">{request.protocol}</td>
                   <td className="px-5 py-4">{request.person}</td>
                   <td className="px-5 py-4">{request.form}</td>
+                  <td className="px-5 py-4">{request.indication}</td>
                   <td className="px-5 py-4">{request.extra}</td>
                   <td className="px-5 py-4">Rascunho local · não enviado</td>
                 </tr>
@@ -455,7 +491,7 @@ export function M05ReceptionDemo() {
                 <tr>
                   <td
                     className="px-5 py-8 text-center text-slate-500"
-                    colSpan={5}
+                    colSpan={6}
                   >
                     Nenhuma solicitação criada nesta sessão.
                   </td>

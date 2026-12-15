@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:13:47Z",
+  "updated_at": "2026-12-15T00:34:20Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -864,7 +864,7 @@
         "src/app/prototype/[moduleId]/page.tsx"
       ],
       "acceptance": "passos locais interativos, formulário selecionado, dados exclusivamente fictícios, sensíveis e profissionais bloqueados, protocolo efêmero, nenhuma API/persistência",
-      "evidence": "45 testes focalizados; suíte completa 1156 Vitest/94 arquivos + 33 Node; typecheck/lint/build Webpack PASS localmente; aguarda CI do checkpoint.",
+      "evidence": "Matriz refinada: campos oficiais de F02/F04-F07 explicitamente listados como bloqueados; indicação restrita a categorias fictícias; F08 exige categoria demonstrativa. Local 45 focados, 1156 Vitest + 33 Node, typecheck/lint/build PASS. CI do checkpoint pendente.",
       "commit": "checkpoint atual",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "npm exec -- vitest run src/app/prototype/m05-reception-demo.test.ts src/app/prototype/prototype-module-view.test.ts src/lib/prototype/modules/prototype-modules.test.ts"

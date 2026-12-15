@@ -1,3 +1,11 @@
+## Atualização — matriz oficial F01–F08 refinada (2026-12-15T00:34:20Z)
+
+- A prévia M05 agora lista os campos de cada formulário conforme a matriz recebida: F02 inclui RG/CPF/Cartão SUS/CEP; F04–F07 incluem os mesmos campos e profissional designado. Todos aparecem explicitamente como bloqueados e sem coleta. F08 exige a seleção de uma categoria fictícia de equipamento.
+- Indicação usa categorias demonstrativas predefinidas, sem campo livre para nomes reais. Solicitações de demonstração registram essa categoria e continuam temporárias.
+- Validação local desta revisão: 45 testes focados, 1.156 testes Vitest/94 arquivos + 33 Node, typecheck, lint 256 arquivos, diff-check e build Webpack passaram.
+- CI #104 do checkpoint anterior: aplicação SUCCESS e Gitleaks SUCCESS; startup Supabase FAILURE com exit code 1, Docker disponível e `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não executaram. [CI #104](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930).
+- CI deste checkpoint ainda aguardando o push. Protótipo sem API/persistência; M01–M37 ainda não são módulos integrados ou homologados.
+
 ## Atualização — fluxo dedicado de recepção M05 (2026-12-14T21:13:47Z)
 
 - M05 agora tem interface própria de demonstração: busca apenas exemplos fictícios, seleção obrigatória do cadastro antes do formulário, seleção entre F01–F08, campos cadastrais reaproveitados sem exibição/cópia, restrições clínicas sinalizadas e categoria do equipamento em F08.

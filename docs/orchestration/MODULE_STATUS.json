@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:13:47Z",
+  "updated_at": "2026-12-15T00:34:20Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -295,11 +295,11 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-14T21:13:47Z",
+    "observed_at": "2026-12-15T00:34:20Z",
     "branch": "codex/sigs-acceleration-09-diag-2026-12-14",
     "local_head": "ecf9618",
     "remote_head_before_module_changes": "c3b0cbc4e5c38afe224f2aafd0529de14f6b5532",
-    "state": "M05 recebeu interface dedicada F01–F08 com seleção de cadastro demonstrativo, múltiplas solicitações e protocolo efêmero; demais módulos permanecem no protótipo genérico.",
+    "state": "M05 F01–F08 refinado com campos oficiais visíveis, dados pessoais sensíveis e profissional bloqueados, indicação categorizada e protótipos sem API/persistência.",
     "local_validation": {
       "focused_vitest": "88/88 (5 arquivos)",
       "biome": "PASS (6 arquivos)",
@@ -321,13 +321,13 @@
     },
     "frontend_m05": {
       "state": "interactive_demo",
-      "local_tests": "45/45 focused; 1156 Vitest + 33 Node suite",
+      "local_tests": "45/45 focalizados; 1156 Vitest + 33 Node",
       "typecheck": "PASS",
       "lint": "PASS",
       "build": "PASS",
+      "ci_pending": true,
       "api": "none",
-      "persistence": "none",
-      "institutional_access": "blocked"
+      "persistence": "none"
     }
   }
 }

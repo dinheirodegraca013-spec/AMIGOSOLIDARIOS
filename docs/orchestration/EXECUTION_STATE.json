@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:13:47Z",
+  "updated_at": "2026-12-15T00:34:20Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -174,13 +174,14 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-14T21:13:47Z",
+    "observed_at": "2026-12-15T00:34:20Z",
     "prototype_tests": "45/45 focalizados",
     "full_suite": "1156/1156 Vitest em 94 arquivos + 33/33 Node",
     "typecheck": "PASS",
     "lint": "PASS — 256 arquivos",
     "diff_check": "PASS",
-    "webpack_build": "PASS — 69 rotas geradas, incluindo M05"
+    "webpack_build": "PASS — Next generated 69 routes",
+    "scope": "refinamento do protótipo M05; sem API/banco"
   },
   "active_work": [
     "M05: interface dedicada de demonstração F01–F08 publicada neste checkpoint; permanece sem API e persistência.",
@@ -188,21 +189,21 @@
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 99,
-    "run_id": 49390837115,
-    "commit": "d69c327e4c639835a1b804f52df211509519399d",
+    "run": 104,
+    "run_id": 49394339930,
+    "commit": "a02d09ac39405f521dae02507cf64b4629448d06",
     "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
-    "observed_at": "2026-12-14T20:59:00Z",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930",
+    "observed_at": "2026-12-15T00:34:20Z",
     "jobs": {
       "application": "SUCCESS",
       "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
+    "summary": "CI #104 valida o commit anterior a esta revisão; startup Supabase falha com exit 1, Docker disponível, unclassified. Próximo CI deste checkpoint pendente."
   },
-  "latest_ci_result": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram.",
-  "pending_ci": "Execução de CI para o checkpoint M05: aguardando criação pelo GitHub Actions após o push.",
+  "latest_ci_result": "CI #104 valida o commit anterior a esta revisão; startup Supabase falha com exit 1, Docker disponível, unclassified. Próximo CI deste checkpoint pendente.",
+  "pending_ci": "Aguardando execução do GitHub Actions para a revisão da matriz F01–F08.",
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "CI #79 no commit ad49a0a6: app SUCCESS, Gitleaks SUCCESS, Supabase startup FAILURE unclassified; SQL/Auth/MFA/races não executaram.",
@@ -247,7 +248,7 @@
     "api_ready": "latest READY Preview for 6734985 returns 503: public signup enabled"
   },
   "frontend_m05": {
-    "state": "dedicated_interactive_demo",
+    "state": "interactive_demo",
     "forms": [
       "F01",
       "F02",
@@ -260,9 +261,10 @@
     ],
     "multiple_requests_per_synthetic_beneficiary": true,
     "protocol": "DEMO-####, session-only",
-    "data": "synthetic only",
+    "indication": "predefined synthetic categories only",
     "api": "none",
     "persistence": "none",
-    "sensitive_fields": "not collected; blocked notice"
+    "sensitive_fields": "listed as blocked, not collected",
+    "professional": "blocked"
   }
 }

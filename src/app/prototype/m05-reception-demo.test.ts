@@ -60,10 +60,12 @@ describe("recepção demonstrativa M05", () => {
     act(() =>
       formF01.dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
-    const indication = getInput("#m05-indication");
+    const indication =
+      container.querySelector<HTMLSelectElement>("#m05-indication");
+    if (!indication) throw new Error("Indication selector not found");
     act(() => {
-      indication.value = "Indicação demonstrativa";
-      indication.dispatchEvent(new Event("input", { bubbles: true }));
+      indication.value = "Amigo — exemplo fictício";
+      indication.dispatchEvent(new Event("change", { bubbles: true }));
     });
     const create = getButton("Gerar protocolo demonstrativo");
     act(() => create.dispatchEvent(new MouseEvent("click", { bubbles: true })));
@@ -82,6 +84,7 @@ describe("recepção demonstrativa M05", () => {
     expect(requestRows).toHaveLength(2);
     expect(requestRows[0]?.textContent).toContain("Pessoa demonstrativa A");
     expect(requestRows[1]?.textContent).toContain("Pessoa demonstrativa A");
+    expect(requestRows[1]?.textContent).toContain("Amigo — exemplo fictício");
   });
 
   it("mostra avisos de campos sensíveis sem renderizar entradas para coletá-los", () => {
@@ -94,6 +97,7 @@ describe("recepção demonstrativa M05", () => {
     expect(container.textContent).toContain(
       "RG, CPF, Cartão SUS e CEP não são coletados",
     );
+    expect(container.textContent).toContain("CEP (restrito; não coletado)");
     expect(container.querySelector("#cpf")).toBeNull();
     expect(container.querySelector("#rg")).toBeNull();
   });
