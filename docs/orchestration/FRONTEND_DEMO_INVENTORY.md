@@ -65,8 +65,3 @@ Estas telas usam dados fictícios e estado local; não acessam APIs, banco, arma
 
 - CI #109: aplicação SUCCESS e Gitleaks SUCCESS; Supabase local FAILURE_STARTUP (Docker disponível, diagnóstico `unclassified`); migrations/pgTAP/Auth/MFA/races não executaram. [Evidência](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055).
 - Vercel deployment `dpl_A8t4ujHUqSX32W13wTfF4moj7Eea`: READY, target Preview; Deployment Protection segue habilitada.
-
-## Verificação remota — 2026-12-15T01:10:00Z
-
-- CI #109: aplicação SUCCESS e Gitleaks SUCCESS; Supabase local FAILURE_STARTUP (Docker disponível, diagnóstico `unclassified`); migrations/pgTAP/Auth/MFA/races não executaram. [Evidência](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055).
-- Vercel deployment `dpl_A8t4ujHUqSX32W13wTfF4moj7Eea`: READY, target Preview; Deployment Protection segue habilitada.
