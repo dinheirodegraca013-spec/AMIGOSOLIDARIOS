@@ -51,7 +51,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-15T08:10:00Z",
+  "updated_at": "2026-12-15T10:22:19Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -77,16 +77,20 @@
     "ci_run_id": 49471096225,
     "latest_remote_note": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
-    "publication": "local_m01_candidate_committed_remote_push_blocked"
+    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "publication": "local_m01_candidate_committed_remote_push_blocked",
+    "observed_at": "2026-12-15T10:22:19Z",
+    "remote_pr": 4,
+    "latest_ci": 151,
+    "latest_ci_result": "SUCCESS: app, Gitleaks, isolated Supabase startup, REST schema, migrations/seed, pgTAP, Auth/MFA/recovery E2E, M01 assignment race e M03 profile race."
   },
   "modules": [
     {
       "id": "M01",
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate_with_local_department_read_guard",
-      "evidence": "GET de departamentos exige institution.departments.read antes de consultar a tabela; gerente sem leitura recebe items=[] sem SELECT e mantém capacidades de gestão. Regressão focal 10/10; suíte local 1247 Vitest/39 Node; Biome 332 arquivos, typecheck e build PASS. Patch candidato commitado localmente, push do PR #4 bloqueado por permissão GitHub 403; CI pós-patch pendente. pgTAP/Auth/MFA e homologação institucional pendentes; sem alteração de policy, grant ou Production.",
+      "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
+      "evidence": "CI #151: Auth/MFA/recovery E2E e corrida de atribuição M01 em duas sessões passaram no stack local isolado; acesso/roles no DEV hospedado seguem sem validação institucional.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
@@ -117,8 +121,8 @@
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
-      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes. Interface de cadastro central agora busca por nome ou ID interno exato via API existente; 36 testes focados e CI #131 aplicação SUCCESS. Sem habilitar CPF/telefone. Script de concorrência revisado: cleanup agora respeita auditoria append-only e remove somente fixtures de negócio; bash -n PASS. A corrida PostgreSQL real segue não comprovada até CI iniciar Supabase.",
+      "code_state": "optimistic_concurrency_candidate_ci_verified_hosted_persistence_gated",
+      "evidence": "CI #151 aprovou migrations/seed, pgTAP, Auth/MFA e corrida M03 de duas sessões (v1→v2 e stale rejeitada; auditoria append-only). Código candidato; sem persistência hosted ou grants/policies abertos.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
@@ -167,7 +171,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "forms_preview_registry_immutable_persistence_gated",
-      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos. F01–F08 protegidos contra mutação acidental; 7/7 testes. Prévia continua sem coleta/envio/persistência.",
+      "evidence": "CI #151 aprovou pgTAP da jornada candidata sintética M03–M07; interface de prévia segue sem coleta/envio e DEV hosted tem zero tabelas operacionais públicas.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
@@ -183,7 +187,7 @@
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
       "code_state": "queue_fail_closed_tests_added",
-      "evidence": "Commit 41289d9; CI #71 SUCCESS incluiu migrations/pgTAP e app. RPCs de associação exigem AAL2, permissão específica e vínculo ativo exato; pgTAP 01o/01v/01y 50/50 local e teste concorrente manual. Grants/API RLS continuam fechados; sem homologação. 8/8 testes cobrem falha de autorização em leitura/escrita; sem alteração de RLS/grants.",
+      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
@@ -198,8 +202,8 @@
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_field_preview_tested_no_submission_or_persistence_pgtap_pending",
-      "evidence": "Área interna alterna F01–F08 e mostra rótulos; filtros excluem campos restritos. Não coleta valores, não envia POST nem persiste. Envio bloqueado até aprovação institucional; API/pgtap e DEV operacional pendentes. Teste DOM focal 4/4.",
+      "code_state": "candidate_field_preview_tested_no_submission_or_persistence_pgtap_ci_pass",
+      "evidence": "CI #151 aprovou migrations/seed e pgTAP da jornada candidata M03–M07 em stack local isolado. UI ainda não submete; DEV hosted sem tabelas operacionais e gates institucionais fechados.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",

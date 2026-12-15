@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:33:19Z",
+  "updated_at": "2026-12-15T10:22:19Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -674,7 +674,7 @@
       "requirement": "prevenir sobrescrita concorrente de dados do perfil central sem duplicar PII nem abrir permissões",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "CI local Supabase start/replay migration"
       ],
@@ -687,12 +687,12 @@
         "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
       ],
       "acceptance": "duas atualizações concorrentes com a mesma versão não sobrescrevem dados; resposta obsoleta 412 e UI atualizável; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudança",
-      "evidence": "Código candidato publicado em fba5e72; controles 412/auditoria mínima preservados. Local: 1074 Vitest, 31 Node, lint/typecheck e build webpack passaram; SQL aguarda novo CI.",
-      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "evidence": "CI #151 validou migrations/seed, pgTAP, Auth/MFA/recovery E2E e corrida M03 em duas sessões no stack isolado; uma escrita v1→v2, concorrente obsoleta sem sobrescrita, auditoria append-only. Candidato local apenas; DEV hospedado continua sem tabelas operacionais e grants/policies fechados.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-      "blocker": "CI run 49347560223 falhou no startup Supabase; a causa foi unclassified. Próximo CI precisa executar 01x/01B e validar migrações.",
-      "next_step": "Recuperar diagnóstico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
+      "tests": "CI #151: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+      "blocker": "Persistência hospedada e habilitação do fluxo aguardam schema DEV e homologação institucional; nenhuma alteração hosted foi feita.",
+      "next_step": "Manter rota/controles fail-closed; avançar somente após schema e autorização institucional apropriados."
     },
     {
       "id": "CI-STARTUP-DIAGNOSTIC-002",
@@ -719,19 +719,17 @@
       "requirement": "provar atualização otimista simultânea em duas sessões com auditoria mínima",
       "priority": "P0",
       "owner": "m03_concurrency_test",
-      "status": "INTEGRATION",
-      "depends_on": [
-        "CI-STARTUP-DIAGNOSTIC-002"
-      ],
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
       "files": [
         "scripts/e2e/03-m03-profile-update-race.sh",
         ".github/workflows/ci.yml"
       ],
       "acceptance": "uma escrita v1→v2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "Corrigido cleanup do teste: remove só beneficiário/unidade/atores sintéticos e preserva eventos append-only; a asserção agora exige exatamente uma auditoria de perfil e uma de criação de unidade. bash -n e diff-check PASS; execução PostgreSQL ainda pendente.",
-      "commit": null,
+      "evidence": "CI #151 executou a corrida PostgreSQL de duas sessões: atualização única, concorrente obsoleta rejeitada, auditoria append-only preservada e fixtures sintéticas limpas.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "bash -n e git diff --check PASS; runtime não executado porque Supabase local está indisponível e CI #146 falhou antes das migrations; próximo CI do checkpoint poderá validar se o stack iniciar."
+      "tests": "CI #151 PASS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244"
     },
     {
       "id": "GOV-CHECKPOINT-INTEGRITY-002",
@@ -884,7 +882,7 @@
       "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -893,12 +891,12 @@
         "scripts/ci/summarize-supabase-start-failure.mjs"
       ],
       "acceptance": "startup Supabase passa e suíte de banco/pgTAP/Auth/MFA/corridas termina ou evidência sanitizada identifica falha raiz",
-      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
+      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada.",
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
-      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
-      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
+      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
+      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
     },
     {
       "id": "FE-M05-F01-F08-INTERACTIVE",
@@ -1047,7 +1045,7 @@
       "requirement": "obter causa classificada para falha de inicialização do Supabase local sem expor logs/segredos",
       "priority": "P0",
       "owner": "orquestrador",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -1055,10 +1053,12 @@
         "scripts/ci/summarize-supabase-start-failure.test.mjs"
       ],
       "acceptance": "diagnóstico sanitizado identifica etapa/causa permitida; só então migrations, pgTAP, Auth/MFA e corridas voltam a executar; não publicar saída bruta",
-      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred.",
+      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada.",
       "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "CI #137 app/Gitleaks PASS; database startup FAILURE; migrations/pgTAP/Auth/MFA/race tests skipped."
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
+      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
+      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
     },
     {
       "id": "FE-PROTOTYPE-SWEEP-20261215",
@@ -1170,12 +1170,16 @@
       "requirement": "Validar jornada sintética candidata em pgTAP.",
       "priority": "P0",
       "owner": "database/CI",
-      "status": "BLOCKED",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "CI-SUPABASE-START-ROOT-CAUSE"
       ],
       "acceptance": "Executar identity/check-in/queue/transfer/history/request e verificar permissões.",
-      "evidence": "Teste 786dfe4 adicionado; execução aguarda CI Supabase funcional."
+      "evidence": "CI #151 aplicou migrations/seed e aprovou pgTAP da jornada candidata M03–M07 no Supabase local isolado. Não comprova uso autenticado com grants/policies hospedados nem UI ponta a ponta.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+      "tests": "CI #151 PASS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+      "blocker": "DEV hospedado sem tabelas operacionais públicas; grants, policies e homologação permanecem fechados.",
+      "next_step": "Retomar E2E autenticado apenas após provisionamento/homologação institucional do schema DEV."
     },
     {
       "id": "CI-SUPABASE-START-ROOT-CAUSE",
@@ -1183,10 +1187,13 @@
       "requirement": "Reproduzir e corrigir causa do startup Supabase sem enfraquecer segurança.",
       "priority": "P0",
       "owner": "infrastructure",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "depends_on": [],
       "acceptance": "Migrations e pgTAP executam e passam no CI.",
-      "evidence": "CI #141 no commit corretivo 411adbd falhou novamente no start: CLI 3.5.0, Docker disponível, 4.271 bytes, UTF-8 válido, categoria unclassified e zero containers. A hipótese CLI/config como causa suficiente foi rejeitada; assinatura exata indisponível porque o log bruto permanece oculto. Próximo diagnóstico requer classificação lexical allowlisted, sem publicar trechos."
+      "evidence": "CI #141 no commit corretivo 411adbd falhou novamente no start: CLI 3.5.0, Docker disponível, 4.271 bytes, UTF-8 válido, categoria unclassified e zero containers. A hipótese CLI/config como causa suficiente foi rejeitada; assinatura exata indisponível porque o log bruto permanece oculto. Próximo diagnóstico requer classificação lexical allowlisted, sem publicar trechos. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada.",
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
+      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
+      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
     },
     {
       "id": "SIGS-CORE-DEV-E2E-001",
@@ -1200,7 +1207,10 @@
         "SIGS-INSTITUTIONAL-GATES"
       ],
       "acceptance": "Login ao histórico funcional com persistência DEV, regras e autorizações validadas.",
-      "evidence": "Nenhuma tabela operacional pública verificada; gates institucionais pendentes; nenhum recurso hosted alterado."
+      "evidence": "CI #151 comprovou somente a jornada candidata em stack local isolado. Inventário hosted read-only: projeto DEV ACTIVE_HEALTHY, cinco migrations, zero tabelas operacionais públicas; sem escrita hosted. Production inalterada.",
+      "tests": "CI #151 cobre stack local, não DEV hosted: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+      "blocker": "Schema operacional DEV e autorização/homologação institucional indisponíveis; não há persistência hosted comprovável.",
+      "next_step": "Aguardar provisionamento e aprovação institucionais; manter dados sintéticos e nenhum grant/policy aberto."
     }
   ]
 }

@@ -1,25 +1,26 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T09:38:40Z",
-    "branch": "PR #4 candidate worktree",
-    "working_code_head": "candidate M03 cleanup change on 16b6689f",
+    "observed_at": "2026-12-15T10:22:19Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
     "remote_pr": 4,
-    "remote_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
-    "status": "local_candidate_validated_static_runtime_pending",
+    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "status": "isolated_candidate_ci_fully_validated_hosted_operational_persistence_blocked",
     "latest_local_tests": {
-      "M03": "bash -n PASS; diff-check PASS; DB race not run",
+      "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
       "M02": "14/14 focused; Biome/diff-check PASS",
-      "M01": "39/39 focused",
+      "M01": "CI #151 Auth/MFA/recovery E2E + assignment race PASS",
       "M07": "4/4 focal; prior full suite 1274/1274",
-      "M08": "4/4 focal; typecheck and Biome PASS"
+      "M08": "4/4 focal; typecheck and Biome PASS",
+      "M05_M07": "CI #151 candidate journey pgTAP PASS; UI submission and hosted persistence not enabled"
     },
     "database_ci": {
-      "latest_observed_run": 146,
-      "state": "Supabase startup failed before migrations",
+      "latest_observed_run": 151,
+      "state": "SUCCESS isolated Supabase stack, REST schema, migrations/seed, pgTAP, Auth/MFA/recovery, M01/M03 races",
       "application": "PASS",
       "gitleaks": "PASS",
-      "database_tests": "not_run",
-      "root_cause": "unclassified; Docker available; 4271-byte UTF-8 log; zero Supabase containers"
+      "database_tests": "PASS",
+      "root_cause": "intermittent prior startup failure remains unclassified; runs #148–#151 started successfully"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -27,11 +28,13 @@
       "hosted_migrations": 5,
       "public_tables": 0,
       "public_signup": "enabled",
-      "changed_this_wave": false
+      "changed_this_wave": false,
+      "inventory_observed_at": "2026-12-15T10:13:51Z",
+      "security_advisor": "leaked-password protection disabled; read-only observation"
     },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T09:38:40Z",
+  "updated_at": "2026-12-15T10:22:19Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -212,18 +215,18 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 73,
-    "run_id": 49328920523,
+    "run": 151,
+    "run_id": 49516132244,
     "state": "SUCCESS",
-    "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "observed_at": "2026-12-14T16:05:41Z",
+    "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+    "observed_at": "2026-12-15T10:13:12Z",
     "jobs": {
       "application": "SUCCESS",
       "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+    "summary": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram."
   },
   "latest_local_verification": {
     "observed_at": "2026-12-15T08:10:00Z",
@@ -239,25 +242,25 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "active_work": [
-    "Investigar causa do startup Supabase do CI #109 usando evidência sanitizada; não repetir CI sem hipótese verificável.",
-    "Prosseguir integração real de backend por marcos, mantendo acesso institucional e Production bloqueados."
+    "Prosseguir integração M01–M11 somente onde contratos e permissões institucionais já autorizem; schema hosted DEV ainda ausente.",
+    "Se startup CI falhar novamente, capturar diagnóstico sanitizado por etapa; causa intermitente segue sem classificação."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 137,
-    "run_id": 49471096225,
-    "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
-    "observed_at": "2026-12-15T05:33:19Z",
+    "run": 151,
+    "run_id": 49516132244,
+    "state": "SUCCESS",
+    "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+    "observed_at": "2026-12-15T10:13:12Z",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
+    "summary": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram."
   },
-  "latest_ci_result": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
+  "latest_ci_result": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram.",
   "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",

@@ -107,3 +107,8 @@ Atualizado: 2026-12-14T13:46:14Z.
 ## M03 race-test cleanup — 2026-12-15 09:38Z
 - Corrigido localmente o cleanup do teste de duas sessões: eventos de auditoria ficam intactos; somente fixtures sintéticos de domínio/Auth são removidos. O teste verifica evento append-only de unidade e evento único de alteração de perfil.
 - `bash -n` e `git diff --check` passaram. Não há Supabase CLI/psql/Docker locais; runtime aguarda CI com startup funcional.
+
+## CI #151 — validação integrada local — 2026-12-15 10:22Z
+- Aplicação, Gitleaks, Supabase isolado, verificação REST, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03: SUCCESS em [CI #151](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244).
+- A jornada candidata M03–M07 e concorrência M03 estão tecnicamente verificadas no CI local. Isso não demonstra persistência hosted: inventário DEV read-only segue com 5 migrations e 0 tabelas operacionais públicas; Production inalterada.
+- Causa da falha de startup anterior segue desconhecida, embora #148–#151 tenham iniciado o stack; só reabrir diagnóstico se houver nova falha. Configuração de proteção de senha vazada permanece pendente; nenhum ajuste hosted foi feito.

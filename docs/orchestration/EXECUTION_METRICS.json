@@ -1,18 +1,18 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T09:38:40Z",
+    "observed_at": "2026-12-15T10:22:19Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "local_worktree": "op-m03-profile-race-review (candidate based on current PR head)",
+    "local_worktree": "sigs-migration-version",
     "remote_pr": 4,
-    "remote_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
+    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
     "active_subagents": 0,
-    "agents_spawned_this_wave": 0,
-    "unique_reused_subagents": 4,
-    "follow_up_tasks": 4,
-    "peak_simultaneous_subagents_this_wave": 2,
+    "agents_spawned_this_wave": 1,
+    "unique_reused_subagents": 0,
+    "follow_up_tasks": 0,
+    "peak_simultaneous_subagents_this_wave": 1,
     "usage": {
-      "five_hour_used_percent": 54,
-      "five_hour_remaining_percent": 46,
+      "five_hour_used_percent": 59,
+      "five_hour_remaining_percent": 41,
       "five_hour_reset": "2026-12-15T10:33:06Z",
       "five_hour_hours_to_reset": 0.91,
       "weekly_used_percent": 24,
@@ -21,12 +21,13 @@
       "weekly_hours_to_reset": 157,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": 12,
-      "token_budget_remaining": "unavailable"
+      "token_budget_remaining": "unavailable",
+      "observed_at": "2026-12-15T10:13:51Z"
     },
     "budget_calculator": {
-      "advice": "conservative wave; observed rate unavailable",
-      "five_hour_sustainable_pp_h": 37.362637,
-      "weekly_sustainable_pp_h": 0.407643
+      "advice": "conservative; weekly window is limiting, consumption rate unavailable",
+      "five_hour_sustainable_pp_h": 90.399,
+      "weekly_sustainable_pp_h": 0.404
     },
     "local_validation": {
       "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS",
@@ -44,7 +45,7 @@
     "scope": {
       "prototype_routes": "37/37; demonstrations only",
       "hosted_dev_operational_persistence": "0/37 verified",
-      "core_e2e": "0/1 accepted; M03 two-session race pending",
+      "core_e2e": "local candidate CI #151 passed; hosted journey 0/1",
       "production_changed": false,
       "hosted_dev_changed": false
     },
@@ -56,9 +57,14 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
-    "next": "Validate M03 race cleanup on a runnable local Supabase CI stack; no audit mutation or institutional grants."
+    "next": "Maintain institutional gates; prepare or implement only changes covered by already-approved contracts. Retry hosted DEV only after schema and authorization are supplied.",
+    "remote_ci_151": {
+      "application": "SUCCESS",
+      "security": "SUCCESS",
+      "stack_migrations_pgtap_auth_mfa_races": "SUCCESS"
+    }
   },
-  "updated_at": "2026-12-15T05:33:19Z",
+  "updated_at": "2026-12-15T10:22:19Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
