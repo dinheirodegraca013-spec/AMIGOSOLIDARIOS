@@ -130,7 +130,7 @@ fixtures_committed=1
 # Session A obtains the beneficiary row lock, writes profile_version 2, and
 # keeps the transaction open. Session B then evaluates the same expected v1
 # predicate while waiting; PostgreSQL must recheck it after A commits.
-PGPASSWORD="$DB_PASSWORD" PGAPPNAME="$winner_app" psql "${DB_ARGS[@]}" \
+PGPASSWORD="$DB_PASSWORD" PGAPPNAME="$winner_app" psql "${DB_ARGS[@]}" -At \
   >"$TEMP_DIR/winner.out" 2>&1 <<SQL &
 BEGIN;
 SELECT set_config('request.jwt.claim.sub', '$actor_a', true);
@@ -148,7 +148,7 @@ SQL
 winner_pid=$!
 wait_for_activity "$winner_app" "wait_event = 'PgSleep'"
 
-PGPASSWORD="$DB_PASSWORD" PGAPPNAME="$stale_app" psql "${DB_ARGS[@]}" \
+PGPASSWORD="$DB_PASSWORD" PGAPPNAME="$stale_app" psql "${DB_ARGS[@]}" -At \
   >"$TEMP_DIR/stale.out" 2>&1 <<SQL &
 BEGIN;
 SELECT set_config('request.jwt.claim.sub', '$actor_b', true);
