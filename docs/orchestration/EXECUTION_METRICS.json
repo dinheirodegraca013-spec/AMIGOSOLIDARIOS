@@ -1,5 +1,62 @@
 {
-  "current_execution_wave": {"observed_at":"2026-12-15T08:00:26Z","branch":"codex/op-sigs-integration-2026-12-15","local_head":"1223bbe","active_subagents":0,"agents_started":5,"agents_completed":5,"peak_simultaneous_subagents":3,"usage":{"five_hour_used_percent":38,"five_hour_remaining_percent":62,"weekly_used_percent":21,"weekly_remaining_percent":79,"token_budget_remaining":"unavailable"},"local_validation":{"vitest":"1271/1271 in 132 files; Node 39/39 after cross-module commit","node":"39/39","biome":"PASS, 334 files","typecheck":"PASS","build":"PASS, 69 routes","diff_check":"PASS"},"scope":{"prototype_routes":"37/37; demonstration only","hosted_dev_operational_persistence":"0/37 verified","core_e2e":"0/1 accepted; M03-M07 pgTAP candidate added but not run","production_changed":false,"hosted_dev_changed":false},"next":"Run full suite after last regression test; consolidate and publish one fast-forward PR #4 checkpoint; inspect CI, no manual Vercel deployment."},
+  "current_execution_wave": {
+    "observed_at": "2026-12-15T08:55:56Z",
+    "branch": "codex/op-sigs-integration-2026-12-15",
+    "local_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
+    "remote_pr": 4,
+    "remote_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
+    "remote_tree_matches_local": "433c1186568455a3e3a99964a5b80c63e3f0e3d8",
+    "active_subagents": 0,
+    "agents_spawned_this_wave": 0,
+    "unique_reused_subagents": 2,
+    "follow_up_tasks": 3,
+    "peak_simultaneous_subagents_this_wave": 1,
+    "usage": {
+      "five_hour_used_percent": 44,
+      "five_hour_remaining_percent": 56,
+      "five_hour_reset": "2026-12-15T10:33:06Z",
+      "five_hour_hours_to_reset": 1.8569,
+      "weekly_used_percent": 22,
+      "weekly_remaining_percent": 78,
+      "weekly_reset": "2026-12-22T00:33:26Z",
+      "weekly_hours_to_reset": 159.8625,
+      "observed_consumption_rate": "unavailable",
+      "reserve_percent": 12,
+      "token_budget_remaining": "unavailable"
+    },
+    "local_validation": {
+      "focused_m07": "4/4 PASS",
+      "vitest": "1274/1274 in 132 files; Node 39/39",
+      "biome": "PASS, 334 files",
+      "typecheck": "PASS when rerun sequentially after build; first concurrent run raced .next/types",
+      "build": "PASS, webpack, 69 routes",
+      "diff_check": "PASS"
+    },
+    "scope": {
+      "prototype_routes": "37/37; demonstration only",
+      "hosted_dev_operational_persistence": "0/37 verified",
+      "core_e2e": "0/1 accepted; database pgTAP not run",
+      "production_changed": false,
+      "hosted_dev_changed": false
+    },
+    "remote_ci_141": {
+      "application": "SUCCESS",
+      "gitleaks": "SUCCESS",
+      "database": "FAILURE at Supabase startup; CLI 3.5.0, Docker available, 4271-byte valid UTF-8 log, unclassified, zero containers",
+      "migrations_pgtap_auth_mfa_races": "NOT RUN"
+    },
+    "dev": {
+      "project": "ephujmowttoqckmlizpm",
+      "state": "ACTIVE_HEALTHY",
+      "hosted_migrations": 5,
+      "public_tables": 0,
+      "public_signup": "enabled",
+      "auth_setting_update": "unavailable through connected Supabase tools",
+      "security_advisor": "leaked-password protection disabled; Free plan limitation",
+      "changed_this_wave": false
+    },
+    "next": "Checkpoint M07 preview locally validated; publish fast-forward and inspect resulting CI. DEV readiness remains blocked on admin disabling public signup and authorized schema/RBAC; CI root cause remains unclassified."
+  },
   "updated_at": "2026-12-15T05:33:19Z",
   "verified": {
     "active_subagents": 0,

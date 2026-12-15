@@ -1,6 +1,39 @@
 {
-  "current_operational_checkpoint": {"observed_at":"2026-12-15T08:00:26Z","branch":"codex/op-sigs-integration-2026-12-15","working_code_head":"1223bbe","remote_pr":4,"remote_head":"d8961243b255f51d25a40126be3e27f3087b0fe6","status":"local_candidate_unpublished","latest_local_tests":{"vitest":"1270/1270 before latest test-only commit; targeted 25/25 after","node":"39/39","biome":"PASS 334 files","typecheck":"PASS","build":"PASS 69 routes","diff_check":"PASS"},"database_ci":{"latest_observed_run":139,"state":"Supabase startup failed; unclassified","application":"PASS","gitleaks":"PASS","database_tests":"not_run","root_cause":"hypothesis under test: CLI 3.6/config shape introduced after last green CLI 3.5; raw output withheld"},"dev":{"project":"ephujmowttoqckmlizpm","hosted_schema":"no public operational tables verified at last observation","migration_records":"5 at last observation","changed_this_wave":false},"production_changed":false},
-  "updated_at": "2026-12-15T08:10:00Z",
+  "current_operational_checkpoint": {
+    "observed_at": "2026-12-15T08:55:56Z",
+    "branch": "codex/op-sigs-integration-2026-12-15",
+    "working_code_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
+    "remote_pr": 4,
+    "remote_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
+    "status": "local_m07_candidate_validated_unpublished",
+    "latest_local_tests": {
+      "vitest": "1274/1274 in 132 files",
+      "node": "39/39",
+      "focused_m07": "4/4",
+      "biome": "PASS 334 files",
+      "typecheck": "PASS sequentially after build",
+      "build": "PASS 69 routes",
+      "diff_check": "PASS"
+    },
+    "database_ci": {
+      "latest_observed_run": 141,
+      "state": "Supabase startup failed; unclassified",
+      "application": "PASS",
+      "gitleaks": "PASS",
+      "database_tests": "not_run",
+      "root_cause": "unknown; do not repeat CLI/config test without new signature"
+    },
+    "dev": {
+      "project": "ephujmowttoqckmlizpm",
+      "state": "ACTIVE_HEALTHY",
+      "hosted_migrations": 5,
+      "public_tables": 0,
+      "public_signup": "enabled",
+      "changed_this_wave": false
+    },
+    "production_changed": false
+  },
+  "updated_at": "2026-12-15T08:55:56Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -11,28 +44,28 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/sigs-m01-read-gate-2026-12-15",
+    "local_branch": "codex/op-sigs-integration-2026-12-15",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
+    "checkpoint_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
     "code_files": 9,
-    "working_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
-    "remote_head_observed_at": "2026-12-15T08:10:00Z",
-    "note": "PR #4 Draft em faf975a; commit local M01 pronto, mas push recusado (GitHub 403) e atualização do ref pelo conector falhou; CI pós-publicação pendente.",
+    "working_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
+    "remote_head_observed_at": "2026-12-15T08:55:56Z",
+    "note": "M07 field preview locally validated; changes being consolidated into fast-forward checkpoint; PR #4 remains Draft.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
-      ".github/workflows/ci.yml",
-      "src/app/prototype/[moduleId]/page.tsx",
+      "docs/orchestration/BLOCKERS.md",
       "docs/orchestration/EXECUTION_METRICS.json",
-      "docs/orchestration/MODULE_STATUS.json",
-      "docs/orchestration/STATUS.md",
-      "docs/orchestration/TASK_QUEUE.json"
+      "docs/orchestration/HANDOFF.md",
+      "docs/orchestration/TASK_QUEUE.json",
+      "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
+      "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
     ],
-    "remote_head_note": "PR #4 Draft na branch codex/sigs-login-demo-navigation-2026-12-15; head remoto continua faf975a; commit M01 local ainda não publicado; sem promoção."
+    "remote_head_note": "PR #4 Draft em 411adbd. Preview M07 ainda local; sem push até consolidar evidências."
   },
   "ci": {
     "latest_green": {

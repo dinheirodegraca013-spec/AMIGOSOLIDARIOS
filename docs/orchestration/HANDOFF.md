@@ -90,3 +90,14 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Diff 070f307..HEAD mostrou que a combinação CLI/config mudou no commit 5e5e2f7 após o CI #73 aprovado.
 - Alteração candidata local: CLI 3.5.0 + experimental.stack=true, combinação do checkpoint verde. Diagnóstico sanitizado permanece ativo.
 - Resultado pendente: PR #4 e o único CI gerado pelo checkpoint consolidado.
+
+## Checkpoint de integridade e CI — 2026-12-15 08:32Z
+- A publicação inicial 6be1c35 truncou dois JSON; o fast-forward 411adbd os restaurou. A árvore local e remota foi verificada idêntica: 433c1186568455a3e3a99964a5b80c63e3f0e3d8.
+- CI #141: aplicação e Gitleaks SUCCESS; Supabase local FAILURE antes de migrations. CLI 3.5.0 e Docker disponível; resumo sanitized: 4.271 bytes, UTF-8 válido, categoria unclassified, zero containers. Retorno à combinação CLI/config do último CI verde não resolveu; causa segue desconhecida. Sem pgTAP, Auth/MFA ou teste de corrida.
+- Recurso de diagnóstico seguro: expandir taxonomia a partir de assinatura concreta, sem imprimir linhas brutas. Evitar nova repetição de CLI/config sem hipótese nova.
+## Verificação DEV — 2026-12-15 08:34Z
+- Consulta somente leitura ao Supabase `ephujmowttoqckmlizpm`: cinco migrations hospedadas e zero tabelas no schema público. Nenhuma migração, dado, grant ou policy foi alterado.
+- Consequência: APIs M01–M07 existentes ainda não podem demonstrar persistência real neste DEV; o CI local Supabase também não iniciou. Manter a jornada E2E bloqueada até recuperar o CI/schema autorizado, sem inventar grants nem regras institucionais.
+- Checkpoint M07 — 2026-12-15 08:55Z: prévia interna permite alternar F01–F08 e visualizar rótulos; não coleta conteúdo, não persiste nem envia solicitação. Botão de envio permanece bloqueado até autorização institucional.
+- Testes após a alteração: 1274 Vitest em 132 arquivos; Node 39/39; Biome, TypeScript, build Webpack (69 rotas) e `git diff --check` aprovados. Primeiro typecheck concorrente com build falhou por `.next/types` em regeneração; repetição sequencial passou.
+- Continuar integração M01–M11 sem declarar persistência real. DEV continua sem tabelas públicas operacionais e com signup público habilitado; CI #141 segue falhando antes das migrations.
