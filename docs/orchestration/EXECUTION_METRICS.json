@@ -1,40 +1,41 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T10:22:19Z",
+    "observed_at": "2026-12-15T21:04:15Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
     "local_worktree": "sigs-migration-version",
     "remote_pr": 4,
-    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "remote_head": "01e520d091c87767f412736d6d45b85a956931b2",
     "active_subagents": 0,
     "agents_spawned_this_wave": 1,
     "unique_reused_subagents": 0,
     "follow_up_tasks": 0,
     "peak_simultaneous_subagents_this_wave": 1,
     "usage": {
-      "five_hour_used_percent": 59,
-      "five_hour_remaining_percent": 41,
-      "five_hour_reset": "2026-12-15T10:33:06Z",
-      "five_hour_hours_to_reset": 0.91,
-      "weekly_used_percent": 24,
-      "weekly_remaining_percent": 76,
+      "five_hour_used_percent": 1,
+      "five_hour_remaining_percent": 99,
+      "five_hour_reset": "2026-12-16T02:00:08Z",
+      "five_hour_hours_to_reset": 4.93,
+      "weekly_used_percent": 25,
+      "weekly_remaining_percent": 75,
       "weekly_reset": "2026-12-22T00:33:26Z",
-      "weekly_hours_to_reset": 157,
+      "weekly_hours_to_reset": 147.48,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": 12,
       "token_budget_remaining": "unavailable",
-      "observed_at": "2026-12-15T10:13:51Z"
+      "observed_at": "2026-12-15T21:04:15Z"
     },
     "budget_calculator": {
-      "advice": "conservative; weekly window is limiting, consumption rate unavailable",
-      "five_hour_sustainable_pp_h": 90.399,
-      "weekly_sustainable_pp_h": 0.404
+      "advice": "telemetry without consumption rate; conservative wave; weekly window limits sustainable pace",
+      "five_hour_sustainable_pp_h": 17.647059,
+      "weekly_sustainable_pp_h": 0.427177
     },
     "local_validation": {
       "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS",
       "M03": "static cleanup review; bash -n and diff-check PASS; database race not executed",
       "M01": "39/39 focused; no gap found",
       "M07": "focused 4/4; prior full suite 1274/1274 in 132 files",
-      "M08": "focused 4/4; Biome/typecheck/diff-check PASS"
+      "M08": "focused 4/4; Biome/typecheck/diff-check PASS",
+      "M05": "ReceptionDesk 26/26; Biome 2 files, TypeScript and diff-check PASS; npm ci from lockfile, audit 0 vulnerabilities"
     },
     "remote_ci_146": {
       "application": "SUCCESS",
@@ -47,7 +48,8 @@
       "hosted_dev_operational_persistence": "0/37 verified",
       "core_e2e": "local candidate CI #151 passed; hosted journey 0/1",
       "production_changed": false,
-      "hosted_dev_changed": false
+      "hosted_dev_changed": false,
+      "M05": "CPF/phone search hidden until D00 approval; API gate unchanged"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -57,14 +59,15 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
-    "next": "Maintain institutional gates; prepare or implement only changes covered by already-approved contracts. Retry hosted DEV only after schema and authorization are supplied.",
+    "next": "Publish M05 UI privacy gate to PR #4 and verify CI; continue local candidate work while hosted schema/RBAC approval remains pending.",
     "remote_ci_151": {
       "application": "SUCCESS",
       "security": "SUCCESS",
       "stack_migrations_pgtap_auth_mfa_races": "SUCCESS"
-    }
+    },
+    "local_working_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f"
   },
-  "updated_at": "2026-12-15T10:22:19Z",
+  "updated_at": "2026-12-15T21:04:15Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,

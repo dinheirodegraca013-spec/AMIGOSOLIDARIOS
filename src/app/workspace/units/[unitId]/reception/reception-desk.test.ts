@@ -323,15 +323,30 @@ it("searches by exact identifier without changing it into a name search", async 
   const mode = container.querySelector(
     "#beneficiary-search-mode",
   ) as HTMLSelectElement;
-  setValue(mode, "phone");
+  setValue(mode, "id");
   const input = container.querySelector(
     "#beneficiary-search",
   ) as HTMLInputElement;
-  setValue(input, "11999999999");
+  setValue(input, beneficiaryId);
   await settle(300);
   expect(fetchMock).toHaveBeenCalledWith(
-    `/api/units/${unitId}/beneficiaries?mode=phone&q=11999999999`,
+    `/api/units/${unitId}/beneficiaries?mode=id&q=${beneficiaryId}`,
     { cache: "no-store" },
+  );
+});
+
+it("keeps CPF and phone search hidden until institutional approval", async () => {
+  await render();
+  const mode = container.querySelector(
+    "#beneficiary-search-mode",
+  ) as HTMLSelectElement;
+
+  expect([...mode.options].map((option) => option.value)).toEqual([
+    "name",
+    "id",
+  ]);
+  expect(container.textContent).toContain(
+    "Busca por CPF e telefone indisponível até aprovação institucional.",
   );
 });
 

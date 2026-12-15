@@ -21,6 +21,7 @@ const formDescriptions: Partial<Record<ReceptionFormId, string>> = {
   F02: "atendimento com Márcia",
 };
 const restrictedFieldAccessApproved = false;
+const restrictedIdentitySearchApproved = false;
 const uuidPattern =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function object(value: unknown): value is Record<string, unknown> {
@@ -303,10 +304,19 @@ export function ReceptionDesk({
             }}
           >
             <option value="name">Nome</option>
-            <option value="cpf">CPF exato</option>
-            <option value="phone">Telefone exato</option>
+            {restrictedIdentitySearchApproved ? (
+              <>
+                <option value="cpf">CPF exato</option>
+                <option value="phone">Telefone exato</option>
+              </>
+            ) : null}
             <option value="id">Número interno</option>
           </select>
+          {!restrictedIdentitySearchApproved ? (
+            <span className="block text-xs text-muted-foreground">
+              Busca por CPF e telefone indisponível até aprovação institucional.
+            </span>
+          ) : null}
           <label
             className="block text-sm font-medium"
             htmlFor="beneficiary-search"

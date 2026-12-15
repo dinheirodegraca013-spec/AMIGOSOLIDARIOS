@@ -1,18 +1,19 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T10:22:19Z",
-    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "working_code_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+    "observed_at": "2026-12-15T21:04:15Z",
+    "branch": "codex/sigs-migration-unique-version",
+    "working_code_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
     "remote_pr": 4,
-    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
-    "status": "isolated_candidate_ci_fully_validated_hosted_operational_persistence_blocked",
+    "remote_head": "01e520d091c87767f412736d6d45b85a956931b2",
+    "status": "local_m05_restricted_search_gate_validated_remote_ci_pending",
     "latest_local_tests": {
       "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
       "M02": "14/14 focused; Biome/diff-check PASS",
       "M01": "CI #151 Auth/MFA/recovery E2E + assignment race PASS",
       "M07": "4/4 focal; prior full suite 1274/1274",
       "M08": "4/4 focal; typecheck and Biome PASS",
-      "M05_M07": "CI #151 candidate journey pgTAP PASS; UI submission and hosted persistence not enabled"
+      "M05_M07": "CI #151 candidate journey pgTAP PASS; UI submission and hosted persistence not enabled",
+      "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
     },
     "database_ci": {
       "latest_observed_run": 151,
@@ -34,7 +35,7 @@
     },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T10:22:19Z",
+  "updated_at": "2026-12-15T21:04:15Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -242,8 +243,8 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "active_work": [
-    "Prosseguir integração M01–M11 somente onde contratos e permissões institucionais já autorizem; schema hosted DEV ainda ausente.",
-    "Se startup CI falhar novamente, capturar diagnóstico sanitizado por etapa; causa intermitente segue sem classificação."
+    "M05 CPF/telefone search options hidden until D00 approval; internal-ID and name search retained.",
+    "M03-M07 hosted persistence remains gated by formal schema/RBAC approval."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
@@ -261,7 +262,11 @@
     "summary": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram."
   },
   "latest_ci_result": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram.",
-  "pending_ci": null,
+  "pending_ci": {
+    "commit": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
+    "state": "not published yet",
+    "next": "publish to authorized PR branch, then verify CI"
+  },
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",

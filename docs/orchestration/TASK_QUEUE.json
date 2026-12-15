@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T10:22:19Z",
+  "updated_at": "2026-12-15T21:04:15Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -129,10 +129,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Prévia F01–F08 bloqueia envio até homologação; teste parametrizado 20/20 e CI #69 verde; persistência dos campos continua pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
+      "evidence": "Recepção integrada candidata mantém check-in/out e busca por nome/ID via API. Novo gate de UI remove CPF/telefone até D00 aprovar; mensagem explicita a restrição. API/server gate permanece efetivo e sem mudanças. Hospedado segue sem schema operacional.",
+      "commit": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #45 SUCCESS; 159/159 testes focados integrados localmente; critérios completos de homologação pendentes."
+      "tests": "ReceptionDesk focal 26/26; Biome 2 arquivos PASS; typecheck PASS; git diff --check PASS. CI remoto deste patch pendente."
     },
     {
       "id": "M07-001",

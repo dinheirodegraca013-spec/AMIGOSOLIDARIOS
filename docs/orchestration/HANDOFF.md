@@ -112,3 +112,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aplicação, Gitleaks, Supabase isolado, verificação REST, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03: SUCCESS em [CI #151](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244).
 - A jornada candidata M03–M07 e concorrência M03 estão tecnicamente verificadas no CI local. Isso não demonstra persistência hosted: inventário DEV read-only segue com 5 migrations e 0 tabelas operacionais públicas; Production inalterada.
 - Causa da falha de startup anterior segue desconhecida, embora #148–#151 tenham iniciado o stack; só reabrir diagnóstico se houver nova falha. Configuração de proteção de senha vazada permanece pendente; nenhum ajuste hosted foi feito.
+
+
+## M05 privacy-safe reception search — 2026-12-15 21:04Z
+- CPF/telefone deixaram de aparecer no seletor da recepção enquanto D00 não aprova esses modos; busca por nome e ID interno permanece disponível. O texto da tela comunica a restrição. Rota/API não foi alterada e mantém bloqueio de servidor.
+- Verificações locais: ReceptionDesk 26/26, Biome nos dois arquivos, TypeScript e `git diff --check` PASS. CI remoto pendente de publicação.
+- Nenhum dado hosted/permission foi alterado. Próximo: publicar no PR autorizado, observar CI e manter pesquisa restrita até aprovação institucional.

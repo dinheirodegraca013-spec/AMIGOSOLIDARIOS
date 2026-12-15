@@ -51,7 +51,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-15T10:22:19Z",
+  "updated_at": "2026-12-15T21:04:15Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -170,8 +170,8 @@
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "forms_preview_registry_immutable_persistence_gated",
-      "evidence": "CI #151 aprovou pgTAP da jornada candidata sintética M03–M07; interface de prévia segue sem coleta/envio e DEV hosted tem zero tabelas operacionais públicas.",
+      "code_state": "reception_ui_api_candidate_restricted_identity_modes_hidden",
+      "evidence": "UI mantém check-in/out e busca por nome/ID; CPF/telefone agora ficam ocultos até aprovação D00, com aviso ao usuário. ReceptionDesk 26/26, Biome, TypeScript e diff-check passaram localmente. API gate unchanged; persistência hosted 0/37.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
