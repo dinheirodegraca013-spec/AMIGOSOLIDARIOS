@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:13:00Z",
+  "updated_at": "2026-12-15T02:37:21Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -446,5 +446,23 @@
     },
     "next_priority": "Integrar M01-M08 progressivamente; recuperar o CI de banco antes de contar testes DB como aprovados.",
     "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
+  },
+  "latest_checkpoint": {
+    "observed_at": "2026-12-15T02:37:21Z",
+    "branch": "codex/sigs-ci-observability-2026-12-15",
+    "local_validation": {
+      "vitest": "1136/1136, 95 arquivos",
+      "node_tests": "39/39",
+      "lint": "PASS, Biome 296 arquivos",
+      "typecheck": "PASS",
+      "build": "PASS, Webpack, 69 rotas",
+      "diff_check": "pending"
+    },
+    "remote_status": "não publicado; CI remoto ainda não executado",
+    "code_deliveries": [
+      "Snapshot sanitizado de serviços Docker Supabase após falha do startup; sem logs, comandos, URLs, variáveis ou status arbitrários.",
+      "Acessibilidade do diálogo compartilhado: foco inicial, contenção de teclado, Escape e restauração do foco."
+    ],
+    "scope_limit": "37 rotas demonstrativas já existiam; esta revisão não acrescenta novas rotas nem integra persistência."
   }
 }

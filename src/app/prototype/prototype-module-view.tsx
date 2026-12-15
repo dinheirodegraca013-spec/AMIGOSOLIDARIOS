@@ -1,6 +1,13 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
@@ -11,6 +18,57 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
   const [records, setRecords] = useState(module.records);
   const [stage, setStage] = useState(0);
   const [selectedForm, setSelectedForm] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogTriggerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (dialogOpen) {
+      const focusable = dialogRef.current?.querySelector<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      (focusable ?? dialogRef.current)?.focus();
+      return;
+    }
+
+    dialogTriggerRef.current?.focus();
+    dialogTriggerRef.current = null;
+  }, [dialogOpen]);
+
+  function openDialog(trigger: HTMLElement | null = null) {
+    dialogTriggerRef.current =
+      trigger ??
+      (document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null);
+    setDialogOpen(true);
+  }
+
+  function handleDialogKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setDialogOpen(false);
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusable?.length) {
+      event.preventDefault();
+      dialogRef.current?.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
   const rows = useMemo(
     () =>
       records.filter((record) =>
@@ -75,7 +133,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
     event.currentTarget.reset();
   }
 
-  function runDemoAction(action: string) {
+  function runDemoAction(action: string, trigger: HTMLElement) {
     const unavailable =
       /desativad|pendente|bloquead|aguardando|indisponível/i.test(action);
     setNotice(
@@ -100,7 +158,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
         action,
       )
     ) {
-      setDialogOpen(true);
+      openDialog(trigger);
     }
   }
 
@@ -127,8 +185,8 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
         </div>
         <button
           className="rounded-xl bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900"
-          onClick={() => {
-            setDialogOpen(true);
+          onClick={(event) => {
+            openDialog(event.currentTarget);
             setNotice("");
           }}
           type="button"
@@ -159,7 +217,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
               <button
                 className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50"
                 key={action}
-                onClick={() => runDemoAction(action)}
+                onClick={(event) => runDemoAction(action, event.currentTarget)}
                 type="button"
               >
                 {action}
@@ -313,7 +371,10 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
           aria-labelledby="demo-dialog-title"
           aria-modal="true"
           className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4"
+          onKeyDown={handleDialogKeyDown}
+          ref={dialogRef}
           role="dialog"
+          tabIndex={-1}
         >
           <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">

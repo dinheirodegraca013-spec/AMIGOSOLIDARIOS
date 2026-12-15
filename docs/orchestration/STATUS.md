@@ -1,3 +1,11 @@
+## Checkpoint local de recuperação do CI e acessibilidade — 2026-12-15
+
+- **Entrega candidata ainda não publicada:** após falha no `supabase start`, CI agora captura estado restrito e sanitizado dos containers Supabase. O helper aceita apenas serviços/estados conhecidos e não revela logs ou texto arbitrário.
+- **Acessibilidade compartilhada:** diálogos de demonstração recebem foco, mantêm Tab/Shift+Tab dentro do diálogo, fecham com Escape e devolvem foco ao acionador.
+- **Verificações locais:** Vitest 1136/1136 (95 arquivos), testes Node 39/39, Biome 296 arquivos, typecheck e build Webpack com 69 rotas passaram. `diff --check` e CI remoto ainda pendentes neste registro.
+- **Agentes desta rodada:** 2 subagentes de implementação concluíram; zero ativos ao encerrar. A capacidade de 100 continua sendo limite anunciado, não atividade comprovada.
+- **Limites:** sem novas rotas de módulo neste checkpoint; as demonstrações continuam sem persistência. CI #116 não foi diagnosticado retroativamente; a nova instrumentação aguarda execução remota. `main`, Production, Supabase hospedado e acessos institucionais não foram alterados.
+
 ## Estratégia frontend-first — estado atual (2026-12-15T02:13:00Z)
 
 - **Fase visual:** 37/37 telas demonstrativas dedicadas e rotas M01–M37 publicadas no Draft PR #2. A revisão de código encontrou controles/estado local nas 37 jornadas (M05 tem fluxo próprio F01–F08).

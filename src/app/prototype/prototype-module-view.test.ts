@@ -70,4 +70,64 @@ describe("ações do protótipo visual", () => {
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     expect(container.querySelectorAll("tbody tr").length).toBe(beforeRows);
   });
+
+  it("move o foco para o diálogo e mantém Tab dentro dele", () => {
+    const trigger = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Explorar fluxo",
+    );
+    expect(trigger).toBeDefined();
+
+    act(() => trigger?.click());
+
+    const dialog = container.querySelector('[role="dialog"]');
+    const closeButton = dialog?.querySelector<HTMLButtonElement>(
+      'button[aria-label="Fechar"]',
+    );
+    const cancelButton = [...(dialog?.querySelectorAll("button") ?? [])].find(
+      (button) => button.textContent === "Cancelar",
+    );
+    expect(document.activeElement).toBe(closeButton);
+    expect(cancelButton).toBeDefined();
+
+    act(() => {
+      cancelButton?.focus();
+      cancelButton?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+      );
+    });
+    expect(document.activeElement).toBe(closeButton);
+
+    act(() => {
+      closeButton?.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          shiftKey: true,
+          bubbles: true,
+        }),
+      );
+    });
+    expect(document.activeElement).toBe(cancelButton);
+  });
+
+  it("fecha com Escape e devolve o foco ao botão que abriu o diálogo", () => {
+    const trigger = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Explorar fluxo",
+    );
+    expect(trigger).toBeDefined();
+
+    act(() => trigger?.click());
+    const closeButton = container.querySelector<HTMLButtonElement>(
+      '[role="dialog"] button[aria-label="Fechar"]',
+    );
+    expect(closeButton).toBeDefined();
+
+    act(() => {
+      closeButton?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      );
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
 });

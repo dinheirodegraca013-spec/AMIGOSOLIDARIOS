@@ -186,6 +186,14 @@ jobs:
           else
             start_status=$?
             node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status" "$docker_state"
+            if container_snapshot="$(docker ps --all --filter 'name=^supabase_' --format '{{.Names}}|{{.State}}|{{.Status}}' 2>/dev/null)"; then
+              if ! printf '%s\n' "$container_snapshot" | node scripts/ci/summarize-supabase-containers.mjs; then
+                printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+              fi
+            else
+              printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+            fi
+            unset container_snapshot
             rm -f "$start_log"
             echo "::error::Supabase local startup failed; CLI output was withheld from public logs."
             exit 1
