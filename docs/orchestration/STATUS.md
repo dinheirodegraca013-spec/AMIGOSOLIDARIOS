@@ -1,3 +1,11 @@
+## Integração candidata da submissão M05 — 15/12/2026
+
+- M05 conecta F01–F08 ao POST protegido de solicitações. O cliente envia apenas beneficiário, formulário/versão, indicação e equipamento em F08; RG, CPF, Cartão SUS, endereço, telefone e dados clínicos não são enviados.
+- O backend continua exigindo sessão AAL2 e capacidades explícitas por unidade. 403 é exibido como não autorizado; protocolo provisório só aparece após resposta válida. Nenhuma permissão, RLS, migration hospedada, acesso institucional ou Production foi alterada.
+- Verificações locais: 22/22 testes focados; `npm test` 1.190 Vitest/130 arquivos + 39 Node; Biome 331 arquivos, typecheck, build Webpack (69 rotas) e `git diff --check` passaram. Dois revisores independentes não encontraram bypass.
+- A integração real ainda não foi verificada com Auth/Supabase: CI #125 passou aplicação e Gitleaks, mas falhou ao iniciar Supabase e pulou migrations/pgTAP/Auth/MFA. A causa-raiz continua desconhecida.
+- Estado: candidato publicado no [Draft PR #3](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3). CI #127 (run 49458405246) terminou para o commit de código `91962fb`: aplicação/Gitleaks passaram; o banco falhou ao iniciar Supabase local e pulou migrations/pgTAP/Auth. Os commits de documentação mais recentes não dispararam CI. Não encontrei Preview para esse SHA. Sem homologação institucional. O CI #85 citado no alerta é anterior; o CI #127 não mostra regressão do job da aplicação.
+
 ## Resultado do CI #119 e Preview — 15/12/2026
 
 - CI [run 49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) terminou: aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE ao iniciar a stack Supabase local.

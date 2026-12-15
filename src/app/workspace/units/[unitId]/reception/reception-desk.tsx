@@ -179,9 +179,68 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
 
   async function createRequest(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setFormStatus(
-      "Prévia somente: o envio e o armazenamento deste formulário estão bloqueados até a homologação institucional.",
-    );
+    if (!selectedBeneficiary || !selectedForm || busy) return;
+    const referral = formValues.referral?.trim() || null;
+    const equipmentRequested = formValues.equipmentRequested?.trim();
+    if (selectedForm.id === "F08" && !equipmentRequested) {
+      setFormStatus("Informe o equipamento solicitado.");
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    setFormStatus("");
+    try {
+      const response = await fetch(`/api/units/${unitId}/requests`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          beneficiaryId: selectedBeneficiary.id,
+          formId: selectedForm.id,
+          formVersion: selectedForm.version,
+          referral,
+          ...(selectedForm.id === "F08" ? { equipmentRequested } : {}),
+        }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      if (
+        !response.ok ||
+        !object(payload) ||
+        payload.ok !== true ||
+        typeof payload.requestId !== "string" ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+          payload.requestId,
+        ) ||
+        typeof payload.protocolCode !== "string" ||
+        !/^REQ-[0-9A-F]{32}$/.test(payload.protocolCode) ||
+        payload.protocolCodeStatus !== "provisional"
+      ) {
+        if (response.status === 403) {
+          setFormStatus(
+            "Envio não autorizado. A sessão precisa de autenticação forte e permissão aprovada para esta unidade.",
+          );
+        } else if (response.status === 404) {
+          setFormStatus(
+            "Cadastro não localizado nesta unidade. Atualize a busca antes de tentar novamente.",
+          );
+        } else if (response.status === 400 || response.status === 422) {
+          setFormStatus("Confira o formulário selecionado e tente novamente.");
+        } else {
+          setFormStatus(
+            "Serviço indisponível. Nenhum protocolo foi confirmado.",
+          );
+        }
+        return;
+      }
+      setFormValues({});
+      setFormStatus(
+        `Solicitação registrada. Protocolo provisório: ${payload.protocolCode}`,
+      );
+    } catch {
+      setFormStatus("Serviço indisponível. Nenhum protocolo foi confirmado.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function checkOut(visitId: string) {
@@ -314,8 +373,9 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
             className="mt-2 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
             role="note"
           >
-            Prévia candidata. Nenhuma solicitação será enviada ou armazenada até
-            a homologação institucional.
+            O envio depende de sessão autenticada, autenticação forte e
+            permissão aprovada no backend. Campos pessoais e clínicos restritos
+            não são incluídos nesta solicitação.
           </p>
           <label
             className="mt-4 block text-sm font-medium"
@@ -413,9 +473,9 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
               <button
                 className="rounded border border-slate-400 px-4 py-2 disabled:opacity-50"
                 type="submit"
-                disabled
+                disabled={busy || !selectedBeneficiary || !selectedForm}
               >
-                Envio bloqueado até homologação
+                {busy ? "Enviando…" : "Registrar solicitação"}
               </button>
               {formStatus ? (
                 <p role="status" className="text-sm text-slate-700">

@@ -97,8 +97,10 @@
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "forms_preview_registry_immutable_persistence_gated",
-      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos. F01–F08 protegidos contra mutação acidental; 7/7 testes. Prévia continua sem coleta/envio/persistência.",
+      "code_state": "request_post_ui_candidate_aal2_rbac_gated",
+      "evidence": "A recepção envia F01–F08 ao POST protegido de solicitações com payload mínimo; autenticação AAL2 e capacidades explícitas continuam exigidas pelo backend. Testes locais cobrem os oito payloads, F08 obrigatório, 403 e respostas inválidas. Integração com Supabase/Auth real ainda não verificada; homologação permanece pendente.",
+      "last_updated": "2026-12-15T03:54:00Z",
+      "candidate_pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",

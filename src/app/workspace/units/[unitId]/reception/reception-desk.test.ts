@@ -224,17 +224,14 @@ it("searches by exact identifier without changing it into a name search", async 
   );
 });
 
-it("keeps F01-F08 as a preview and blocks request submission until homologation", async () => {
+it("submits F08 with only central identity, form metadata, referral and equipment", async () => {
   await render();
   await selectBeneficiary();
   await selectOfficialForm("F08");
-  expect(container.textContent).toContain(
-    "Nenhuma solicitação será enviada ou armazenada até a homologação institucional.",
+  setValue(
+    container.querySelector("#F08-equipmentRequested") as HTMLInputElement,
+    "Cadeira de rodas sintética",
   );
-  const submitButton = [...container.querySelectorAll("button")].find(
-    (button) => button.textContent?.includes("Envio bloqueado"),
-  );
-  expect(submitButton?.disabled).toBe(true);
   const form = container.querySelector(
     '[aria-labelledby="official-form-heading"] form',
   ) as HTMLFormElement;
@@ -243,26 +240,32 @@ it("keeps F01-F08 as a preview and blocks request submission until homologation"
       new Event("submit", { bubbles: true, cancelable: true }),
     ),
   );
-  expect(fetchMock).not.toHaveBeenCalledWith(
+  expect(fetchMock).toHaveBeenCalledWith(
     `/api/units/${unitId}/requests`,
-    expect.anything(),
+    expect.objectContaining({
+      method: "POST",
+      body: JSON.stringify({
+        beneficiaryId,
+        formId: "F08",
+        formVersion: 1,
+        referral: null,
+        equipmentRequested: "Cadeira de rodas sintética",
+      }),
+    }),
   );
-  expect(container.textContent).toContain(
-    "o envio e o armazenamento deste formulário estão bloqueados",
-  );
+  expect(container.textContent).toContain("Protocolo provisório:");
 });
 
-it.each(["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08"])(
-  "keeps %s request submission disabled before homologation",
+it.each(["F01", "F02", "F03", "F04", "F05", "F06", "F07"])(
+  "submits %s without duplicating personal or restricted fields",
   async (formId) => {
     await render();
     await selectBeneficiary();
     await selectOfficialForm(formId);
-
-    const submitButton = [...container.querySelectorAll("button")].find(
-      (button) => button.textContent?.includes("Envio bloqueado"),
+    setValue(
+      container.querySelector(`#${formId}-referral`) as HTMLInputElement,
+      "Indicação sintética",
     );
-    expect(submitButton?.disabled).toBe(true);
 
     const form = container.querySelector(
       '[aria-labelledby="official-form-heading"] form',
@@ -273,22 +276,26 @@ it.each(["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08"])(
       ),
     );
 
-    expect(fetchMock).not.toHaveBeenCalledWith(
+    expect(fetchMock).toHaveBeenCalledWith(
       `/api/units/${unitId}/requests`,
-      expect.anything(),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          beneficiaryId,
+          formId,
+          formVersion: 1,
+          referral: "Indicação sintética",
+        }),
+      }),
     );
+    expect(container.textContent).toContain("Protocolo provisório:");
   },
 );
 
-it("does not send referral or personal fields from F01 preview", async () => {
+it("does not submit F08 without an equipment selection", async () => {
   await render();
   await selectBeneficiary();
-  await selectOfficialForm("F01");
-  expect(container.querySelector("#F01-address")).toBeNull();
-  setValue(
-    container.querySelector("#F01-referral") as HTMLInputElement,
-    "Procura espontânea",
-  );
+  await selectOfficialForm("F08");
   const form = container.querySelector(
     '[aria-labelledby="official-form-heading"] form',
   ) as HTMLFormElement;
@@ -301,7 +308,64 @@ it("does not send referral or personal fields from F01 preview", async () => {
     `/api/units/${unitId}/requests`,
     expect.anything(),
   );
+  expect(container.textContent).toContain("Informe o equipamento solicitado.");
 });
+
+it("shows the backend authorization denial without claiming a protocol", async () => {
+  await render();
+  await selectBeneficiary();
+  await selectOfficialForm("F01");
+  fetchMock.mockResolvedValueOnce(
+    Response.json({ ok: false }, { status: 403 }),
+  );
+
+  const form = container.querySelector(
+    '[aria-labelledby="official-form-heading"] form',
+  ) as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+
+  expect(container.textContent).toContain("Envio não autorizado");
+  expect(container.textContent).not.toContain("Protocolo provisório:");
+});
+
+it.each([
+  {
+    status: 503,
+    payload: { ok: false },
+  },
+  {
+    status: 201,
+    payload: {
+      ok: true,
+      requestId: "not-a-request-id",
+      protocolCode: "REQ-DDDDDDDDDDDD4DDD8DDDDDDDDDDDDDDD",
+      protocolCodeStatus: "provisional",
+    },
+  },
+])(
+  "does not claim a protocol for an invalid response ($status)",
+  async ({ status, payload }) => {
+    await render();
+    await selectBeneficiary();
+    await selectOfficialForm("F01");
+    fetchMock.mockResolvedValueOnce(Response.json(payload, { status }));
+
+    const form = container.querySelector(
+      '[aria-labelledby="official-form-heading"] form',
+    ) as HTMLFormElement;
+    await act(async () =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    expect(container.textContent).not.toContain("Protocolo provisório:");
+  },
+);
 
 it.each(["F02", "F03", "F04", "F05", "F06", "F07"])(
   "does not render editable central or restricted fields for %s",
