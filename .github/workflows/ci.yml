@@ -1,2 +1,346 @@
-©žH’Š'¦ë!n¶§r¬™¨§¦ée­ê®zËiz¹¢²È¨žÇ(ž×§¶ÊÞi×(Ë«­éÜÊ
-èº˜"¶›ÂŠä~Z0‚+a¹·¯z{iºYkz«ž²Ùî™·«‚+a¹ºÞ}Æ§qébžšè‚·¬²Úîz:²÷«‰ü§jg•z¸ŸÉªi–'¶*'®éì¢{›º{n•«^²Ûb™ê.¶h§º×¬ÛK-z›'jg‚…ç$¢ëkzš,ŠÚ+Êë±§-Š‰ìýÈ^rJ.µÝ·ãZãÇ¹×¦ús~y®kyçV·Ñíôiÿ4ß­†—«²+-r·z{bj[j[©žIën¤Úz;6âë±§-Š‰ìþÇ­º™èuïxõ÷›Ûww®9ó¿xuÇvãÝ\á¶›m·ÑÍys\"¶èuëÞ®È¨Ÿn1q§!zzf©ž"{-jY]z—§uéÜ‰ë+ºyéÇ'¬ž™µ×­œŠv¦y7¬¶»§ž™­zËgjg‹Š{kºyéš»§–)í©žO*^rœ’»§ž™«º{r¥ç!yÉ'jg€¹Ø­uê^×§r'¬®éç¦f®v+Z¹Ø­•ëÞ–Z0©žè¥uú+UêÜzSëzøžÂ»§ž™«ºvîŠW^žõDD!Õi­ëâ{	Ú™ànŠW_¢µ^­Ç¥>º¹Ëb¢zîžzf®éÛº)]z{Õ„,CU¦º¹Ëb¢yÚ™å^®'ò¦º¹Ëb¢qÓLûrêâ·(^i×«±©Ý	#ç¢w²»§ž‡^±Êâ¦Û?r/ïz¸ŸÉË)†Ûiš;,yÊÞ¶Çžv¦y'ž·©¢È­¢¼¡ŠËh¯'è®Çœ­ël®éì¢{›º{n•«^²Ûb™ê.¶h§º×¬×HŸ‚+a¹·¯z{]zW­y
+name: SIGS CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify application
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npx --yes npm@11.6.2 ci
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+
+      - name: Build for Vercel Preview
+        run: npm run build
+        env:
+          VERCEL_ENV: preview
+
+      - name: Build for Vercel Production
+        run: npm run build
+        env:
+          VERCEL_ENV: production
+
+      - name: Verify production HTTP security headers and CSP nonces
+        run: node scripts/ci/verify-csp-http.mjs
+
+  secret-scan:
+    name: Scan repository history for secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event.deleted != true
+    env:
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    permissions:
+      contents: read
+    steps:
+      - name: Check out full Git history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify Gitleaks detects merged commits
+        shell: bash
+        run: bash scripts/ci/verify-gitleaks-merge-range.sh
+
+      - name: Scan the complete event range with Gitleaks
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            if [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+              log_opts="--all --diff-merges=first-parent"
+            elif [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ && "$PUSH_AFTER" =~ ^[0-9a-f]{40}$ ]]; then
+              log_opts="--diff-merges=first-parent ${PUSH_BEFORE}..${PUSH_AFTER}"
+            else
+              echo "::error::Push event did not provide valid commit SHAs."
+              exit 1
+            fi
+          elif [[ "$EVENT_NAME" == "pull_request" && "$PR_BASE_SHA" =~ ^[0-9a-f]{40}$ && "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            log_opts="--diff-merges=first-parent ${PR_BASE_SHA}..${PR_HEAD_SHA}"
+          else
+            echo "::error::Unsupported event or invalid pull request commit SHAs."
+            exit 1
+          fi
+
+          report_path="$RUNNER_TEMP/gitleaks-report.json"
+          scan_output_path="$RUNNER_TEMP/gitleaks-scan-output.log"
+          rm -f "$report_path" "$scan_output_path"
+
+          if docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --network none \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --volume "$GITHUB_WORKSPACE:/repo:ro" \
+            --volume "$RUNNER_TEMP:/reports:rw" \
+            --workdir /repo \
+            "$GITLEAKS_IMAGE" \
+            git --no-banner --redact --report-format json \
+              --report-path=/reports/gitleaks-report.json \
+              --log-opts="$log_opts" /repo \
+            >"$scan_output_path" 2>&1; then
+            scan_status=0
+          else
+            scan_status=$?
+          fi
+
+          if node scripts/ci/summarize-gitleaks-report.mjs "$report_path" "$scan_status"; then
+            summary_status=0
+          else
+            summary_status=$?
+          fi
+          rm -f "$report_path" "$scan_output_path"
+          if [[ "$summary_status" -ne 0 ]]; then
+            echo "::error::Gitleaks report is unavailable or invalid; raw output was withheld."
+            exit 1
+          fi
+          if [[ "$scan_status" -ne 0 ]]; then
+            echo "::error::Gitleaks exited nonzero; review only the sanitized file/rule/line details above."
+            exit "$scan_status"
+          fi
+
+  database:
+    name: Verify database migrations and pgTAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24 for local Auth E2E
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Install application dependencies
+        run: npx --yes npm@11.6.2 ci
+
+      - name: Set up Supabase CLI 3.6.0
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
+        with:
+          version: 3.6.0
+
+      - name: Start isolated local Supabase stack
+        shell: bash
+        env:
+          SUPABASE_DB_PORT: "54322"
+        run: |
+          start_log="$RUNNER_TEMP/supabase-start.log"
+          if docker info --format '{{.ServerVersion}}' >/dev/null 2>&1; then
+            docker_state=available
+          else
+            docker_state=unavailable
+            : > "$start_log"
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" 125 "$docker_state"
+            rm -f "$start_log"
+            echo "::error::Docker daemon is unavailable; Supabase startup was skipped."
+            exit 1
+          fi
+
+          if supabase --debug start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then
+            rm -f "$start_log"
+          else
+            start_status=$?
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status" "$docker_state"
+            if container_snapshot="$(docker ps --all --filter 'name=^supabase_' --format '{{.Names}}|{{.State}}|{{.Status}}' 2>/dev/null)"; then
+              if ! printf '%s\n' "$container_snapshot" | node scripts/ci/summarize-supabase-containers.mjs; then
+                printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+              fi
+            else
+              printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+            fi
+            unset container_snapshot
+            rm -f "$start_log"
+            echo "::error::Supabase local startup failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+
+      - name: Verify exposed REST schemas
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          rest_url="$(printf '%s\n' "$status" | sed -n "s/^REST_URL='\\(.*\\)'$/\\1/p")"
+          api_url="$(printf '%s\n' "$status" | sed -n "s/^API_URL='\\(.*\\)'$/\\1/p")"
+          anon_key="$(printf '%s\n' "$status" | sed -n "s/^ANON_KEY='\\(.*\\)'$/\\1/p")"
+          test -n "$rest_url"
+          test -n "$api_url"
+          test -n "$anon_key"
+
+          public_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$rest_url/")"
+          test "$public_status" = 200
+
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          graphql_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' --header 'Accept-Profile: graphql_public' "$rest_url/")"
+          test "$graphql_status" = 406
+          grep --quiet 'PGRST106' "$response_file"
+
+          signup_status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' --request POST --header "apikey: $anon_key" --header 'Content-Type: application/json' --data '{"email":"sigs-ci-check@example.invalid","password":"x"}' "$api_url/auth/v1/signup")"
+          test "$signup_status" = 422
+          grep --quiet '"error_code":"signup_disabled"' "$response_file"
+          printf 'API schema exposure and public signup controls verified\n'
+
+      - name: Apply migrations and seed to local database
+        run: supabase db reset
+
+      - name: Run database tests
+        run: supabase test db
+
+      - name: Install Chromium for local browser E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: Run local Auth MFA and recovery E2E
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          api_url="$(printf '%s\n' "$status" | sed -n "s/^API_URL='\\(.*\\)'$/\\1/p")"
+          public_key="$(printf '%s\n' "$status" | sed -n "s/^PUBLISHABLE_KEY='\\(.*\\)'$/\\1/p")"
+          if [[ -z "$public_key" ]]; then
+            public_key="$(printf '%s\n' "$status" | sed -n "s/^ANON_KEY='\\(.*\\)'$/\\1/p")"
+          fi
+          service_role_key="$(printf '%s\n' "$status" | sed -n "s/^SERVICE_ROLE_KEY='\\(.*\\)'$/\\1/p")"
+          mailpit_url="$(printf '%s\n' "$status" | sed -n "s/^MAILPIT_URL='\\(.*\\)'$/\\1/p")"
+          unset status
+          if [[ -z "$api_url" || -z "$public_key" || -z "$service_role_key" || -z "$mailpit_url" ]]; then
+            echo "::error::Local Supabase did not expose all required Auth E2E endpoints and keys."
+            exit 1
+          fi
+          printf '::add-mask::%s\n' "$service_role_key"
+          SIGS_LOCAL_E2E_API_URL="$api_url" \
+            SIGS_LOCAL_E2E_PUBLIC_KEY="$public_key" \
+            SIGS_LOCAL_E2E_SERVICE_ROLE_KEY="$service_role_key" \
+            SIGS_LOCAL_E2E_MAILPIT_URL="$mailpit_url" \
+            npm run test:e2e:local-auth
+
+      - name: Ensure PostgreSQL client is installed
+        shell: bash
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends postgresql-client
+          fi
+
+      - name: Run 01B two-session assignment race
+        shell: bash
+        env:
+          SUPABASE_DB_PORT: "54322"
+        run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          database_url="$(printf '%s\n' "$status" | sed -n "s/^DB_URL='\\(.*\\)'$/\\1/p")"
+          if [[ -z "$database_url" ]]; then
+            echo "::error::Supabase status did not provide the local database URL."
+            exit 1
+          fi
+          authority="${database_url#*@}"
+          database_host="${authority%%:*}"
+          database_port="${authority#*:}"
+          database_port="${database_port%%/*}"
+          printf 'Supabase local DB endpoint: host=%s port=%s\n' "$database_host" "$database_port"
+          unset database_url status
+          if [[ "$database_host" != "127.0.0.1" || "$database_port" != "$SUPABASE_DB_PORT" ]]; then
+            echo "::error::Refusing a database target outside the approved local Supabase loopback ports."
+            exit 1
+          fi
+          SIGS_LOCAL_DB_PORT="$database_port" bash scripts/e2e/01b-assignment-inactivation-race.sh
+
+      - name: Run M03 two-session profile update race
+        shell: bash
+        env:
+          SIGS_LOCAL_DB_PORT: "54322"
+        run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          database_url="$(printf '%s\n' "$status" | sed -n "s/^DB_URL='\\(.*\\)'$/\\1/p")"
+          unset status
+          if [[ -z "$database_url" ]]; then
+            echo "::error::Supabase status did not provide the local database URL."
+            exit 1
+          fi
+          authority="${database_url#*@}"
+          database_host="${authority%%:*}"
+          database_port="${authority#*:}"
+          database_port="${database_port%%/*}"
+          if [[ "$database_host" != "127.0.0.1" || "$database_port" != "$SIGS_LOCAL_DB_PORT" ]]; then
+            unset database_url
+            echo "::error::Refusing a database target outside the approved local Supabase loopback ports."
+            exit 1
+          fi
+          if ! database_password="$(node -e 'const fs = require("node:fs"); process.stdout.write(decodeURIComponent(new URL(fs.readFileSync(0, "utf8").trim()).password));' 2>/dev/null <<<"$database_url")"; then
+            unset database_url
+            echo "::error::Supabase local database URL was invalid."
+            exit 1
+          fi
+          unset database_url
+          if [[ -z "$database_password" ]]; then
+            echo "::error::Supabase status did not provide the local database password."
+            exit 1
+          fi
+          printf '::add-mask::%s\n' "$database_password"
+          bash -n scripts/e2e/03-m03-profile-update-race.sh
+          SIGS_LOCAL_DB_PASSWORD="$database_password" bash scripts/e2e/03-m03-profile-update-race.sh
+          unset database_password
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: supabase stop
