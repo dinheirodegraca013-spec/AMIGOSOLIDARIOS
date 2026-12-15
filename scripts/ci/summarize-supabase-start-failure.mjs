@@ -26,7 +26,35 @@ const categories = [
   ["permission_denied", /permission denied|operation not permitted/i],
   [
     "container_start_failure",
-    /container.*(failed|exited)|failed to start.*container|health check.*failed/i,
+    /container.*(failed|exited)|failed to start.*container/i,
+  ],
+  [
+    "container_health_check",
+    /health(?:check| check).*(?:unhealthy|timeout|timed out|failed)|(?:unhealthy|timed out).*(?:health(?:check| check)|container)/i,
+  ],
+  [
+    "supabase_lock_missing",
+    /supabase\/supabase\.lock not found|lock file.*not found.*supabase|run supabase (?:stack )?start to create it/i,
+  ],
+  [
+    "supabase_lock_stale",
+    /is stale for:|(?:frozen|lock).*(?:stale|out of date)|(?:stale|out of date).*supabase\.lock/i,
+  ],
+  [
+    "docker_resource_exhaustion",
+    /cannot allocate memory|out of memory|oom-kill|exit code 137|no space left on device/i,
+  ],
+  [
+    "docker_api_version_mismatch",
+    /client version .*too old|minimum supported api version|server API version is too old/i,
+  ],
+  [
+    "image_registry_rate_limit",
+    /toomanyrequests|rate limit exceeded|too many requests.*image|TLS handshake timeout/i,
+  ],
+  [
+    "stack_lease_timeout",
+    /project lease.*(?:timeout|timed out|60 seconds)|(?:timeout|timed out).*project lease/i,
   ],
   [
     "configuration_error",

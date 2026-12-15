@@ -74,6 +74,53 @@ test("classifies an unrecognized failure only as unclassified", () => {
   assert.equal(JSON.stringify(result).includes("personal data"), false);
 });
 
+test("classifies common frozen-lock, health, resource, and Docker API failures without echoing logs", () => {
+  const cases = [
+    [
+      "supabase_lock_missing",
+      "supabase/supabase.lock not found; run supabase start to create it",
+    ],
+    [
+      "supabase_lock_stale",
+      "supabase/supabase.lock is stale for: auth (revision changed)",
+    ],
+    ["container_health_check", "service health check failed after timeout"],
+    [
+      "docker_resource_exhaustion",
+      "container exited with code 137 after out of memory",
+    ],
+    [
+      "docker_api_version_mismatch",
+      "client version is too old; minimum supported API version is 1.44",
+    ],
+    ["image_registry_rate_limit", "toomanyrequests: rate limit exceeded"],
+    [
+      "stack_lease_timeout",
+      "timed out waiting for project lease after 60 seconds",
+    ],
+  ];
+
+  for (const [category, log] of cases) {
+    const result = summarize(
+      Buffer.from(
+        `${log}\nAuthorization: Bearer never-print-this-secret`,
+        "utf8",
+      ),
+      1,
+      "available",
+    );
+    assert.ok(
+      result.categories.includes(category),
+      `expected ${category}, received ${result.categories.join(",")}`,
+    );
+    assert.equal(JSON.stringify(result).includes(log), false);
+    assert.equal(
+      JSON.stringify(result).includes("never-print-this-secret"),
+      false,
+    );
+  }
+});
+
 test("reports an unavailable Docker daemon from an allowlisted state only", () => {
   const result = summarize(
     Buffer.from(
