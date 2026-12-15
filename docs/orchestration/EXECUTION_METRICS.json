@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:58:02Z",
+  "updated_at": "2026-12-15T04:05:33Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -520,7 +520,7 @@
   "m05_request_submission_checkpoint": {
     "observed_at": "2026-12-15T03:43:16Z",
     "branch": "codex/sigs-m05-request-submit-2026-12-15",
-    "status": "published_in_draft_pr_3; CI_pending; not institutionally homologated",
+    "status": "published_in_draft_pr_3; CI_127_app_and_gitleaks_pass; database_startup_failed; not institutionally homologated",
     "delivery": "M05 reception now submits F01-F08 to existing protected POST requests endpoint with minimal payload; F08 requires equipment selection; restricted identity/clinical fields omitted.",
     "security": "Backend still enforces AAL2 and explicit unit-scoped capabilities; no grants, RLS, hosted migrations, production or institutional access were changed.",
     "local_validation": {
@@ -536,10 +536,11 @@
     "remote_publication": {
       "pr": 3,
       "state": "OPEN_DRAFT",
-      "head_sha": "91962fb79cfcf64432182d57e7f07f018298e1ac",
+      "code_commit_sha": "91962fb79cfcf64432182d57e7f07f018298e1ac",
+      "latest_pr_head": "18f01467119410a6adfbeb43c0e4d8128c2d89ad",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3"
     },
-    "remote_ci": "CI #127 (run 49458405246) completed for code commit 91962fb: application and Gitleaks SUCCESS; database job FAILURE at local Supabase startup. Migrations, pgTAP and Auth/MFA were skipped. The latest PR head is docs-only commit 3e846f0; code commit remains unchanged.",
+    "remote_ci": "CI #127 (run 49458405246) completed for code commit 91962fb: application and Gitleaks SUCCESS; database job FAILURE at local Supabase startup. Migrations, pgTAP and Auth/MFA were skipped. The latest PR head is docs-only commit 18f0146; code commit remains unchanged.",
     "remaining_gate": "Verify actual authenticated DEV request and DB migrations/pgTAP after CI Supabase startup is recovered; institutional homologation still required."
   }
 }
