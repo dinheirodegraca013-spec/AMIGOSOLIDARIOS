@@ -370,6 +370,17 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
     }
   }
 
+  function denyDepartmentAccess(serviceId: string) {
+    setDepartmentChoice("");
+    setDepartmentPanel({
+      serviceId,
+      payload: null,
+      loading: false,
+      error: true,
+    });
+    setNotice("Acesso não autorizado. Nenhuma associação foi alterada.");
+  }
+
   async function submitDepartment(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
@@ -394,6 +405,10 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
           body: JSON.stringify({ departmentId: departmentChoice }),
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        denyDepartmentAccess(departmentPanel.serviceId);
+        return;
+      }
       if (!response.ok) throw new Error("failed");
       let result: unknown;
       try {
@@ -443,6 +458,10 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
           body: JSON.stringify({ action: "end", version: association.version }),
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        denyDepartmentAccess(departmentPanel.serviceId);
+        return;
+      }
       if (response.status === 409) {
         setNotice(
           "A associação mudou. Atualize a lista antes de tentar novamente.",

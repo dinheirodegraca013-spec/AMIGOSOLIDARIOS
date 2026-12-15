@@ -14,6 +14,27 @@
   ],
   "tasks": [
     {
+      "id": "M02-ASSOCIATION-AUTH-STATE",
+      "module": "M02 service catalog",
+      "requirement": "clear stale service-department association data and controls after authorization denial",
+      "priority": "P1",
+      "owner": "m02_association_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing scoped association API/RPC",
+        "active-unit authorization"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/services/services-catalog.tsx",
+        "src/app/workspace/units/[unitId]/services/services-catalog.test.ts"
+      ],
+      "acceptance": "POST/PATCH 401 or 403 clears stale association data and actions; no access is granted and no data is persisted after denial",
+      "evidence": "Implemented in local commit 19e03ad on worktree based on PR #4 head b143e86; UI clears panel data/selection and shows denial notice.",
+      "commit": "19e03ad0ee8aa2f759a282760bef213195e21980",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "ServicesCatalog focused 14/14; Biome and git diff --check PASS. Database pgTAP not rerun; remote Supabase startup blocker unchanged."
+    },
+    {
       "id": "FE-PROTOTYPE-001",
       "module": "M01-M37",
       "requirement": "protótipo frontend dedicado e navegável por módulo; dados sintéticos; sem backend/persistência",

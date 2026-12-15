@@ -214,6 +214,84 @@ it("requires the association API to confirm its ID before reporting success", as
   expect(container.textContent).not.toContain("Associação registrada.");
 });
 
+it.each([
+  ["POST", 401],
+  ["POST", 403],
+  ["PATCH", 401],
+  ["PATCH", 403],
+] as const)(
+  "clears stale association data and controls when %s returns %i",
+  async (method, status) => {
+    const associationId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    const destinationDepartmentId = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input, init) => {
+        const url = String(input);
+        if (url === `/api/units/${unitId}/services`)
+          return Response.json(payload({ canManage: true }));
+        if (url.endsWith(`/services/${activeId}/departments`)) {
+          if ((init?.method ?? "GET") === "GET")
+            return Response.json({
+              ok: true,
+              canManageDepartments: true,
+              departments: [
+                { id: inactiveId, name: "Recepção" },
+                { id: destinationDepartmentId, name: "Orientação" },
+              ],
+              associations: [
+                {
+                  id: associationId,
+                  department_id: inactiveId,
+                  assigned_at: "2026-12-13T00:00:00Z",
+                  version: 1,
+                },
+              ],
+            });
+          return new Response(JSON.stringify({ ok: false }), { status });
+        }
+        if (url.endsWith(`/services/${activeId}/departments/${associationId}`))
+          return new Response(JSON.stringify({ ok: false }), { status });
+        return new Response(JSON.stringify({ ok: false }), { status: 404 });
+      });
+    await act(async () =>
+      root.render(createElement(ServicesCatalog, { unitId })),
+    );
+    const openPanel = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button"),
+    ).find((button) => button.textContent === "Setores associados");
+    if (!openPanel) throw new Error("Association panel button not found");
+    await act(async () => openPanel.click());
+    expect(container.textContent).toContain("Recepção");
+
+    if (method === "POST") {
+      const form = container.querySelector<HTMLFormElement>(
+        '[aria-label="Associar setor"]',
+      );
+      const select = form?.querySelector<HTMLSelectElement>("select");
+      if (!form || !select) throw new Error("Association form not found");
+      setFieldValue(select, destinationDepartmentId);
+      await act(async () => form.requestSubmit());
+    } else {
+      const endButton = Array.from(
+        container.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((button) => button.textContent === "Encerrar");
+      if (!endButton) throw new Error("End association button not found");
+      await act(async () => endButton.click());
+    }
+
+    expect(fetchMock).toHaveBeenCalled();
+    expect(container.textContent).not.toContain("Recepção");
+    expect(container.querySelector('[aria-label="Associar setor"]')).toBeNull();
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent === "Encerrar",
+      ),
+    ).toBe(false);
+    expect(container.textContent).toContain("Acesso não autorizado");
+  },
+);
+
 it("requires an explicit status when creating a service and confirms the returned ID", async () => {
   const fetchMock = vi
     .spyOn(globalThis, "fetch")

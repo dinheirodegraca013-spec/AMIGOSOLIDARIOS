@@ -142,3 +142,6 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M07 recebeu prévia interativa de campos F01–F08 na área interna; campos restritos/sem autorização não aparecem. A tela não coleta valores, não envia POST e não grava dados; envio segue explicitamente bloqueado por decisões institucionais pendentes.
 - Validação local: 4/4 testes focais; suíte 1274/1274 em 132 arquivos, Node 39/39, Biome 334 arquivos, TypeScript e build Webpack/69 rotas aprovados. CI #141 e DEV seguem bloqueados conforme evidências anteriores.
 - Signup público continua habilitado no DEV; a conexão Supabase não oferece operação para alterar Auth, e a skill computer-use proíbe mudanças de configuração de segurança via UI sem confirmação no momento da ação.
+## Checkpoint M02 UI auth denial — 2026-12-15 09:30Z
+- Local candidate clears stale association data/actions after POST/PATCH 401/403. Focused tests 14/14 and lint/diff checks pass.
+- No permissions or persistence were opened. CI #145 application/security PASS; Supabase startup failed before migrations/pgTAP.

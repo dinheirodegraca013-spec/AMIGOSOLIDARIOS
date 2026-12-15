@@ -101,3 +101,6 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Checkpoint M07 — 2026-12-15 08:55Z: prévia interna permite alternar F01–F08 e visualizar rótulos; não coleta conteúdo, não persiste nem envia solicitação. Botão de envio permanece bloqueado até autorização institucional.
 - Testes após a alteração: 1274 Vitest em 132 arquivos; Node 39/39; Biome, TypeScript, build Webpack (69 rotas) e `git diff --check` aprovados. Primeiro typecheck concorrente com build falhou por `.next/types` em regeneração; repetição sequencial passou.
 - Continuar integração M01–M11 sem declarar persistência real. DEV continua sem tabelas públicas operacionais e com signup público habilitado; CI #141 segue falhando antes das migrations.
+## M02 UI denial handling — 2026-12-15 09:30Z
+- POST/PATCH association requests now clear the cached panel, selected department and stale actions on 401/403; show a denial notice. APIs/RPCs, grants, policies and persistence behavior are unchanged.
+- Focused test: 14/14; Biome and diff-check PASS. Local commit 19e03ad awaits integration.

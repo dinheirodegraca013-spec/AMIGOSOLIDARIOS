@@ -11,7 +11,7 @@
       },
       {
         "id": "M02",
-        "state": "catalog APIs candidate; association contract tests added; hosted persistence unverified"
+        "state": "catálogos/API candidate; associações escopadas; UI limpa estado após 401/403; persistência hospedada continua sem verificação."
       },
       {
         "id": "M03",
@@ -102,7 +102,7 @@
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending. Vitest 16/16; nomes de serviço vazios/trim são rejeitados. Catálogos continuam candidatos.",
+      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending. Vitest 16/16; nomes de serviço vazios/trim são rejeitados. Catálogos continuam candidatos. UI de associações remove dados/controles obsoletos após 401/403; quatro casos POST/PATCH, 14 testes focados, Biome e diff-check PASS. A autorização e persistência continuam institucionais/fechadas.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",

@@ -1,56 +1,50 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T09:10:23Z",
-    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "local_head": "2f671ec (M07 candidate worktree); M08 local commit 111f753",
+    "observed_at": "2026-12-15T09:30:08Z",
+    "branch": "codex/op-sigs-m02-association-ui-review",
+    "local_head": "19e03ad0ee8aa2f759a282760bef213195e21980",
     "remote_pr": 4,
-    "remote_head": "730088f438ad31a9c4280182590c1938249fc9ae",
-    "remote_tree": "28b5ef7d8efe3102d9eadf9cbe9cc840b3d225ca",
+    "remote_head": "b143e868f2789d58a58b46bdb913406992787c85",
     "active_subagents": 0,
     "agents_spawned_this_wave": 0,
-    "unique_reused_subagents": 0,
-    "follow_up_tasks": 0,
-    "peak_simultaneous_subagents_this_wave": 0,
+    "unique_reused_subagents": 3,
+    "follow_up_tasks": 3,
+    "peak_simultaneous_subagents_this_wave": 1,
     "usage": {
-      "five_hour_used_percent": 48,
-      "five_hour_remaining_percent": 52,
+      "five_hour_used_percent": 52,
+      "five_hour_remaining_percent": 48,
       "five_hour_reset": "2026-12-15T10:33:06Z",
-      "five_hour_hours_to_reset": 1.38,
+      "five_hour_hours_to_reset": 1.05,
       "weekly_used_percent": 23,
       "weekly_remaining_percent": 77,
       "weekly_reset": "2026-12-22T00:33:26Z",
-      "weekly_hours_to_reset": 159.4,
+      "weekly_hours_to_reset": 159.05,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": 12,
       "token_budget_remaining": "unavailable"
     },
     "budget_calculator": {
-      "state": "conservative wave; rate unavailable",
-      "weekly_sustainable_pp_h": 0.407779
+      "advice": "conservative wave; observed rate unavailable",
+      "weekly_sustainable_pp_h": 0.408677
     },
     "local_validation": {
-      "M07": "focused 4/4; prior full suite 1274/1274, 132 files; Node 39/39; Biome; typecheck; Webpack build 69 routes",
-      "M08": "focused 4/4; Biome; typecheck; diff-check PASS",
-      "latest_remote_application_ci": "SUCCESS #143 and #144"
+      "M01": "39/39 focused; Biome and diff-check PASS; no gap found",
+      "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS; auth denial clears stale panel state",
+      "M07": "focused 4/4; prior full suite 1274/1274 in 132 files; Node 39/39; Biome; typecheck; Webpack 69 routes",
+      "M08": "focused 4/4; Biome; typecheck; diff-check PASS"
+    },
+    "remote_ci_145": {
+      "application": "SUCCESS",
+      "security": "SUCCESS",
+      "database": "FAILURE at Start isolated local Supabase stack; zero containers",
+      "migrations_pgtap_auth_mfa_races": "NOT RUN"
     },
     "scope": {
       "prototype_routes": "37/37; demonstrations only",
       "hosted_dev_operational_persistence": "0/37 verified",
-      "core_e2e": "0/1 accepted; pgTAP not run due Supabase startup failure",
+      "core_e2e": "0/1 accepted; pgTAP not run in latest CI",
       "production_changed": false,
       "hosted_dev_changed": false
-    },
-    "remote_ci_143": {
-      "application": "SUCCESS",
-      "security": "SUCCESS",
-      "database": "FAILURE at Start isolated local Supabase stack",
-      "migrations_pgtap_auth_mfa_races": "NOT RUN"
-    },
-    "remote_ci_144": {
-      "application": "SUCCESS",
-      "security": "SUCCESS",
-      "database": "FAILURE at Start isolated local Supabase stack",
-      "migrations_pgtap_auth_mfa_races": "NOT RUN"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -60,12 +54,7 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
-    "integrity": {
-      "remote_module_status_json": "valid JSON; 37 modules",
-      "remote_task_queue_json": "valid JSON; 57 tasks",
-      "restored_commit": "730088f438ad31a9c4280182590c1938249fc9ae"
-    },
-    "next": "Keep M08 operational endpoint blocked; fix CI Supabase startup only from a concrete sanitized signature; continue synthetic, test-backed core UI work without opening permissions or persistence."
+    "next": "Publish M02 fail-closed UI handling in one checkpoint; continue only safe integrations. CI Supabase startup and institutional DEV configuration remain open."
   },
   "updated_at": "2026-12-15T05:33:19Z",
   "verified": {
