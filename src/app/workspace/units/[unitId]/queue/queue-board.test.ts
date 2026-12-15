@@ -614,6 +614,15 @@ it("creates entries with the selected sector and service", async () => {
     (selects[2] as HTMLSelectElement).value = serviceId;
     selects[2].dispatchEvent(new Event("change", { bubbles: true }));
   });
+  const requestLink = container.querySelector<HTMLAnchorElement>(
+    'a[href*="/requests?beneficiaryId="]',
+  );
+  expect(requestLink?.getAttribute("href")).toBe(
+    `/workspace/units/${unitId}/requests?beneficiaryId=${beneficiaryId}`,
+  );
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
   const form = container.querySelector(
     'form[aria-label="Criar entrada na fila"]',
   ) as HTMLFormElement;

@@ -1,9 +1,11 @@
 import type { NextRequest } from "next/server";
 import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
+import { isWithinRequestTextLimit } from "../../../../../lib/requests/input";
 import {
   authJson,
   authorizeRequests,
   authResponse,
+  dbFailure,
   exactObject,
   jsonContentType,
   type RouteContext,
@@ -47,12 +49,14 @@ function parseRequestInput(value: unknown): RequestInput | null {
       row.referral === null ||
       (typeof row.referral === "string" &&
         row.referral.trim().length > 0 &&
+        isWithinRequestTextLimit(row.referral) &&
         row.referral === row.referral.trim())
     ) ||
     (form.id === "F08" &&
       !(
         typeof row.equipmentRequested === "string" &&
         row.equipmentRequested.trim().length > 0 &&
+        isWithinRequestTextLimit(row.equipmentRequested) &&
         row.equipmentRequested === row.equipmentRequested.trim()
       ))
   )
@@ -78,9 +82,34 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return authResponse(400, { ok: false });
   const parsed = await authJson(request);
   if (!parsed.ok) return authResponse(parsed.status, { ok: false });
-  if (!parseRequestInput(parsed.value)) return authResponse(400, { ok: false });
+  const input = parseRequestInput(parsed.value);
+  if (!input) return authResponse(400, { ok: false });
 
-  // D00 collection/access rules and institutional M07 contracts remain open.
-  // Keep schema validation live, but do not authorize writes or mint codes.
-  return authResponse(403, { ok: false });
+  const checked = await authorizeRequests(
+    request,
+    rawUnitId.toLowerCase(),
+    "write",
+  );
+  if ("denied" in checked) return checked.denied;
+
+  try {
+    const { data, error } = await checked.client.rpc("sigs_request_create", {
+      p_unit_id: rawUnitId.toLowerCase(),
+      p_beneficiary_id: input.beneficiaryId,
+      p_form_id: input.formId,
+      p_form_version: input.formVersion,
+      p_referral: input.referral,
+      p_equipment_requested: input.equipmentRequested ?? null,
+    });
+    if (error) return dbFailure(error, checked.response);
+    if (typeof data !== "string" || !validUuid(data))
+      return authResponse(503, { ok: false }, checked.response);
+    return authResponse(
+      201,
+      { ok: true, id: data.toLowerCase() },
+      checked.response,
+    );
+  } catch {
+    return authResponse(503, { ok: false }, checked.response);
+  }
 }

@@ -31,6 +31,7 @@ import { GET, POST } from "./route";
 
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const beneficiaryId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+const requestId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const origin = "http://127.0.0.1:3000";
 function readRequest(path = `/api/units/${unitId}/requests`) {
   return new NextRequest(`${origin}${path}`, {
@@ -60,7 +61,7 @@ beforeEach(() => {
   mocks.create.mockReset().mockReturnValue({ rpc: mocks.rpc });
   mocks.aal2.mockReset().mockResolvedValue(true);
   mocks.authorize.mockReset().mockResolvedValue({ serverResolved: true });
-  mocks.rpc.mockReset();
+  mocks.rpc.mockReset().mockResolvedValue({ data: requestId, error: null });
 });
 
 describe("M07 candidate API", () => {
@@ -85,7 +86,7 @@ describe("M07 candidate API", () => {
     expect(mocks.authorize).toHaveBeenCalledTimes(2);
   });
 
-  it("keeps valid request creation closed while D00/M07 remain unapproved", async () => {
+  it("creates a minimal request through the scoped atomic RPC", async () => {
     const response = await POST(
       writeRequest({
         beneficiaryId,
@@ -95,10 +96,86 @@ describe("M07 candidate API", () => {
       }),
       { params: Promise.resolve({ unitId }) },
     );
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ ok: true, id: requestId });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, expect.anything(), {
+      permissionCode: "beneficiary.identity.read",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(2, expect.anything(), {
+      permissionCode: "requests.records.manage",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("sigs_request_create", {
+      p_unit_id: unitId,
+      p_beneficiary_id: beneficiaryId,
+      p_form_id: "F01",
+      p_form_version: 1,
+      p_referral: "Busca espontânea",
+      p_equipment_requested: null,
+    });
+  });
+
+  it("uses only the approved equipment field for F08", async () => {
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F08",
+        formVersion: 1,
+        referral: null,
+        equipmentRequested: "Andador sintético",
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(201);
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("sigs_request_create", {
+      p_unit_id: unitId,
+      p_beneficiary_id: beneficiaryId,
+      p_form_id: "F08",
+      p_form_version: 1,
+      p_referral: null,
+      p_equipment_requested: "Andador sintético",
+    });
+  });
+
+  it("does not call the RPC when the scoped write capability is absent", async () => {
+    mocks.authorize
+      .mockResolvedValueOnce({ serverResolved: true })
+      .mockResolvedValueOnce(null);
+
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(403);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when database RPC execution is revoked", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "42501", message: "permission denied" },
+    });
+
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ ok: false });
-    expect(mocks.create).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -133,6 +210,25 @@ describe("M07 candidate API", () => {
       formId: "F01",
       formVersion: 1,
       referral: "  ",
+    },
+    {
+      beneficiaryId,
+      formId: "F01",
+      formVersion: 1,
+      referral: "x".repeat(201),
+    },
+    {
+      beneficiaryId,
+      formId: "F01",
+      formVersion: 1,
+      referral: "😀".repeat(201),
+    },
+    {
+      beneficiaryId,
+      formId: "F08",
+      formVersion: 1,
+      referral: null,
+      equipmentRequested: "x".repeat(201),
     },
     {
       beneficiaryId,

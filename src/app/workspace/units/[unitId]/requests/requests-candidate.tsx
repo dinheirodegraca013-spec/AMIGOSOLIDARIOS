@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import {
   type ReceptionFieldDefinition,
   type ReceptionFormId,
   receptionFormDefinitions,
 } from "../../../../../lib/reception/form-definitions";
 import {
+  isWithinRequestTextLimit,
+  MAX_REQUEST_TEXT_CHARACTERS,
+} from "../../../../../lib/requests/input";
+import {
   isValidUnitId,
+  isValidUuid,
+  parseRequestsCreateResponse,
   parseRequestsReadResponse,
   type RequestsReadState,
 } from "./contract";
@@ -23,9 +29,24 @@ export function getPreviewFields(
   );
 }
 
-export function RequestsCandidate({ unitId }: { unitId: string }) {
+export function RequestsCandidate({
+  unitId,
+  initialBeneficiaryId,
+  invalidBeneficiaryLink = false,
+}: {
+  unitId: string;
+  initialBeneficiaryId?: string;
+  invalidBeneficiaryLink?: boolean;
+}) {
   const [state, setState] = useState<RequestsReadState | "loading">("loading");
   const [selectedFormId, setSelectedFormId] = useState<ReceptionFormId>("F01");
+  const [beneficiaryId, setBeneficiaryId] = useState(
+    initialBeneficiaryId ?? "",
+  );
+  const [referral, setReferral] = useState("");
+  const [equipmentRequested, setEquipmentRequested] = useState("");
+  const [submissionMessage, setSubmissionMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,11 +80,56 @@ export function RequestsCandidate({ unitId }: { unitId: string }) {
     state === "loading"
       ? "Consultando disponibilidade do módulo…"
       : state === "blocked"
-        ? "A consulta de solicitações permanece bloqueada até a homologação institucional das regras, campos, estados e permissões. Nenhum protocolo é gerado ou entregue."
+        ? "A consulta da lista permanece bloqueada até a homologação institucional. O envio valida permissões próprias no servidor e no banco; nenhum histórico foi exibido."
         : "Não foi possível validar o acesso ao módulo. Nenhuma solicitação ou protocolo foi exibido.";
   const selectedForm = receptionFormDefinitions.find(
     (form) => form.id === selectedFormId,
   );
+  const referralTooLong = !isWithinRequestTextLimit(referral);
+  const equipmentTooLong = !isWithinRequestTextLimit(equipmentRequested);
+
+  async function submitRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setSubmissionMessage("");
+    try {
+      const response = await fetch(`/api/units/${unitId}/requests`, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          beneficiaryId: beneficiaryId.trim(),
+          formId: selectedFormId,
+          formVersion: selectedForm?.version,
+          referral: referral.trim() || null,
+          ...(selectedFormId === "F08"
+            ? { equipmentRequested: equipmentRequested.trim() }
+            : {}),
+        }),
+      });
+      let body: unknown;
+      try {
+        body = await response.json();
+      } catch {
+        body = null;
+      }
+      const result = parseRequestsCreateResponse(response.status, body);
+      setSubmissionMessage(
+        result.type === "created"
+          ? `Solicitação registrada. Protocolo ${result.id}.`
+          : result.type === "blocked"
+            ? "O envio foi negado pelas permissões atuais. Nenhuma solicitação foi criada."
+            : "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
+      );
+    } catch {
+      setSubmissionMessage(
+        "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-6">
@@ -71,53 +137,104 @@ export function RequestsCandidate({ unitId }: { unitId: string }) {
       <p role="status" aria-live="polite">
         {message}
       </p>
+      {invalidBeneficiaryLink && (
+        <p className="text-sm text-amber-800" role="status">
+          Link de beneficiário inválido. Revise a seleção manualmente.
+        </p>
+      )}
       <p className="text-sm text-muted-foreground">Unidade: {unitId}</p>
       <section aria-labelledby="request-form-heading" className="space-y-3">
         <h2 id="request-form-heading" className="text-lg font-medium">
-          Campos previstos (visualização)
+          Registrar solicitação
         </h2>
-        <label className="block space-y-1" htmlFor="request-form">
-          <span>Tipo de solicitação</span>
-          <select
-            className="block w-full rounded border p-2"
-            id="request-form"
-            value={selectedFormId}
-            onChange={(event) =>
-              setSelectedFormId(event.target.value as ReceptionFormId)
-            }
-          >
-            {receptionFormDefinitions.map((form) => (
-              <option key={form.id} value={form.id}>
-                {form.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {selectedForm && (
-          <div>
-            <h3 className="font-medium">{selectedForm.name}</h3>
-            <ul className="list-disc pl-6">
-              {getPreviewFields(selectedFormId).map((field) => (
-                <li key={field.id}>
-                  {field.label}
-                  {field.serverGenerated ? " (gerado pelo sistema)" : ""}
-                </li>
+        <form className="space-y-3" onSubmit={submitRequest}>
+          <label className="block space-y-1" htmlFor="request-form">
+            <span>Tipo de solicitação</span>
+            <select
+              className="block w-full rounded border p-2"
+              id="request-form"
+              value={selectedFormId}
+              onChange={(event) => {
+                setSelectedFormId(event.target.value as ReceptionFormId);
+                setSubmissionMessage("");
+              }}
+            >
+              {receptionFormDefinitions.map((form) => (
+                <option key={form.id} value={form.id}>
+                  {form.name}
+                </option>
               ))}
-            </ul>
-          </div>
-        )}
-        <p id="operational-lock" className="text-sm text-muted-foreground">
-          Esta tela mostra somente nomes dos campos. Consulta e envio aguardam
-          homologação institucional.
-        </p>
-        <button
-          aria-describedby="operational-lock"
-          className="rounded border px-3 py-2 opacity-60"
-          disabled
-          type="button"
-        >
-          Enviar solicitação (bloqueado)
-        </button>
+            </select>
+          </label>
+          <label className="block space-y-1" htmlFor="request-beneficiary-id">
+            <span>ID interno do beneficiário</span>
+            <input
+              autoComplete="off"
+              className="block w-full rounded border p-2"
+              id="request-beneficiary-id"
+              onChange={(event) => setBeneficiaryId(event.target.value)}
+              required
+              value={beneficiaryId}
+            />
+          </label>
+          <label className="block space-y-1" htmlFor="request-referral">
+            <span>Referência (opcional)</span>
+            <input
+              className="block w-full rounded border p-2"
+              id="request-referral"
+              maxLength={MAX_REQUEST_TEXT_CHARACTERS * 2}
+              aria-invalid={referralTooLong}
+              onChange={(event) => setReferral(event.target.value)}
+              value={referral}
+            />
+          </label>
+          {referralTooLong && (
+            <p className="text-sm text-red-700" role="alert">
+              Use até {MAX_REQUEST_TEXT_CHARACTERS} caracteres.
+            </p>
+          )}
+          {selectedFormId === "F08" && (
+            <label className="block space-y-1" htmlFor="request-equipment">
+              <span>Equipamento solicitado</span>
+              <input
+                className="block w-full rounded border p-2"
+                id="request-equipment"
+                maxLength={MAX_REQUEST_TEXT_CHARACTERS * 2}
+                aria-invalid={equipmentTooLong}
+                onChange={(event) => setEquipmentRequested(event.target.value)}
+                required
+                value={equipmentRequested}
+              />
+            </label>
+          )}
+          {selectedFormId === "F08" && equipmentTooLong && (
+            <p className="text-sm text-red-700" role="alert">
+              Use até {MAX_REQUEST_TEXT_CHARACTERS} caracteres.
+            </p>
+          )}
+          <p id="operational-lock" className="text-sm text-muted-foreground">
+            O envio exige sessão AAL2, permissão da unidade e execução
+            autorizada no banco. Dados pessoais do beneficiário não são copiados
+            para a solicitação.
+          </p>
+          <p aria-live="polite" role="status">
+            {submissionMessage}
+          </p>
+          <button
+            aria-describedby="operational-lock"
+            className="rounded border px-3 py-2 disabled:opacity-60"
+            disabled={
+              submitting ||
+              !isValidUuid(beneficiaryId.trim()) ||
+              referralTooLong ||
+              (selectedFormId === "F08" &&
+                (!equipmentRequested.trim() || equipmentTooLong))
+            }
+            type="submit"
+          >
+            {submitting ? "Enviando…" : "Enviar solicitação"}
+          </button>
+        </form>
       </section>
     </main>
   );

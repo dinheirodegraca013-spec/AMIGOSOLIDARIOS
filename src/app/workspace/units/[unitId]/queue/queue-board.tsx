@@ -218,6 +218,9 @@ export function QueueBoard({
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const beneficiarySelectionTouched = useRef(false);
+  const selectedBeneficiaryIsKnown =
+    Boolean(selectedBeneficiary) &&
+    beneficiaries.some((person) => person.id === selectedBeneficiary);
 
   useEffect(() => {
     if (invalidBeneficiaryLink) {
@@ -785,6 +788,16 @@ export function QueueBoard({
                   >
                     Adicionar à fila
                   </button>
+                  {state.kind === "ready" &&
+                    state.canManage &&
+                    selectedBeneficiaryIsKnown && (
+                      <a
+                        className="ml-3 inline-block underline"
+                        href={`/workspace/units/${encodeURIComponent(unitId)}/requests?beneficiaryId=${encodeURIComponent(selectedBeneficiary)}`}
+                      >
+                        Registrar solicitação
+                      </a>
+                    )}
                 </form>
               ) : null}
               <section aria-label="Entradas da fila">
