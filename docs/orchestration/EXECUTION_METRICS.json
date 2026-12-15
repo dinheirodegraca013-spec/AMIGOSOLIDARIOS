@@ -67,7 +67,7 @@
     },
     "local_working_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f"
   },
-  "updated_at": "2026-12-15T21:21:31Z",
+  "updated_at": "2026-12-15T21:33:28Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -678,5 +678,45 @@
       "note": "usage-limit snapshot; reset schedule tracked separately; productive wave sized conservatively"
     },
     "scope_limits": "Sem hosted DEV, Production, dados reais, grants, migrations ou políticas alterados. Persistência operacional hosted continua sem evidência."
+  },
+  "latest_local_checkpoint": {
+    "observed_at": "2026-12-15T21:33:28Z",
+    "branch": "codex/sigs-migration-unique-version",
+    "local_head": "99c656cbe26947702688362efdc74beab011ce36",
+    "local_tree": "f6eaf919896cdab5dfeac5c77c17feb236b645cd",
+    "scope": "M03 create→M05 manual reception link; M06 invalid/duplicate-link notice and delayed-GET selection race fix",
+    "local_validation": {
+      "focused_m03_m05_m06": "65/65",
+      "full_vitest": "1288/1288, 132 files",
+      "node": "39/39 on unchanged node tests",
+      "biome": "PASS, 7 changed files",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "remote_status": {
+      "published_base_commit": "a7946aebdf68282045d4623f63ce84f4bc038316",
+      "ci": "#154 SUCCESS on prior handoff checkpoint; new local changes not yet published",
+      "draft_pr": 4
+    },
+    "agents": {
+      "spawned": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 2
+    },
+    "usage": {
+      "observed_at": "2026-12-15T21:33:28Z",
+      "five_hour_used_percent": 7,
+      "five_hour_remaining_percent": 93,
+      "five_hour_reset": "2026-12-16T02:00:08Z",
+      "five_hour_hours_to_reset": 4.444,
+      "weekly_used_percent": 26,
+      "weekly_remaining_percent": 74,
+      "weekly_reset": "2026-12-22T00:33:26Z",
+      "weekly_hours_to_reset": 147.0,
+      "observed_rate": "unavailable",
+      "budget_calculator": "reserve 12; conservative wave; 18.226823 pp/h short window, 0.421769 pp/h weekly"
+    },
+    "scope_limit": "No hosted DEV, Production, migrations, grants, policies or real data altered. No hosted persistence claim."
   }
 }

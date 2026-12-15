@@ -138,7 +138,7 @@ describe("BeneficiariesClient", () => {
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
-      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
       .mockResolvedValueOnce(
         response({
           ok: true,
@@ -183,6 +183,54 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Cadastro enviado.");
     expect(container.textContent).toContain("Nome Social Sintético");
+    const continueLink = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>("a"),
+    ).find((link) => link.textContent === "Prosseguir para recepção");
+    expect(continueLink?.getAttribute("href")).toBe(
+      `/workspace/units/${unitId}/reception?beneficiaryId=${firstPersonId}`,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
+  });
+
+  it.each([
+    ["missing id", { ok: true }],
+    ["invalid id", { ok: true, id: "not-a-uuid" }],
+    ["unsuccessful payload", { ok: false, id: firstPersonId }],
+  ])("does not create a reception link for %s", async (_label, body) => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response(body, 201))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+
+    await renderClient();
+    const fullName = container.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    if (!fullName) throw new Error("Identity input not found");
+    setInputValue(fullName, "Cadastro Sintético");
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+    });
+
+    expect(container.textContent).toContain("Cadastro enviado.");
+    expect(
+      [...container.querySelectorAll("a")].some(
+        (link) => link.textContent === "Prosseguir para recepção",
+      ),
+    ).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
   });
 
   it("loads subsequent pages and does not duplicate records", async () => {

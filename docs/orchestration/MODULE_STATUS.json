@@ -121,8 +121,8 @@
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "optimistic_concurrency_candidate_ci_verified_hosted_persistence_gated",
-      "evidence": "CI #151 aprovou migrations/seed, pgTAP, Auth/MFA e corrida M03 de duas sessões (v1→v2 e stale rejeitada; auditoria append-only). Código candidato; sem persistência hosted ou grants/policies abertos.",
+      "code_state": "beneficiary_create_manual_handoff_to_reception",
+      "evidence": "CI #151 aprovou migrations/seed, pgTAP, Auth/MFA e corrida M03 de duas sessões (v1→v2 e stale rejeitada; auditoria append-only). Código candidato; sem persistência hosted ou grants/policies abertos. Após POST 201, a UI aceita apenas UUID válido e oferece CTA para recepção; M05 revalida com GET. Não executa check-in. 22 testes focados e 65 testes integrados localmente; CI remoto da adição pendente.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
@@ -186,8 +186,8 @@
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "queue_deep_link_revalidates_unit_scoped_beneficiary",
-      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada. Link vindo do check-in preenche beneficiário somente após GET autorizado e validação do payload; erro falha fechado e não envia POST. Testes M06 15/15 locais; CI remoto pendente.",
+      "code_state": "queue_deep_link_fail_closed_and_preserves_manual_selection",
+      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada. Link vindo do check-in preenche beneficiário somente após GET autorizado e validação do payload; erro falha fechado e não envia POST. Testes M06 15/15 locais; CI remoto pendente. A página mostra aviso para UUID inválido/duplicado; GET tardio não sobrescreve interação manual. Segurança revisada sem achados; 17 testes de fila, incluindo página real e corrida, passaram localmente; CI remoto da correção pendente.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",

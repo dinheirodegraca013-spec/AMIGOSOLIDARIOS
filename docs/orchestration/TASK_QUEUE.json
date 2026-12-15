@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:21:31Z",
+  "updated_at": "2026-12-15T21:33:28Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1218,7 +1218,7 @@
       "requirement": "manual handoff from a successful reception check-in to a unit-scoped beneficiary prefill in the queue",
       "priority": "P1",
       "owner": "root + m06_prefill_beneficiary",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "existing M05 check-in API",
         "existing same-unit M06 beneficiary detail API",
@@ -1230,10 +1230,52 @@
         "src/app/workspace/units/[unitId]/queue/queue-board.tsx"
       ],
       "acceptance": "after check-in, user can navigate manually; M06 revalidates beneficiary through authorized same-unit GET; no queue entry is created until explicit user submission",
-      "evidence": "Implemented locally in commits 56d05c0, e5ad5f0 and 980cd81. Focused M05/M06 tests 41/41, full Vitest 1283/1283, Node 39/39, Biome (5 files), TypeScript and diff-check PASS. Remote CI pending publication; hosted DEV/Production unchanged.",
-      "commit": "980cd8175e534dfbdc77577f6bdaf6d2b3724bbe",
+      "evidence": "O handoff manual M05→M06 foi publicado no commit a7946aebdf68282045d4623f63ce84f4bc038316; CI #154 aprovou aplicação, migrations/pgTAP e Gitleaks. Refinamentos locais de aviso/seleção seguem em tarefa separada e ainda aguardam CI. Hosted DEV/Production inalterados.",
+      "commit": "a7946aebdf68282045d4623f63ce84f4bc038316",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "local focused 41/41; full Vitest 1283/1283; Node 39/39; Biome; TypeScript; diff-check"
+      "tests": "CI #154 SUCCESS; local focado 41/41; Vitest 1283/1283; Node 39/39; Biome; TypeScript; diff-check"
+    },
+    {
+      "id": "M03-M05-CREATE-RECEPTION-LINK",
+      "module": "M03 beneficiary identity → M05 reception",
+      "requirement": "offer a manual reception handoff after authorized beneficiary creation",
+      "priority": "P1",
+      "owner": "m03_created_to_reception",
+      "status": "TESTING",
+      "depends_on": [
+        "existing AAL2/RBAC-gated beneficiary POST",
+        "M05 same-unit detail GET"
+      ],
+      "files": [
+        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts"
+      ],
+      "acceptance": "show reception link only for a valid UUID returned by the successful create response; M05 revalidates it; never check in automatically",
+      "evidence": "Local commit b7e7caa65faf3ea8a97c51672666ba412a7d6e1c (integrated locally as 76b5f59). Focal tests 22/22; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome 7 files, TypeScript and diff-check PASS. Remote CI pending.",
+      "commit": "76b5f59",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "M03 focal 22/22; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check"
+    },
+    {
+      "id": "M06-DEEPLINK-UX-FAIL-CLOSED",
+      "module": "M06 queue",
+      "requirement": "surface malformed/duplicate beneficiary links and preserve manual selection across delayed lookup",
+      "priority": "P1",
+      "owner": "m05_m06_security_review",
+      "status": "TESTING",
+      "depends_on": [
+        "M06 unit-scoped authorized beneficiary GET"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/queue/page.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.test.ts"
+      ],
+      "acceptance": "invalid or duplicated beneficiaryId displays a warning in the actual page flow; a late GET never overrides user input; no unauthorized fetch or automatic POST",
+      "evidence": "Local commit 99c656cbe26947702688362efdc74beab011ce36. Queue/reception focused tests 43/43; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome, TypeScript and diff-check PASS. Remote CI pending.",
+      "commit": "99c656cbe26947702688362efdc74beab011ce36",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "M05/M06 focused 43/43; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check"
     }
   ]
 }

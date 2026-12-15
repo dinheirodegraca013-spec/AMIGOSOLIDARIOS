@@ -13,6 +13,18 @@ import {
 } from "./data-contract";
 
 type LoadState = "loading" | "ready" | "denied" | "unavailable";
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function parseCreatedBeneficiaryId(value: unknown): string | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const payload = value as { ok?: unknown; id?: unknown };
+  return payload.ok === true &&
+    typeof payload.id === "string" &&
+    uuidPattern.test(payload.id)
+    ? payload.id.toLowerCase()
+    : null;
+}
 
 async function readJson(response: Response): Promise<unknown> {
   try {
@@ -41,6 +53,7 @@ export function BeneficiariesClient() {
   const [fullName, setFullName] = useState("");
   const [socialName, setSocialName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [createdBeneficiaryId, setCreatedBeneficiaryId] = useState("");
   const [notice, setNotice] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
@@ -180,6 +193,7 @@ export function BeneficiariesClient() {
     setActiveSearchMode("name");
     setSearchNotice("");
     setNotice("");
+    setCreatedBeneficiaryId("");
     setEditingId(null);
     setCanUpdate(false);
     await loadPeople(nextUnitId, 1, false, "");
@@ -334,6 +348,7 @@ export function BeneficiariesClient() {
 
     setSaving(true);
     setNotice("");
+    setCreatedBeneficiaryId("");
     try {
       const response = await fetch(
         `/api/units/${encodeURIComponent(unitId)}/beneficiaries`,
@@ -362,6 +377,9 @@ export function BeneficiariesClient() {
         );
         return;
       }
+      setCreatedBeneficiaryId(
+        parseCreatedBeneficiaryId(await readJson(response)) ?? "",
+      );
       setFullName("");
       setSocialName("");
       setSearchInput("");
@@ -376,6 +394,10 @@ export function BeneficiariesClient() {
       setSaving(false);
     }
   }
+
+  const createdReceptionPath = createdBeneficiaryId
+    ? buildReceptionRegistrationPath(unitId, createdBeneficiaryId)
+    : null;
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -468,6 +490,15 @@ export function BeneficiariesClient() {
               <p role="status" aria-live="polite">
                 {notice}
               </p>
+              {createdReceptionPath ? (
+                <Link
+                  className="inline-flex min-h-11 items-center rounded-lg border border-emerald-800 px-4 py-2 font-medium text-emerald-900 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                  href={createdReceptionPath}
+                  prefetch={false}
+                >
+                  Prosseguir para recepção
+                </Link>
+              ) : null}
             </form>
           </section>
 

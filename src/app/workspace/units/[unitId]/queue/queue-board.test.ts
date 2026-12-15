@@ -1,7 +1,36 @@
 // @vitest-environment happy-dom
-import { act, createElement } from "react";
+import { act, createElement, type ReactElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, type Mock, vi } from "vitest";
+import UnitQueuePage from "./page";
+
+vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
+vi.mock("next/server", () => ({ connection: vi.fn(async () => undefined) }));
+vi.mock("../../../../../lib/auth/redirects", () => ({
+  getAuthRedirectOrigin: vi.fn(() => "http://localhost:3000"),
+}));
+vi.mock("../../../../../lib/auth/synthetic-user", () => ({
+  isApprovedSyntheticUser: vi.fn(() => true),
+}));
+vi.mock("../../../../../lib/security/csp", () => ({
+  getCspDeploymentTarget: vi.fn(() => "development"),
+}));
+vi.mock("../../../../../lib/supabase/server", () => ({
+  createSupabaseServerComponentClient: vi.fn(async () => ({
+    auth: {
+      getUser: vi.fn(async () => ({
+        data: { user: { id: "synthetic-user" } },
+        error: null,
+      })),
+      mfa: {
+        getAuthenticatorAssuranceLevel: vi.fn(async () => ({
+          data: { currentLevel: "aal2", nextLevel: "aal2" },
+          error: null,
+        })),
+      },
+    },
+  })),
+}));
 
 const component = Object.values(
   import.meta.glob("./queue-board.tsx", { eager: true }),
@@ -102,9 +131,18 @@ beforeEach(() => {
 async function settle() {
   await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
 }
-async function render(initialBeneficiaryId?: string) {
+async function render(
+  initialBeneficiaryId?: string,
+  invalidBeneficiaryLink = false,
+) {
   await act(async () =>
-    root.render(createElement(QueueBoard, { unitId, initialBeneficiaryId })),
+    root.render(
+      createElement(QueueBoard, {
+        unitId,
+        initialBeneficiaryId,
+        invalidBeneficiaryLink,
+      }),
+    ),
   );
   await settle();
 }
@@ -169,6 +207,103 @@ it("fails closed for invalid or unvalidated beneficiary deep links", async () =>
       String(url).includes("/beneficiaries/not-a-uuid"),
     ),
   ).toBe(false);
+  expect(
+    fetchMock.mock.calls.some(
+      ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+    ),
+  ).toBe(false);
+});
+
+it("passes invalid and duplicate beneficiary links to the real queue page warning", async () => {
+  for (const value of ["not-a-uuid", [beneficiaryId, beneficiaryId]]) {
+    const element = (await UnitQueuePage({
+      params: Promise.resolve({ unitId }),
+      searchParams: Promise.resolve({ beneficiaryId: value }),
+    })) as ReactElement<{
+      initialBeneficiaryId?: string;
+      invalidBeneficiaryLink: boolean;
+    }>;
+    expect(element.props.initialBeneficiaryId).toBeUndefined();
+    expect(element.props.invalidBeneficiaryLink).toBe(true);
+    await render(
+      element.props.initialBeneficiaryId,
+      element.props.invalidBeneficiaryLink,
+    );
+    expect(container.textContent).toContain("Link de beneficiário inválido");
+    expect(
+      fetchMock.mock.calls.some(
+        ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+    await act(async () => root.render(null));
+  }
+});
+
+it("preserves a manual beneficiary selection when the deep-link lookup is late", async () => {
+  const manualBeneficiaryId = "abababab-abab-4bab-8bab-abababababab";
+  let finishLookup: ((response: Response) => void) | undefined;
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
+      return await new Promise<Response>((resolve) => {
+        finishLookup = resolve;
+      });
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?") && url.includes("departmentId="))
+      return queue();
+    if (url.includes("/services?"))
+      return Response.json({
+        ok: true,
+        canRead: true,
+        canManage: true,
+        services: [
+          { id: serviceId, name: "Acolhimento", status: "active", version: 1 },
+        ],
+      });
+    if (url.includes("/beneficiaries?"))
+      return Response.json({
+        ok: true,
+        beneficiaries: [
+          {
+            id: manualBeneficiaryId,
+            full_name: "Ana Silva",
+            social_name: null,
+          },
+        ],
+      });
+    return Response.json({ ok: true });
+  });
+  await render(beneficiaryId);
+  await selectDepartment();
+  const search = container.querySelector("input") as HTMLInputElement;
+  setInputValue(search, "Ana");
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+  const beneficiary = container.querySelector(
+    "form select:nth-of-type(1)",
+  ) as HTMLSelectElement;
+  expect(beneficiary.options[1]?.value).toBe(manualBeneficiaryId);
+  await act(async () => {
+    beneficiary.value = manualBeneficiaryId;
+    beneficiary.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await act(async () => {
+    finishLookup?.(
+      Response.json({
+        ok: true,
+        beneficiary: {
+          id: beneficiaryId,
+          fullName: "Maria Silva",
+          socialName: null,
+        },
+      }),
+    );
+  });
+  await settle();
+  expect(beneficiary.value).toBe(manualBeneficiaryId);
   expect(
     fetchMock.mock.calls.some(
       ([, init]) => (init as RequestInit | undefined)?.method === "POST",

@@ -126,3 +126,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Squads: 1 subagente concluído, 0 ativos, pico simultâneo observado 1. Telemetria Codex: 4% da janela de 5h e 26% semanal usados no snapshot 21:21Z.
 - Supabase DEV e Production não foram alterados. A ponte é candidata e não prova persistência operacional hosted nem homologação institucional.
 - Próximo passo: publicar o checkpoint no PR #4 sem force-push; observar CI e continuar o núcleo M01–M11 em worktree isolada, respeitando os gates de hosted DEV.
+
+## Jornada manual M03→M05→M06 — checkpoint local 2026-12-15 21:33Z
+- Cadastro M03 oferece CTA à recepção somente quando o POST autorizado retorna `ok: true` e UUID válido. A rota M05 revalida o UUID por GET; check-in exige ação explícita.
+- Correções M06: `beneficiaryId` inválido ou duplicado agora produz aviso na página real; GET tardio não substitui a seleção ou digitação manual.
+- Commits locais após o checkpoint remoto: `76b5f59` (M03→M05), `99c656c` (M06 UX). Verificação combinada: focados M03/M05/M06 65/65; Vitest 1288/1288 em 132 arquivos; Biome (7 arquivos), TypeScript e diff-check PASS.
+- CI #154 passou nos três jobs para o checkpoint anterior M05→M06. Estes novos incrementos locais ainda não foram publicados nem executados em CI remoto.
+- Squads nesta onda: três subagentes concluídos, zero ativos, pico simultâneo observado dois. Telemetria às 21:33Z: 7% usado em 5h (renova 02:00:08Z) e 26% semanal (renova 22/12 00:33:26Z); sem ritmo observado, orçamento recomenda onda conservadora.
+- Próximo passo: incorporar estes três arquivos de UI/testes e atualizar checkpoint em um único commit remoto; aguardar CI. Persistência hosted permanece 0/37, sem migrations/grants/policies ou dados reais alterados.

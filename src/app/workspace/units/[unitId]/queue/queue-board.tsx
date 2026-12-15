@@ -188,9 +188,11 @@ const eventLabels: Record<string, string> = {
 export function QueueBoard({
   unitId,
   initialBeneficiaryId,
+  invalidBeneficiaryLink = false,
 }: {
   unitId: string;
   initialBeneficiaryId?: string;
+  invalidBeneficiaryLink?: boolean;
 }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [departments, setDepartments] = useState<Department[]>([]);
@@ -215,8 +217,13 @@ export function QueueBoard({
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const beneficiarySelectionTouched = useRef(false);
 
   useEffect(() => {
+    if (invalidBeneficiaryLink) {
+      setNotice("Link de beneficiário inválido. Nenhuma entrada foi criada.");
+      return;
+    }
     if (!initialBeneficiaryId) return;
     if (!uuidPattern.test(initialBeneficiaryId)) {
       setNotice("Link de beneficiário inválido. Nenhuma entrada foi criada.");
@@ -250,7 +257,10 @@ export function QueueBoard({
             );
           return;
         }
-        if (!controller.signal.aborted) {
+        if (
+          !controller.signal.aborted &&
+          !beneficiarySelectionTouched.current
+        ) {
           const person = {
             id: row.id,
             fullName: row.fullName,
@@ -272,7 +282,7 @@ export function QueueBoard({
       }
     })();
     return () => controller.abort();
-  }, [unitId, initialBeneficiaryId]);
+  }, [unitId, initialBeneficiaryId, invalidBeneficiaryLink]);
 
   const refresh = useCallback(async () => {
     if (!departmentId) return false;
@@ -716,6 +726,7 @@ export function QueueBoard({
                       className="mt-1 min-h-11 w-full rounded-lg border px-3"
                       value={query}
                       onChange={(event) => {
+                        beneficiarySelectionTouched.current = true;
                         setQuery(event.target.value);
                         setSelectedBeneficiary("");
                       }}
@@ -733,9 +744,10 @@ export function QueueBoard({
                       <select
                         className="mt-1 min-h-11 w-full rounded-lg border px-3"
                         value={selectedBeneficiary}
-                        onChange={(event) =>
-                          setSelectedBeneficiary(event.target.value)
-                        }
+                        onChange={(event) => {
+                          beneficiarySelectionTouched.current = true;
+                          setSelectedBeneficiary(event.target.value);
+                        }}
                       >
                         <option value="">Selecione</option>
                         {(query.trim().length >= 3
