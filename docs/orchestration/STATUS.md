@@ -1,3 +1,12 @@
+## Checkpoint UI/CI — 2026-12-15 04:29 UTC
+
+- Draft PR #4 (871f562) melhora a entrada pelo login às demonstrações M01–M37, habilita busca M03 por nome/ID interno completo via API existente e corrige o estado da prévia M04.
+- Validação local: Vitest 1195/1195, Node 39/39, Biome 331, TypeScript, diff-check e build Webpack (69 rotas) PASS.
+- CI #131: aplicação SUCCESS, Gitleaks SUCCESS; job do banco falhou ao iniciar Supabase local. Migrations, pgTAP, Auth/MFA e corridas não executaram. Causa permanece unclassified; sem saída bruta acessível.
+- M04 continua sem persistência autorizada; M03 continua candidato e CPF/telefone bloqueados. Protótipos não equivalem a módulos operacionais/homologados.
+- Agentes nesta rodada: 3 iniciados, 3 concluídos, 0 ativos ao encerrar; pico real 3.
+- Sem mudança em main, Production, Supabase hospedado, grants, RLS ou acesso institucional.
+
 ## Resultado do CI #119 e Preview — 15/12/2026
 
 - CI [run 49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) terminou: aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE ao iniciar a stack Supabase local.

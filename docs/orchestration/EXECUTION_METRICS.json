@@ -1,35 +1,33 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-15T04:29:22Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
     "github": {
-      "pr": 2,
+      "pr": 4,
       "state": "open_draft",
-      "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-      "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 64,
-      "observed_at": "2026-12-15T02:09:00Z",
-      "latest_code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-      "note": "PR #2 atualizado via conexão GitHub com commit de diagnóstico; git push da sessão local retornou 403. main permaneceu intacta.",
-      "code_files": 9,
-      "documentation_files": 6
+      "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
+      "head_sha": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "base_branch": "codex/sigs-acceleration-09-2026-12-14",
+      "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
+      "changed_files": 8,
+      "observed_at": "2026-12-15T04:29:22Z",
+      "note": "PR #4 é um Draft baseado no PR #2; apresenta link para protótipo M01–M37, busca M03 por ID interno e melhoria demonstrativa M04. Nenhuma mudança em main/Production."
     },
     "ci": {
       "current": {
-        "run": 116,
-        "run_id": 49443180694,
+        "run": 131,
+        "run_id": 49462730756,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49443180694",
-        "observed_at": "2026-12-15T02:09:00Z",
+        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49462730756",
+        "observed_at": "2026-12-15T04:29:22Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "summary": "Aplicação (testes, lint, typecheck, auditoria e builds) e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado unclassified, Docker disponível, 4.271 bytes. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
+        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou em Start isolated local Supabase stack; resumo remoto unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
       },
       "historical": [
         {
@@ -516,5 +514,27 @@
       "completed": 33,
       "active": 0
     }
+  },
+  "latest_ui_delivery_checkpoint": {
+    "observed_at": "2026-12-15T04:29:22Z",
+    "pr": 4,
+    "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+    "scope": "link de protótipo no login; M03 busca por nome/ID interno; ajuste somente demonstrativo M04",
+    "local_validation": {
+      "vitest": "1195/1195 em 130 arquivos",
+      "node": "39/39",
+      "biome": "PASS em 331 arquivos",
+      "typecheck": "PASS",
+      "build": "PASS; Webpack; 69 rotas",
+      "diff_check": "PASS"
+    },
+    "remote_ci": "CI #131: application SUCCESS; Gitleaks SUCCESS; database startup FAILURE; cause unclassified; database tests skipped",
+    "subagents": {
+      "spawned": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 3
+    },
+    "limits": "M04 permanece sem gravação de origem; demonstrações usam estado local; sem homologação institucional, mudança em main, Production ou Supabase hospedado."
   }
 }

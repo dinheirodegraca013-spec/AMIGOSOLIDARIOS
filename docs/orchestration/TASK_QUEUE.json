@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-15T04:29:22Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -958,6 +958,85 @@
       "commit": "1880199820d01f84aac1042941fe87c5a76aea75",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "Local Vitest 1188/1188, Node 39/39, Biome 331, typecheck/build/diff-check PASS. CI #125 app/Gitleaks SUCCESS, DB startup FAILURE."
+    },
+    {
+      "id": "FE-LOGIN-PROTOTYPE-ENTRY-001",
+      "module": "M01-M37",
+      "requirement": "navegação a partir do login para demonstrações públicas com dados sintéticos",
+      "priority": "P1",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/login-form.tsx",
+        "src/app/login-form.test.ts"
+      ],
+      "acceptance": "link acessível com aviso explícito de dados fictícios, sem persistência e sem dados reais",
+      "evidence": "Publicado no Draft PR #4; commit 871f562.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest 1195/1195; Biome; typecheck; build 69 rotas; CI #131 app SUCCESS."
+    },
+    {
+      "id": "M03-IDENTITY-INTERNAL-ID-SEARCH-001",
+      "module": "M03",
+      "requirement": "pesquisar cadastro central por nome ou ID interno exato",
+      "priority": "P1",
+      "owner": "m03_beneficiary_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M01 authorization"
+      ],
+      "files": [
+        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
+        "src/app/workspace/beneficiaries/data-contract.ts",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
+        "src/app/workspace/beneficiaries/data-contract.test.ts"
+      ],
+      "acceptance": "ID deve ser UUID completo; chamada usa endpoint existente e trata 403 removendo resultados anteriores; CPF/telefone não são habilitados",
+      "evidence": "Draft PR #4; implementação e testes de componente; CI #131 application SUCCESS.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "36 testes focados; Vitest 1195/1195; typecheck e Biome PASS."
+    },
+    {
+      "id": "M04-INDICATION-DEMO-STATE-001",
+      "module": "M04",
+      "requirement": "manter a identidade fictícia selecionada coerente na prévia de indicação",
+      "priority": "P2",
+      "owner": "m04_referral_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "D00-02/03/16 para persistência operacional"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m04.tsx",
+        "src/app/prototype/module-screens/m04.test.ts"
+      ],
+      "acceptance": "simulação local preserva a pessoa selecionada e filtros limpam estado inválido; não escreve dados",
+      "evidence": "Draft PR #4; somente preview de dados fictícios; M04 operacional segue BLOCKED.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "2 testes focados; suíte geral e CI da aplicação passaram."
+    },
+    {
+      "id": "CI-SUPABASE-STARTUP-ROOT-CAUSE-001",
+      "module": "CI",
+      "requirement": "obter causa classificada para falha de inicialização do Supabase local sem expor logs/segredos",
+      "priority": "P0",
+      "owner": "orquestrador",
+      "status": "READY",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/summarize-supabase-start-failure.mjs",
+        "scripts/ci/summarize-supabase-start-failure.test.mjs"
+      ],
+      "acceptance": "diagnóstico sanitizado identifica etapa/causa permitida; só então migrations, pgTAP, Auth/MFA e corridas voltam a executar; não publicar saída bruta",
+      "evidence": "CI #131 DB job falha em Start isolated local Supabase stack; resumo unclassified; nenhum container reconhecido.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #131 application/Gitleaks PASS; banco não executou testes."
     }
   ]
 }

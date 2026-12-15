@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-15T04:29:22Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -66,7 +66,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
-      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes.",
+      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes. Interface de cadastro central agora busca por nome ou ID interno exato via API existente; 36 testes focados e CI #131 aplicação SUCCESS. Sem habilitar CPF/telefone.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
@@ -75,6 +75,15 @@
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T03:22:38Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "workspace_ui": {
+        "state": "TECHNICAL_CANDIDATE",
+        "route": "/workspace/beneficiaries",
+        "capability": "busca por nome ou ID interno exato",
+        "verification": "36 testes focados no componente, suíte geral 1195/1195, CI #131 application SUCCESS",
+        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+        "pr": 4,
+        "limits": "CPF/telefone continuam bloqueados; backend não alterado; integração autenticada real e homologação pendentes"
       }
     },
     {
@@ -82,7 +91,7 @@
       "name": "Origens e indicações",
       "status": "BLOCKED",
       "code_state": "origin_parser_candidate_not_integrated",
-      "evidence": "Parser de origem candidato, sem persistência. Novo teste rejeita channelId como substituto da origem; testes focados 12/12, Biome e diff-check PASS. Semântica/persistência aguardam D00-02/03/16.",
+      "evidence": "Parser de origem candidato, sem persistência. Novo teste rejeita channelId como substituto da origem; testes focados 12/12, Biome e diff-check PASS. Semântica/persistência aguardam D00-02/03/16. Prévia demonstrativa mantém cadastro fictício selecionado e cobre filtros/limpeza; não grava dados. Decisões D00 continuam bloqueando a persistência.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m04",
@@ -91,6 +100,14 @@
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T03:22:38Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "workspace_ui": {
+        "state": "DEMO_ONLY",
+        "route": "/prototype/m04",
+        "verification": "2 testes focados; suíte geral 1195/1195; CI #131 application SUCCESS",
+        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+        "pr": 4,
+        "limits": "origem/indicação continua sem endpoint autorizado/persistência; aguarda D00-02/03/16"
       }
     },
     {
@@ -658,5 +675,14 @@
     "validation": "Vitest 1188/1188; Node 39/39; Biome 331; typecheck/build PASS; 69 rotas",
     "remote_checkpoint": "em integração no Draft PR #2",
     "limits": "Não converte qualquer módulo para IMPLEMENTED/INTEGRATED/TESTED/HOMOLOGATED no backend. Sem API ou persistência."
+  },
+  "latest_ui_delivery_checkpoint": {
+    "observed_at": "2026-12-15T04:29:22Z",
+    "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+    "pr": 4,
+    "ci_run": 131,
+    "validation": "Vitest 1195/1195; Node 39/39; Biome 331; TypeScript; build 69 rotas; CI app/Gitleaks PASS, Supabase startup FAIL.",
+    "functional_scope": "M03 internal ID search via existing API; M04 demo-only state consistency; login link to M01-M37 prototype.",
+    "institutional_state": "Not homologated; no production/main/hosted Supabase changes."
   }
 }
