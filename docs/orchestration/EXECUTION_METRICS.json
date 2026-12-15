@@ -757,5 +757,43 @@
     },
     "scope_limit": "No hosted DEV or Production changes, no grants/policies/RLS opened, no real data; authenticated PostgREST persistence remains intentionally disabled pending institutional approval.",
     "hosted_dev_and_production": "unchanged; table/RPC privileges remain closed; no hosted persistence claim"
+  },
+  "latest_m07_checkpoint": {
+    "observed_at": "2026-12-15T23:00:01Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "remote_head": "27afaca55397626574e33bd335b7a6161f96aa45",
+    "scope": "M07 closed request submission candidate plus manual M06→M07 UUID handoff; no hosted permission or Production change",
+    "local_validation": {
+      "focused_tests": "52/52 across five files",
+      "typecheck": "PASS",
+      "biome": "PASS, five affected TS/TSX files",
+      "diff_check": "PASS",
+      "pgtap_local": "not available; CI exercised migrations and pgTAP"
+    },
+    "remote_ci": {
+      "run": 159,
+      "run_id": 49668721514,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "migrations_seed_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      },
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49668721514",
+      "draft_pr": 4
+    },
+    "agents": {
+      "subagents_started": 3,
+      "subagents_completed": 3,
+      "active_subagents": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_simultaneous_including_orchestrator": 3
+    },
+    "usage_telemetry": {
+      "fresh_five_hour_and_weekly_limits": "unavailable",
+      "last_known_snapshot": "2026-12-15T22:03:19Z; stale, not used as current",
+      "observed_rate": "unavailable"
+    },
+    "external_scope": "No hosted DEV or Production writes, no grants/policies/RLS changes, no real data; persistence remains disabled pending institutional approval."
   }
 }

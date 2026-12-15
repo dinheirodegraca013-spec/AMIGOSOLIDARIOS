@@ -149,13 +149,15 @@
       "files": [
         "src/app/api/units/[unitId]/requests/**",
         "src/app/workspace/units/[unitId]/requests/**",
-        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
+        "supabase/migrations/20261214110000_m07_requests_candidate.sql",
+        "supabase/migrations/20261215070000_m07_request_create_scope_candidate.sql",
+        "supabase/tests/03_m07_request_create_scope_candidate.test.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "CI #45 validou a API candidata; em 2026-12-15 foi adicionada prévia interna F01–F08, sem coleta, POST ou persistência. Envio segue bloqueado por aprovação institucional.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Teste DOM focal 4/4; suíte 1274/1274 em 132 arquivos, Node 39/39, Biome, TypeScript e build local aprovados. CI pgTAP ainda não executou."
+      "evidence": "PR #4: candidato M07 tem formulário explícito, API com AAL2/RBAC/escopo e RPC atômico fechado; link M06→M07 usa só UUID validado, sem submissão automática. CI #159 aprovou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks. Hosted/Production e grants permanecem inalterados; aceite institucional pendente.",
+      "commit": "27afaca55397626574e33bd335b7a6161f96aa45",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "52 testes focados em 5 arquivos; TypeScript, Biome e diff-check PASS. CI #159 SUCCESS em aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks."
     },
     {
       "id": "M08-001",

@@ -146,3 +146,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Recursos às 22:03Z: 12% usado na janela de 5h (88% restante, reset 02:00:08Z) e 27% semanal (73% restante, reset 22/12 00:33:26Z); sem ritmo observado, calculadora recomenda onda conservadora. Três agentes concluídos, zero ativos, pico dois.
 - Espaço em disco: cache npm de 10 GB preservado em `E:\Temp\npm-cache-moved-20261215`, com junction no caminho original; worktree RPC usa dependências existentes. Não foram apagados arquivos-fonte ou históricos.
 - Próximo: publicar em fast-forward o checkpoint consolidado, aguardar CI para migrations/pgTAP e manter M03 API fechada até autorização institucional.
+
+## M07 submission candidate — CI #159 — 2026-12-15 23:00Z
+- M07 agora tem formulário explícito, rota POST com same-origin, AAL2 e RBAC por unidade, e RPC de banco atômica com checagens próprias de unidade, atribuição, permissão e beneficiário. `EXECUTE` permanece revogado para papéis API; nenhuma policy/grant foi aberta.
+- M06 oferece link manual para M07 apenas após seleção de beneficiário retornado no escopo autorizado; a página aceita um único UUID válido e pré-preenche sem POST automático.
+- CI #158 identificou fixtures antigos que não satisfaziam o novo guard de escopo. Corrigidos sem enfraquecer o guard; CI #159 passou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49668721514.
+- Validação local: 52/52 testes focados, TypeScript, Biome e `git diff --check` PASS. Árvore remota comparada com a local.
+- PR #4 segue Draft. DEV hosted e Production não foram alterados; último inventário DEV somente leitura registrado: 5 migrations, 0 tabelas públicas operacionais. A jornada de persistência hosted permanece pendente de homologação institucional.
+- Orquestração: 3 subagentes concluídos, 0 ativos, pico observado 2 simultâneos (3 agentes contando o orquestrador). Limites de cinco horas/semanal não foram expostos nesta etapa; última medição ficou stale e não foi projetada.
+- Próxima prioridade executável: atualizar checkpoint/descrição do PR, depois selecionar próxima fatia vertical liberada; manter M08 e escritas hosted fechadas até decisão institucional.

@@ -384,7 +384,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-15T05:33:19Z",
+  "updated_at": "2026-12-15T23:00:01Z",
   "agents": [
     {
       "id": "root",
@@ -1454,5 +1454,15 @@
       }
     ],
     "summary": "24 modules changed; 18 screen components changed; 6 test-only; 13 reviewed with no code change"
+  },
+  "latest_observed_wave": {
+    "observed_at": "2026-12-15T23:00:01Z",
+    "task_scope": "M07 PR integration, next-ready-task inspection, CI #158 diagnosis",
+    "subagents_started": 3,
+    "subagents_completed": 3,
+    "active_subagents": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_simultaneous_including_orchestrator": 3,
+    "per_agent_cost": "unavailable"
   }
 }

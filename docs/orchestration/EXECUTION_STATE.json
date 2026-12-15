@@ -1,23 +1,23 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T22:16:21Z",
-    "branch": "codex/sigs-migration-unique-version",
-    "working_code_head": "e3d3d86",
+    "observed_at": "2026-12-15T23:00:01Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_head": "27afaca",
     "remote_pr": 4,
-    "remote_head": "3f84c73d80563764012c806cebbedcc5499019d5",
-    "status": "m03_closed_rpc_candidate_ci_156_success_institutional_access_still_closed",
+    "remote_head": "27afaca55397626574e33bd335b7a6161f96aa45",
+    "status": "m07_scoped_request_candidate_m06_handoff_ci_159_success_gates_still_closed",
     "latest_local_tests": {
       "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
       "M02": "14/14 focused; Biome/diff-check PASS",
       "M01": "CI #151 Auth/MFA/recovery E2E + assignment race PASS",
-      "M07": "4/4 focal; prior full suite 1274/1274",
+      "M07": "52/52 focused across five files; TypeScript, Biome and diff-check PASS; CI #159 application and database suites SUCCESS",
       "M08": "4/4 focal; typecheck and Biome PASS",
-      "M05_M07": "CI #151 candidate journey pgTAP PASS; UI submission and hosted persistence not enabled",
+      "M05_M07": "CI #159 candidate journey pgTAP PASS; M06→M07 handoff manual; hosted persistence and grants remain closed",
       "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
     },
     "database_ci": {
-      "latest_observed_run": 156,
-      "state": "SUCCESS isolated Supabase stack, migrations/pgTAP, Auth/MFA/races",
+      "latest_observed_run": 159,
+      "state": "SUCCESS isolated Supabase stack, migrations/seed, pgTAP, Auth/MFA/recovery, M01/M03 races",
       "application": "PASS",
       "gitleaks": "PASS",
       "database_tests": "PASS",
@@ -35,7 +35,7 @@
     },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T22:16:21Z",
+  "updated_at": "2026-12-15T23:00:01Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -48,26 +48,19 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "PR #4 candidate worktree",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
+    "checkpoint_head": "27afaca55397626574e33bd335b7a6161f96aa45",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
-    "code_files": 9,
-    "working_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae + uncommitted M03 cleanup fix",
-    "remote_head_observed_at": "2026-12-15T09:38:40Z",
-    "note": "M03 two-session test cleanup corrected locally to preserve append-only audit rows; bash syntax and diff checks passed; awaiting single checkpoint.",
+    "code_files": 13,
+    "working_head": "a5c801f (tree matches remote checkpoint 27afaca)",
+    "remote_head_observed_at": "2026-12-15T23:00:01Z",
+    "note": "M07 candidate submission and manual M06→M07 handoff published; CI #159 passed. Local pgTAP runner unavailable; CI exercised migrations and tests.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-    "working_tree_modified": [
-      "docs/orchestration/BLOCKERS.md",
-      "docs/orchestration/EXECUTION_METRICS.json",
-      "docs/orchestration/HANDOFF.md",
-      "docs/orchestration/TASK_QUEUE.json",
-      "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
-      "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
-    ],
-    "remote_head_note": "PR #4 head 16b6689; CI #146 application/security pass, Supabase startup fails before DB tests."
+    "working_tree_modified": [],
+    "remote_head_note": "PR #4 head 27afaca; CI #159 all three jobs SUCCESS, including migrations/pgTAP, Auth/MFA/races and Gitleaks."
   },
   "ci": {
     "latest_green": {

@@ -186,8 +186,8 @@
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "queue_deep_link_fail_closed_and_preserves_manual_selection",
-      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada. Link vindo do check-in preenche beneficiário somente após GET autorizado e validação do payload; erro falha fechado e não envia POST. Testes M06 15/15 locais; CI remoto pendente. A página mostra aviso para UUID inválido/duplicado; GET tardio não sobrescreve interação manual. Segurança revisada sem achados; 17 testes de fila, incluindo página real e corrida, passaram localmente; CI remoto da correção pendente.",
+      "code_state": "queue_deep_link_fail_closed_manual_selection_and_m07_request_handoff",
+      "evidence": "CI #159 aprovou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery e corridas. Após seleção unit-scoped do beneficiário, M06 oferece link manual para M07; envio permanece ação separada. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted foi verificada.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
@@ -202,8 +202,8 @@
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "candidate_field_preview_tested_no_submission_or_persistence_pgtap_ci_pass",
-      "evidence": "CI #151 aprovou migrations/seed e pgTAP da jornada candidata M03–M07 em stack local isolado. UI ainda não submete; DEV hosted sem tabelas operacionais e gates institucionais fechados.",
+      "code_state": "scoped_request_submission_candidate_manual_handoff_m06_m07_ci_159_success",
+      "evidence": "Formulário candidato envia somente unidade, UUID do beneficiário, tipo/versão, referência e equipamento F08; API verifica same-origin, AAL2 e permissões, RPC faz escrita atômica com checagens de unidade/atribuição/beneficiário. CI #159 passou migrations/seed e pgTAP; rota segue fail-closed sem grants e gates institucionais, sem persistência hosted comprovada.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
