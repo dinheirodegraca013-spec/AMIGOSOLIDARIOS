@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 const scenarios = [
@@ -34,6 +34,10 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [selectedId, setSelectedId] = useState<string>(scenarios[0].id);
   const [previewVisible, setPreviewVisible] = useState(false);
   const [notice, setNotice] = useState("");
+  const [previewHistory, setPreviewHistory] = useState<
+    Array<{ id: number; title: string }>
+  >([]);
+  const nextPreviewId = useRef(1);
   const selected = useMemo(
     () =>
       scenarios.find((scenario) => scenario.id === selectedId) ?? scenarios[0],
@@ -42,6 +46,8 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   function showPreview() {
     setPreviewVisible(true);
+    const preview = { id: nextPreviewId.current++, title: selected.title };
+    setPreviewHistory((current) => [preview, ...current].slice(0, 5));
     setNotice("Prévia local exibida. Nada foi enviado, agendado ou salvo.");
   }
 
@@ -260,6 +266,38 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section
+        aria-labelledby="m33-history-title"
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+      >
+        <h2 className="font-semibold" id="m33-history-title">
+          Histórico desta sessão
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Registra somente as prévias abertas nesta tela; desaparece ao sair e
+          não representa envio ou entrega.
+        </p>
+        {previewHistory.length > 0 ? (
+          <ol className="mt-4 space-y-2">
+            {previewHistory.map(({ id, title }) => (
+              <li
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm"
+                key={id}
+              >
+                <span>{title}</span>
+                <span className="text-xs font-medium text-slate-600">
+                  Prévia local · não enviada
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-4 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            Nenhuma prévia foi aberta nesta sessão.
+          </p>
+        )}
       </section>
     </section>
   );

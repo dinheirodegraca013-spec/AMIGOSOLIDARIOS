@@ -8,12 +8,27 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
     module.screens[0] ?? "Visão geral",
   );
   const [query, setQuery] = useState("");
+  const [expandedRecordId, setExpandedRecordId] = useState<string | null>(null);
 
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     return module.records.filter((record) => {
       const matchesScreen =
-        activeScreen === "Visão geral" || record.values.type === activeScreen;
+        activeScreen === module.screens[0] ||
+        (activeScreen.startsWith("Receitas") &&
+          record.values.type.startsWith("Recebimento")) ||
+        (activeScreen.startsWith("Despesas") &&
+          record.values.type.startsWith("Despesa")) ||
+        (activeScreen.startsWith("Conciliação") &&
+          record.values.type.startsWith("Conciliação")) ||
+        (activeScreen.startsWith("Centros de custo") &&
+          record.values.control
+            .toLocaleLowerCase("pt-BR")
+            .includes("centro")) ||
+        (activeScreen.startsWith("Prestação de contas") &&
+          record.values.type.startsWith("Prestação de contas")) ||
+        (activeScreen.startsWith("Fechamento") &&
+          record.values.type.startsWith("Fechamento"));
       const matchesQuery =
         !normalizedQuery ||
         Object.values(record.values).some((value) =>
@@ -21,7 +36,7 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
         );
       return matchesScreen && matchesQuery;
     });
-  }, [activeScreen, module.records, query]);
+  }, [activeScreen, module.records, module.screens, query]);
 
   return (
     <main className="space-y-6">
@@ -137,6 +152,48 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-1 text-sm text-slate-700">
                 {record.values.status}
               </p>
+              <button
+                aria-expanded={expandedRecordId === record.id}
+                aria-controls={`m28-details-${record.id}`}
+                className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                onClick={() =>
+                  setExpandedRecordId((current) =>
+                    current === record.id ? null : record.id,
+                  )
+                }
+                type="button"
+              >
+                {expandedRecordId === record.id
+                  ? "Ocultar controles"
+                  : "Ver controles deste exemplo"}
+              </button>
+              {expandedRecordId === record.id && (
+                <dl
+                  className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm"
+                  id={`m28-details-${record.id}`}
+                >
+                  <div>
+                    <dt className="font-medium text-slate-700">
+                      Período de exemplo
+                    </dt>
+                    <dd className="mt-1 text-slate-600">
+                      {record.values.period}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-slate-700">
+                      Controle a homologar
+                    </dt>
+                    <dd className="mt-1 text-slate-600">
+                      {record.values.control}
+                    </dd>
+                  </div>
+                  <p className="rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-950">
+                    Demonstração somente informativa. Nenhum lançamento,
+                    pagamento ou saldo é criado.
+                  </p>
+                </dl>
+              )}
             </article>
           ))}
           {visibleRecords.length === 0 && (

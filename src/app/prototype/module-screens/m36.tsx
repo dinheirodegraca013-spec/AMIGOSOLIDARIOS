@@ -88,6 +88,9 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [view, setView] = useState<View>("overview");
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
+  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
+    null,
+  );
 
   const filteredRequests = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -98,6 +101,9 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     );
   }, [query]);
+  const selectedRequest = filteredRequests.find(
+    (request) => request.id === selectedRequestId,
+  );
 
   return (
     <section className="space-y-6" aria-labelledby="m36-title">
@@ -310,7 +316,14 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {filteredRequests.map((request) => (
                   <tr key={request.id}>
                     <td className="px-4 py-3 font-mono text-xs">
-                      {request.id}
+                      <button
+                        aria-pressed={selectedRequestId === request.id}
+                        className="rounded font-mono text-xs text-emerald-800 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                        onClick={() => setSelectedRequestId(request.id)}
+                        type="button"
+                      >
+                        {request.id}
+                      </button>
                     </td>
                     <td className="px-4 py-3">{request.area}</td>
                     <td className="px-4 py-3">{request.status}</td>
@@ -334,6 +347,35 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             {filteredRequests.length} exemplos fictícios · zero
             currículos/documentos
           </p>
+          {selectedRequest && (
+            <aside
+              aria-live="polite"
+              className="border-t border-slate-200 bg-slate-50 p-4"
+              aria-label="Detalhe da solicitação fictícia"
+            >
+              <h3 className="font-semibold">
+                {selectedRequest.id} · exemplo fictício
+              </h3>
+              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs text-slate-500">Área</dt>
+                  <dd>{selectedRequest.area}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-500">Situação</dt>
+                  <dd>{selectedRequest.status}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-500">Etapa</dt>
+                  <dd>{selectedRequest.stage}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-xs text-slate-600">
+                Detalhe apenas local; nenhum currículo, identidade ou contato é
+                exibido.
+              </p>
+            </aside>
+          )}
         </article>
       ) : view === "journey" ? (
         <article className="rounded-xl border border-slate-200 bg-white p-5">

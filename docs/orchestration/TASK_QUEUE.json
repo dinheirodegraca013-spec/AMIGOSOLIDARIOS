@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:47:48Z",
+  "updated_at": "2026-12-15T03:22:38Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -939,6 +939,25 @@
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "Draft PR #2",
       "tests": "Local suite PASS; CI #119 database startup blocker."
+    },
+    {
+      "id": "FE-INTERACTION-002",
+      "module": "M01-M37",
+      "requirement": "demonstrar jornadas navegáveis/interativas por módulo com dados sintéticos, estado local e avisos claros de gate",
+      "priority": "P0",
+      "owner": "orquestrador + 33 subagentes por módulo",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m01.tsx … m37.tsx",
+        "src/app/prototype/m05-reception-demo.tsx",
+        "src/app/prototype/module-screens/m01.test.ts … m37.test.ts"
+      ],
+      "acceptance": "36/37 módulos com teste focal de interação aprovado; M31 revisado sem teste focal novo; suíte integrada e build aprovados; protótipo segue sem API/persistência e não homologado",
+      "evidence": "Vitest 1188/1188 (130 arquivos), Node 39/39, Biome 331 arquivos, typecheck PASS, build 69 rotas PASS, git diff --check PASS. Verificação integrada local em 2026-12-15.",
+      "commit": null,
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "tests": "Local PASS; CI #121 app/Gitleaks PASS e Supabase startup FAILURE, causa não identificada; testes DB não executaram."
     }
   ]
 }

@@ -91,3 +91,10 @@ Estas telas usam dados fictícios e estado local; não acessam APIs, banco, arma
 - M02: seletor D00-09 apresenta os pontos institucionais pendentes e mantém aplicação desabilitada. Testes de orientação e bloqueio aprovados.
 - M07: sequência candidata avança sem ciclo e fica desabilitada ao final; filtro seleciona um registro compatível. Testes de filtro, transição e ausência de API aprovados.
 - Validação conjunta: Vitest 5/5 focados, 1.141/1.141 total; Node 39/39; Biome 299 arquivos; typecheck e build de 69 rotas aprovados. Essas verificações demonstram apenas comportamento local das telas.
+
+## Onda de interação e testes por módulo — 2026-12-15T03:22:38Z
+
+- Foram verificados os fluxos de M01–M37. 36 módulos têm teste focal de interação; M31 foi revisado e já tinha controles de filtro/limpeza/estado vazio, sem teste novo nesta onda.
+- Melhorias incluíram: M03 reuso da ficha fictícia para serviços múltiplos; M04 origem/indicação/serviço/canal separados; M05 limpeza de cadastro selecionado após nova busca; M09 registro de atendimento sintético; M13 seleção F04/F06 sem coleta; M28 correção de abas que ocultavam registros; e detalhes/filtros coerentes em outras telas.
+- Vitest 1188/1188 (130 arquivos), Node 39/39, Biome 331, TypeScript, build (69 rotas) e diff-check passaram.
+- Essas mudanças não conectam backend nem tornam módulos operacionais. CI #121: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE; testes de banco ignorados.

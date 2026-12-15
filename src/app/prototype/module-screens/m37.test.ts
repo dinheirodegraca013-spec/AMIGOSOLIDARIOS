@@ -1,0 +1,66 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m37 } from "../../../lib/prototype/modules/m37";
+import { M37PrototypeScreen } from "./m37";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M37PrototypeScreen, { module: m37 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function selectExample(record: string) {
+  const button = [...container.querySelectorAll("tbody button")].find(
+    (candidate) => candidate.textContent?.includes(record),
+  );
+  if (!button)
+    throw new Error(`Registro demonstrativo não encontrado: ${record}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M37 — consulta de itens fictícios", () => {
+  it("abre e fecha detalhes sem executar movimentação", () => {
+    selectExample("F08 de exemplo");
+
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+    expect(container.textContent).toContain("Nenhuma movimentação");
+
+    const closeButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Fechar detalhes",
+    );
+    if (!closeButton) throw new Error("Ação de fechar detalhes não encontrada");
+    act(() =>
+      closeButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+  });
+
+  it("limpa detalhes ao filtrar por estado", () => {
+    selectExample("F08 de exemplo");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m37-status-filter");
+    if (!filter) throw new Error("Filtro de estado não encontrado");
+
+    act(() => {
+      filter.value = "Estado e disponibilidade não definidos";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+    expect(container.textContent).toContain("Ativo patrimonial candidato");
+  });
+});

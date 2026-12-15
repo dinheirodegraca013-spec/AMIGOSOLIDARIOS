@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m27 } from "../../../lib/prototype/modules/m27";
+import { M27PrototypeScreen } from "./m27";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M27PrototypeScreen, { module: m27 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+describe("protótipo M27 — busca local de patrimônio", () => {
+  it("filtra somente exemplos fictícios e comunica o resultado", () => {
+    const search =
+      container.querySelector<HTMLInputElement>("#m27-asset-filter");
+    if (!search) throw new Error("Campo de busca demonstrativo não encontrado");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "visual B");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Exemplo visual B");
+    expect(container.textContent).not.toContain("Exemplo visual A");
+    expect(container.querySelector("[role='status']")?.textContent).toContain(
+      "1 de 2 exemplos visíveis",
+    );
+    expect(container.textContent).toContain("não consulta o inventário");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "inexistente");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo fictício corresponde ao filtro.",
+    );
+    expect(container.querySelector("[role='status']")?.textContent).toContain(
+      "0 de 2 exemplos visíveis",
+    );
+  });
+});

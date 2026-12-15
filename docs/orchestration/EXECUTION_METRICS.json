@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:24:00Z",
+  "updated_at": "2026-12-15T03:22:38Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -448,24 +448,28 @@
     "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
   },
   "latest_checkpoint": {
-    "observed_at": "2026-12-15T03:15:00Z",
+    "observed_at": "2026-12-15T03:22:38Z",
     "branch": "codex/sigs-ci-observability-2026-12-15",
     "local_validation": {
-      "vitest": "1141/1141, 98 arquivos",
+      "vitest": "1188/1188, 130 arquivos",
+      "focused_module_interactions": "36/37 módulos; M31 revisado sem teste focal novo",
       "node_tests": "39/39",
-      "focused_tests": "5/5 M01/M02/M07",
-      "lint": "PASS, Biome 299 arquivos",
+      "lint": "PASS, Biome 331 arquivos",
       "typecheck": "PASS",
       "build": "PASS, 69 rotas",
       "diff_check": "PASS"
     },
-    "remote_status": "Checkpoint publicado no Draft PR #2. CI #121: aplicação/Gitleaks SUCCESS; Supabase local FAILURE no startup, causa-raiz não identificada.",
+    "remote_status": "Lote de interações frontend validado localmente; publicação no Draft PR #2 em andamento. CI #121 anterior: app/Gitleaks SUCCESS; Supabase startup FAILURE não classificada.",
     "code_deliveries": [
-      "M01: simulação de ciclo de unidade e vínculo com histórico preservado.",
-      "M02: orientação interativa D00-09 com aplicação bloqueada até homologação.",
-      "M07: transições candidatas sequenciais, sem ciclo, em estado local."
+      "M03 centraliza ficha fictícia e impede duplicar vínculo de serviço.",
+      "M04 separa origem, indicação, serviço e canal.",
+      "M05 limpa a seleção ao alterar busca.",
+      "M09 adiciona atendimento sintético em memória.",
+      "M13 distingue F04/F06 sem coletar campos sensíveis.",
+      "M28 corrige filtro de abas e detalhes demonstrativos.",
+      "Outras telas M01-M37 receberam correções de seleção/filtros e testes focais conforme necessário."
     ],
-    "scope_limit": "Somente interações demonstrativas em memória; sem API, persistência ou acesso institucional.",
+    "scope_limit": "Apenas frontend demonstrativo; sem API, persistência ou homologação. CI banco segue bloqueado.",
     "ci": {
       "run_number": 119,
       "run_id": 49448856756,
@@ -512,6 +516,11 @@
       "database": "failure at Start isolated local Supabase stack",
       "database_tests": "skipped",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679"
+    },
+    "agent_wave": {
+      "spawned": 33,
+      "completed": 33,
+      "active": 0
     }
   }
 }

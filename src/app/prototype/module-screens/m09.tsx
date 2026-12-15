@@ -1,23 +1,57 @@
 "use client";
 
+import type { FormEvent } from "react";
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const [allRecords, setAllRecords] = useState(module.records);
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [service, setService] = useState("");
+  const [status, setStatus] = useState("");
+  const [outcome, setOutcome] = useState("");
+  const [returnNeeded, setReturnNeeded] = useState("Não");
+  const [nextId, setNextId] = useState(1);
 
   const records = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    if (!normalizedQuery) return module.records;
-    return module.records.filter((record) =>
+    if (!normalizedQuery) return allRecords;
+    return allRecords.filter((record) =>
       Object.values(record.values).some((value) =>
         value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
       ),
     );
-  }, [module.records, query]);
-  const selectedRecord = module.records.find(({ id }) => id === selectedId);
+  }, [allRecords, query]);
+  const selectedRecord = allRecords.find(({ id }) => id === selectedId);
+
+  function addDemoRecord(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const id = `M09-demo-new-${nextId}`;
+    setAllRecords((current) => [
+      {
+        id,
+        values: {
+          service,
+          unit: "Unidade demonstrativa",
+          status,
+          outcome: `${outcome} · retorno: ${returnNeeded.toLowerCase()}`,
+          updatedAt: "Agora — demonstração local",
+        },
+      },
+      ...current,
+    ]);
+    setNextId((current) => current + 1);
+    setSelectedId(id);
+    setNotice(
+      "Atendimento fictício adicionado somente nesta tela. Nenhuma pessoa real, API ou registro institucional foi alterado.",
+    );
+    setService("");
+    setStatus("");
+    setOutcome("");
+    setReturnNeeded("Não");
+  }
 
   return (
     <main className="space-y-6">
@@ -51,6 +85,97 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
             </p>
           </article>
         ))}
+      </section>
+
+      <section
+        aria-labelledby="m09-create-title"
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+      >
+        <h2 className="text-lg font-semibold" id="m09-create-title">
+          Registrar atendimento demonstrativo
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Selecione somente opções fictícias. O rascunho não grava dados nem
+          envia encaminhamentos.
+        </p>
+        <form
+          className="mt-4 grid gap-4 md:grid-cols-2"
+          onSubmit={addDemoRecord}
+        >
+          <label className="text-sm font-medium text-slate-800">
+            Serviço fictício
+            <select
+              className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
+              onChange={(event) => setService(event.target.value)}
+              required
+              value={service}
+            >
+              <option value="">Selecione um exemplo</option>
+              {module.fields
+                .find((field) => field.id === "serviceId")
+                ?.options?.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-slate-800">
+            Situação candidata
+            <select
+              className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
+              onChange={(event) => setStatus(event.target.value)}
+              required
+              value={status}
+            >
+              <option value="">Selecione uma situação</option>
+              {module.fields
+                .find((field) => field.id === "status")
+                ?.options?.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-slate-800">
+            Resultado administrativo candidato
+            <select
+              className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
+              onChange={(event) => setOutcome(event.target.value)}
+              required
+              value={outcome}
+            >
+              <option value="">Selecione um resultado</option>
+              {module.fields
+                .find((field) => field.id === "outcome")
+                ?.options?.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="text-sm font-medium text-slate-800">
+            Precisa de retorno? (exemplo)
+            <select
+              className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
+              onChange={(event) => setReturnNeeded(event.target.value)}
+              value={returnNeeded}
+            >
+              <option>Não</option>
+              <option>Sim</option>
+            </select>
+          </label>
+          <div className="md:col-span-2">
+            <button
+              className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+              type="submit"
+            >
+              Adicionar atendimento fictício
+            </button>
+          </div>
+        </form>
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5">

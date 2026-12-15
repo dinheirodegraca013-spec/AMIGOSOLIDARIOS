@@ -72,6 +72,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [movementType, setMovementType] = useState("");
   const [quantity, setQuantity] = useState("");
   const [movementPreview, setMovementPreview] = useState("");
+  const [physicalCounts, setPhysicalCounts] = useState<Record<string, string>>(
+    {},
+  );
 
   const categories = useMemo(
     () => ["Todas", ...new Set(demoStock.map((item) => item.category))],
@@ -479,10 +482,34 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <span>Saldo fictício: {item.physical}</span>
-                  <span>Contagem simulada: {item.physical}</span>
-                  <span className="rounded-full bg-slate-100 px-2 py-1 text-xs">
-                    Sem divergência demonstrativa
-                  </span>
+                  <label className="flex items-center gap-2">
+                    <span>Contagem de exemplo:</span>
+                    <input
+                      aria-label={`Contagem fictícia — ${item.name}`}
+                      className="w-20 rounded-md border border-slate-300 px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                      inputMode="numeric"
+                      min="0"
+                      onChange={(event) =>
+                        setPhysicalCounts((current) => ({
+                          ...current,
+                          [item.id]: event.target.value,
+                        }))
+                      }
+                      type="number"
+                      value={physicalCounts[item.id] ?? String(item.physical)}
+                    />
+                    <span>{item.unit}(s)</span>
+                  </label>
+                  {physicalCounts[item.id] !== undefined &&
+                    physicalCounts[item.id] !== String(item.physical) && (
+                      <span
+                        aria-live="polite"
+                        className="rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-950"
+                      >
+                        Diferença de exemplo:{" "}
+                        {Number(physicalCounts[item.id]) - item.physical}
+                      </span>
+                    )}
                 </div>
               </li>
             ))}

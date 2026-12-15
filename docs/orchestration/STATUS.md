@@ -226,3 +226,10 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Preview do projeto escolhido `amigosolidariosofc`: READY no commit 5e5e2f7. `/prototype` e `/prototype/m05` responderam HTTP 200; a página M05 contém os formulários demonstrativos. Não houve validação visual clique-a-clique.
 - Supabase DEV `ephujmowttoqckmlizpm`: `ACTIVE_HEALTHY`; o conector lista 5 migrations hospedadas, última `20261211211621`, versus 51 arquivos locais. A diferença segue pendente de validação; nenhuma migration foi aplicada.
 - O protótipo M01–M37 continua separado da operação real: sintético, sem persistência. Nenhuma permissão institucional ou Production foi liberada.
+
+## Onda de interações do frontend M01–M37 — 2026-12-15T03:22:38Z
+
+- 33 subagentes concluíram atribuições por módulo; 0 ativos ao fechar a onda. Alterações de M01/M02/M07 vieram da onda anterior; M31 foi revisado sem modificação.
+- Melhorias locais em seleção central, formulários, filtros, detalhes, estados e avisos de bloqueio; testes focados cobrem 36/37 módulos (M31 teve revisão de código sem novo teste focal).
+- Verificação integrada: Vitest 1188/1188 em 130 arquivos, Node 39/39, Biome 331 arquivos, TypeScript e build de 69 rotas PASS; diff-check PASS.
+- As telas permanecem protótipos sintéticos sem persistência/API. O CI #121 ainda falha na inicialização da stack Supabase; banco não validado.

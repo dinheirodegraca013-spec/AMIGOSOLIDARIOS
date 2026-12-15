@@ -277,7 +277,18 @@ export function M05ReceptionDemo() {
           <input
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
             id="m05-search"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              if (personId) {
+                setPersonId("");
+                setFormId("");
+                setIndication("");
+                setEquipment("");
+                setNotice(
+                  "A busca mudou. Selecione novamente o cadastro demonstrativo antes de continuar.",
+                );
+              }
+            }}
             placeholder="Ex.: Pessoa demonstrativa A ou DEMO-A"
             value={query}
           />

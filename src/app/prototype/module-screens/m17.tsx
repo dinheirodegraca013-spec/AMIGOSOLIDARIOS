@@ -25,6 +25,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [statusFilter, setStatusFilter] = useState("todos");
   const [step, setStep] = useState(0);
   const [message, setMessage] = useState("");
+  const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
 
   const records = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("pt-BR");
@@ -42,6 +43,10 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
       return matchesQuery && matchesStatus;
     });
   }, [module.records, search, statusFilter]);
+
+  const selectedRecord = records.find(
+    (record) => record.id === selectedRecordId,
+  );
 
   function announceDemo(action: string) {
     setMessage(
@@ -276,6 +281,9 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {column.label}
                     </th>
                   ))}
+                  <th className="px-5 py-3 font-semibold" scope="col">
+                    Ação
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -286,13 +294,31 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {record.values[column.id] ?? "—"}
                       </td>
                     ))}
+                    <td className="px-5 py-4">
+                      <button
+                        aria-controls="m17-record-detail"
+                        aria-expanded={selectedRecordId === record.id}
+                        className="rounded-md text-sm font-medium text-emerald-800 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                        onClick={() => {
+                          setSelectedRecordId((current) =>
+                            current === record.id ? null : record.id,
+                          );
+                          setMessage("");
+                        }}
+                        type="button"
+                      >
+                        {selectedRecordId === record.id
+                          ? "Fechar detalhes"
+                          : "Ver detalhes"}
+                      </button>
+                    </td>
                   </tr>
                 ))}
                 {!records.length && (
                   <tr>
                     <td
                       className="px-5 py-8 text-center text-slate-500"
-                      colSpan={columns.length}
+                      colSpan={columns.length + 1}
                     >
                       Nenhum exemplo corresponde aos filtros.
                     </td>
@@ -301,6 +327,50 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
               </tbody>
             </table>
           </div>
+          {selectedRecord && (
+            <aside
+              aria-labelledby="m17-record-detail-title"
+              className="border-t border-slate-100 bg-slate-50 p-5"
+              id="m17-record-detail"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3
+                    className="font-semibold text-slate-900"
+                    id="m17-record-detail-title"
+                  >
+                    Detalhes do exemplo selecionado
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Informações fictícias para conferência visual; sem registro
+                    de viagem ou abastecimento.
+                  </p>
+                </div>
+                <button
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  onClick={() => setSelectedRecordId(null)}
+                  type="button"
+                >
+                  Fechar
+                </button>
+              </div>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {columns.map((column) => (
+                  <div
+                    className="rounded-lg border border-slate-200 bg-white p-3"
+                    key={column.id}
+                  >
+                    <dt className="text-xs font-medium text-slate-500">
+                      {column.label}
+                    </dt>
+                    <dd className="mt-1 text-sm text-slate-900">
+                      {selectedRecord.values[column.id] ?? "—"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-3">
             <p aria-live="polite" className="text-xs text-slate-500">
               {records.length} exemplos visíveis · dados apenas demonstrativos

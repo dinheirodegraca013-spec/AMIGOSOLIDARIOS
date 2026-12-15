@@ -159,8 +159,8 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
               </button>
             </div>
             <p aria-live="polite" className="mt-3 text-xs text-slate-500">
-              Etapa demonstrativa {currentFlow + 1} de {module.flow.length}
-              nada foi registrado.
+              Etapa demonstrativa {currentFlow + 1} de {module.flow.length}.
+              Nada foi registrado.
             </p>
           </section>
 

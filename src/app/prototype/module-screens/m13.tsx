@@ -41,10 +41,31 @@ const sections = [
   },
 ] as const;
 
+const psychologyForms = {
+  F04: { label: "Psicologia presencial", setting: "Presencial" },
+  F06: { label: "Psicologia Home Care", setting: "Domiciliar" },
+} as const;
+
+const officialFormFields = [
+  "Data do cadastro",
+  "Indicação",
+  "Nome",
+  "RG — restrito e não coletado",
+  "CPF — restrito e não coletado",
+  "Data de nascimento",
+  "Cartão SUS — restrito e não coletado",
+  "Endereço",
+  "Bairro",
+  "CEP",
+  "Telefone",
+  "Profissional designado — bloqueado",
+] as const;
+
 export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [activeSection, setActiveSection] = useState<(typeof sections)[number]>(
     sections[0],
   );
+  const [selectedForm, setSelectedForm] = useState<"F04" | "F06">("F04");
 
   return (
     <section aria-labelledby="m13-title" className="space-y-6">
@@ -133,6 +154,60 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
               {activeSection.gate}
             </p>
           </section>
+
+          {activeSection.id === "intake" && (
+            <section
+              aria-labelledby="m13-form-title"
+              className="mt-5 rounded-xl border border-slate-200 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold" id="m13-form-title">
+                    Formulário oficial previsto
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Campos do {selectedForm} ·{" "}
+                    {psychologyForms[selectedForm].label}
+                  </p>
+                </div>
+                <label
+                  className="text-sm font-medium"
+                  htmlFor="m13-form-select"
+                >
+                  Serviço
+                  <select
+                    className="ml-2 min-h-10 rounded-lg border border-slate-300 bg-white px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                    id="m13-form-select"
+                    onChange={(event) =>
+                      setSelectedForm(event.target.value as "F04" | "F06")
+                    }
+                    value={selectedForm}
+                  >
+                    {Object.entries(psychologyForms).map(([id, form]) => (
+                      <option key={id} value={id}>
+                        {id} — {form.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+                {officialFormFields.map((field) => (
+                  <li
+                    className="rounded-lg bg-slate-50 px-3 py-2 text-slate-700"
+                    key={field}
+                  >
+                    {field}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+                Prévia de campos somente. Nenhum dado é solicitado ou salvo; RG,
+                CPF e Cartão SUS não são coletados, e o profissional não pode
+                ser selecionado nesta etapa.
+              </p>
+            </section>
+          )}
         </div>
 
         <aside className="rounded-2xl border border-slate-200 bg-white p-5">

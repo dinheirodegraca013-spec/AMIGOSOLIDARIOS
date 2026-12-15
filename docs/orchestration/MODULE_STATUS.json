@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:09:00Z",
+  "updated_at": "2026-12-15T03:22:38Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -13,17 +13,17 @@
   "checkpoint": {
     "pr": 2,
     "code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-    "ci_run": 116,
-    "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49443180694",
-    "verified_at": "2026-12-15T02:09:00Z",
+    "ci_run": 121,
+    "ci_state": "FAILURE_DATABASE_STARTUP",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679",
+    "verified_at": "2026-12-15T03:22:38Z",
     "preview_state": "Vercel Preview READY, target=null, Deployment Protection habilitada",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49443180694,
-    "latest_remote_note": "CI #116: app e Gitleaks SUCCESS; Supabase local FAILURE no startup, categoria unclassified. Migrations e testes de banco foram ignorados. Root cause não recuperável. Preview selecionada READY; /prototype e /prototype/m05 HTTP 200.",
+    "ci_run_id": 49452708679,
+    "latest_remote_note": "CI #121: application/Gitleaks SUCCESS; Supabase local FAILURE em Start isolated local Supabase stack. Migrações e testes de banco ignorados; causa-raiz não identificada. Preview protegida; Production intacta.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
     "remote_head": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
     "publication": "published_to_draft_pr_2"
@@ -39,7 +39,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
         "source": "src/app/prototype/module-screens/m01.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -52,7 +55,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -65,7 +71,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
         "source": "src/app/prototype/module-screens/m03.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -78,7 +87,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m04",
         "source": "src/app/prototype/module-screens/m04.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -91,7 +103,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
         "source": "src/app/prototype/m05-reception-demo.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -104,7 +119,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
         "source": "src/app/prototype/module-screens/m06.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -117,7 +135,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
         "source": "src/app/prototype/module-screens/m07.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -130,7 +151,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m08",
         "source": "src/app/prototype/module-screens/m08.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -143,7 +167,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m09",
         "source": "src/app/prototype/module-screens/m09.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -156,7 +183,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m10",
         "source": "src/app/prototype/module-screens/m10.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -169,7 +199,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m11",
         "source": "src/app/prototype/module-screens/m11.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -182,7 +215,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m12",
         "source": "src/app/prototype/module-screens/m12.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -195,7 +231,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m13",
         "source": "src/app/prototype/module-screens/m13.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -208,7 +247,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m14",
         "source": "src/app/prototype/module-screens/m14.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -221,7 +263,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m15",
         "source": "src/app/prototype/module-screens/m15.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -234,7 +279,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m16",
         "source": "src/app/prototype/module-screens/m16.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -247,7 +295,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
         "source": "src/app/prototype/module-screens/m17.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -260,7 +311,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -273,7 +327,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m19",
         "source": "src/app/prototype/module-screens/m19.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -286,7 +343,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m20",
         "source": "src/app/prototype/module-screens/m20.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -299,7 +359,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m21",
         "source": "src/app/prototype/module-screens/m21.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -312,7 +375,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m22",
         "source": "src/app/prototype/module-screens/m22.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -325,7 +391,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m23",
         "source": "src/app/prototype/module-screens/m23.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -338,7 +407,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m24",
         "source": "src/app/prototype/module-screens/m24.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -351,7 +423,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m25",
         "source": "src/app/prototype/module-screens/m25.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -364,7 +439,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m26",
         "source": "src/app/prototype/module-screens/m26.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -377,7 +455,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m27",
         "source": "src/app/prototype/module-screens/m27.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -390,7 +471,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m28",
         "source": "src/app/prototype/module-screens/m28.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -403,7 +487,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m29",
         "source": "src/app/prototype/module-screens/m29.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -416,7 +503,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m30",
         "source": "src/app/prototype/module-screens/m30.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -429,7 +519,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m31",
         "source": "src/app/prototype/module-screens/m31.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "CODE_REVIEW_ONLY",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -442,7 +535,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m32",
         "source": "src/app/prototype/module-screens/m32.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -455,7 +551,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m33",
         "source": "src/app/prototype/module-screens/m33.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -468,7 +567,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m34",
         "source": "src/app/prototype/module-screens/m34.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -481,7 +583,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m35",
         "source": "src/app/prototype/module-screens/m35.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -494,7 +599,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m36",
         "source": "src/app/prototype/module-screens/m36.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
     {
@@ -507,7 +615,10 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m37",
         "source": "src/app/prototype/module-screens/m37.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated"
+        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     }
   ],
@@ -538,5 +649,14 @@
       "production_changed": false,
       "smoke": "/prototype 200; /prototype/m05 200"
     }
+  },
+  "frontend_interaction_wave": {
+    "observed_at": "2026-12-15T03:22:38Z",
+    "scope": "protótipo local sintético",
+    "focused_tests_passed": "36/37",
+    "m31": "CODE_REVIEW_ONLY; tela já coberta por filtros, limpeza, contagens acessíveis e estado vazio",
+    "validation": "Vitest 1188/1188; Node 39/39; Biome 331; typecheck/build PASS; 69 rotas",
+    "remote_checkpoint": "em integração no Draft PR #2",
+    "limits": "Não converte qualquer módulo para IMPLEMENTED/INTEGRATED/TESTED/HOMOLOGATED no backend. Sem API ou persistência."
   }
 }

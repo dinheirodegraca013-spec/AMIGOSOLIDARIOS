@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type AvailabilityFilter = "all" | "available" | "maintenance" | "unavailable";
@@ -62,6 +62,12 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
       return matchesFilter && matchesQuery;
     });
   }, [filter, query, vehicles]);
+
+  useEffect(() => {
+    if (!visibleVehicles.some(({ id }) => id === selectedId)) {
+      setSelectedId(visibleVehicles[0]?.id ?? "");
+    }
+  }, [selectedId, visibleVehicles]);
 
   const selectedVehicle = vehicles.find(({ id }) => id === selectedId);
 

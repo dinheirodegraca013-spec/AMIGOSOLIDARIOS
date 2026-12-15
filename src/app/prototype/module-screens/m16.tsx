@@ -122,7 +122,24 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  const nextQuery = event.target.value;
+                  const term = nextQuery.trim().toLocaleLowerCase("pt-BR");
+                  const nextRecords = term
+                    ? module.records.filter((record) =>
+                        Object.values(record.values).some((value) =>
+                          value.toLocaleLowerCase("pt-BR").includes(term),
+                        ),
+                      )
+                    : module.records;
+
+                  setQuery(nextQuery);
+                  setSelectedId((currentId) =>
+                    nextRecords.some((record) => record.id === currentId)
+                      ? currentId
+                      : null,
+                  );
+                }}
                 placeholder="Filtrar exemplos"
               />
             </label>

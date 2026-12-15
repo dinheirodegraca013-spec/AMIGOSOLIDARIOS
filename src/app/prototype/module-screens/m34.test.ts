@@ -1,0 +1,44 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m34 } from "../../../lib/prototype/modules/m34";
+import { M34PrototypeScreen } from "./m34";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M34PrototypeScreen, { module: m34 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+describe("M34 — recortes gerenciais bloqueados", () => {
+  it("oculta indicadores e gráficos ao selecionar um recorte bloqueado", () => {
+    const button = [...container.querySelectorAll("nav button")].find(
+      (item) => item.textContent?.trim() === "Saúde — bloqueado",
+    );
+    if (!button)
+      throw new Error("A tela de Saúde bloqueada não foi encontrada");
+
+    act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(container.textContent).toContain("Recorte indisponível");
+    expect(container.textContent).toContain(
+      "Nenhum indicador, gráfico ou dado",
+    );
+    expect(container.textContent).not.toContain("Gráfico demonstrativo");
+    expect(container.textContent).not.toContain(
+      "Catálogo de indicadores candidatos",
+    );
+  });
+});

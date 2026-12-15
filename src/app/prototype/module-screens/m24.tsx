@@ -200,7 +200,17 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
                 id="m24-stage-filter"
-                onChange={(event) => setStageFilter(event.target.value)}
+                onChange={(event) => {
+                  const nextStage = event.target.value;
+                  setStageFilter(nextStage);
+                  if (
+                    selectedEvent &&
+                    nextStage !== "all" &&
+                    selectedEvent.stage !== nextStage
+                  ) {
+                    setSelectedEvent(null);
+                  }
+                }}
                 value={stageFilter}
               >
                 <option value="all">Todas</option>

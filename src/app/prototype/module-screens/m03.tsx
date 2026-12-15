@@ -10,6 +10,14 @@ type DemoBeneficiary = {
   version: string;
 };
 
+const demoServices = [
+  "Psicologia",
+  "Fisioterapia",
+  "Currículo",
+  "Atendimento institucional",
+  "Equipamentos hospitalares",
+];
+
 const initialRecords: DemoBeneficiary[] = [
   {
     reference: "FICTÍCIO-001",
@@ -37,6 +45,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [selectedReference, setSelectedReference] = useState<string | null>(
     null,
   );
+  const [selectedService, setSelectedService] = useState(demoServices[0]);
   const [notice, setNotice] = useState("");
 
   const filteredRecords = useMemo(() => {
@@ -56,20 +65,31 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
 
   function addDemoRequest() {
-    const nextNumber = records.length + 1;
-    const reference = `FICTÍCIO-${String(nextNumber).padStart(3, "0")}`;
-    setRecords((current) => [
-      ...current,
-      {
-        reference,
-        status: "Nova solicitação — rascunho local",
-        requests: "Nova solicitação demonstrativa",
-        version: "Não alterou o cadastro central",
-      },
-    ]);
-    setSelectedReference(reference);
+    if (!selectedRecord) {
+      setNotice("Selecione um cadastro fictício antes de vincular um serviço.");
+      return;
+    }
+
+    const existingServices = selectedRecord.requests
+      .split(" · ")
+      .map((service) => service.trim());
+    if (existingServices.includes(selectedService)) {
+      setNotice(`${selectedService} já está vinculado a esta ficha fictícia.`);
+      return;
+    }
+
+    setRecords((current) =>
+      current.map((record) =>
+        record.reference === selectedRecord.reference
+          ? {
+              ...record,
+              requests: [...existingServices, selectedService].join(" · "),
+            }
+          : record,
+      ),
+    );
     setNotice(
-      "Solicitação demonstrativa adicionada somente nesta tela. Nenhum cadastro foi criado ou salvo.",
+      `${selectedService} foi vinculado à ficha ${selectedRecord.reference} somente nesta demonstração, sem duplicar o cadastro central.`,
     );
   }
 
@@ -94,13 +114,34 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             uma solicitação e reutilize o cadastro central.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={addDemoRequest}
-          className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-        >
-          Simular nova solicitação
-        </button>
+        <div className="flex flex-wrap items-end gap-2">
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m03-request-service"
+          >
+            Serviço fictício
+            <select
+              id="m03-request-service"
+              className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              value={selectedService}
+              onChange={(event) => setSelectedService(event.target.value)}
+            >
+              {demoServices.map((service) => (
+                <option key={service} value={service}>
+                  {service}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={addDemoRequest}
+            disabled={!selectedReference}
+            className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            Vincular serviço demonstrativo
+          </button>
+        </div>
       </header>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">

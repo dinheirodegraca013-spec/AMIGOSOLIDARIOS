@@ -14,6 +14,7 @@ function itemOf(record: PrototypeModule["records"][number]) {
 export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
 
   const statuses = useMemo(
     () => [...new Set(module.records.map(statusOf))],
@@ -104,7 +105,10 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                 autoComplete="off"
                 className="mt-1 block w-full min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m37-search"
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedRecordId(null);
+                }}
                 placeholder="Ex.: cadeira de rodas"
                 type="search"
                 value={query}
@@ -115,7 +119,10 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="mt-1 block w-full min-w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m37-status-filter"
-                onChange={(event) => setStatusFilter(event.target.value)}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value);
+                  setSelectedRecordId(null);
+                }}
                 value={statusFilter}
               >
                 <option value="all">Todos os estados candidatos</option>
@@ -149,9 +156,21 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <tr key={record.id}>
                   {module.columns.map((column) => (
                     <td className="px-4 py-4" key={column.id}>
-                      {column.id === "item" || column.id === "equipment"
-                        ? itemOf(record)
-                        : (record.values[column.id] ?? "—")}
+                      {column.id === "record" ? (
+                        <button
+                          aria-controls="m37-selected-record"
+                          aria-expanded={selectedRecordId === record.id}
+                          className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                          onClick={() => setSelectedRecordId(record.id)}
+                          type="button"
+                        >
+                          {record.values[column.id] ?? "Abrir exemplo"}
+                        </button>
+                      ) : column.id === "item" || column.id === "equipment" ? (
+                        itemOf(record)
+                      ) : (
+                        (record.values[column.id] ?? "—")
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -169,6 +188,37 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
             </tbody>
           </table>
         </div>
+        {visibleRecords
+          .filter((record) => record.id === selectedRecordId)
+          .map((record) => (
+            <aside
+              aria-labelledby="m37-selected-record-title"
+              className="border-t border-slate-100 bg-slate-50 p-5"
+              id="m37-selected-record"
+              key={record.id}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold" id="m37-selected-record-title">
+                    Detalhes do exemplo selecionado
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {itemOf(record)} · {statusOf(record)}
+                  </p>
+                </div>
+                <button
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  onClick={() => setSelectedRecordId(null)}
+                  type="button"
+                >
+                  Fechar detalhes
+                </button>
+              </div>
+              <p className="mt-3 text-sm text-slate-600">
+                Nenhuma movimentação ou disponibilidade real foi consultada.
+              </p>
+            </aside>
+          ))}
         <p
           aria-live="polite"
           className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500"

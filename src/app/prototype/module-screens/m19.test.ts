@@ -1,0 +1,66 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m19 } from "../../../lib/prototype/modules/m19";
+import { M19PrototypeScreen } from "./m19";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M19PrototypeScreen, { module: m19 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function clickButton(label: string) {
+  const button = [...container.querySelectorAll("button")].find(
+    (candidate) => candidate.getAttribute("aria-label") === label,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M19 — detalhes compatíveis com filtros", () => {
+  it("fecha os detalhes quando o filtro de situação esconde o registro", () => {
+    clickButton("Ver detalhes de DEMO-02");
+    expect(container.textContent).toContain("Detalhes de DEMO-02");
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m19-status-filter");
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Em análise";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(container.textContent).not.toContain("Detalhes de DEMO-02");
+  });
+
+  it("fecha os detalhes ao alterar a pesquisa", () => {
+    clickButton("Ver detalhes de DEMO-01");
+    const search = container.querySelector<HTMLInputElement>("#m19-search");
+    if (!search) throw new Error("Campo de pesquisa não encontrado");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "DEMO-02");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(container.textContent).not.toContain("Detalhes de DEMO-01");
+  });
+});

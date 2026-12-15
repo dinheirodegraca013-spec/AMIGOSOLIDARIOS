@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type View = "overview" | "agenda" | "fields" | "gates";
+type ModalityFilter = "Todas" | "Presencial" | "Domiciliar";
 
 const views: { id: View; label: string }[] = [
   { id: "overview", label: "Visão geral" },
@@ -32,6 +33,10 @@ const agendaExamples = [
 
 export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [view, setView] = useState<View>("overview");
+  const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("Todas");
+  const visibleAgendaExamples = agendaExamples.filter(
+    (item) => modalityFilter === "Todas" || item.modality === modalityFilter,
+  );
 
   return (
     <section aria-labelledby="m14-title" className="space-y-6">
@@ -111,9 +116,27 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
               Cartões estáticos para demonstrar a navegação; não representam
               disponibilidade, horários aprovados ou sessões agendadas.
             </p>
+            <label
+              className="mt-4 block max-w-xs text-sm font-medium text-slate-800"
+              htmlFor="m14-modality-filter"
+            >
+              Filtrar exemplos por modalidade
+              <select
+                className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+                id="m14-modality-filter"
+                onChange={(event) =>
+                  setModalityFilter(event.target.value as ModalityFilter)
+                }
+                value={modalityFilter}
+              >
+                <option value="Todas">Todas</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Domiciliar">Domiciliar</option>
+              </select>
+            </label>
           </div>
           <ul className="grid gap-4 md:grid-cols-3">
-            {agendaExamples.map((item) => (
+            {visibleAgendaExamples.map((item) => (
               <li
                 className="rounded-2xl border border-slate-200 bg-white p-5"
                 key={item.id}
@@ -137,6 +160,10 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
               </li>
             ))}
           </ul>
+          <p aria-live="polite" className="text-sm text-slate-600">
+            {visibleAgendaExamples.length} exemplos fictícios visíveis. Isso não
+            representa horários disponíveis.
+          </p>
         </section>
       ) : view === "fields" ? (
         <section

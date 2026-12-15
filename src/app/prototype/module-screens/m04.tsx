@@ -122,6 +122,14 @@ const dimensionOptions: ReadonlyArray<{
 export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [dimension, setDimension] = useState<CategoryDimension | "all">("all");
   const [query, setQuery] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
+  const [initialOrigin, setInitialOrigin] = useState("Procura espontânea");
+  const [referralType, setReferralType] = useState("Sem indicação");
+  const [requestedService, setRequestedService] = useState(
+    "Atendimento institucional",
+  );
+  const [contactChannel, setContactChannel] = useState("Não informado");
+  const [simulatedEntry, setSimulatedEntry] = useState<string[]>([]);
 
   const visibleCategories = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -219,6 +227,143 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           Limpar filtros
         </button>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Registrar origem e indicação
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Simulação local ligada a um cadastro fictício existente.
+            </p>
+          </div>
+          <button
+            className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+            onClick={() => setFormOpen((open) => !open)}
+            type="button"
+          >
+            {formOpen ? "Fechar simulação" : "Nova simulação"}
+          </button>
+        </div>
+
+        {formOpen && (
+          <form
+            className="mt-4 grid gap-4 border-t border-slate-200 pt-4 md:grid-cols-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const lines = [
+                `Origem inicial: ${initialOrigin}`,
+                `Indicação: ${referralType}`,
+                `Serviço procurado: ${requestedService}`,
+                `Canal de contato: ${contactChannel}`,
+              ];
+              setSimulatedEntry(lines);
+              setFormOpen(false);
+            }}
+          >
+            <label className="text-sm font-medium text-slate-800">
+              Cadastro central fictício
+              <select
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                defaultValue="BEN-DEMO-001"
+                id="m04-beneficiary-select"
+                name="beneficiary"
+              >
+                <option>BEN-DEMO-001</option>
+                <option>BEN-DEMO-002</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-800">
+              Origem inicial
+              <select
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                id="m04-origin-select"
+                onChange={(event) => setInitialOrigin(event.target.value)}
+                value={initialOrigin}
+              >
+                <option>Procura espontânea</option>
+                <option>Divulgação institucional</option>
+                <option>Redes sociais do projeto</option>
+                <option>Evento comunitário</option>
+                <option>Não informado</option>
+                <option>Outra origem</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-800">
+              Tipo de indicação
+              <select
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                id="m04-referral-select"
+                onChange={(event) => setReferralType(event.target.value)}
+                value={referralType}
+              >
+                <option>Sem indicação</option>
+                <option>Amigo ou familiar</option>
+                <option>Instituição parceira</option>
+                <option>Profissional ou serviço público</option>
+                <option>Outra indicação</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-800">
+              Serviço procurado
+              <select
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                id="m04-service-select"
+                onChange={(event) => setRequestedService(event.target.value)}
+                value={requestedService}
+              >
+                <option>Atendimento institucional</option>
+                <option>Psicologia</option>
+                <option>Fisioterapia</option>
+                <option>Currículos e empregabilidade (proposta)</option>
+                <option>Equipamentos (proposta)</option>
+                <option>Outro serviço</option>
+                <option>Ainda não definido</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-800">
+              Canal de contato
+              <select
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                id="m04-channel-select"
+                onChange={(event) => setContactChannel(event.target.value)}
+                value={contactChannel}
+              >
+                <option>Não informado</option>
+                <option>Telefone (exemplo)</option>
+                <option>Presencial (exemplo)</option>
+                <option>Canal digital (exemplo)</option>
+              </select>
+            </label>
+            <p className="self-end text-xs leading-5 text-slate-500">
+              Data e autoria seriam registradas pelo sistema real; esta
+              simulação não envia nem armazena dados.
+            </p>
+            <button
+              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 md:col-span-2 md:justify-self-start"
+              type="submit"
+            >
+              Registrar exemplo local
+            </button>
+          </form>
+        )}
+
+        {simulatedEntry.length > 0 && (
+          <div
+            aria-live="polite"
+            className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950"
+            role="status"
+          >
+            <p className="font-semibold">Exemplo criado somente nesta tela</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {simulatedEntry.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <p aria-live="polite" className="text-sm text-slate-600">

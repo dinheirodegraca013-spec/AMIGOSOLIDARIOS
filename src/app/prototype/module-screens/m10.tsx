@@ -126,7 +126,10 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
                 autoComplete="off"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 id="m10-search"
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedId(null);
+                }}
                 placeholder="Buscar solicitação ou pendência"
                 type="search"
                 value={query}
@@ -143,7 +146,10 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <select
                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                   id="m10-status-filter"
-                  onChange={(event) => setStatusFilter(event.target.value)}
+                  onChange={(event) => {
+                    setStatusFilter(event.target.value);
+                    setSelectedId(null);
+                  }}
                   value={statusFilter}
                 >
                   <option value="all">Todas</option>

@@ -183,7 +183,10 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                 autoComplete="off"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 id="m19-search"
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedId(null);
+                }}
                 placeholder="Código, serviço, unidade ou situação"
                 type="search"
                 value={query}
@@ -199,11 +202,12 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 id="m19-status-filter"
-                onChange={(event) =>
+                onChange={(event) => {
                   setStatusFilter(
                     event.target.value as (typeof statusFilters)[number],
-                  )
-                }
+                  );
+                  setSelectedId(null);
+                }}
                 value={statusFilter}
               >
                 {statusFilters.map((status) => (

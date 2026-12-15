@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -35,6 +35,18 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
       return destinationMatches && statusMatches && queryMatches;
     });
   }, [destinationFilter, module.records, query, statusFilter]);
+
+  useEffect(() => {
+    if (
+      selected &&
+      !visibleRecords.some((record) => record.id === selected.id)
+    ) {
+      setSelected(null);
+      setNotice(
+        "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
+      );
+    }
+  }, [selected, visibleRecords]);
 
   function openDetails(record: PrototypeRecord) {
     setSelected(record);

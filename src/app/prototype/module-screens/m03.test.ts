@@ -1,0 +1,71 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m03 } from "../../../lib/prototype/modules/m03";
+import { M03PrototypeScreen } from "./m03";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M03PrototypeScreen, { module: m03 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function clickButton(label: string) {
+  const button = [...container.querySelectorAll("button")].find(
+    (candidate) => candidate.textContent?.trim() === label,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M03 — identidade central reutilizada", () => {
+  it("vincula outro serviço à ficha selecionada sem criar novo cadastro", () => {
+    clickButton("Ver cadastro");
+    const serviceSelect = container.querySelector<HTMLSelectElement>(
+      "#m03-request-service",
+    );
+    if (!serviceSelect) throw new Error("Seletor de serviço não encontrado");
+
+    act(() => {
+      serviceSelect.value = "Fisioterapia";
+      serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    clickButton("Vincular serviço demonstrativo");
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
+    expect(container.textContent).toContain("FICTÍCIO-001");
+    expect(container.textContent).toContain(
+      "Psicologia · Currículo · Fisioterapia",
+    );
+    expect(container.textContent).toContain("sem duplicar o cadastro central");
+  });
+
+  it("não duplica um serviço já associado à mesma ficha", () => {
+    clickButton("Ver cadastro");
+    const serviceSelect = container.querySelector<HTMLSelectElement>(
+      "#m03-request-service",
+    );
+    if (!serviceSelect) throw new Error("Seletor de serviço não encontrado");
+
+    act(() => {
+      serviceSelect.value = "Psicologia";
+      serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    clickButton("Vincular serviço demonstrativo");
+
+    expect(container.textContent).toContain("já está vinculado");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
+  });
+});

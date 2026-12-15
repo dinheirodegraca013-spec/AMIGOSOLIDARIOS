@@ -49,7 +49,10 @@ describe("recepção demonstrativa M05", () => {
   it("filtra cadastros sintéticos e permite criar mais de uma solicitação no mesmo cadastro", () => {
     const search = getInput("#m05-search");
     act(() => {
-      search.value = "DEMO-A";
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(search, "DEMO-A");
       search.dispatchEvent(new Event("input", { bubbles: true }));
     });
     const selectPerson = getButton("Pessoa demonstrativa A");
@@ -85,6 +88,41 @@ describe("recepção demonstrativa M05", () => {
     expect(requestRows[0]?.textContent).toContain("Pessoa demonstrativa A");
     expect(requestRows[1]?.textContent).toContain("Pessoa demonstrativa A");
     expect(requestRows[1]?.textContent).toContain("Amigo — exemplo fictício");
+  });
+
+  it("limpa a pessoa selecionada quando a busca muda", () => {
+    const search = getInput("#m05-search");
+    act(() => {
+      search.value = "DEMO-A";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() =>
+      getButton("Pessoa demonstrativa A").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    act(() =>
+      getButton("Falar com Santiago").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    const updatedSearch = getInput("#m05-search");
+    act(() => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(updatedSearch, "DEMO-B");
+      updatedSearch.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "A busca mudou. Selecione novamente o cadastro demonstrativo",
+    );
+    expect(container.textContent).toContain(
+      "Pesquise e selecione primeiro uma pessoa demonstrativa.",
+    );
+    expect(container.textContent).not.toContain("Campos previstos — F01");
   });
 
   it("filtra solicitações da lista por cadastro central selecionado", () => {

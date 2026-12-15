@@ -7,6 +7,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [showFlow, setShowFlow] = useState(true);
   const [notice, setNotice] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -17,6 +18,9 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
         .includes(normalizedQuery),
     );
   }, [module.records, query]);
+  const selectedRecord = visibleRecords.find(
+    (record) => record.id === selectedId,
+  );
 
   return (
     <section aria-labelledby="m20-screen-title" className="space-y-6">
@@ -119,7 +123,21 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
                       key={column.id}
                       {...(index === 0 ? { role: "rowheader" } : {})}
                     >
-                      {record.values[column.id] ?? "—"}
+                      {index === 0 ? (
+                        <button
+                          aria-pressed={record.id === selectedId}
+                          className="rounded text-left underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                          onClick={() => {
+                            setSelectedId(record.id);
+                            setNotice("");
+                          }}
+                          type="button"
+                        >
+                          {record.values[column.id] ?? "—"}
+                        </button>
+                      ) : (
+                        (record.values[column.id] ?? "—")
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -146,6 +164,47 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
           visíveis.
         </p>
       </section>
+
+      {selectedRecord && (
+        <section
+          aria-labelledby="m20-selected-title"
+          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3
+                className="font-semibold text-emerald-950"
+                id="m20-selected-title"
+              >
+                Detalhe do exemplo selecionado
+              </h3>
+              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+                {module.columns.map((column) => (
+                  <div key={column.id}>
+                    <dt className="font-medium text-emerald-900">
+                      {column.label}
+                    </dt>
+                    <dd className="mt-1 text-emerald-950">
+                      {selectedRecord.values[column.id] ?? "—"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <button
+              className="rounded-lg border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              onClick={() => setSelectedId(null)}
+              type="button"
+            >
+              Fechar detalhe
+            </button>
+          </div>
+          <p className="mt-4 border-t border-emerald-200 pt-3 text-xs leading-5 text-emerald-950">
+            Exemplo fictício. Selecionar um item não avalia elegibilidade,
+            registra decisão nem reserva ou entrega recurso.
+          </p>
+        </section>
+      )}
 
       <section
         aria-labelledby="m20-flow-title"
