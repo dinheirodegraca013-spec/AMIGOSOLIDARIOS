@@ -1190,8 +1190,13 @@
       "diff_check": "PASS"
     },
     "uncommitted_local_edits": true,
-    "remote_publication": "pendente do checkpoint consolidado",
+    "remote_publication": "published_to_draft_pr_2",
     "production_changed": false,
-    "backend_or_persistence_added": false
+    "backend_or_persistence_added": false,
+    "remote_code_commit": "1880199820d01f84aac1042941fe87c5a76aea75",
+    "ci_run": 125,
+    "ci_run_id": 49454912363,
+    "ci_state": "FAILURE_DATABASE_STARTUP",
+    "preview": "READY on selected project amigosolidariosofc"
   }
 }

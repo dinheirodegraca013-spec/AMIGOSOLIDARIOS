@@ -233,3 +233,9 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Melhorias locais em seleção central, formulários, filtros, detalhes, estados e avisos de bloqueio; testes focados cobrem 36/37 módulos (M31 teve revisão de código sem novo teste focal).
 - Verificação integrada: Vitest 1188/1188 em 130 arquivos, Node 39/39, Biome 331 arquivos, TypeScript e build de 69 rotas PASS; diff-check PASS.
 - As telas permanecem protótipos sintéticos sem persistência/API. O CI #121 ainda falha na inicialização da stack Supabase; banco não validado.
+
+## Publicação do frontend M01–M37 — 2026-12-15T03:27:42Z
+
+- Commit `1880199820d01f84aac1042941fe87c5a76aea75` publicado no Draft PR #2. Vercel Preview lookup do projeto `amigosolidariosofc` retornou READY para esse commit.
+- CI #125 [49454912363](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363): aplicação SUCCESS e Gitleaks SUCCESS; banco FAILURE em `Start isolated local Supabase stack`. Migrations/pgTAP/Auth/MFA/corridas foram ignorados; causa-raiz não identificada.
+- Production, `main`, acesso institucional e Supabase hospedado não foram alterados.

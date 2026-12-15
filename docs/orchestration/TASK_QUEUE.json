@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:22:38Z",
+  "updated_at": "2026-12-15T03:27:42Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -946,7 +946,7 @@
       "requirement": "demonstrar jornadas navegáveis/interativas por módulo com dados sintéticos, estado local e avisos claros de gate",
       "priority": "P0",
       "owner": "orquestrador + 33 subagentes por módulo",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m01.tsx … m37.tsx",
@@ -954,10 +954,10 @@
         "src/app/prototype/module-screens/m01.test.ts … m37.test.ts"
       ],
       "acceptance": "36/37 módulos com teste focal de interação aprovado; M31 revisado sem teste focal novo; suíte integrada e build aprovados; protótipo segue sem API/persistência e não homologado",
-      "evidence": "Vitest 1188/1188 (130 arquivos), Node 39/39, Biome 331 arquivos, typecheck PASS, build 69 rotas PASS, git diff --check PASS. Verificação integrada local em 2026-12-15.",
-      "commit": null,
+      "evidence": "Publicado no Draft PR #2; Preview READY em amigosolidariosofc. Testes locais integrados PASS. CI #125: aplicação/Gitleaks SUCCESS; falha de startup Supabase local, logo testes de banco não executaram.",
+      "commit": "1880199820d01f84aac1042941fe87c5a76aea75",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local PASS; CI #121 app/Gitleaks PASS e Supabase startup FAILURE, causa não identificada; testes DB não executaram."
+      "tests": "Local Vitest 1188/1188, Node 39/39, Biome 331, typecheck/build/diff-check PASS. CI #125 app/Gitleaks SUCCESS, DB startup FAILURE."
     }
   ]
 }

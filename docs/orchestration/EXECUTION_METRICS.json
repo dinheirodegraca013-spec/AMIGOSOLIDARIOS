@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:22:38Z",
+  "updated_at": "2026-12-15T03:27:42Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -448,7 +448,7 @@
     "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
   },
   "latest_checkpoint": {
-    "observed_at": "2026-12-15T03:22:38Z",
+    "observed_at": "2026-12-15T03:27:42Z",
     "branch": "codex/sigs-ci-observability-2026-12-15",
     "local_validation": {
       "vitest": "1188/1188, 130 arquivos",
@@ -459,7 +459,7 @@
       "build": "PASS, 69 rotas",
       "diff_check": "PASS"
     },
-    "remote_status": "Lote de interações frontend validado localmente; publicação no Draft PR #2 em andamento. CI #121 anterior: app/Gitleaks SUCCESS; Supabase startup FAILURE não classificada.",
+    "remote_status": "Commit 188019982 publicado no Draft PR #2; CI #125 terminou com aplicação e Gitleaks SUCCESS, mas falha de startup Supabase local. Preview READY no projeto amigosolidariosofc.",
     "code_deliveries": [
       "M03 centraliza ficha fictícia e impede duplicar vínculo de serviço.",
       "M04 separa origem, indicação, serviço e canal.",
@@ -489,33 +489,27 @@
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756"
     },
     "vercel": {
-      "selected": {
-        "project": "amigosolidariosofc",
-        "state": "READY",
-        "target": "preview",
-        "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
-        "url": "https://amigosolidariosofc-1hhukcvqw-dinheirodegraca013-specs-projects.vercel.app"
-      },
-      "secondary": {
-        "project": "amigosolidarios",
-        "state": "ERROR",
-        "target": "preview",
-        "commit": "e6efd3d207d71d07f43e1663217a7165609607b7"
-      },
-      "note": "Production não alterada."
+      "project": "amigosolidariosofc",
+      "state": "READY",
+      "deployment": "dpl_DpwqgxfzGZjoaZZA7tQY1N1VKbUg",
+      "url": "https://amigosolidariosofc-ggmhue4wq-dinheirodegraca013-specs-projects.vercel.app",
+      "commit": "1880199820d01f84aac1042941fe87c5a76aea75",
+      "selection": "Preview lookup",
+      "deployment_target_from_get": "null",
+      "production_changed": false
     },
     "active_subagents_at_snapshot": 0,
     "ci_current": "CI #119: aplicação e Gitleaks SUCCESS; falha ao iniciar Supabase local, causa não identificada.",
-    "remote_commit": "c3736dad5a26da037529555146c8497d01d43dec",
+    "remote_commit": "1880199820d01f84aac1042941fe87c5a76aea75",
     "ci_run": {
-      "run_number": 121,
-      "run_id": 49452708679,
+      "run_number": 125,
+      "run_id": 49454912363,
       "state": "failure_database_startup",
       "application": "success",
       "gitleaks": "success",
       "database": "failure at Start isolated local Supabase stack",
       "database_tests": "skipped",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679"
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363"
     },
     "agent_wave": {
       "spawned": 33,

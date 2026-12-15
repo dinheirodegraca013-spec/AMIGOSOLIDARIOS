@@ -98,3 +98,8 @@ Estas telas usam dados fictícios e estado local; não acessam APIs, banco, arma
 - Melhorias incluíram: M03 reuso da ficha fictícia para serviços múltiplos; M04 origem/indicação/serviço/canal separados; M05 limpeza de cadastro selecionado após nova busca; M09 registro de atendimento sintético; M13 seleção F04/F06 sem coleta; M28 correção de abas que ocultavam registros; e detalhes/filtros coerentes em outras telas.
 - Vitest 1188/1188 (130 arquivos), Node 39/39, Biome 331, TypeScript, build (69 rotas) e diff-check passaram.
 - Essas mudanças não conectam backend nem tornam módulos operacionais. CI #121: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE; testes de banco ignorados.
+
+## Checkpoint publicado — 2026-12-15T03:27:42Z
+
+- Commit `1880199820d01f84aac1042941fe87c5a76aea75` no Draft PR #2. Preview lookup do projeto `amigosolidariosofc` retornou READY para este commit; não foi feita validação autenticada de ponta a ponta.
+- CI #125: app/Gitleaks PASS; startup Supabase local falhou, então testes DB não executaram.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:22:38Z",
+  "updated_at": "2026-12-15T03:27:42Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,20 +12,20 @@
   ],
   "checkpoint": {
     "pr": 2,
-    "code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-    "ci_run": 121,
+    "code_sha": "1880199820d01f84aac1042941fe87c5a76aea75",
+    "ci_run": 125,
     "ci_state": "FAILURE_DATABASE_STARTUP",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679",
-    "verified_at": "2026-12-15T03:22:38Z",
-    "preview_state": "Vercel Preview READY, target=null, Deployment Protection habilitada",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363",
+    "verified_at": "2026-12-15T03:27:42Z",
+    "preview_state": "Vercel Preview READY no projeto amigosolidariosofc; deployment target retornado como null na consulta do deployment",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49452708679,
-    "latest_remote_note": "CI #121: application/Gitleaks SUCCESS; Supabase local FAILURE em Start isolated local Supabase stack. Migrações e testes de banco ignorados; causa-raiz não identificada. Preview protegida; Production intacta.",
+    "ci_run_id": 49454912363,
+    "latest_remote_note": "CI #125: aplicação SUCCESS, Gitleaks SUCCESS; banco falhou em Start isolated local Supabase stack. Migrations, pgTAP, Auth/MFA e corridas foram ignorados. Preview selecionado READY. Production intacta.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+    "remote_head": "1880199820d01f84aac1042941fe87c5a76aea75",
     "publication": "published_to_draft_pr_2"
   },
   "modules": [
