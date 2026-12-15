@@ -87,6 +87,56 @@ describe("recepção demonstrativa M05", () => {
     expect(requestRows[1]?.textContent).toContain("Amigo — exemplo fictício");
   });
 
+  it("filtra solicitações da lista por cadastro central selecionado", () => {
+    const personA = getButton("Pessoa demonstrativa A");
+    act(() =>
+      personA.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    act(() =>
+      getButton("Falar com Santiago").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    act(() =>
+      getButton("Gerar protocolo demonstrativo").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    const personB = getButton("Pessoa demonstrativa B");
+    act(() =>
+      personB.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    act(() =>
+      getButton("Falar com Márcia").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    act(() =>
+      getButton("Gerar protocolo demonstrativo").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(2);
+    act(() =>
+      getButton("Pessoa demonstrativa A (1)").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    const filteredRows = container.querySelectorAll("tbody tr");
+    expect(filteredRows).toHaveLength(1);
+    expect(filteredRows[0]?.textContent).toContain("DEMO-0001");
+    expect(filteredRows[0]?.textContent).toContain("Pessoa demonstrativa A");
+
+    act(() =>
+      getButton("Todas as pessoas (2)").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(2);
+  });
+
   it("mostra avisos de campos sensíveis sem renderizar entradas para coletá-los", () => {
     const person = getButton("Pessoa demonstrativa B");
     act(() => person.dispatchEvent(new MouseEvent("click", { bubbles: true })));

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPrototypeModule, prototypeModules } from "@/lib/prototype/modules";
+import { M05ReceptionDemo } from "../m05-reception-demo";
+import { prototypeScreenByModule } from "../module-screens";
 import { PrototypeModuleView } from "../prototype-module-view";
 
 export function generateStaticParams() {
@@ -36,7 +38,18 @@ export default async function PrototypeModulePage({
         </Link>
       </header>
       <div className="mx-auto max-w-7xl px-5 pb-12">
-        <PrototypeModuleView module={module} />
+        {module.id === "M05" ? (
+          <M05ReceptionDemo />
+        ) : (
+          (() => {
+            const Screen = prototypeScreenByModule[module.id];
+            return Screen ? (
+              <Screen module={module} />
+            ) : (
+              <PrototypeModuleView module={module} />
+            );
+          })()
+        )}
       </div>
     </main>
   );

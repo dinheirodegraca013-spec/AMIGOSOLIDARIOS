@@ -1,0 +1,408 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { PrototypeModule } from "@/lib/prototype/types";
+
+type DemoEvent = {
+  id: string;
+  date: string;
+  time: string;
+  service: string;
+  unit: string;
+  professional: string;
+  status: string;
+  detail: string;
+};
+
+const demoEvents: readonly DemoEvent[] = [
+  {
+    id: "agenda-demo-01",
+    date: "2026-12-14",
+    time: "09:00",
+    service: "Psicologia — exemplo fictício",
+    unit: "Unidade Centro — fictícia",
+    professional: "Profissional Alfa — fictício",
+    status: "Disponibilidade simulada",
+    detail: "Faixa ilustrativa de manhã; não corresponde a uma reserva real.",
+  },
+  {
+    id: "agenda-demo-02",
+    date: "2026-12-16",
+    time: "14:00",
+    service: "Fisioterapia — exemplo fictício",
+    unit: "Unidade Norte — fictícia",
+    professional: "Profissional Beta — fictício",
+    status: "Conflito ilustrativo",
+    detail: "Cenário para revisão de conflito; nenhuma agenda foi consultada.",
+  },
+  {
+    id: "agenda-demo-03",
+    date: "2026-12-17",
+    time: "10:30",
+    service: "Atendimento administrativo — exemplo fictício",
+    unit: "Unidade Centro — fictícia",
+    professional: "Equipe demonstrativa — fictícia",
+    status: "Faixa demonstrativa",
+    detail: "Exemplo visual sem pessoa atendida, confirmação ou agendamento.",
+  },
+  {
+    id: "agenda-demo-04",
+    date: "2026-12-19",
+    time: "08:30",
+    service: "Fisioterapia — exemplo fictício",
+    unit: "Unidade Norte — fictícia",
+    professional: "Profissional Beta — fictício",
+    status: "Faixa demonstrativa",
+    detail: "Exemplo fictício para a visualização semanal.",
+  },
+];
+
+const weekdayLabels = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+
+function getMonday(date: Date) {
+  const monday = new Date(date);
+  const day = (monday.getDay() + 6) % 7;
+  monday.setDate(monday.getDate() - day);
+  monday.setHours(0, 0, 0, 0);
+  return monday;
+}
+
+function dateKey(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatWeek(date: Date) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
+export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const [weekStart, setWeekStart] = useState(() =>
+    getMonday(new Date(2026, 11, 14)),
+  );
+  const [layout, setLayout] = useState<"calendar" | "list">("calendar");
+  const [serviceFilter, setServiceFilter] = useState("all");
+  const [unitFilter, setUnitFilter] = useState("all");
+  const [selectedEvent, setSelectedEvent] = useState<DemoEvent | null>(null);
+  const [notice, setNotice] = useState("");
+
+  const services = useMemo(
+    () => [...new Set(demoEvents.map((event) => event.service))],
+    [],
+  );
+  const units = useMemo(
+    () => [...new Set(demoEvents.map((event) => event.unit))],
+    [],
+  );
+  const filteredEvents = useMemo(
+    () =>
+      demoEvents.filter(
+        (event) =>
+          (serviceFilter === "all" || event.service === serviceFilter) &&
+          (unitFilter === "all" || event.unit === unitFilter),
+      ),
+    [serviceFilter, unitFilter],
+  );
+  const weekDays = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, index) => {
+        const date = new Date(weekStart);
+        date.setDate(weekStart.getDate() + index);
+        return date;
+      }),
+    [weekStart],
+  );
+  const visibleEvents = filteredEvents.filter((event) =>
+    weekDays.some((day) => dateKey(day) === event.date),
+  );
+
+  function moveWeek(amount: number) {
+    setWeekStart((current) => {
+      const next = new Date(current);
+      next.setDate(next.getDate() + amount * 7);
+      return next;
+    });
+    setSelectedEvent(null);
+    setNotice("");
+  }
+
+  function showEvent(event: DemoEvent) {
+    setSelectedEvent(event);
+    setNotice(
+      "Detalhes de um cenário fictício; nenhuma agenda foi consultada.",
+    );
+  }
+
+  return (
+    <main className="space-y-6 text-slate-900">
+      <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <strong>DEMONSTRAÇÃO.</strong> Todos os compromissos e profissionais são
+        fictícios. Esta tela não cria, confirma ou altera agendamentos e não se
+        conecta a APIs nem salva dados.
+      </div>
+
+      <header>
+        <p className="text-sm font-semibold text-emerald-800">
+          {module.group} · {module.id}
+        </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">
+          {module.name}
+        </h1>
+        <p className="mt-2 max-w-3xl text-slate-600">{module.description}</p>
+      </header>
+
+      <section
+        aria-label="Filtros demonstrativos da agenda"
+        className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-2"
+      >
+        <label className="text-sm font-medium" htmlFor="m11-service-filter">
+          Serviço
+          <select
+            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+            id="m11-service-filter"
+            onChange={(event) => {
+              setServiceFilter(event.target.value);
+              setSelectedEvent(null);
+            }}
+            value={serviceFilter}
+          >
+            <option value="all">Todos os serviços demonstrativos</option>
+            {services.map((service) => (
+              <option key={service} value={service}>
+                {service}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm font-medium" htmlFor="m11-unit-filter">
+          Unidade
+          <select
+            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+            id="m11-unit-filter"
+            onChange={(event) => {
+              setUnitFilter(event.target.value);
+              setSelectedEvent(null);
+            }}
+            value={unitFilter}
+          >
+            <option value="all">Todas as unidades demonstrativas</option>
+            {units.map((unit) => (
+              <option key={unit} value={unit}>
+                {unit}
+              </option>
+            ))}
+          </select>
+        </label>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 p-4 sm:p-5">
+          <div>
+            <h2 className="text-lg font-semibold">Agenda demonstrativa</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Semana iniciada em {formatWeek(weekStart)} ·{" "}
+              {visibleEvents.length} exemplos
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
+              onClick={() => moveWeek(-1)}
+              type="button"
+            >
+              Semana anterior
+            </button>
+            <button
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
+              onClick={() => {
+                setWeekStart(getMonday(new Date(2026, 11, 14)));
+                setSelectedEvent(null);
+              }}
+              type="button"
+            >
+              Semana demonstrativa
+            </button>
+            <button
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
+              onClick={() => moveWeek(1)}
+              type="button"
+            >
+              Próxima semana
+            </button>
+          </div>
+        </div>
+
+        <div className="flex gap-2 px-4 pt-4 sm:px-5">
+          <button
+            aria-pressed={layout === "calendar"}
+            className={`rounded-lg px-3 py-2 text-sm font-medium ${layout === "calendar" ? "bg-emerald-800 text-white" : "border border-slate-300 hover:bg-slate-50"}`}
+            onClick={() => setLayout("calendar")}
+            type="button"
+          >
+            Calendário
+          </button>
+          <button
+            aria-pressed={layout === "list"}
+            className={`rounded-lg px-3 py-2 text-sm font-medium ${layout === "list" ? "bg-emerald-800 text-white" : "border border-slate-300 hover:bg-slate-50"}`}
+            onClick={() => setLayout("list")}
+            type="button"
+          >
+            Lista
+          </button>
+        </div>
+
+        {layout === "calendar" ? (
+          <div className="grid grid-cols-1 gap-px bg-slate-200 p-px sm:grid-cols-2 lg:grid-cols-7">
+            {weekDays.map((day, index) => {
+              const events = visibleEvents.filter(
+                (event) => event.date === dateKey(day),
+              );
+              return (
+                <section
+                  aria-label={`${weekdayLabels[index]} ${day.getDate()} de ${formatWeek(day)}`}
+                  className="min-h-36 bg-white p-3"
+                  key={dateKey(day)}
+                >
+                  <h3 className="flex items-center justify-between text-sm font-semibold">
+                    <span>{weekdayLabels[index]}</span>
+                    <time dateTime={dateKey(day)}>{day.getDate()}</time>
+                  </h3>
+                  <div className="mt-3 space-y-2">
+                    {events.map((event) => (
+                      <button
+                        aria-label={`${event.time}, ${event.service}, ${event.status}. Ver detalhes demonstrativos`}
+                        className="block w-full rounded-lg border border-emerald-200 bg-emerald-50 p-2 text-left text-xs text-emerald-950 hover:border-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                        key={event.id}
+                        onClick={() => showEvent(event)}
+                        type="button"
+                      >
+                        <span className="font-semibold">{event.time}</span>
+                        <span className="mt-1 block">{event.service}</span>
+                        <span className="mt-1 block text-emerald-800">
+                          {event.status}
+                        </span>
+                      </button>
+                    ))}
+                    {events.length === 0 && (
+                      <p className="text-xs text-slate-400">Sem exemplos</p>
+                    )}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="overflow-x-auto p-4 sm:p-5">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr>
+                  <th className="px-3 py-3">Data e hora</th>
+                  <th className="px-3 py-3">Serviço</th>
+                  <th className="px-3 py-3">Unidade</th>
+                  <th className="px-3 py-3">Profissional fictício</th>
+                  <th className="px-3 py-3">Estado demonstrativo</th>
+                  <th className="px-3 py-3">Detalhes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {visibleEvents.map((event) => (
+                  <tr key={event.id}>
+                    <td className="whitespace-nowrap px-3 py-3">
+                      <time dateTime={`${event.date}T${event.time}`}>
+                        {event.date} · {event.time}
+                      </time>
+                    </td>
+                    <td className="px-3 py-3">{event.service}</td>
+                    <td className="px-3 py-3">{event.unit}</td>
+                    <td className="px-3 py-3">{event.professional}</td>
+                    <td className="px-3 py-3">{event.status}</td>
+                    <td className="px-3 py-3">
+                      <button
+                        className="font-medium text-emerald-800 underline-offset-2 hover:underline"
+                        onClick={() => showEvent(event)}
+                        type="button"
+                      >
+                        Ver exemplo
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {visibleEvents.length === 0 && (
+                  <tr>
+                    <td
+                      className="px-3 py-8 text-center text-slate-500"
+                      colSpan={6}
+                    >
+                      Nenhum exemplo nesta semana para os filtros selecionados.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {selectedEvent && (
+        <section
+          aria-labelledby="m11-demo-detail-heading"
+          className="rounded-2xl border border-blue-200 bg-blue-50 p-5"
+        >
+          <h2 className="font-semibold" id="m11-demo-detail-heading">
+            Detalhe do exemplo — não é um agendamento
+          </h2>
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <dt className="text-slate-600">Serviço</dt>
+              <dd className="font-medium">{selectedEvent.service}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-600">Unidade</dt>
+              <dd className="font-medium">{selectedEvent.unit}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-600">Profissional</dt>
+              <dd className="font-medium">{selectedEvent.professional}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-600">Faixa ilustrativa</dt>
+              <dd className="font-medium">
+                {selectedEvent.date} · {selectedEvent.time}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-600">Estado de demonstração</dt>
+              <dd className="font-medium">{selectedEvent.status}</dd>
+            </div>
+            <div className="sm:col-span-2 lg:col-span-3">
+              <dt className="text-slate-600">Observação</dt>
+              <dd className="font-medium">{selectedEvent.detail}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
+
+      {notice && (
+        <p aria-live="polite" className="text-sm text-emerald-900">
+          {notice}
+        </p>
+      )}
+
+      <aside className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <h2 className="font-semibold">Regras ainda não homologadas</h2>
+        <p className="mt-2 leading-6">
+          Grade, duração, fuso, capacidade, recursos, conflitos concorrentes,
+          cancelamentos, reagendamentos, notificações e permissões aguardam
+          definição institucional. Nenhum controle desta demonstração reserva
+          uma vaga ou altera uma agenda.
+        </p>
+      </aside>
+    </main>
+  );
+}

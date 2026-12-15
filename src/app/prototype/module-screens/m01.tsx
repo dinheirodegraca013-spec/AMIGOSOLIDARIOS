@@ -1,0 +1,337 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { PrototypeModule } from "@/lib/prototype/types";
+
+type M01Tab = "organization" | "accounts" | "roles" | "security";
+type DemoRow = {
+  id: string;
+  title: string;
+  scope: string;
+  status: string;
+  detail: string;
+};
+
+const tabs: { id: M01Tab; label: string }[] = [
+  { id: "organization", label: "Instituição e unidades" },
+  { id: "accounts", label: "Contas e vínculos" },
+  { id: "roles", label: "Perfis e capacidades" },
+  { id: "security", label: "MFA e auditoria" },
+];
+
+const demoRows: Record<M01Tab, DemoRow[]> = {
+  organization: [
+    {
+      id: "org-demo",
+      title: "Instituição demonstrativa",
+      scope: "SIGS local",
+      status: "Exemplo — não cadastrado",
+      detail:
+        "Uma instituição pode organizar várias unidades; este item é fictício e não representa um cadastro real.",
+    },
+    {
+      id: "unit-a",
+      title: "Unidade fictícia A",
+      scope: "Instituição demonstrativa",
+      status: "Ativa — exemplo",
+      detail:
+        "Código opcional: DEMO-A. A inativação preserva o histórico e encerra vínculos conforme a proposta local/DEV.",
+    },
+    {
+      id: "unit-b",
+      title: "Unidade fictícia B",
+      scope: "Instituição demonstrativa",
+      status: "Inativa — exemplo",
+      detail:
+        "A reativação exige novo vínculo explícito; o histórico da unidade não é apagado.",
+    },
+  ],
+  accounts: [
+    {
+      id: "account-a",
+      title: "Conta interna demonstrativa A",
+      scope: "Unidade fictícia A · Recepção demonstrativa",
+      status: "Vínculo ativo — exemplo",
+      detail:
+        "Vínculo tem início, fim e autoria. Esta tela não cria conta nem concede acesso.",
+    },
+    {
+      id: "account-b",
+      title: "Conta interna demonstrativa B",
+      scope: "Sem unidade ou setor",
+      status: "Aguardando vínculo explícito",
+      detail:
+        "Sem vínculo e capacidade verificados, o comportamento esperado é negar o acesso por padrão.",
+    },
+  ],
+  roles: [
+    {
+      id: "role-superadmin",
+      title: "SUPER_ADMIN",
+      scope: "Perfil institucional demonstrativo",
+      status: "Matriz pendente de homologação",
+      detail:
+        "Perfil listado para revisão. Não atribui capacidades nem libera acesso nesta demonstração.",
+    },
+    {
+      id: "role-director",
+      title: "DIRETOR / VEREADOR",
+      scope: "Perfil institucional demonstrativo",
+      status: "Sem herança automática",
+      detail:
+        "Cada capacidade deverá ser aprovada explicitamente por recurso, ação e escopo. Nenhum acesso político a dados assistenciais é criado aqui.",
+    },
+    {
+      id: "role-manager",
+      title: "GERENTE",
+      scope: "Perfil institucional demonstrativo",
+      status: "Matriz pendente de homologação",
+      detail:
+        "O nome do perfil não concede acesso por si só; vínculo e capacidade precisam ser autorizados.",
+    },
+    {
+      id: "role-clinical",
+      title: "MÉDICO / ENFERMAGEM",
+      scope: "Perfis profissionais demonstrativos",
+      status: "Autorização clínica não configurada",
+      detail:
+        "Acesso clínico exige autorização profissional própria, vínculo ativo e escopo adequado; esta tela não concede acesso clínico.",
+    },
+  ],
+  security: [
+    {
+      id: "mfa-demo",
+      title: "Verificação MFA demonstrativa",
+      scope: "Sessão fictícia",
+      status: "Política pendente",
+      detail:
+        "MFA, recuperação e expiração de sessão precisam de política aprovada e validação técnica antes do uso institucional.",
+    },
+    {
+      id: "deny-demo",
+      title: "Sessão sem autorização confirmada",
+      scope: "Acesso demonstrativo",
+      status: "Negado por padrão",
+      detail:
+        "O sistema deve negar quando conta, MFA, vínculo ou capacidade não puderem ser confirmados.",
+    },
+    {
+      id: "audit-demo",
+      title: "Evento de auditoria demonstrativo",
+      scope: "Sem identidade ou dado pessoal",
+      status: "Exemplo não persistido",
+      detail:
+        "Auditoria institucional deverá registrar autoria, horário e evento mínimo, sem expor credenciais ou dados assistenciais em logs.",
+    },
+  ],
+};
+
+const metrics = [
+  { label: "Unidades na prévia", value: "2", note: "Exemplos fictícios" },
+  { label: "Vínculos demonstrativos", value: "2", note: "Sem contas reais" },
+  { label: "Perfis apresentados", value: "5", note: "Sem permissões herdadas" },
+  {
+    label: "Acessos concedidos",
+    value: "0",
+    note: "Acesso real permanece fechado",
+  },
+];
+
+export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const [activeTab, setActiveTab] = useState<M01Tab>("organization");
+  const [query, setQuery] = useState("");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const visibleRows = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+    if (!normalizedQuery) return demoRows[activeTab];
+    return demoRows[activeTab].filter((row) =>
+      `${row.title} ${row.scope} ${row.status} ${row.detail}`
+        .toLocaleLowerCase("pt-BR")
+        .includes(normalizedQuery),
+    );
+  }, [activeTab, query]);
+
+  function selectTab(tab: M01Tab) {
+    setActiveTab(tab);
+    setExpandedId(null);
+    setQuery("");
+  }
+
+  return (
+    <section aria-labelledby="m01-title" className="space-y-6">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <p className="font-semibold">
+          Demonstração M01 — sem operação institucional
+        </p>
+        <p className="mt-1">
+          Dados totalmente fictícios. Não há API, banco, gravação local, criação
+          de contas ou concessão de papéis.
+        </p>
+      </div>
+
+      <header>
+        <p className="text-sm font-semibold text-emerald-800">
+          Fundação e cadastros · {module.id}
+        </p>
+        <h1
+          className="mt-1 text-3xl font-semibold tracking-tight"
+          id="m01-title"
+        >
+          {module.name}
+        </h1>
+        <p className="mt-2 max-w-3xl text-slate-600">{module.description}</p>
+      </header>
+
+      <section
+        aria-label="Indicadores demonstrativos"
+        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {metrics.map((metric) => (
+          <article
+            className="rounded-2xl border border-slate-200 bg-white p-5"
+            key={metric.label}
+          >
+            <p className="text-sm text-slate-500">{metric.label}</p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums">
+              {metric.value}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">{metric.note}</p>
+          </article>
+        ))}
+      </section>
+
+      <div className="rounded-2xl border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 p-4">
+          <nav aria-label="Seções M01" className="flex gap-2 overflow-x-auto">
+            {tabs.map((tab) => (
+              <button
+                aria-pressed={activeTab === tab.id}
+                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeTab === tab.id ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+                key={tab.id}
+                onClick={() => selectTab(tab.id)}
+                type="button"
+              >
+                {tab.label}
+              </button>
+            ))}
+          </nav>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="font-semibold">
+                {tabs.find((tab) => tab.id === activeTab)?.label}
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Registros sintéticos; revisão somente de leitura.
+              </p>
+            </div>
+            <label
+              className="w-full text-sm font-medium sm:max-w-xs"
+              htmlFor="m01-search"
+            >
+              Filtrar exemplos
+              <input
+                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                id="m01-search"
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Unidade, perfil ou situação"
+                type="search"
+                value={query}
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-5 py-3 font-semibold" scope="col">
+                  Registro
+                </th>
+                <th className="px-5 py-3 font-semibold" scope="col">
+                  Escopo
+                </th>
+                <th className="px-5 py-3 font-semibold" scope="col">
+                  Situação
+                </th>
+                <th className="px-5 py-3 font-semibold" scope="col">
+                  <span className="sr-only">Detalhes</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {visibleRows.map((row) => (
+                <tr className="align-top" key={row.id}>
+                  <th
+                    className="px-5 py-4 font-medium text-slate-900"
+                    scope="row"
+                  >
+                    {row.title}
+                  </th>
+                  <td className="px-5 py-4 text-slate-600">{row.scope}</td>
+                  <td className="px-5 py-4">
+                    <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700">
+                      {row.status}
+                    </span>
+                  </td>
+                  <td className="px-5 py-4 text-right">
+                    <button
+                      aria-expanded={expandedId === row.id}
+                      aria-controls={`m01-detail-${row.id}`}
+                      className="rounded-md px-2 py-1 font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                      onClick={() =>
+                        setExpandedId(expandedId === row.id ? null : row.id)
+                      }
+                      type="button"
+                    >
+                      {expandedId === row.id ? "Ocultar" : "Detalhes"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+              {visibleRows.length === 0 && (
+                <tr>
+                  <td
+                    className="px-5 py-8 text-center text-slate-500"
+                    colSpan={4}
+                  >
+                    Nenhum exemplo corresponde ao filtro.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {expandedId && (
+          <div
+            className="border-t border-slate-100 bg-slate-50 px-5 py-4"
+            id={`m01-detail-${expandedId}`}
+          >
+            <p className="text-sm text-slate-700">
+              {demoRows[activeTab].find((row) => row.id === expandedId)?.detail}
+            </p>
+          </div>
+        )}
+
+        <p
+          aria-live="polite"
+          className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500"
+        >
+          {visibleRows.length} exemplos visíveis · nenhum registro institucional
+          foi consultado.
+        </p>
+      </div>
+
+      <aside className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
+        <h2 className="font-semibold">Gate de segurança e homologação</h2>
+        <p className="mt-1">
+          Capacidades continuam bloqueadas. A matriz precisa de aprovação
+          institucional; os perfis não herdam permissões automaticamente, e
+          dados clínicos exigem autorização profissional própria.
+        </p>
+      </aside>
+    </section>
+  );
+}

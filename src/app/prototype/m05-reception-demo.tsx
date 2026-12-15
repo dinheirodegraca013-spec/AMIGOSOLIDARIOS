@@ -158,6 +158,7 @@ const equipmentOptions = [
 
 type LocalRequest = {
   protocol: string;
+  personId: string;
   person: string;
   form: string;
   indication: string;
@@ -172,6 +173,7 @@ export function M05ReceptionDemo() {
   const [equipment, setEquipment] = useState("");
   const [notice, setNotice] = useState("");
   const [requests, setRequests] = useState<LocalRequest[]>([]);
+  const [requestPersonFilter, setRequestPersonFilter] = useState("all");
 
   const filteredPeople = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("pt-BR");
@@ -194,6 +196,7 @@ export function M05ReceptionDemo() {
     setRequests((current) => [
       {
         protocol: `DEMO-${String(sequence).padStart(4, "0")}`,
+        personId: selectedPerson.id,
         person: selectedPerson.name,
         form: `${selectedForm.id} — ${selectedForm.name}`,
         indication: indication || "Sem indicação informada — exemplo fictício",
@@ -208,6 +211,11 @@ export function M05ReceptionDemo() {
     setIndication("");
     setEquipment("");
   }
+
+  const visibleRequests =
+    requestPersonFilter === "all"
+      ? requests
+      : requests.filter((request) => request.personId === requestPersonFilter);
 
   return (
     <section aria-labelledby="m05-title">
@@ -463,6 +471,35 @@ export function M05ReceptionDemo() {
             Pode haver mais de uma solicitação associada ao mesmo cadastro
             central.
           </p>
+          <fieldset className="mt-4 flex flex-wrap gap-2">
+            <legend className="sr-only">
+              Filtrar solicitações por beneficiário
+            </legend>
+            <button
+              aria-pressed={requestPersonFilter === "all"}
+              className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === "all" ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
+              onClick={() => setRequestPersonFilter("all")}
+              type="button"
+            >
+              Todas as pessoas ({requests.length})
+            </button>
+            {people.map((person) => {
+              const count = requests.filter(
+                (request) => request.personId === person.id,
+              ).length;
+              return (
+                <button
+                  aria-pressed={requestPersonFilter === person.id}
+                  className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === person.id ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
+                  key={person.id}
+                  onClick={() => setRequestPersonFilter(person.id)}
+                  type="button"
+                >
+                  {person.name} ({count})
+                </button>
+              );
+            })}
+          </fieldset>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -477,7 +514,7 @@ export function M05ReceptionDemo() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {requests.map((request) => (
+              {visibleRequests.map((request) => (
                 <tr key={request.protocol}>
                   <td className="px-5 py-4 font-mono">{request.protocol}</td>
                   <td className="px-5 py-4">{request.person}</td>
@@ -487,13 +524,15 @@ export function M05ReceptionDemo() {
                   <td className="px-5 py-4">Rascunho local · não enviado</td>
                 </tr>
               ))}
-              {requests.length === 0 && (
+              {visibleRequests.length === 0 && (
                 <tr>
                   <td
                     className="px-5 py-8 text-center text-slate-500"
                     colSpan={6}
                   >
-                    Nenhuma solicitação criada nesta sessão.
+                    {requests.length === 0
+                      ? "Nenhuma solicitação criada nesta sessão."
+                      : "Nenhuma solicitação deste cadastro nesta sessão."}
                   </td>
                 </tr>
               )}
