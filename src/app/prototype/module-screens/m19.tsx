@@ -111,19 +111,20 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
       >
         {[
-          ["Acompanhamentos na amostra", String(demoFollowUps.length)],
+          ["Acompanhamentos no recorte", String(visibleFollowUps.length)],
           [
-            "Em análise humana",
+            "Em análise humana no recorte",
             String(
-              demoFollowUps.filter((item) => item.status === "Em análise")
+              visibleFollowUps.filter((item) => item.status === "Em análise")
                 .length,
             ),
           ],
           [
-            "Retornos pendentes",
+            "Retornos pendentes no recorte",
             String(
-              demoFollowUps.filter((item) => item.status === "Retorno pendente")
-                .length,
+              visibleFollowUps.filter(
+                (item) => item.status === "Retorno pendente",
+              ).length,
             ),
           ],
           ["Elegibilidade ou benefícios", "Não calculados"],

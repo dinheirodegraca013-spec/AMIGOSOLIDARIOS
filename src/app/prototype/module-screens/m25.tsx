@@ -60,6 +60,87 @@ function MetricCard({
   );
 }
 
+function AggregateComparison({ scope }: { scope: Scope }) {
+  const current = aggregates.current[scope];
+  const previous = aggregates.previous[scope];
+  const rows: ReadonlyArray<{
+    id: keyof Aggregate;
+    label: string;
+  }> = [
+    { id: "ties", label: "Vínculos" },
+    { id: "pendingReview", label: "Revisões pendentes" },
+    { id: "schedules", label: "Jornadas em análise" },
+    { id: "absences", label: "Ausências" },
+  ];
+
+  return (
+    <div
+      aria-label="Comparação fictícia entre os períodos atual e anterior"
+      className="rounded-2xl border border-slate-200 bg-white p-5"
+      role="img"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="font-semibold text-slate-900">
+            Comparação por período
+          </h3>
+          <p className="mt-1 text-sm text-slate-600">
+            Contagens agregadas para o escopo selecionado
+          </p>
+        </div>
+        <div aria-hidden="true" className="flex gap-4 text-xs text-slate-600">
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-700" />
+            Atual
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-sm bg-slate-400" />
+            Anterior
+          </span>
+        </div>
+      </div>
+      <div className="mt-5 space-y-4">
+        {rows.map(({ id, label }) => {
+          const max = Math.max(current[id], previous[id], 1);
+          return (
+            <div className="grid gap-2 sm:grid-cols-[10rem_1fr]" key={id}>
+              <p className="self-center text-sm font-medium text-slate-700">
+                {label}
+              </p>
+              <div className="space-y-1.5">
+                {(
+                  [
+                    ["Atual", current[id], "bg-emerald-700"],
+                    ["Anterior", previous[id], "bg-slate-400"],
+                  ] as const
+                ).map(([periodLabel, value, colorClass]) => (
+                  <div
+                    className="flex items-center gap-2"
+                    key={`${id}-${periodLabel}`}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="h-2.5 min-w-1 flex-1 overflow-hidden rounded-full bg-slate-100"
+                    >
+                      <div
+                        className={`h-full rounded-full ${colorClass}`}
+                        style={{ width: `${(value / max) * 100}%` }}
+                      />
+                    </div>
+                    <span className="w-8 text-right text-xs tabular-nums text-slate-600">
+                      {value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [view, setView] = useState<View>("overview");
   const [scope, setScope] = useState<Scope>("all");
@@ -213,6 +294,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
               detail="Sem motivo, pessoa ou evento individual"
             />
           </div>
+          <AggregateComparison scope={scope} />
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h3 className="font-semibold">Resumo por categoria fictícia</h3>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">

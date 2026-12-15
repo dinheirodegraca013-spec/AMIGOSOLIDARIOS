@@ -140,4 +140,48 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     expect(result).toContain("Referência: REF-DEMO-001");
     expect(result).toContain("somente nesta tela");
   });
+
+  it("limpa o exemplo criado e reinicia os campos do formulário", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    selectValue("m04-beneficiary-select", "BEN-DEMO-002");
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(container.textContent).toContain("Cadastro central: BEN-DEMO-002");
+
+    const resetButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar exemplo e reiniciar",
+    );
+    if (!resetButton) throw new Error("Ação para reiniciar exemplo ausente");
+    act(() =>
+      resetButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="status"]')).toBeNull();
+
+    const reopenedButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!reopenedButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      reopenedButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(
+      container.querySelector<HTMLSelectElement>("#m04-beneficiary-select")
+        ?.value,
+    ).toBe("BEN-DEMO-001");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m04-origin-select")?.value,
+    ).toBe("Procura espontânea");
+  });
 });

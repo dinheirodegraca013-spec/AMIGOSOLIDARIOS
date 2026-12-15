@@ -102,7 +102,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
       </fieldset>
 
-      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)]">
+      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)_auto] md:items-end">
         <label className="text-sm font-medium" htmlFor="m08-search">
           Pesquisar exemplos
           <input
@@ -143,6 +143,22 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
             ))}
           </select>
         </label>
+        <button
+          className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={
+            !query && destinationFilter === "all" && statusFilter === "all"
+          }
+          onClick={() => {
+            setQuery("");
+            setDestinationFilter("all");
+            setStatusFilter("all");
+            setSelected(null);
+            setNotice("Filtros da demonstração removidos.");
+          }}
+          type="button"
+        >
+          Limpar filtros
+        </button>
       </div>
 
       <p

@@ -32,7 +32,11 @@ function clickButton(label: string) {
 
 describe("protótipo M03 — identidade central reutilizada", () => {
   it("vincula outro serviço à ficha selecionada sem criar novo cadastro", () => {
-    clickButton("Ver cadastro");
+    clickButton("Selecionar cadastro");
+    expect(container.querySelector("tbody tr")?.className).toContain(
+      "bg-emerald-50/70",
+    );
+    expect(container.textContent).toContain("Cadastro selecionado");
     const serviceSelect = container.querySelector<HTMLSelectElement>(
       "#m03-request-service",
     );
@@ -53,7 +57,7 @@ describe("protótipo M03 — identidade central reutilizada", () => {
   });
 
   it("não duplica um serviço já associado à mesma ficha", () => {
-    clickButton("Ver cadastro");
+    clickButton("Selecionar cadastro");
     const serviceSelect = container.querySelector<HTMLSelectElement>(
       "#m03-request-service",
     );

@@ -94,4 +94,42 @@ describe("protótipo M21 — contagem física local", () => {
     expect(container.textContent).toContain("Nenhum inventário foi fechado");
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("reinicia filtros, aba e contagem local em um único comando", () => {
+    const inventoryTab = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.includes("Contagem física"),
+    );
+    if (!inventoryTab) throw new Error("Aba de contagem física não encontrada");
+    act(() =>
+      inventoryTab.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const count = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Contagem fictícia — Sabonete líquido — exemplo fictício"]',
+    );
+    if (!count) throw new Error("Campo de contagem fictícia não encontrado");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(count, "9");
+      count.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(container.textContent).toContain("Diferença de exemplo: -3");
+
+    const reset = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Reiniciar demonstração"),
+    );
+    if (!reset) throw new Error("Botão de reinício não encontrado");
+    act(() => reset.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(
+      [...container.querySelectorAll("button")]
+        .find((button) => button.textContent?.includes("Itens e locais"))
+        ?.getAttribute("aria-current"),
+    ).toBe("page");
+    expect(container.textContent).not.toContain("Diferença de exemplo: -3");
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

@@ -83,4 +83,15 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     );
     expect(container.textContent).toContain("Nada foi enviado ou salvo.");
   });
+
+  it("fecha o formulário demonstrativo ao pressionar Escape", () => {
+    clickButton("Criar rascunho demonstrativo");
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
 });

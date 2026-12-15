@@ -75,6 +75,9 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
 
     clickButton("Contas e vínculos");
     expect(container.textContent).toContain("Encerrado — simulação local");
+    expect(container.textContent).not.toContain(
+      "Simulação local: a unidade foi inativada",
+    );
 
     clickButton("Instituição e unidades");
     openDetailsFor("Unidade fictícia A");

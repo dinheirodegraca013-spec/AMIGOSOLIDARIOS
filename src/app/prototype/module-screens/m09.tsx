@@ -7,6 +7,7 @@ import type { PrototypeModule } from "@/lib/prototype/types";
 export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [allRecords, setAllRecords] = useState(module.records);
   const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [service, setService] = useState("");
@@ -17,13 +18,17 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   const records = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    if (!normalizedQuery) return allRecords;
-    return allRecords.filter((record) =>
-      Object.values(record.values).some((value) =>
-        value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
-      ),
-    );
-  }, [allRecords, query]);
+    return allRecords.filter((record) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        Object.values(record.values).some((value) =>
+          value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+        );
+      const matchesStatus =
+        !statusFilter || record.values.status === statusFilter;
+      return matchesQuery && matchesStatus;
+    });
+  }, [allRecords, query, statusFilter]);
   const selectedRecord = records.find(({ id }) => id === selectedId);
 
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {
@@ -187,7 +192,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               reais.
             </p>
           </div>
-          <div className="w-full sm:max-w-sm">
+          <div className="grid w-full gap-3 sm:max-w-2xl sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.7fr)]">
             <label
               className="mb-1 block text-sm font-medium text-slate-800"
               htmlFor="m09-demo-search"
@@ -202,6 +207,27 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="search"
               value={query}
             />
+            <label
+              className="mt-3 block text-sm font-medium text-slate-800"
+              htmlFor="m09-demo-status-filter"
+            >
+              Filtrar por situação
+              <select
+                className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal"
+                id="m09-demo-status-filter"
+                onChange={(event) => setStatusFilter(event.target.value)}
+                value={statusFilter}
+              >
+                <option value="">Todas as situações</option>
+                {[...new Set(allRecords.map((record) => record.values.status))]
+                  .filter(Boolean)
+                  .map((value) => (
+                    <option key={value} value={value}>
+                      {value}
+                    </option>
+                  ))}
+              </select>
+            </label>
           </div>
         </div>
 
@@ -253,7 +279,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                     className="px-4 py-8 text-center text-slate-600"
                     colSpan={module.columns.length + 1}
                   >
-                    Nenhum exemplo corresponde à busca.
+                    Nenhum exemplo corresponde à pesquisa e ao filtro.
                   </td>
                 </tr>
               )}

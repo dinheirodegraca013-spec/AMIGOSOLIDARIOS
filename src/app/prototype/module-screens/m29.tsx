@@ -6,6 +6,7 @@ import type { PrototypeModule } from "@/lib/prototype/types";
 export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [documentType, setDocumentType] = useState("all");
   const [status, setStatus] = useState("all");
+  const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
 
@@ -29,9 +30,22 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
         const matchesType =
           documentType === "all" || values.documentType === documentType;
         const matchesStatus = status === "all" || values.status === status;
-        return matchesType && matchesStatus;
+        const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+        const searchableText = [
+          values.title,
+          values.documentType,
+          values.scope,
+          values.review,
+          values.status,
+          values.retention,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLocaleLowerCase("pt-BR");
+        const matchesQuery = searchableText.includes(normalizedQuery);
+        return matchesType && matchesStatus && matchesQuery;
       }),
-    [documentType, module.records, status],
+    [documentType, module.records, query, status],
   );
   const selectedRecord = records.find(({ id }) => id === selectedId);
 
@@ -93,10 +107,25 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
       >
         <h2 className="font-semibold">Catálogo demonstrativo</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Os filtros operam somente nestes exemplos no navegador. Não digite nem
-          procure dados pessoais.
+          Os filtros operam somente nestes exemplos no navegador. A busca não
+          consulta arquivos nem dados pessoais.
         </p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="block text-sm font-medium text-slate-800">
+            Buscar metadados fictícios
+            <input
+              aria-label="Buscar metadados fictícios"
+              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSelectedId(null);
+                setNotice("");
+              }}
+              placeholder="Título, tipo ou estado"
+              type="search"
+              value={query}
+            />
+          </label>
           <label className="block text-sm font-medium text-slate-800">
             Tipo documental fictício
             <select
@@ -149,12 +178,13 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
             onClick={() => {
               setDocumentType("all");
               setStatus("all");
+              setQuery("");
               setSelectedId(null);
               setNotice("");
             }}
             type="button"
           >
-            Limpar filtros
+            Limpar busca e filtros
           </button>
         </div>
       </section>

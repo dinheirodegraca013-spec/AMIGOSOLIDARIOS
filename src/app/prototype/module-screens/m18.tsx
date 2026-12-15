@@ -153,6 +153,53 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
         </button>
       </div>
 
+      <section aria-labelledby="m18-demo-summary" className="space-y-3">
+        <h3 className="font-semibold" id="m18-demo-summary">
+          Resumo dos exemplos exibidos
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {(
+            [
+              ["all", "Todos", vehicles.length],
+              [
+                "available",
+                "Disponíveis — exemplo",
+                vehicles.filter(
+                  ({ availability }) =>
+                    availabilityGroup(availability) === "available",
+                ).length,
+              ],
+              [
+                "maintenance",
+                "Em manutenção — exemplo",
+                vehicles.filter(
+                  ({ availability }) =>
+                    availabilityGroup(availability) === "maintenance",
+                ).length,
+              ],
+            ] as const
+          ).map(([value, label, count]) => (
+            <button
+              aria-pressed={filter === value}
+              className={`rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${filter === value ? "border-emerald-700 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-400"}`}
+              key={value}
+              onClick={() => setFilter(value)}
+              type="button"
+            >
+              <span className="block text-sm text-slate-600">{label}</span>
+              <span className="mt-1 block text-xl font-semibold text-slate-900">
+                {count}
+              </span>
+              <span className="sr-only">Filtrar exemplos por {label}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-slate-500">
+          Contagens dos registros fictícios deste protótipo; não representam a
+          frota institucional.
+        </p>
+      </section>
+
       <p aria-live="polite" className="text-sm text-slate-600">
         {visibleVehicles.length} veículo(s) fictício(s) visível(is).
       </p>

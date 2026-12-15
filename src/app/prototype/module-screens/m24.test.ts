@@ -88,4 +88,29 @@ describe("protótipo M24 — seleção de eventos", () => {
     expect(container.querySelector("#m24-detail-title")).toBeNull();
     expect(container.textContent).not.toContain(eventTitle);
   });
+
+  it("limpa a etapa e a data selecionadas de uma vez", () => {
+    const day18 = [...container.querySelectorAll("button")].find((button) =>
+      button.getAttribute("aria-label")?.startsWith("18 de dezembro"),
+    );
+    if (!day18) throw new Error("Data demonstrativa não encontrada");
+    act(() => day18.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+    act(() => {
+      filter.value = "Preparação";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Limpar filtros");
+    clickButton("Limpar filtros");
+
+    expect(filter.value).toBe("all");
+    expect(day18.getAttribute("aria-pressed")).toBe("false");
+    expect(container.textContent).toContain(
+      "2 exemplo(s) fictício(s) visíveis",
+    );
+  });
 });

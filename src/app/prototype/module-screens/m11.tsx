@@ -82,6 +82,17 @@ function formatWeek(date: Date) {
   }).format(date);
 }
 
+function formatWeekRange(start: Date) {
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  const formatter = new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  return `${formatter.format(start)} a ${formatter.format(end)}`;
+}
+
 export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [weekStart, setWeekStart] = useState(() =>
     getMonday(new Date(2026, 11, 14)),
@@ -206,8 +217,8 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
           <div>
             <h2 className="text-lg font-semibold">Agenda demonstrativa</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Semana iniciada em {formatWeek(weekStart)} ·{" "}
-              {visibleEvents.length} exemplos
+              Semana {formatWeekRange(weekStart)} · {visibleEvents.length}{" "}
+              exemplos
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

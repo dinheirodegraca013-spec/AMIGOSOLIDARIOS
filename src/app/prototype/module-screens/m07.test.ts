@@ -15,6 +15,14 @@ function getStatusFilter() {
   return filter;
 }
 
+function getSearchInput() {
+  const input = container.querySelector<HTMLInputElement>(
+    'input[aria-label="Buscar solicitação por protocolo ou nome fictício"]',
+  );
+  if (!input) throw new Error("Synthetic request search input not found");
+  return input;
+}
+
 function getProtocolButton(protocol: string) {
   const button = [...container.querySelectorAll("tbody button")].find(
     (item) => item.textContent === protocol,
@@ -59,6 +67,27 @@ describe("workspace demonstrativo M07", () => {
 
     expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
     expect(getProtocolButton("DEMO-M07-0002")).toBeTruthy();
+    expect(
+      container.querySelector("#m07-detail-title")?.parentElement?.textContent,
+    ).toContain("DEMO-M07-0002");
+  });
+
+  it("busca por protocolo fictício e atualiza a seleção visível", () => {
+    const search = getSearchInput();
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "demo-m07-0002");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(getProtocolButton("DEMO-M07-0002")).toBeTruthy();
+    expect(container.querySelector("tbody")?.textContent).not.toContain(
+      "DEMO-M07-0001",
+    );
     expect(
       container.querySelector("#m07-detail-title")?.parentElement?.textContent,
     ).toContain("DEMO-M07-0002");

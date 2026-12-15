@@ -174,6 +174,9 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
                   Itens fictícios
                 </th>
                 <th className="px-4 py-3 font-semibold" scope="col">
+                  Participação na amostra
+                </th>
+                <th className="px-4 py-3 font-semibold" scope="col">
                   Observação
                 </th>
               </tr>
@@ -188,6 +191,19 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {category.label}
                   </th>
                   <td className="px-4 py-4 text-slate-700">{category.count}</td>
+                  <td className="px-4 py-4 text-slate-700">
+                    <div className="flex items-center gap-3">
+                      <progress
+                        aria-label={`${category.label}: ${Math.round((category.count / sampleCount) * 100)}% da amostra sintética`}
+                        className="h-2 w-24 accent-emerald-700"
+                        max={sampleCount}
+                        value={category.count}
+                      />
+                      <span className="tabular-nums">
+                        {Math.round((category.count / sampleCount) * 100)}%
+                      </span>
+                    </div>
+                  </td>
                   <td className="px-4 py-4 text-slate-600">{category.note}</td>
                 </tr>
               ))}
@@ -195,7 +211,7 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <tr>
                   <td
                     className="px-4 py-10 text-center text-slate-600"
-                    colSpan={3}
+                    colSpan={4}
                   >
                     Nenhuma categoria sintética corresponde ao filtro.
                   </td>

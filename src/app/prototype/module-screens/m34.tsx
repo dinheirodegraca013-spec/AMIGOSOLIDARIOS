@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 const illustrativeBars = [
@@ -23,6 +23,17 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [notice, setNotice] = useState(
     "Demonstração: indicadores sem valores calculados e sem conexão com dados institucionais.",
   );
+
+  useEffect(() => {
+    if (!selected) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelected(null);
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selected]);
 
   const visibleIndicators = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");

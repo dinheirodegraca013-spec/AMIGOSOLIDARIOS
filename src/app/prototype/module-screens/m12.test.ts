@@ -30,6 +30,16 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function pressKey(label: string, key: string) {
+  const button = [...container.querySelectorAll("button")].find(
+    (candidate) => candidate.textContent?.trim() === label,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() =>
+    button.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true })),
+  );
+}
+
 describe("protótipo M12 — bloqueio clínico", () => {
   it("mantém a área clínica bloqueada sem carregar dados após navegar", () => {
     clickButton("Ver gate de medicina");
@@ -49,5 +59,17 @@ describe("protótipo M12 — bloqueio clínico", () => {
       "Não altera permissões nem libera acesso clínico",
     );
     expect(container.textContent).toContain("Acesso clínico bloqueado");
+  });
+
+  it("navega pelas abas com teclado sem abrir áreas clínicas", () => {
+    pressKey("Visão geral", "ArrowRight");
+
+    const medicineTab = [...container.querySelectorAll('[role="tab"]')].find(
+      (tab) => tab.textContent?.trim() === "Medicina",
+    );
+    expect(medicineTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(medicineTab);
+    expect(container.textContent).toContain("Acesso clínico bloqueado");
+    expect(container.querySelectorAll("input, textarea")).toHaveLength(0);
   });
 });

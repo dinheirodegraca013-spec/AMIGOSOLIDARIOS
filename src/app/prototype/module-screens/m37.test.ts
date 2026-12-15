@@ -66,4 +66,15 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
     expect(container.querySelector("#m37-selected-record")).toBeNull();
     expect(container.textContent).toContain("Ativo patrimonial candidato");
   });
+
+  it("fecha os detalhes com Escape", () => {
+    selectExample("F08 de exemplo");
+    expect(container.querySelector("#m37-selected-record")).not.toBeNull();
+
+    act(() =>
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })),
+    );
+
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+  });
 });

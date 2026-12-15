@@ -89,4 +89,26 @@ describe("protótipo M28 — controles financeiros informativos", () => {
       "Fonte, classificação e comprovante",
     );
   });
+
+  it("limpa a busca e a área selecionada em uma ação", () => {
+    clickButton("Receitas — fontes e recursos");
+    setSearch("sem correspondência");
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      0,
+    );
+
+    clickButton("Limpar filtros");
+
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      5,
+    );
+    expect(
+      container.querySelector<HTMLInputElement>("#m28-demo-filter")?.value,
+    ).toBe("");
+    expect(
+      [...container.querySelectorAll("button")].find(
+        (button) => button.textContent?.trim() === "Limpar filtros",
+      )?.disabled,
+    ).toBe(true);
+  });
 });

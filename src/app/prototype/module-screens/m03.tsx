@@ -222,7 +222,14 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredRecords.map((record) => (
-                  <tr key={record.reference}>
+                  <tr
+                    key={record.reference}
+                    className={
+                      selectedReference === record.reference
+                        ? "bg-emerald-50/70"
+                        : undefined
+                    }
+                  >
                     <td className="px-5 py-4 font-medium text-slate-900">
                       {record.reference}
                     </td>
@@ -246,8 +253,11 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                         }}
                         className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                         aria-pressed={selectedReference === record.reference}
+                        aria-label={`Selecionar cadastro ${record.reference}`}
                       >
-                        Ver cadastro
+                        {selectedReference === record.reference
+                          ? "Cadastro selecionado"
+                          : "Selecionar cadastro"}
                       </button>
                     </td>
                   </tr>

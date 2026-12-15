@@ -98,4 +98,14 @@ describe("protótipo M23 — cursos demonstrativos", () => {
 
     expect(container.textContent).not.toContain("Revisão da proposta:");
   });
+
+  it("limpa os detalhes ao sair do catálogo e não os restaura ao voltar", () => {
+    clickButton("Revisar proposta");
+    expect(container.textContent).toContain("Revisão da proposta:");
+
+    clickButton("Planejamento de turmas");
+    clickButton("Catálogo demonstrativo");
+
+    expect(container.textContent).not.toContain("Revisão da proposta:");
+  });
 });

@@ -64,4 +64,29 @@ describe("protótipo M22 — jornada local de doações", () => {
       "nenhum dado foi consultado ou salvo",
     );
   });
+
+  it("permite limpar a busca local e restaurar os exemplos", () => {
+    clickButton("Propostas");
+    const search =
+      container.querySelector<HTMLInputElement>("#m22-demo-filter");
+    expect(search).not.toBeNull();
+
+    act(() => {
+      if (search) {
+        Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          "value",
+        )?.set?.call(search, "sem correspondência");
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde ao filtro.",
+    );
+    clickButton("Limpar filtro");
+
+    expect(search?.value).toBe("");
+    expect(container.textContent).toContain("Organização demonstrativa A");
+  });
 });

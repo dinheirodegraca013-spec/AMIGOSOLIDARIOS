@@ -72,4 +72,37 @@ describe("protótipo M26 — quadro demonstrativo", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
     expect(container.querySelector("[role='status']")).toBeNull();
   });
+
+  it("permite limpar filtros mesmo quando ainda há resultados", () => {
+    const search = container.querySelector<HTMLInputElement>("#m26-search");
+    if (!search) throw new Error("Campo de busca não encontrado");
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("Setter do campo de busca não encontrado");
+
+    act(() => {
+      setter.call(search, "Recepção");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clearButton)
+      throw new Error("Ação para limpar filtros não encontrada");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent?.trim() === "Limpar filtros",
+      ),
+    ).toBe(false);
+  });
 });

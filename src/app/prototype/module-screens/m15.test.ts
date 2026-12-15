@@ -96,4 +96,39 @@ describe("protótipo M15 — fila domiciliar local", () => {
       "HC-DEMO-01 · Fisioterapia domiciliar",
     );
   });
+
+  it("permite limpar a busca e os filtros pelo estado vazio", () => {
+    const search = container.querySelector<HTMLInputElement>("#m15-search");
+    if (!search) throw new Error("Busca da fila não encontrada");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "sem correspondência");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Nenhum exemplo corresponde");
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar busca e filtros",
+    );
+    if (!clearButton)
+      throw new Error("Ação para limpar filtros não encontrada");
+
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain(
+      "HC-DEMO-01 · Fisioterapia domiciliar",
+    );
+    expect(container.textContent).toContain(
+      "HC-DEMO-02 · Psicologia domiciliar",
+    );
+  });
 });

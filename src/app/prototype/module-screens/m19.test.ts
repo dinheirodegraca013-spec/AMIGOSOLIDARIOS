@@ -58,6 +58,28 @@ describe("protótipo M19 — detalhes compatíveis com filtros", () => {
     expect(container.textContent).not.toContain("Detalhes de DEMO-02");
   });
 
+  it("atualiza os indicadores demonstrativos conforme o filtro", () => {
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m19-status-filter");
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Retorno pendente";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    const summary = container.querySelector(
+      '[aria-label="Resumo demonstrativo"]',
+    );
+    if (!summary) throw new Error("Resumo demonstrativo não encontrado");
+    const metric = [...summary.querySelectorAll("article")].find(
+      (card) =>
+        card.querySelector("h3")?.textContent === "Acompanhamentos no recorte",
+    );
+
+    expect(metric?.textContent).toContain("1");
+    expect(container.textContent).toContain("Retornos pendentes no recorte1");
+  });
+
   it("fecha os detalhes ao alterar a pesquisa", () => {
     clickButton("Ver detalhes de DEMO-01");
     const search = container.querySelector<HTMLInputElement>("#m19-search");

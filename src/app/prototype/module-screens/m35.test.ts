@@ -58,6 +58,12 @@ describe("protótipo M35 — governança da IA gerencial", () => {
       "Nenhum exemplo fictício corresponde à busca.",
     );
     expect(container.textContent).toContain("0 de 3 exemplos");
+
+    clickButton("Limpar busca");
+    expect(container.textContent).toContain("3 de 3 exemplos");
+    expect(container.textContent).toContain(
+      "Tendências operacionais por período",
+    );
   });
 
   it("explica a situação dos gates sem ativar geração ou conexão de dados", () => {

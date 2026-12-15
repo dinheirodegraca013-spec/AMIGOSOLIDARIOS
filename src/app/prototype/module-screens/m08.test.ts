@@ -71,4 +71,31 @@ describe("protótipo M08 — filtro e detalhe", () => {
     );
     expect(container.textContent).toContain("ENC-DEMO-002");
   });
+
+  it("limpa os filtros e restaura a lista de exemplos", () => {
+    const search = container.querySelector<HTMLInputElement>("#m08-search");
+    if (!search) throw new Error("Campo de pesquisa não encontrado");
+    const valueSetter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!valueSetter) throw new Error("Setter de pesquisa não encontrado");
+    act(() => {
+      valueSetter.call(search, "sem resultado");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+
+    const reset = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!reset) throw new Error("Botão Limpar filtros não encontrado");
+    act(() => reset.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain("ENC-DEMO-001");
+    expect(container.textContent).toContain("ENC-DEMO-002");
+  });
 });

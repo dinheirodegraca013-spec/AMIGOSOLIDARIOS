@@ -67,4 +67,32 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
       "Detalhes do exemplo SOL-EXEMPLO-01",
     );
   });
+
+  it("limpa a pesquisa e a situação em um único controle", () => {
+    const input = container.querySelector<HTMLInputElement>("#m10-search");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m10-status-filter");
+    if (!input || !filter)
+      throw new Error("Controles de filtro não encontrados");
+
+    act(() => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(input, "SOL-EXEMPLO-02");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      filter.value = m10.records[1]?.values.followUpStatus ?? "";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    const clearButton =
+      container.querySelector<HTMLButtonElement>("#m10-clear-filters");
+    if (!clearButton) throw new Error("Ação de limpar filtros não encontrada");
+    act(() => clearButton.click());
+
+    expect(input.value).toBe("");
+    expect(filter.value).toBe("all");
+    expect(container.textContent).toContain("2 de 2 exemplos visíveis");
+  });
 });

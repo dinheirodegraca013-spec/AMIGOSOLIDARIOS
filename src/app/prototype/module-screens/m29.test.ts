@@ -86,4 +86,38 @@ describe("protótipo M29 — metadados documentais", () => {
       "Termo administrativo — exemplo",
     );
   });
+
+  it("busca somente metadados demonstrativos e permite limpar a busca", () => {
+    const search = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Buscar metadados fictícios"]',
+    );
+    if (!search) throw new Error("Busca de metadados não encontrada");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "patrimonial");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Documento patrimonial — exemplo");
+    expect(container.textContent).not.toContain(
+      "Termo administrativo — exemplo",
+    );
+    expect(container.textContent).toContain("1 de 2 exemplos fictícios");
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.trim() === "Limpar busca e filtros",
+    );
+    if (!clearButton) throw new Error("Ação de limpeza não encontrada");
+
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain("2 de 2 exemplos fictícios");
+  });
 });

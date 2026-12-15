@@ -77,4 +77,37 @@ describe("protótipo M20 — detalhe local da solicitação", () => {
     );
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("limpa pesquisa e etapa e restaura todos os exemplos locais", () => {
+    const search =
+      container.querySelector<HTMLInputElement>("#m20-demo-search");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m20-stage-filter");
+    if (!search || !filter) throw new Error("Controles M20 não encontrados");
+
+    act(() => {
+      search.value = "DEMO-20-001";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => {
+      filter.value = "Avaliação humana pendente";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clearButton) throw new Error("Limpar filtros não encontrado");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(filter.value).toBe("all");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(
+      m20.records.length,
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

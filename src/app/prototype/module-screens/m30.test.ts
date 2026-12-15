@@ -36,6 +36,14 @@ function selectCategory(value: string) {
 describe("protótipo M30 — filtro de categorias sintéticas", () => {
   it("filtra a amostra e limpa o filtro sem acessar dados operacionais", () => {
     expect(container.textContent).toContain("6 de 6 itens fictícios");
+    expect(container.textContent).toContain("50%");
+    expect(container.textContent).toContain("33%");
+    expect(container.textContent).toContain("17%");
+    expect(
+      container
+        .querySelector('progress[aria-label^="Continuidade operacional"]')
+        ?.getAttribute("aria-label"),
+    ).toContain("50% da amostra sintética");
 
     selectCategory("privacy");
 

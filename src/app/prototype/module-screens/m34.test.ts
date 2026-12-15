@@ -68,4 +68,21 @@ describe("M34 — recortes gerenciais bloqueados", () => {
 
     expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it("fecha a definição pelo teclado com Escape", () => {
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum indicador candidato foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
 });

@@ -184,6 +184,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
     setActiveTab(tab);
     setExpandedId(null);
     setQuery("");
+    setLifecycleNotice("");
   }
 
   function simulateUnitLifecycle() {
@@ -285,7 +286,10 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
               <input
                 className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m01-search"
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setLifecycleNotice("");
+                }}
                 placeholder="Unidade, perfil ou situação"
                 type="search"
                 value={query}
@@ -332,9 +336,10 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                       aria-expanded={expandedId === row.id}
                       aria-controls={`m01-detail-${row.id}`}
                       className="rounded-md px-2 py-1 font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
-                      onClick={() =>
-                        setExpandedId(expandedId === row.id ? null : row.id)
-                      }
+                      onClick={() => {
+                        setExpandedId(expandedId === row.id ? null : row.id);
+                        setLifecycleNotice("");
+                      }}
                       type="button"
                     >
                       {expandedId === row.id ? "Ocultar" : "Detalhes"}

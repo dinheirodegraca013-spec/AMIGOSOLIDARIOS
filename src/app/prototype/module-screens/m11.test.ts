@@ -67,6 +67,7 @@ describe("M11 — agenda demonstrativa", () => {
   });
 
   it("limpa a seleção ao mudar semana e oferece retorno à semana demonstrativa", () => {
+    expect(container.textContent).toContain("Semana 14/12/2026 a 20/12/2026");
     clickButton("Lista");
     const detailsButton = container.querySelector("tbody button");
     if (!detailsButton) throw new Error("Exemplo inicial não encontrado");
@@ -77,6 +78,7 @@ describe("M11 — agenda demonstrativa", () => {
 
     clickButton("Próxima semana");
     expect(container.querySelector("#m11-demo-detail-heading")).toBeNull();
+    expect(container.textContent).toContain("Semana 21/12/2026 a 27/12/2026");
     expect(container.textContent).toContain("0 exemplos");
 
     clickButton("Semana demonstrativa");

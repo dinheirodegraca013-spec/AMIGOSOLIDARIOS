@@ -79,6 +79,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-pressed={view === item.id}
             onClick={() => {
               setView(item.id);
+              setSelectedId(null);
               setNotice("");
             }}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${

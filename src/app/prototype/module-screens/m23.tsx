@@ -84,6 +84,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   function changeTab(tab: M23Tab) {
     setActiveTab(tab);
+    setSelectedId(null);
     setPlanningPreview(false);
   }
 

@@ -68,4 +68,24 @@ describe("protótipo M14 — agenda demonstrativa", () => {
       "Não é um horário, reserva ou compromisso disponível.",
     );
   });
+
+  it("limpa os detalhes abertos quando o filtro oculta o exemplo", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+
+    const filter = container.querySelector<HTMLSelectElement>(
+      "#m14-modality-filter",
+    );
+    if (!filter) throw new Error("Modality filter not found");
+
+    act(() => {
+      filter.value = "Domiciliar";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Bloco demonstrativo 02");
+    expect(container.textContent).not.toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+  });
 });

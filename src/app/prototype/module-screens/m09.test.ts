@@ -47,7 +47,33 @@ describe("protótipo M09 — registro local de atendimento", () => {
     });
 
     expect(container.textContent).toContain(
-      "Nenhum exemplo corresponde à busca.",
+      "Nenhum exemplo corresponde à pesquisa e ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+  });
+
+  it("filtra a fila pela situação e fecha detalhes que saem do resultado", () => {
+    const viewButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver exemplo"),
+    );
+    if (!viewButton) throw new Error("Ação de detalhes não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo fictício");
+
+    const filter = container.querySelector<HTMLSelectElement>(
+      "#m09-demo-status-filter",
+    );
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Aguardando retorno (candidato)";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("1 exemplo(s) visível(is)");
+    expect(container.textContent).toContain(
+      "Atendimento administrativo — exemplo",
     );
     expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
   });

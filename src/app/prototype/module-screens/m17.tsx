@@ -232,7 +232,10 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <span className="sr-only">Pesquisar exemplos</span>
                 <input
                   className="w-56 rounded-lg border border-slate-300 px-3 py-2"
-                  onChange={(event) => setSearch(event.target.value)}
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setSelectedRecordId(null);
+                  }}
                   placeholder="Pesquisar exemplos"
                   type="search"
                   value={search}
@@ -242,7 +245,10 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <span className="sr-only">Filtrar exemplos</span>
                 <select
                   className="rounded-lg border border-slate-300 px-3 py-2"
-                  onChange={(event) => setStatusFilter(event.target.value)}
+                  onChange={(event) => {
+                    setStatusFilter(event.target.value);
+                    setSelectedRecordId(null);
+                  }}
                   value={statusFilter}
                 >
                   <option value="todos">Todos os exemplos</option>

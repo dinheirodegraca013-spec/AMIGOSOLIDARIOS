@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 type CatalogTab = "Catálogos" | "Serviços e setores" | "Parâmetros" | "Versões";
@@ -100,6 +100,17 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
       return matchesTab && matchesQuery && matchesReview;
     });
   }, [activeTab, query, records, reviewFilter]);
+
+  useEffect(() => {
+    if (!formOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setFormOpen(false);
+    }
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [formOpen]);
 
   function addLocalDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

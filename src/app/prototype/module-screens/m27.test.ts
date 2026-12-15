@@ -23,6 +23,24 @@ afterEach(() => {
 });
 
 describe("protótipo M27 — busca local de patrimônio", () => {
+  it("mostra o catálogo de campos candidatos sem habilitar entrada de dados", () => {
+    const toggle = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Consultar campos"),
+    );
+    if (!toggle) throw new Error("Ação de campos candidatos não encontrada");
+
+    expect(container.textContent).not.toContain("Classe do bem");
+    act(() => toggle.click());
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(container.textContent).toContain("Classe do bem");
+    expect(container.textContent).toContain("Proposta pendente de homologação");
+    expect(container.querySelector("input[name='assetClass']")).toBeNull();
+
+    act(() => toggle.click());
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(container.textContent).not.toContain("Classe do bem");
+  });
+
   it("abre e fecha a ficha apenas para consulta demonstrativa", () => {
     const open = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Ver ficha demonstrativa"),

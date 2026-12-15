@@ -137,6 +137,18 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             {visibleRecords.length} áreas demonstrativas visíveis
           </p>
+          <button
+            className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!query && activeScreen === module.screens[0]}
+            onClick={() => {
+              setQuery("");
+              setActiveScreen(module.screens[0] ?? "Visão geral");
+              setExpandedRecordId(null);
+            }}
+            type="button"
+          >
+            Limpar filtros
+          </button>
         </div>
 
         <section

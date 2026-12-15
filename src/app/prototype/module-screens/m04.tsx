@@ -417,6 +417,23 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <li key={line}>{line}</li>
               ))}
             </ul>
+            <button
+              className="mt-3 rounded-lg border border-blue-300 px-3 py-2 text-sm font-medium text-blue-950 hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
+              onClick={() => {
+                setSimulatedEntry([]);
+                setBeneficiaryId("BEN-DEMO-001");
+                setInitialOrigin("Procura espontânea");
+                setReferralType("Sem indicação");
+                setReferralInstitution("");
+                setReferralReference("");
+                setRequestedService("Atendimento institucional");
+                setContactChannel("Não informado");
+                setFormOpen(false);
+              }}
+              type="button"
+            >
+              Limpar exemplo e reiniciar
+            </button>
           </div>
         )}
       </div>

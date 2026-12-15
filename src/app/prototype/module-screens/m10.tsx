@@ -39,6 +39,7 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
     (record) => record.id === selectedId,
   );
   const flow = module.flow;
+  const hasActiveFilters = query.trim().length > 0 || statusFilter !== "all";
 
   function renderRecordDetails(record: PrototypeRecord) {
     return module.columns.map((column) => (
@@ -162,9 +163,24 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             )}
           </div>
-          <p aria-live="polite" className="mt-3 text-sm text-slate-600">
-            {rows.length} de {module.records.length} exemplos visíveis
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p aria-live="polite" className="text-sm text-slate-600">
+              {rows.length} de {module.records.length} exemplos visíveis
+            </p>
+            <button
+              className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={!hasActiveFilters}
+              id="m10-clear-filters"
+              onClick={() => {
+                setQuery("");
+                setStatusFilter("all");
+                setSelectedId(null);
+              }}
+              type="button"
+            >
+              Limpar filtros
+            </button>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
