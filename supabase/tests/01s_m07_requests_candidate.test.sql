@@ -52,6 +52,27 @@ INSERT INTO public.beneficiaries(full_name,origin_unit_id,created_by)
 INSERT INTO public.beneficiaries(full_name,origin_unit_id,created_by)
   SELECT 'M07 synthetic beneficiary B',id,'faca1d00-0000-4000-8000-000000000072'
   FROM public.units WHERE name='M07 atomic request unit B';
+INSERT INTO public.user_unit_assignments(auth_user_id,unit_id)
+SELECT 'faca1d00-0000-4000-8000-000000000072',id
+FROM public.units WHERE name='M07 atomic request unit A';
+INSERT INTO public.user_roles(
+  auth_user_id,role_code,scope_type,unit_id,unit_assignment_id,assigned_by,
+  is_approved,approved_at,approved_by
+)
+SELECT assignment.auth_user_id,'MANAGER','unit',unit.id,assignment.assignment_id,
+       assignment.auth_user_id,true,transaction_timestamp(),assignment.auth_user_id
+FROM public.units AS unit
+JOIN public.user_unit_assignments AS assignment ON assignment.unit_id=unit.id
+WHERE unit.name='M07 atomic request unit A'
+  AND assignment.auth_user_id='faca1d00-0000-4000-8000-000000000072';
+INSERT INTO public.role_permissions(
+  role_code,permission_code,scope_type,unit_id,is_approved,approved_at,approved_by
+)
+SELECT 'MANAGER',permission.code,'unit',unit.id,true,transaction_timestamp(),
+       'faca1d00-0000-4000-8000-000000000072'
+FROM public.units AS unit
+CROSS JOIN (VALUES ('requests.records.manage'),('beneficiary.identity.read')) AS permission(code)
+WHERE unit.name='M07 atomic request unit A';
 
 CREATE FUNCTION private.sigs_test_reject_request_event()
 RETURNS trigger LANGUAGE plpgsql SET search_path = '' AS $function$
