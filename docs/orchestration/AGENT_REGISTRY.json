@@ -1198,5 +1198,24 @@
     "ci_run_id": 49454912363,
     "ci_state": "FAILURE_DATABASE_STARTUP",
     "preview": "READY on selected project amigosolidariosofc"
+  },
+  "latest_backend_integration_wave": {
+    "observed_at": "2026-12-15T03:43:16Z",
+    "task": "integrar submissão M05 ao POST protegido de solicitações e revisão independente",
+    "spawned_subagents": 5,
+    "completed_subagents": 5,
+    "active_subagents": 0,
+    "peak_simultaneous": 3,
+    "agents": [
+      {"agent_id": "/root/m01_api_review", "task": "revisão read-only de integração M01", "status": "COMPLETED", "result": "endpoints já exigem AAL2/capacidades; auth e banco real ainda bloqueiam fluxo E2E"},
+      {"agent_id": "/root/m05_api_review", "task": "revisão read-only do fluxo M05/M07", "status": "COMPLETED", "result": "POST existente aceita F01-F08 com payload mínimo; GET permanece bloqueado"},
+      {"agent_id": "/root/ci_failure_review", "task": "verificar resultado do CI #125", "status": "COMPLETED", "result": "aplicação e Gitleaks SUCCESS; Supabase startup FAILURE; causa não classificada"},
+      {"agent_id": "/root/m05_security_review", "task": "revisão de segurança independente M05", "status": "COMPLETED", "result": "nenhum bypass encontrado; payload sem PII/clínico"},
+      {"agent_id": "/root/m05_test_review", "task": "revisão independente dos testes M05", "status": "COMPLETED", "result": "sugeriu UUID v4 e testes para erro/malformed success, incluídos"}
+    ],
+    "scope": "análises read-only e revisões; implementação M05 pelo agente principal",
+    "remote_publication": "pending",
+    "production_changed": false,
+    "hosted_database_changed": false
   }
 }

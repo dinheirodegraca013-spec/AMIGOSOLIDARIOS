@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-15T03:43:16Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -516,5 +516,24 @@
       "completed": 33,
       "active": 0
     }
+  },
+  "m05_request_submission_checkpoint": {
+    "observed_at": "2026-12-15T03:43:16Z",
+    "branch": "codex/sigs-m05-request-submit-2026-12-15",
+    "status": "local_candidate_testing; not institutionally homologated",
+    "delivery": "M05 reception now submits F01-F08 to existing protected POST requests endpoint with minimal payload; F08 requires equipment selection; restricted identity/clinical fields omitted.",
+    "security": "Backend still enforces AAL2 and explicit unit-scoped capabilities; no grants, RLS, hosted migrations, production or institutional access were changed.",
+    "local_validation": {
+      "focused_tests": "22/22",
+      "full_vitest": "1190/1190 across 130 files",
+      "node_tests": "39/39",
+      "biome": "PASS, 331 files",
+      "typecheck": "PASS",
+      "build": "PASS, Webpack, 69 routes",
+      "diff_check": "PASS"
+    },
+    "independent_review": "Two reviewers found no authorization bypass; minimal request payload confirmed. UUIDv4 success validation added.",
+    "remote_ci": "Not yet run for this branch. Existing CI #125 passed application and Gitleaks but failed starting Supabase; database tests skipped.",
+    "remaining_gate": "Verify actual authenticated DEV request and DB migrations/pgTAP after CI Supabase startup is recovered; institutional homologation still required."
   }
 }

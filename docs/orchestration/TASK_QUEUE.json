@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-15T03:43:16Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -12,6 +12,28 @@
     "HOMOLOGATED"
   ],
   "tasks": [
+    {
+      "id": "M05-API-002",
+      "module": "M05 reception / M07 requests",
+      "requirement": "submit F01-F08 through existing protected request API without duplicating beneficiary data",
+      "priority": "P0",
+      "owner": "root",
+      "status": "TESTING",
+      "depends_on": [
+        "M01 authenticated unit scope",
+        "M03 central beneficiary",
+        "M07 candidate request POST"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
+        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
+      ],
+      "acceptance": "F01-F08 send only beneficiaryId, formId/version, referral and equipmentRequested for F08; backend remains authoritative for AAL2 and unit capabilities; UI claims provisional protocol only on valid success; personal/clinical fields omitted",
+      "evidence": "22 focused component tests pass; full npm test: 1190 Vitest tests across 130 files plus 39 Node tests; Biome 331 files, typecheck, Webpack build (69 routes), and diff-check pass. Independent security review found no authorization bypass.",
+      "commit": null,
+      "pr": null,
+      "tests": "UI uses mocked fetch; live Auth/RLS/RPC/pgTAP not verified because CI #125 failed at local Supabase startup. Institutional approval remains required."
+    },
     {
       "id": "FE-PROTOTYPE-001",
       "module": "M01-M37",
