@@ -1,48 +1,50 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T09:30:08Z",
-    "branch": "codex/op-sigs-m02-association-ui-review",
-    "local_head": "19e03ad0ee8aa2f759a282760bef213195e21980",
+    "observed_at": "2026-12-15T09:38:40Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "op-m03-profile-race-review (candidate based on current PR head)",
     "remote_pr": 4,
-    "remote_head": "b143e868f2789d58a58b46bdb913406992787c85",
+    "remote_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
     "active_subagents": 0,
     "agents_spawned_this_wave": 0,
-    "unique_reused_subagents": 3,
-    "follow_up_tasks": 3,
-    "peak_simultaneous_subagents_this_wave": 1,
+    "unique_reused_subagents": 4,
+    "follow_up_tasks": 4,
+    "peak_simultaneous_subagents_this_wave": 2,
     "usage": {
-      "five_hour_used_percent": 52,
-      "five_hour_remaining_percent": 48,
+      "five_hour_used_percent": 54,
+      "five_hour_remaining_percent": 46,
       "five_hour_reset": "2026-12-15T10:33:06Z",
-      "five_hour_hours_to_reset": 1.05,
-      "weekly_used_percent": 23,
-      "weekly_remaining_percent": 77,
+      "five_hour_hours_to_reset": 0.91,
+      "weekly_used_percent": 24,
+      "weekly_remaining_percent": 76,
       "weekly_reset": "2026-12-22T00:33:26Z",
-      "weekly_hours_to_reset": 159.05,
+      "weekly_hours_to_reset": 157,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": 12,
       "token_budget_remaining": "unavailable"
     },
     "budget_calculator": {
       "advice": "conservative wave; observed rate unavailable",
-      "weekly_sustainable_pp_h": 0.408677
+      "five_hour_sustainable_pp_h": 37.362637,
+      "weekly_sustainable_pp_h": 0.407643
     },
     "local_validation": {
-      "M01": "39/39 focused; Biome and diff-check PASS; no gap found",
-      "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS; auth denial clears stale panel state",
-      "M07": "focused 4/4; prior full suite 1274/1274 in 132 files; Node 39/39; Biome; typecheck; Webpack 69 routes",
-      "M08": "focused 4/4; Biome; typecheck; diff-check PASS"
+      "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS",
+      "M03": "static cleanup review; bash -n and diff-check PASS; database race not executed",
+      "M01": "39/39 focused; no gap found",
+      "M07": "focused 4/4; prior full suite 1274/1274 in 132 files",
+      "M08": "focused 4/4; Biome/typecheck/diff-check PASS"
     },
-    "remote_ci_145": {
+    "remote_ci_146": {
       "application": "SUCCESS",
       "security": "SUCCESS",
-      "database": "FAILURE at Start isolated local Supabase stack; zero containers",
+      "database": "FAILURE at Start isolated local Supabase stack",
       "migrations_pgtap_auth_mfa_races": "NOT RUN"
     },
     "scope": {
       "prototype_routes": "37/37; demonstrations only",
       "hosted_dev_operational_persistence": "0/37 verified",
-      "core_e2e": "0/1 accepted; pgTAP not run in latest CI",
+      "core_e2e": "0/1 accepted; M03 two-session race pending",
       "production_changed": false,
       "hosted_dev_changed": false
     },
@@ -54,7 +56,7 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
-    "next": "Publish M02 fail-closed UI handling in one checkpoint; continue only safe integrations. CI Supabase startup and institutional DEV configuration remain open."
+    "next": "Validate M03 race cleanup on a runnable local Supabase CI stack; no audit mutation or institutional grants."
   },
   "updated_at": "2026-12-15T05:33:19Z",
   "verified": {

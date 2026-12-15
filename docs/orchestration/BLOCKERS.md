@@ -145,3 +145,6 @@ Atualizado: 2026-12-14T13:46:14Z.
 ## Checkpoint M02 UI auth denial — 2026-12-15 09:30Z
 - Local candidate clears stale association data/actions after POST/PATCH 401/403. Focused tests 14/14 and lint/diff checks pass.
 - No permissions or persistence were opened. CI #145 application/security PASS; Supabase startup failed before migrations/pgTAP.
+## M03 cleanup e auditoria append-only — 2026-12-15 09:38Z
+- A revisão encontrou que o script apagava evento imutável e falhava no cleanup. Alterado localmente para preservar auditorias e remover só fixtures de negócio; runtime PostgreSQL segue pendente.
+- CI #146 falhou no startup Supabase antes de migrations/pgTAP. Sem mudança em grants, policies ou ambientes hosted.

@@ -104,3 +104,6 @@ Atualizado: 2026-12-14T13:46:14Z.
 ## M02 UI denial handling — 2026-12-15 09:30Z
 - POST/PATCH association requests now clear the cached panel, selected department and stale actions on 401/403; show a denial notice. APIs/RPCs, grants, policies and persistence behavior are unchanged.
 - Focused test: 14/14; Biome and diff-check PASS. Local commit 19e03ad awaits integration.
+## M03 race-test cleanup — 2026-12-15 09:38Z
+- Corrigido localmente o cleanup do teste de duas sessões: eventos de auditoria ficam intactos; somente fixtures sintéticos de domínio/Auth são removidos. O teste verifica evento append-only de unidade e evento único de alteração de perfil.
+- `bash -n` e `git diff --check` passaram. Não há Supabase CLI/psql/Docker locais; runtime aguarda CI com startup funcional.

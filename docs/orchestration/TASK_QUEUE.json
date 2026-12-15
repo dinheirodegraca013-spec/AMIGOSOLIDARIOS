@@ -728,10 +728,10 @@
         ".github/workflows/ci.yml"
       ],
       "acceptance": "uma escrita v1→v2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "Script agora exige SIGS_LOCAL_DB_PASSWORD; workflow extrai apenas do DB_URL do Supabase local depois de validar host/porta e mascara valor. bash -n PASS; SQL race ainda não rodou.",
+      "evidence": "Corrigido cleanup do teste: remove só beneficiário/unidade/atores sintéticos e preserva eventos append-only; a asserção agora exige exatamente uma auditoria de perfil e uma de criação de unidade. bash -n e diff-check PASS; execução PostgreSQL ainda pendente.",
       "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "execução SQL pendente no próximo CI"
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "bash -n e git diff --check PASS; runtime não executado porque Supabase local está indisponível e CI #146 falhou antes das migrations; próximo CI do checkpoint poderá validar se o stack iniciar."
     },
     {
       "id": "GOV-CHECKPOINT-INTEGRITY-002",

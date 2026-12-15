@@ -60,20 +60,24 @@ cleanup() {
       wait "$pid" >/dev/null 2>&1 || true
     fi
   done
-  if [[ "${fixtures_created:-0}" == 1 ]]; then
+  if [[ "${fixtures_committed:-0}" == 1 ]]; then
+    # These fixture rows were committed before the competing sessions start.
+    # Keep the append-only audit events; their UUID-only references are the
+    # immutable evidence produced by this synthetic local regression.
     psql_local -q <<SQL >/dev/null 2>&1 || true
-DELETE FROM private.sigs_security_audit_events
-WHERE target_type = 'beneficiary' AND target_id = '$beneficiary_id'::uuid;
 DELETE FROM public.beneficiaries WHERE id = '$beneficiary_id'::uuid;
 DELETE FROM public.units WHERE id = '$unit_id'::uuid;
 DELETE FROM auth.users WHERE id IN ('$actor_a'::uuid, '$actor_b'::uuid);
 SQL
     remaining=$(psql_local -Atqc \
-      "SELECT (SELECT count(*) FROM public.beneficiaries WHERE id = '$beneficiary_id'::uuid) + (SELECT count(*) FROM public.units WHERE id = '$unit_id'::uuid) + (SELECT count(*) FROM auth.users WHERE id IN ('$actor_a'::uuid, '$actor_b'::uuid)) + (SELECT count(*) FROM private.sigs_security_audit_events WHERE target_type = 'beneficiary' AND target_id = '$beneficiary_id'::uuid)") || remaining=1
+      "SELECT (SELECT count(*) FROM public.beneficiaries WHERE id = '$beneficiary_id'::uuid) + (SELECT count(*) FROM public.units WHERE id = '$unit_id'::uuid) + (SELECT count(*) FROM auth.users WHERE id IN ('$actor_a'::uuid, '$actor_b'::uuid))") || remaining=1
     if [[ "$remaining" != 0 ]]; then
       printf 'Synthetic fixture cleanup failed (%s rows remain).\n' "$remaining" >&2
       exit_code=1
     fi
+    retained_audit=$(psql_local -Atqc \
+      "SELECT count(*) FROM private.sigs_security_audit_events WHERE target_id IN ('$unit_id'::uuid, '$beneficiary_id'::uuid)") || retained_audit=0
+    printf 'Synthetic business fixtures removed; append-only audit entries retained (%s).\n' "$retained_audit"
   fi
   rm -rf -- "$TEMP_DIR"
   exit "$exit_code"
@@ -104,7 +108,7 @@ if [[ "$schema_ready" != t ]]; then
   exit 2
 fi
 
-fixtures_created=1
+fixtures_committed=0
 psql_local <<SQL >/dev/null
 BEGIN;
 INSERT INTO auth.users (id) VALUES ('$actor_a'::uuid), ('$actor_b'::uuid);
@@ -121,6 +125,7 @@ INSERT INTO public.beneficiaries (
 );
 COMMIT;
 SQL
+fixtures_committed=1
 
 # Session A obtains the beneficiary row lock, writes profile_version 2, and
 # keeps the transaction open. Session B then evaluates the same expected v1
@@ -182,6 +187,11 @@ SELECT
          AND actor_id = '$actor_a'::uuid
          AND changed_fields = ARRAY['full_name']::text[]
          AND audit_before IS NULL AND audit_after IS NULL)
+  AND (SELECT count(*) = 1
+       FROM private.sigs_security_audit_events
+       WHERE event_code = 'institution.unit.created'
+         AND target_type = 'unit' AND target_id = '$unit_id'::uuid
+         AND actor_id = '$actor_a'::uuid AND result = 'success')
 ")
 if [[ "$invariants" != t ]]; then
   printf 'M03 race invariant failed (profile_version=%s, exactly_one_minimal_audit=%s).\n' \

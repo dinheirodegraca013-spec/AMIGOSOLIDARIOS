@@ -118,7 +118,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
-      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes. Interface de cadastro central agora busca por nome ou ID interno exato via API existente; 36 testes focados e CI #131 aplicação SUCCESS. Sem habilitar CPF/telefone.",
+      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes. Interface de cadastro central agora busca por nome ou ID interno exato via API existente; 36 testes focados e CI #131 aplicação SUCCESS. Sem habilitar CPF/telefone. Script de concorrência revisado: cleanup agora respeita auditoria append-only e remove somente fixtures de negócio; bash -n PASS. A corrida PostgreSQL real segue não comprovada até CI iniciar Supabase.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",

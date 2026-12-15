@@ -1,24 +1,25 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T09:30:08Z",
-    "branch": "codex/op-sigs-m02-association-ui-review",
-    "working_code_head": "19e03ad0ee8aa2f759a282760bef213195e21980",
+    "observed_at": "2026-12-15T09:38:40Z",
+    "branch": "PR #4 candidate worktree",
+    "working_code_head": "candidate M03 cleanup change on 16b6689f",
     "remote_pr": 4,
-    "remote_head": "b143e868f2789d58a58b46bdb913406992787c85",
-    "status": "local_candidate_validated_unpublished",
+    "remote_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
+    "status": "local_candidate_validated_static_runtime_pending",
     "latest_local_tests": {
-      "M02": "14/14 focused; Biome and diff-check PASS",
-      "M01": "39/39 focused; no missing authorization case",
-      "M07": "4/4 focused; prior full suite 1274/1274",
-      "M08": "4/4 focused; typecheck and Biome PASS"
+      "M03": "bash -n PASS; diff-check PASS; DB race not run",
+      "M02": "14/14 focused; Biome/diff-check PASS",
+      "M01": "39/39 focused",
+      "M07": "4/4 focal; prior full suite 1274/1274",
+      "M08": "4/4 focal; typecheck and Biome PASS"
     },
     "database_ci": {
-      "latest_observed_run": 145,
+      "latest_observed_run": 146,
       "state": "Supabase startup failed before migrations",
       "application": "PASS",
       "gitleaks": "PASS",
       "database_tests": "not_run",
-      "root_cause": "unclassified; 4271-byte UTF-8 log; Docker available; zero containers; no concrete signature"
+      "root_cause": "unclassified; Docker available; 4271-byte UTF-8 log; zero Supabase containers"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -30,7 +31,7 @@
     },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T09:30:08Z",
+  "updated_at": "2026-12-15T09:38:40Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -41,18 +42,18 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/op-sigs-m02-association-ui-review",
+    "local_branch": "PR #4 candidate worktree",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "b143e868f2789d58a58b46bdb913406992787c85",
+    "checkpoint_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
     "code_files": 9,
-    "working_head": "19e03ad0ee8aa2f759a282760bef213195e21980",
-    "remote_head_observed_at": "2026-12-15T09:30:08Z",
-    "note": "Local M02 UI auth-denial candidate validated; PR #4 remains Draft. No DEV/Production writes.",
+    "working_head": "16b6689f08407470ccdaaa2cbf6e765fb603baae + uncommitted M03 cleanup fix",
+    "remote_head_observed_at": "2026-12-15T09:38:40Z",
+    "note": "M03 two-session test cleanup corrected locally to preserve append-only audit rows; bash syntax and diff checks passed; awaiting single checkpoint.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
       "docs/orchestration/BLOCKERS.md",
@@ -62,7 +63,7 @@
       "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
       "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
     ],
-    "remote_head_note": "M02 change clears stale service-department panel state after 401/403. Local commit awaits single coordinated fast-forward."
+    "remote_head_note": "PR #4 head 16b6689; CI #146 application/security pass, Supabase startup fails before DB tests."
   },
   "ci": {
     "latest_green": {
