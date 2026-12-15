@@ -120,7 +120,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     const unitFailure = await requireActiveUnit(client, unitId, response);
     if (unitFailure) return unitFailure;
-    if (!canRead && !canManage)
+    if (!canRead)
       return authResponse(
         200,
         {

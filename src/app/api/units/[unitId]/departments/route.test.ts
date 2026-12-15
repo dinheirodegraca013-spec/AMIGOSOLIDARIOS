@@ -137,7 +137,7 @@ describe("department candidate API", () => {
     });
   });
 
-  it("GET returns separate capability flags and exposes inactive rows for status managers", async () => {
+  it("GET does not read department rows for status managers without read capability", async () => {
     mocks.authorize.mockImplementation(async (_client, input) =>
       input.permissionCode === "institution.departments.status.update"
         ? { serverResolved: true }
@@ -145,6 +145,7 @@ describe("department candidate API", () => {
     );
     const response = await GET(request("GET"), unitContext);
     expect(response.status).toBe(200);
+    expect(mocks.from).not.toHaveBeenCalledWith("departments");
     expect(deptQuery.eq).not.toHaveBeenCalledWith("status", "active");
     expect(await response.json()).toMatchObject({
       ok: true,
@@ -152,6 +153,7 @@ describe("department candidate API", () => {
       canCreate: false,
       canUpdateMetadata: false,
       canUpdateStatus: true,
+      items: [],
     });
   });
 

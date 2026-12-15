@@ -265,3 +265,10 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Commit `1880199820d01f84aac1042941fe87c5a76aea75` publicado no Draft PR #2. Vercel Preview lookup do projeto `amigosolidariosofc` retornou READY para esse commit.
 - CI #125 [49454912363](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363): aplicação SUCCESS e Gitleaks SUCCESS; banco FAILURE em `Start isolated local Supabase stack`. Migrations/pgTAP/Auth/MFA/corridas foram ignorados; causa-raiz não identificada.
 - Production, `main`, acesso institucional e Supabase hospedado não foram alterados.
+
+## Checkpoint M01 read gate — 2026-12-15T08:10:00Z
+
+- Correção local: GET de departamentos exige `institution.departments.read`; ator sem leitura recebe `items=[]` sem consulta SQL, mesmo quando pode gerenciar status. Teste focal 10/10; suíte integrada 1247/1247 Vitest, Node 39/39, Biome 332 arquivos, typecheck e build de 69 rotas PASS.
+- Commit local em worktree isolada baseada no head remoto `faf975a94d339ba7cf365c68a1abba039834cf87`; push ao PR #4 recebeu 403 e a atualização de ref pelo conector GitHub falhou. Head remoto segue inalterado; CI pós-patch pendente.
+- CI #138 no head anterior: aplicação e Gitleaks SUCCESS; startup Supabase FAILURE; pgTAP/Auth/MFA não executados. Vercel havia informado limite diário superior a 100 deployments.
+- 0 agentes ativos; pico observado nesta rodada: 7 simultâneos. Protótipos seguem sem API/persistência. `main`, Production, Supabase hospedado, policies e grants não foram alterados.

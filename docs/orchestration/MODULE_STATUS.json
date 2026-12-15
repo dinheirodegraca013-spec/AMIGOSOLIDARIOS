@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:33:19Z",
+  "updated_at": "2026-12-15T08:10:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,7 +12,7 @@
   ],
   "checkpoint": {
     "pr": 4,
-    "code_sha": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+    "code_sha": "faf975a94d339ba7cf365c68a1abba039834cf87",
     "ci_run": 137,
     "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
@@ -25,16 +25,16 @@
     "ci_run_id": 49471096225,
     "latest_remote_note": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
-    "publication": "published_to_draft_pr_4"
+    "remote_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
+    "publication": "local_m01_candidate_committed_remote_push_blocked"
   },
   "modules": [
     {
       "id": "M01",
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate_with_historical_assignment_guard_test",
-      "evidence": "CI/pgTAP SQL continua pendente. Nova regressão local: atualização combinada nome+status deve retornar 403 sem consultar/gravar banco quando falta uma das permissões; Vitest 8/8, Biome e diff-check PASS. Nenhuma permissão alterada.",
+      "code_state": "partial_candidate_with_local_department_read_guard",
+      "evidence": "GET de departamentos exige institution.departments.read antes de consultar a tabela; gerente sem leitura recebe items=[] sem SELECT e mantém capacidades de gestão. Regressão focal 10/10; suíte local 1247 Vitest/39 Node; Biome 332 arquivos, typecheck e build PASS. Patch candidato commitado localmente, push do PR #4 bloqueado por permissão GitHub 403; CI pós-patch pendente. pgTAP/Auth/MFA e homologação institucional pendentes; sem alteração de policy, grant ou Production.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",

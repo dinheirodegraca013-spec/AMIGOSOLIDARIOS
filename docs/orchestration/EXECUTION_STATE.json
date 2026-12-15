@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:33:19Z",
+  "updated_at": "2026-12-15T08:10:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -10,18 +10,18 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/sigs-prototype-qa-2026-12-15",
+    "local_branch": "codex/sigs-m01-read-gate-2026-12-15",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
-    "checkpoint_files": 56,
+    "checkpoint_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
+    "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
     "code_files": 9,
-    "working_head": "e3e6dbe09bcce5e71ce2c39f1ebca3d063872df8",
-    "remote_head_observed_at": "2026-12-15T05:33:19Z",
-    "note": "Front-end M01–M37 publicado em Draft PR #2 no commit 1064045; CI #109 concluiu com aplicação/Gitleaks SUCCESS e falha de startup Supabase; Preview Vercel READY em target Preview.",
+    "working_head": "faf975a94d339ba7cf365c68a1abba039834cf87",
+    "remote_head_observed_at": "2026-12-15T08:10:00Z",
+    "note": "PR #4 Draft em faf975a; commit local M01 pronto, mas push recusado (GitHub 403) e atualização do ref pelo conector falhou; CI pós-publicação pendente.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
       ".github/workflows/ci.yml",
@@ -31,7 +31,7 @@
       "docs/orchestration/STATUS.md",
       "docs/orchestration/TASK_QUEUE.json"
     ],
-    "remote_head_note": "PR #4 Draft; 37 rotas demonstrativas; deploy do head 90dfe rate-limited."
+    "remote_head_note": "PR #4 Draft na branch codex/sigs-login-demo-navigation-2026-12-15; head remoto continua faf975a; commit M01 local ainda não publicado; sem promoção."
   },
   "ci": {
     "latest_green": {
@@ -124,18 +124,18 @@
   "agents": {
     "active_subagents_observed": 0,
     "root_active": true,
-    "peak_concurrent_subagents_this_wave": 5,
+    "peak_concurrent_subagents_this_wave": 7,
     "total_slots": 101,
     "max_subagents": 100,
     "timing_and_cost": "indisponíveis",
-    "note": "Cinco subagentes simultâneos observados; sete tarefas delegadas concluídas nesta rodada; nenhum ativo no snapshot final. Máximo 100 não testado.",
+    "note": "0 subagentes ativos no snapshot; 12 tarefas distintas delegadas nesta rodada, pico simultâneo observado de 7. Máximo 100 não foi usado.",
     "snapshot": {
       "active_subagents": 0,
       "root_active": true,
-      "observed_at": "2026-12-15T05:33:19Z",
+      "observed_at": "2026-12-15T08:10:00Z",
       "total_slots": 101,
       "max_subagents": 100,
-      "note": "0 subagentes ativos neste turno. A onda anterior de 37 agentes M01–M37 concluiu 37/37; não há trabalho independente ainda distribuído nesta rodada."
+      "note": "0 subagentes ativos ao fechar o lote; pico observado nesta rodada: 7 simultâneos."
     },
     "wave_2026_12_14_acceleration_09": {
       "dispatched_tasks": 16,
@@ -194,17 +194,17 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-15T01:10:00Z",
+    "observed_at": "2026-12-15T08:10:00Z",
     "frontend_screens": "37/37 rotas de demonstração construídas e integradas localmente; M05 tem fluxo dedicado; nenhuma tela usa backend ou persistência.",
-    "full_vitest": "1157/1157 em 94 arquivos",
-    "focused_vitest": "44/44 em 2 arquivos",
-    "node_tests": "33/33",
-    "biome": "PASS em 40 arquivos do protótipo",
+    "full_vitest": "1247/1247 em 131 arquivos",
+    "focused_vitest": "M01 10/10",
+    "node_tests": "39/39",
+    "biome": "PASS em 332 arquivos",
     "typecheck": "PASS",
     "webpack_build": "PASS; Next gerou 69 rotas, incluindo /prototype/m01 a /prototype/m37",
-    "database": "não executado localmente; CI #106 falhou no startup da stack",
-    "publication": "Publicado no Draft PR #2 em 10640451f70670c6f7b0497dfc833165a07dbe30; CI #109 concluiu parcialmente; Preview READY.",
-    "ci_after_publish": "CI #109: aplicação SUCCESS e Gitleaks SUCCESS; Supabase local falhou no startup (unclassified). Migrations/pgTAP/Auth/MFA/races não rodaram."
+    "database": "sem Supabase CLI local; pgTAP/Auth/MFA não verificados nesta rodada",
+    "publication": "Commit M01 local destinado ao Draft PR #4, mas Git push recebeu 403 e update_ref pelo conector retornou erro genérico; remoto permanece em faf975a.",
+    "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "active_work": [
     "Investigar causa do startup Supabase do CI #109 usando evidência sanitizada; não repetir CI sem hipótese verificável.",
