@@ -133,6 +133,7 @@ SELECT ok((SELECT old_passage.status='transferred' AND old_passage.version=2
   JOIN public.queue_passages old_passage ON old_passage.case_id=:'journey_case_id'::uuid
     AND old_passage.service_id=scope.service_a_id
   JOIN public.queue_passage_events event ON event.passage_id=old_passage.id
+    AND event.event_type='transferred'
   JOIN public.queue_passages new_passage ON new_passage.case_id=old_passage.case_id
     AND new_passage.service_id=scope.service_b_id),
   'M06 transfer preserves its event and predecessor and creates a waiting destination passage');
