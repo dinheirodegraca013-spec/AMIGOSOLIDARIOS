@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { PrototypeModule } from "@/lib/prototype/types";
+import type { PrototypeModule } from "../../../lib/prototype/types";
 
 type M01Tab = "organization" | "accounts" | "roles" | "security";
 type DemoRow = {
@@ -141,21 +141,72 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [activeTab, setActiveTab] = useState<M01Tab>("organization");
   const [query, setQuery] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [unitAStatus, setUnitAStatus] = useState("Ativa — exemplo");
+  const [unitALinkStatus, setUnitALinkStatus] = useState(
+    "Vínculo ativo — exemplo",
+  );
+  const [lifecycleNotice, setLifecycleNotice] = useState("");
 
   const visibleRows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    if (!normalizedQuery) return demoRows[activeTab];
-    return demoRows[activeTab].filter((row) =>
+    const rows = demoRows[activeTab].map((row) => {
+      if (row.id === "unit-a") {
+        return {
+          ...row,
+          status: unitAStatus,
+          detail: unitAStatus.startsWith("Ativa")
+            ? "Código opcional: DEMO-A. A inativação de exemplo encerra o vínculo ativo e preserva o histórico; a reativação não restaura o vínculo."
+            : "Unidade reativável no exemplo. Histórico preservado; o vínculo encerrado não é restaurado automaticamente.",
+        };
+      }
+      if (row.id === "account-a") {
+        return {
+          ...row,
+          status: unitALinkStatus,
+          detail:
+            unitALinkStatus === "Vínculo ativo — exemplo"
+              ? row.detail
+              : "O vínculo anterior permanece encerrado. Reativar a unidade não restaura vínculo nem concede permissões automaticamente.",
+        };
+      }
+      return row;
+    });
+    if (!normalizedQuery) return rows;
+    return rows.filter((row) =>
       `${row.title} ${row.scope} ${row.status} ${row.detail}`
         .toLocaleLowerCase("pt-BR")
         .includes(normalizedQuery),
     );
-  }, [activeTab, query]);
+  }, [activeTab, query, unitAStatus, unitALinkStatus]);
 
   function selectTab(tab: M01Tab) {
     setActiveTab(tab);
     setExpandedId(null);
     setQuery("");
+  }
+
+  function simulateUnitLifecycle() {
+    if (unitAStatus.startsWith("Ativa")) {
+      setUnitAStatus("Inativa — simulação local");
+      setUnitALinkStatus("Encerrado — simulação local");
+      setLifecycleNotice(
+        "Simulação local: a unidade foi inativada, o vínculo ativo foi encerrado e seu histórico foi preservado.",
+      );
+      return;
+    }
+
+    setUnitAStatus("Ativa — simulação local");
+    setLifecycleNotice(
+      "Simulação local: a unidade foi reativada. O vínculo anterior continua encerrado; um vínculo novo precisa ser criado separadamente.",
+    );
+  }
+
+  function simulateNewLink() {
+    if (!unitAStatus.startsWith("Ativa")) return;
+    setUnitALinkStatus("Novo vínculo — simulação local");
+    setLifecycleNotice(
+      "Simulação local: vínculo novo criado no exemplo. Isso não cria conta nem concede permissões.",
+    );
   }
 
   return (
@@ -310,8 +361,39 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
             id={`m01-detail-${expandedId}`}
           >
             <p className="text-sm text-slate-700">
-              {demoRows[activeTab].find((row) => row.id === expandedId)?.detail}
+              {visibleRows.find((row) => row.id === expandedId)?.detail}
             </p>
+            {activeTab === "organization" && expandedId === "unit-a" && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  onClick={simulateUnitLifecycle}
+                  type="button"
+                >
+                  {unitAStatus.startsWith("Ativa")
+                    ? "Simular inativação"
+                    : "Simular reativação"}
+                </button>
+                {unitAStatus.startsWith("Ativa") &&
+                  unitALinkStatus.startsWith("Encerrado") && (
+                    <button
+                      className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                      onClick={simulateNewLink}
+                      type="button"
+                    >
+                      Simular novo vínculo
+                    </button>
+                  )}
+              </div>
+            )}
+            {lifecycleNotice && (
+              <p
+                aria-live="polite"
+                className="mt-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-950"
+              >
+                {lifecycleNotice}
+              </p>
+            )}
           </div>
         )}
 

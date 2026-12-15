@@ -53,17 +53,23 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
   const columns = module.columns.filter((column) =>
     visibleColumns.includes(column.id),
   );
+  const selectedStatusIndex = selected
+    ? candidateStatuses.indexOf(
+        displayStatus(selected) as (typeof candidateStatuses)[number],
+      )
+    : -1;
 
   function advanceCandidateStatus() {
-    if (!selected) return;
-    const currentStatus = displayStatus(selected);
-    const currentIndex = candidateStatuses.indexOf(
-      currentStatus as (typeof candidateStatuses)[number],
-    );
-    const nextStatus =
-      candidateStatuses[
-        (currentIndex + 1 + candidateStatuses.length) % candidateStatuses.length
-      ];
+    if (
+      !selected ||
+      selectedStatusIndex < 0 ||
+      selectedStatusIndex >= candidateStatuses.length - 1
+    ) {
+      return;
+    }
+
+    const nextStatus = candidateStatuses[selectedStatusIndex + 1];
+    if (!nextStatus) return;
 
     setRecords((current) =>
       current.map((record) =>
@@ -80,7 +86,7 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     );
     setNotice(
-      "Estado alterado apenas em memória nesta demonstração. Nenhuma solicitação real foi atualizada.",
+      "Estado candidato avançado somente nesta sessão. Nenhuma solicitação real foi atualizada.",
     );
   }
 
@@ -143,14 +149,23 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
               </p>
             </div>
             <label className="text-sm font-medium" htmlFor="m07-status-filter">
-              Filtrar por estado
+              Filtrar exemplos por estado
               <select
                 className="mt-1 block min-w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m07-status-filter"
-                onChange={(event) => setStatusFilter(event.target.value)}
+                onChange={(event) => {
+                  const nextFilter = event.target.value;
+                  const nextRecords = records.filter(
+                    (record) =>
+                      nextFilter === "all" ||
+                      displayStatus(record) === nextFilter,
+                  );
+                  setStatusFilter(nextFilter);
+                  setSelectedId(nextRecords[0]?.id ?? null);
+                }}
                 value={statusFilter}
               >
-                <option value="all">Todos os estados candidatos</option>
+                <option value="all">Todos os estados dos exemplos</option>
                 {statuses.map((status) => (
                   <option key={status} value={status}>
                     {status}
@@ -187,7 +202,6 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                             className="font-semibold text-emerald-800 underline-offset-2 hover:underline"
                             onClick={() => {
                               setSelectedId(record.id);
-                              setNotice("");
                             }}
                             type="button"
                           >
@@ -229,7 +243,8 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
           {selected ? (
             <>
               <p className="mt-1 text-sm text-slate-500">
-                Seleção local em memória; nenhum histórico real é consultado.
+                Detalhe do exemplo selecionado; nenhum histórico real é
+                consultado.
               </p>
               <dl className="mt-5 space-y-4">
                 {columns.map((column) => (
@@ -247,28 +262,33 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
               </dl>
               <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">
-                Transições de estado, protocolo oficial, prazos, autoria e
-                encaminhamentos dependem de aprovação institucional.
+                O formato do protocolo, a sequência de estados, prazos, autoria
+                e encaminhamentos dependem de aprovação institucional. Esta
+                sequência serve somente para demonstrar a interface.
               </p>
               <button
-                className="mt-4 w-full rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+                className="mt-4 w-full rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={
+                  selectedStatusIndex < 0 ||
+                  selectedStatusIndex >= candidateStatuses.length - 1
+                }
                 onClick={advanceCandidateStatus}
                 type="button"
               >
-                Avançar estado (simulação)
+                Avançar estado candidato (simulação local)
               </button>
+              {notice && (
+                <p
+                  aria-live="polite"
+                  className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+                >
+                  {notice}
+                </p>
+              )}
             </>
           ) : (
             <p className="mt-4 text-sm text-slate-600">
               Selecione um protocolo demonstrativo para abrir seu detalhe.
-            </p>
-          )}
-          {notice && (
-            <p
-              aria-live="polite"
-              className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
-            >
-              {notice}
             </p>
           )}
         </aside>

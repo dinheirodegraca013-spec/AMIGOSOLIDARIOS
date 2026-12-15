@@ -5,6 +5,12 @@
 - Vercel amigosolidariosofc: Preview READY para e6efd3d. O projeto secundário amigosolidarios falhou em deployment de Preview. Production não foi alterada.
 - Próximo passo: obter diagnóstico da etapa anterior à criação do primeiro container, mantendo logs brutos ocultos; repetir CI antes de marcar testes de banco como aprovados.
 
+## Checkpoint de interações M01/M02/M07 — 15/12/2026
+
+- Melhorias candidatas em três telas demonstrativas: ciclo local de inativação/reativação e vínculo em M01; orientação para parâmetros institucionais ainda pendentes em M02; transição demonstrativa de estados em M07 sem ciclo reverso.
+- Testes focados: 5/5; suíte completa: Vitest 1.141/1.141 e testes Node 39/39; Biome 299 arquivos, typecheck e build de 69 rotas aprovados; `git diff --check` aprovado.
+- Escopo da entrega: interação em memória e dados sintéticos. Nenhuma API, persistência, permissão institucional ou produção foi alterada. CI remoto aguardando publicação deste checkpoint.
+
 
 ## Checkpoint local de recuperação do CI e acessibilidade — 2026-12-15
 

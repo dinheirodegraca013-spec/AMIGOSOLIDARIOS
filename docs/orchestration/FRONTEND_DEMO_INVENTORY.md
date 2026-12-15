@@ -84,3 +84,10 @@ Estas telas usam dados fictícios e estado local; não acessam APIs, banco, arma
 - **Decisão operacional:** considerar concluída a construção do protótipo visual, não o front-end operacional. A próxima frente é integração incremental M01–M08 e desbloqueio do CI de banco. Manter M09–M37 navegáveis como prévia; criar APIs/persistência conforme dependências e requisitos homologados.
 - **Agentes nesta revisão:** três revisores fizeram leituras independentes (cobertura visual, backend e QA); todos concluíram sem editar código.
 - As metas de 24 horas para protótipo e 24–72 horas para backend permanecem estimativas de planejamento, sem throughput observado para sustentá-las.
+
+## Interações verificadas — M01, M02 e M07 — 2026-12-15
+
+- M01: inativar exemplo encerra seu vínculo local; reativar não o restaura; vínculo novo é uma ação separada. Teste de ciclo aprovado.
+- M02: seletor D00-09 apresenta os pontos institucionais pendentes e mantém aplicação desabilitada. Testes de orientação e bloqueio aprovados.
+- M07: sequência candidata avança sem ciclo e fica desabilitada ao final; filtro seleciona um registro compatível. Testes de filtro, transição e ausência de API aprovados.
+- Validação conjunta: Vitest 5/5 focados, 1.141/1.141 total; Node 39/39; Biome 299 arquivos; typecheck e build de 69 rotas aprovados. Essas verificações demonstram apenas comportamento local das telas.

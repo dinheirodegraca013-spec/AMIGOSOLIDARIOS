@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:47:48Z",
+  "updated_at": "2026-12-15T03:15:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -448,22 +448,24 @@
     "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
   },
   "latest_checkpoint": {
-    "observed_at": "2026-12-15T02:37:21Z",
+    "observed_at": "2026-12-15T03:15:00Z",
     "branch": "codex/sigs-ci-observability-2026-12-15",
     "local_validation": {
-      "vitest": "1136/1136, 95 arquivos",
+      "vitest": "1141/1141, 98 arquivos",
       "node_tests": "39/39",
-      "lint": "PASS, Biome 296 arquivos",
+      "focused_tests": "5/5 M01/M02/M07",
+      "lint": "PASS, Biome 299 arquivos",
       "typecheck": "PASS",
-      "build": "PASS, Webpack, 69 rotas",
+      "build": "PASS, 69 rotas",
       "diff_check": "PASS"
     },
-    "remote_status": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
+    "remote_status": "Checkpoint local validado; publicação no PR #2 pendente.",
     "code_deliveries": [
-      "Snapshot sanitizado de serviços Docker Supabase após falha do startup; sem logs, comandos, URLs, variáveis ou status arbitrários.",
-      "Acessibilidade do diálogo compartilhado: foco inicial, contenção de teclado, Escape e restauração do foco."
+      "M01: simulação de ciclo de unidade e vínculo com histórico preservado.",
+      "M02: orientação interativa D00-09 com aplicação bloqueada até homologação.",
+      "M07: transições candidatas sequenciais, sem ciclo, em estado local."
     ],
-    "scope_limit": "37 rotas demonstrativas já existiam; esta revisão não acrescenta novas rotas nem integra persistência.",
+    "scope_limit": "Somente interações demonstrativas em memória; sem API, persistência ou acesso institucional.",
     "ci": {
       "run_number": 119,
       "run_id": 49448856756,
@@ -497,6 +499,8 @@
         "commit": "e6efd3d207d71d07f43e1663217a7165609607b7"
       },
       "note": "Production não alterada."
-    }
+    },
+    "active_subagents_at_snapshot": 0,
+    "ci_current": "CI #119: aplicação e Gitleaks SUCCESS; falha ao iniciar Supabase local, causa não identificada."
   }
 }

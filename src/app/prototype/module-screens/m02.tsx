@@ -13,6 +13,42 @@ const tabs: CatalogTab[] = [
   "Versões",
 ];
 
+const parameterGuidance: Readonly<Record<string, readonly string[]>> = {
+  "Calendário e fuso IANA": [
+    "Calendário institucional aplicável ao escopo escolhido",
+    "Fuso horário IANA aprovado",
+  ],
+  "Dias úteis, feriados e fechamentos": [
+    "Definição de dias úteis",
+    "Feriados e fechamentos aplicáveis",
+  ],
+  "Expediente, virada de dia e horário civil": [
+    "Expediente da unidade ou serviço",
+    "Virada de dia e mudanças do horário civil",
+    "Separação da jornada de trabalho (M25) e da disponibilidade/agendamento (M11)",
+  ],
+  "Capacidade e recursos": [
+    "Capacidade e recursos do escopo",
+    "Unidade/serviço ao qual cada configuração se aplica",
+  ],
+  "Fila sem atribuição e critérios de desempate": [
+    "Comportamento da fila sem atribuição",
+    "Prioridades e critérios de desempate aprovados",
+  ],
+  "Unidade e relógio de prazo": [
+    "Prazo em horas corridas ou úteis",
+    "Calendário e fuso usados no cálculo",
+  ],
+  "Pausas, retomadas e reaberturas": [
+    "Regras aprovadas para início, pausa, retomada e reabertura",
+    "Efeito de cada transição sobre a contagem do prazo",
+  ],
+  "Escalonamento e SLA": [
+    "Condições e responsáveis pelo escalonamento",
+    "Regras de SLA aprovadas para o fluxo",
+  ],
+};
+
 function tabForRecord(record: PrototypeRecord): CatalogTab {
   const resource = record.values.resource?.toLocaleLowerCase("pt-BR") ?? "";
   if (resource.includes("vínculo")) return "Serviços e setores";
@@ -21,7 +57,13 @@ function tabForRecord(record: PrototypeRecord): CatalogTab {
 }
 
 export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const parameterOptions =
+    module.fields.find((field) => field.id === "operationalParameter")
+      ?.options ?? [];
   const [activeTab, setActiveTab] = useState<CatalogTab>("Catálogos");
+  const [selectedParameter, setSelectedParameter] = useState(
+    parameterOptions[0] ?? "",
+  );
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("Todos");
   const [query, setQuery] = useState("");
   const [records, setRecords] = useState<PrototypeRecord[]>([
@@ -256,6 +298,71 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </select>
               </div>
             </div>
+
+            {activeTab === "Parâmetros" && (
+              <section
+                aria-labelledby="m02-parameter-title"
+                className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4"
+              >
+                <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                  <div>
+                    <label
+                      className="block text-sm font-medium text-slate-800"
+                      htmlFor="m02-parameter-select"
+                    >
+                      Tipo de parâmetro em análise
+                    </label>
+                    <select
+                      className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                      id="m02-parameter-select"
+                      onChange={(event) =>
+                        setSelectedParameter(event.target.value)
+                      }
+                      value={selectedParameter}
+                    >
+                      {parameterOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <h3
+                      className="font-semibold text-amber-950"
+                      id="m02-parameter-title"
+                    >
+                      Decisões necessárias — D00-09
+                    </h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-amber-950">
+                      {(
+                        parameterGuidance[selectedParameter] ?? [
+                          "Definição institucional do parâmetro e seu escopo",
+                        ]
+                      ).map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div
+                  aria-live="polite"
+                  className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-amber-200 pt-3"
+                >
+                  <p className="text-sm text-amber-950">
+                    Nenhum valor está definido. Até a homologação, esta
+                    configuração permanece indisponível.
+                  </p>
+                  <button
+                    className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-medium text-slate-500"
+                    disabled
+                    type="button"
+                  >
+                    Aplicação bloqueada
+                  </button>
+                </div>
+              </section>
+            )}
 
             <div aria-live="polite" className="mt-3 text-xs text-slate-500">
               {rows.length} exemplos visíveis · {pendingCount} pendentes de
