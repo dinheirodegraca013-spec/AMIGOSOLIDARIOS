@@ -48,6 +48,17 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
     }
   }, [selected, visibleRecords]);
 
+  useEffect(() => {
+    if (!selected) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelected(null);
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selected]);
+
   function openDetails(record: PrototypeRecord) {
     setSelected(record);
     setNotice(

@@ -31,6 +31,21 @@ function clickAccessibleButton(label: string) {
 }
 
 describe("protótipo M08 — filtro e detalhe", () => {
+  it("fecha o detalhe sintético com Escape sem alterar o exemplo", () => {
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(container.textContent).toContain("ENC-DEMO-001");
+    expect(container.textContent).toContain(
+      "Não há envio, API ou persistência.",
+    );
+  });
+
   it("fecha detalhes quando o registro selecionado deixa de corresponder ao filtro", () => {
     clickAccessibleButton("Abrir detalhes de ENC-DEMO-002");
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
