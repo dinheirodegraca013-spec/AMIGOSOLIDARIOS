@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(82);
+SELECT plan(86);
 
 CREATE TEMP TABLE whitespace_constraint_failures (
   field_name text NOT NULL,
@@ -328,6 +328,15 @@ SELECT throws_ok(
   'the same user-unit assignment cannot be duplicated'
 );
 SELECT throws_ok(
+  $$UPDATE public.user_unit_assignments
+    SET unit_id = (SELECT id FROM public.units WHERE name = 'Unidade de teste B')
+    WHERE auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01' -- gitleaks:allow: deterministic UUID fixture in pgTAP test
+      AND unit_id = (SELECT id FROM public.units WHERE name = 'Unidade de teste A')$$,
+  '23514',
+  NULL,
+  'an assignment cannot be moved to another unit; create a separate period instead'
+);
+SELECT throws_ok(
   $$INSERT INTO public.user_unit_assignments (auth_user_id, unit_id)
     SELECT 'f7a0f3b3-1c24-4e42-8b15-00b181a00b03', id FROM public.units WHERE name = 'Unidade de teste A'$$,
   '23503',
@@ -497,9 +506,38 @@ SELECT throws_ok(
 UPDATE public.units SET status = 'active' WHERE name = 'Unidade de teste A';
 SELECT lives_ok(
   $$INSERT INTO public.user_unit_assignments (auth_user_id, unit_id, assigned_by)
-    SELECT 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01', id, 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'
+    SELECT 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01', id, 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01' -- gitleaks:allow: deterministic synthetic UUID fixtures
     FROM public.units WHERE name = 'Unidade de teste A'$$,
   'reactivating a unit permits a new assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01'),
+  2,
+  'reactivation preserves the ended period and creates a separate assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01' -- gitleaks:allow: deterministic synthetic UUID fixtures
+     AND assignment.ended_at IS NOT NULL),
+  1,
+  'reactivation does not reopen the original assignment period'
+);
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.user_unit_assignments AS assignment
+   JOIN public.units AS unit ON unit.id = assignment.unit_id
+   WHERE unit.name = 'Unidade de teste A'
+     AND assignment.auth_user_id = 'f7a0f3b3-1c24-4e42-8b15-00b181a00b01' -- gitleaks:allow: deterministic synthetic UUID fixtures
+     AND assignment.ended_at IS NULL),
+  1,
+  'reactivation leaves exactly one new active assignment period'
 );
 DO $clear_assignment_end_actor$
 BEGIN

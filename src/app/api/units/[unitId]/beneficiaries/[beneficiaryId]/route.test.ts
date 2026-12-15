@@ -73,6 +73,7 @@ function patchRequest(
   body: string,
   requestOrigin: string | null = origin,
   contentType = "application/json",
+  ifMatch: string | null = '"1"',
 ) {
   const headers = new Headers({
     Host: "127.0.0.1:3000",
@@ -80,6 +81,7 @@ function patchRequest(
     "Sec-Fetch-Site": "same-origin",
   });
   if (requestOrigin !== null) headers.set("Origin", requestOrigin);
+  if (ifMatch !== null) headers.set("If-Match", ifMatch);
   return new NextRequest(
     `${origin}/api/units/${unitId}/beneficiaries/${beneficiaryId}`,
     { method: "PATCH", headers, body },
@@ -113,6 +115,7 @@ beforeEach(() => {
       id: beneficiaryId,
       full_name: "Pessoa Sintética",
       social_name: null,
+      profile_version: 1,
     },
     error: null,
   });
@@ -212,13 +215,14 @@ describe("GET /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     });
     expect(mocks.from).toHaveBeenCalledExactlyOnceWith("beneficiaries");
     expect(mocks.select).toHaveBeenCalledExactlyOnceWith(
-      "id,full_name,social_name",
+      "id,full_name,social_name,profile_version",
     );
     expect(mocks.eq).toHaveBeenCalledTimes(2);
     expect(mocks.eq).toHaveBeenNthCalledWith(1, "id", beneficiaryId);
     expect(mocks.eq).toHaveBeenNthCalledWith(2, "origin_unit_id", unitId);
     expect(mocks.maybeSingle).toHaveBeenCalledExactlyOnceWith();
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.get("ETag")).toBe('"1"');
   });
 
   it("returns a generic not-found response", async () => {
@@ -247,6 +251,32 @@ describe("GET /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
 });
 
 describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
+  beforeEach(() => {
+    mocks.maybeSingle.mockResolvedValue({
+      data: { id: beneficiaryId, profile_version: 2 },
+      error: null,
+    });
+  });
+
+  it.each([null, "1", '"0"', '"01"', 'W/"1"'])(
+    "requires a valid strong profile version If-Match header (%s)",
+    async (ifMatch) => {
+      const response = await PATCH(
+        patchRequest(
+          profilePatchBody({ fullName: "Nome Atualizado" }),
+          origin,
+          "application/json",
+          ifMatch,
+        ),
+        context(),
+      );
+
+      expect(response.status).toBe(ifMatch === null ? 428 : 400);
+      expect(mocks.from).not.toHaveBeenCalled();
+      expect(mocks.update).not.toHaveBeenCalled();
+    },
+  );
+
   it("rejects requests failing the same-origin or transport guard before session work", async () => {
     mocks.allowPost.mockReturnValueOnce(false);
 
@@ -396,7 +426,9 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     });
     expect(mocks.eq).toHaveBeenCalledWith("id", beneficiaryId);
     expect(mocks.eq).toHaveBeenCalledWith("origin_unit_id", unitId);
-    expect(mocks.select).toHaveBeenCalledExactlyOnceWith("id");
+    expect(mocks.select).toHaveBeenCalledExactlyOnceWith("id,profile_version");
+    expect(mocks.eq).toHaveBeenCalledWith("profile_version", 1);
+    expect(response.headers.get("ETag")).toBe('"2"');
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
@@ -762,6 +794,61 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
     });
   });
 
+  it("returns a generic precondition failure for a stale version without exposing or claiming a write", async () => {
+    mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
+
+    const response = await PATCH(
+      patchRequest(
+        profilePatchBody({ fullName: "Nome Sintético Concorrente" }),
+        origin,
+        "application/json",
+        '"1"',
+      ),
+      context(),
+    );
+    const body = await response.text();
+
+    expect(response.status).toBe(412);
+    expect(body).toBe('{"ok":false}');
+    expect(body).not.toContain("Nome Sintético Concorrente");
+    expect(response.headers.get("ETag")).toBeNull();
+    expect(mocks.update).toHaveBeenCalledExactlyOnceWith({
+      full_name: "Nome Sintético Concorrente",
+    });
+    expect(mocks.eq).toHaveBeenCalledWith("profile_version", 1);
+  });
+
+  it("returns one success and one precondition failure for concurrent same-version writes", async () => {
+    let currentVersion = 1;
+    mocks.maybeSingle.mockImplementation(async () => {
+      if (currentVersion !== 1) return { data: null, error: null };
+      currentVersion = 2;
+      return {
+        data: { id: beneficiaryId, profile_version: currentVersion },
+        error: null,
+      };
+    });
+
+    const [first, second] = await Promise.all([
+      PATCH(
+        patchRequest(profilePatchBody({ fullName: "Pessoa Sintética A" })),
+        context(),
+      ),
+      PATCH(
+        patchRequest(profilePatchBody({ fullName: "Pessoa Sintética B" })),
+        context(),
+      ),
+    ]);
+    const statuses = [first.status, second.status].sort((a, b) => a - b);
+
+    expect(statuses).toEqual([200, 412]);
+    expect(mocks.maybeSingle).toHaveBeenCalledTimes(2);
+    expect(mocks.eq).toHaveBeenCalledWith("profile_version", 1);
+    expect(currentVersion).toBe(2);
+    expect(await first.text()).not.toContain("Pessoa Sintética");
+    expect(await second.text()).not.toContain("Pessoa Sintética");
+  });
+
   it("does not claim success when the scoped row is absent or the database rejects the update", async () => {
     mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
     const absent = await PATCH(
@@ -777,7 +864,7 @@ describe("PATCH /api/units/[unitId]/beneficiaries/[beneficiaryId]", () => {
       context(),
     );
 
-    expect(absent.status).toBe(404);
+    expect(absent.status).toBe(412);
     expect(await absent.json()).toEqual({ ok: false });
     expect(rejected.status).toBe(503);
     const body = await rejected.text();

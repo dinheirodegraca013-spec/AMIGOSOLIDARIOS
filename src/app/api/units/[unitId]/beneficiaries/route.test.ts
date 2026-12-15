@@ -227,6 +227,7 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
             id: unitId,
             full_name: "Pessoa Sintética",
             social_name: null,
+            profile_version: 1,
             cpf: "52998224725",
             phone: "5541998765432",
           },
@@ -247,14 +248,19 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
       expect(mocks.ilike).not.toHaveBeenCalled();
       expect(mocks.range).toHaveBeenCalledExactlyOnceWith(0, 0);
       expect(mocks.select).toHaveBeenCalledExactlyOnceWith(
-        "id,full_name,social_name",
+        "id,full_name,social_name,profile_version",
       );
       const body = await response.json();
       expect(body).toEqual({
         ok: true,
         canUpdate: true,
         beneficiaries: [
-          { id: unitId, fullName: "Pessoa Sintética", socialName: null },
+          {
+            id: unitId,
+            fullName: "Pessoa Sintética",
+            socialName: null,
+            profileVersion: 1,
+          },
         ],
         nextPage: null,
       });
@@ -368,6 +374,7 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
         id: `${String(index + 1).padStart(8, "0")}-bbbb-4bbb-8bbb-bbbbbbbbbbbb`,
         full_name: `Pessoa ${index + 1}`,
         social_name: null,
+        profile_version: 1,
         created_by: userId,
       })),
       error: null,
@@ -383,12 +390,13 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
         id: `${String(index + 1).padStart(8, "0")}-bbbb-4bbb-8bbb-bbbbbbbbbbbb`,
         fullName: `Pessoa ${index + 1}`,
         socialName: null,
+        profileVersion: 1,
       })),
       nextPage: 4,
     });
     expect(mocks.from).toHaveBeenCalledExactlyOnceWith("beneficiaries");
     expect(mocks.select).toHaveBeenCalledExactlyOnceWith(
-      "id,full_name,social_name",
+      "id,full_name,social_name,profile_version",
     );
     expect(mocks.eq).toHaveBeenCalledExactlyOnceWith("origin_unit_id", unitId);
     expect(mocks.ilike).not.toHaveBeenCalled();
@@ -420,6 +428,7 @@ describe("GET /api/units/[unitId]/beneficiaries", () => {
         id: `${String(index + 1).padStart(8, "0")}-bbbb-4bbb-8bbb-bbbbbbbbbbbb`,
         full_name: `Pessoa ${index + 1}`,
         social_name: null,
+        profile_version: 1,
       })),
       error: null,
     });

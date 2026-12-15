@@ -22,6 +22,7 @@ type BeneficiaryIdentity = {
   id: string;
   full_name: string;
   social_name: string | null;
+  profile_version: number;
 };
 
 function isBeneficiaryIdentity(value: unknown): value is BeneficiaryIdentity {
@@ -31,7 +32,10 @@ function isBeneficiaryIdentity(value: unknown): value is BeneficiaryIdentity {
   return (
     typeof row.id === "string" &&
     typeof row.full_name === "string" &&
-    (row.social_name === null || typeof row.social_name === "string")
+    (row.social_name === null || typeof row.social_name === "string") &&
+    typeof row.profile_version === "number" &&
+    Number.isSafeInteger(row.profile_version) &&
+    row.profile_version > 0
   );
 }
 
@@ -66,7 +70,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     const { data, error } = await client
       .from("beneficiaries")
-      .select("id,full_name,social_name")
+      .select("id,full_name,social_name,profile_version")
       .eq("id", beneficiaryId)
       .eq("origin_unit_id", unitId)
       .maybeSingle();
@@ -80,6 +84,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       return authResponse(503, { ok: false }, response);
     }
 
+    response.headers.set("ETag", `"${data.profile_version}"`);
     return authResponse(
       200,
       {
@@ -108,6 +113,13 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       request.headers.get("content-type") ?? "",
     )
   ) {
+    return authResponse(400, { ok: false });
+  }
+  const ifMatch = request.headers.get("if-match");
+  if (ifMatch === null) return authResponse(428, { ok: false });
+  const ifMatchVersion = /^"([1-9][0-9]*)"$/.exec(ifMatch);
+  const expectedVersion = ifMatchVersion ? Number(ifMatchVersion[1]) : NaN;
+  if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 1) {
     return authResponse(400, { ok: false });
   }
 
@@ -185,20 +197,25 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       .update(profilePatch.update)
       .eq("id", beneficiaryId)
       .eq("origin_unit_id", unitId)
-      .select("id")
+      .eq("profile_version", expectedVersion)
+      .select("id,profile_version")
       .maybeSingle();
 
     if (error) return authResponse(503, { ok: false }, response);
-    if (data === null) return authResponse(404, { ok: false }, response);
+    if (data === null) return authResponse(412, { ok: false }, response);
     if (
       typeof data !== "object" ||
       data === null ||
       !uuidPattern.test(data.id) ||
-      data.id.toLowerCase() !== beneficiaryId
+      data.id.toLowerCase() !== beneficiaryId ||
+      typeof data.profile_version !== "number" ||
+      !Number.isSafeInteger(data.profile_version) ||
+      data.profile_version < 1
     ) {
       return authResponse(503, { ok: false }, response);
     }
 
+    response.headers.set("ETag", `"${data.profile_version}"`);
     return authResponse(200, { ok: true }, response);
   } catch {
     return response

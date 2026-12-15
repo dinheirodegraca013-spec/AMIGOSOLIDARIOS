@@ -17,4 +17,21 @@ describe("M08 referrals candidate API", () => {
     expect(response.headers.get("vary")).toBe("Cookie, Origin");
     await expect(response.json()).resolves.toEqual({ ok: false });
   });
+
+  it("does not consume or echo a submitted payload while the route is closed", async () => {
+    const request = new Request("http://localhost/api/units/unit/referrals", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        beneficiaryId: "synthetic-beneficiary-id",
+        reason: "synthetic test text",
+      }),
+    });
+
+    const response = await Reflect.apply(POST, null, [request]);
+
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toEqual({ ok: false });
+    expect(request.bodyUsed).toBe(false);
+  });
 });

@@ -1,0 +1,160 @@
+import type { PrototypeModule } from "../types";
+
+export const m06: PrototypeModule = {
+  id: "M06",
+  name: "Filas de atendimento",
+  group: "Operação social",
+  description:
+    "Protótipo visual de fila por unidade e setor, com registros e estados fictícios.",
+  maturity: "candidate",
+  screens: [
+    "Visão geral demonstrativa",
+    "Fila por unidade e setor",
+    "Prioridade e espera — proposta",
+    "Estados e transições — proposta",
+  ],
+  metrics: [
+    {
+      label: "Aguardando",
+      value: "01",
+      note: "Contagem fictícia para demonstração",
+    },
+    {
+      label: "Chamado",
+      value: "01",
+      note: "Contagem fictícia para demonstração",
+    },
+    {
+      label: "Em atendimento",
+      value: "01",
+      note: "Contagem fictícia para demonstração",
+    },
+    {
+      label: "Integração",
+      value: "Desativada",
+      note: "Sem API ou persistência",
+    },
+  ],
+  fields: [
+    {
+      id: "unit",
+      label: "Unidade demonstrativa (candidato)",
+      kind: "select",
+      options: ["Unidade exemplo A", "Unidade exemplo B"],
+      proposed: true,
+    },
+    {
+      id: "department",
+      label: "Setor demonstrativo (candidato)",
+      kind: "select",
+      options: ["Setor exemplo A", "Setor exemplo B"],
+      proposed: true,
+    },
+    {
+      id: "professional",
+      label: "Profissional (candidato)",
+      kind: "text",
+      placeholder: "Vínculo profissional ainda não homologado",
+      proposed: true,
+    },
+    {
+      id: "priority",
+      label: "Prioridade demonstrativa (regra candidata)",
+      kind: "select",
+      options: [
+        "Rotina (exemplo)",
+        "Preferencial (exemplo)",
+        "Urgente (exemplo)",
+      ],
+      proposed: true,
+    },
+    {
+      id: "waitTime",
+      label: "Tempo de espera demonstrativo",
+      kind: "text",
+      placeholder: "Exemplo fictício; cálculo e metas não definidos",
+      proposed: true,
+    },
+    {
+      id: "status",
+      label: "Estado demonstrativo (transições candidatas)",
+      kind: "select",
+      options: [
+        "Aguardando",
+        "Chamado",
+        "Em atendimento",
+        "Transferido",
+        "Concluído",
+        "Desistente",
+        "Cancelado",
+        "Não compareceu",
+      ],
+      proposed: true,
+    },
+  ],
+  columns: [
+    { id: "title", label: "Registro fictício" },
+    { id: "unit", label: "Unidade exemplo" },
+    { id: "department", label: "Setor exemplo" },
+    { id: "service", label: "Serviço demonstrativo" },
+    { id: "priority", label: "Prioridade candidata" },
+    { id: "waitTime", label: "Espera simulada" },
+    { id: "status", label: "Estado simulado" },
+    { id: "updatedAt", label: "Horário simulado" },
+  ],
+  records: [
+    {
+      id: "M06-demo-001",
+      values: {
+        title: "M06-DEMO-001 · sem pessoa real",
+        unit: "Unidade exemplo A",
+        department: "Setor exemplo A",
+        service: "Serviço demonstrativo A",
+        priority: "Rotina (exemplo)",
+        waitTime: "12 min (simulado)",
+        status: "Aguardando",
+        updatedAt: "09:00 (simulado)",
+      },
+    },
+    {
+      id: "M06-demo-002",
+      values: {
+        title: "M06-DEMO-002 · sem pessoa real",
+        unit: "Unidade exemplo A",
+        department: "Setor exemplo A",
+        service: "Serviço demonstrativo B",
+        priority: "Preferencial (exemplo)",
+        waitTime: "05 min (simulado)",
+        status: "Chamado",
+        updatedAt: "09:10 (simulado)",
+      },
+    },
+    {
+      id: "M06-demo-003",
+      values: {
+        title: "M06-DEMO-003 · sem pessoa real",
+        unit: "Unidade exemplo B",
+        department: "Setor exemplo B",
+        service: "Serviço demonstrativo A",
+        priority: "Rotina (exemplo)",
+        waitTime: "00 min (simulado)",
+        status: "Em atendimento",
+        updatedAt: "09:20 (simulado)",
+      },
+    },
+  ],
+  flow: [
+    "Receber solicitação com protocolo fictício e associá-la à unidade/setor demonstrativos; não criar cadastro real.",
+    "Exibir posição e tempo de espera somente como valores simulados; fórmula, relógio, expediente e prioridades dependem de homologação.",
+    "Estados candidatos: aguardando → chamado → em atendimento; transferência, conclusão, desistência, cancelamento e não comparecimento exigem regras aprovadas.",
+    "Antes de qualquer atribuição, confirmar vínculo funcional, unidade, setor e autorização. A demonstração não consulta nem valida esses vínculos.",
+    "Registrar motivo, autoria, horário e histórico das transições é requisito candidato; esta tela não grava nem executa transições.",
+  ],
+  actions: [
+    "Pesquisar registros demonstrativos",
+    "Visualizar fila por unidade e setor",
+    "Revisar prioridades e transições candidatas",
+  ],
+  notice:
+    "Protótipo visual com identificadores e horários fictícios. Não representa pessoas reais e não coleta, transmite ou persiste dados. Unidades, setores, prioridade, SLA, tempo de espera, vínculo profissional, ordem da fila, transições, autoria e permissões ainda dependem de critérios aprovados e homologação institucional; nenhuma chamada, atribuição ou mudança de estado é executada.",
+};

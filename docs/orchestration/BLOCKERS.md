@@ -1,3 +1,52 @@
+## CI #119 — Supabase local ainda bloqueado
+
+- Run [49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) falhou em Start isolated local Supabase stack; Docker disponível, exit code 1, categoria unclassified.
+- Snapshot sanitizado foi capturado com zero containers Supabase reconhecidos. Isso delimita a falha antes de containers reconhecíveis, mas não determina a causa.
+- Migrações, pgTAP, Auth/MFA e testes de concorrência foram pulados. Não contabilizar como validados.
+- A Preview do projeto escolhido amigosolidariosofc está READY; o projeto secundário teve erro em Preview. Production intacta.
+
+
+## Atualização — matriz oficial F01–F08 refinada (2026-12-15T00:34:20Z)
+
+- A prévia M05 agora lista os campos de cada formulário conforme a matriz recebida: F02 inclui RG/CPF/Cartão SUS/CEP; F04–F07 incluem os mesmos campos e profissional designado. Todos aparecem explicitamente como bloqueados e sem coleta. F08 exige a seleção de uma categoria fictícia de equipamento.
+- Indicação usa categorias demonstrativas predefinidas, sem campo livre para nomes reais. Solicitações de demonstração registram essa categoria e continuam temporárias.
+- Validação local desta revisão: 45 testes focados, 1.156 testes Vitest/94 arquivos + 33 Node, typecheck, lint 256 arquivos, diff-check e build Webpack passaram.
+- CI #104 do checkpoint anterior: aplicação SUCCESS e Gitleaks SUCCESS; startup Supabase FAILURE com exit code 1, Docker disponível e `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não executaram. [CI #104](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930).
+- CI deste checkpoint ainda aguardando o push. Protótipo sem API/persistência; M01–M37 ainda não são módulos integrados ou homologados.
+
+## Atualização — fluxo dedicado de recepção M05 (2026-12-14T21:13:47Z)
+
+- M05 agora tem interface própria de demonstração: busca apenas exemplos fictícios, seleção obrigatória do cadastro antes do formulário, seleção entre F01–F08, campos cadastrais reaproveitados sem exibição/cópia, restrições clínicas sinalizadas e categoria do equipamento em F08.
+- A sessão permite gerar protocolos fictícios e múltiplas solicitações para o mesmo exemplo; os dados existem somente em memória e nenhum botão envia ao servidor.
+- Testes locais após a alteração: 45 testes focalizados; suíte completa 1.156 Vitest/94 arquivos + 33 testes Node; typecheck, lint (256 arquivos), diff-check e build Webpack passaram. O CI do checkpoint novo aguarda a atualização do branch.
+- Restante do front-end: outros módulos ainda compartilham o componente genérico; isto não representa conclusão visual/funcional dos 37 módulos. Nenhuma integração ou acesso institucional foi habilitado.
+
+## Atualização — CI #99 concluído, causa Supabase ainda não classificada (2026-12-14T20:59:00Z)
+
+- Checkpoint de código: `d69c327e4c639835a1b804f52df211509519399d` no Draft PR #2. O script Gitleaks foi conferido por SHA local/remoto; LF, sanitização de diagnóstico presente.
+- CI #99: aplicação SUCCESS; Gitleaks SUCCESS; banco FAILURE ao iniciar Supabase local. Resumo sanitizado: exit code 1, Docker disponível, 4.271 bytes, categoria `unclassified`; migrations/pgTAP/Auth/MFA/corridas não executaram. [CI #99](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115).
+- Protótipo frontend: 37 rotas demonstrativas já existem; este checkpoint não acrescentou telas. A integração real/persistência e homologação permanecem pendentes.
+- Sem agentes ativos observados nesta atualização; pico histórico da onda de 37 continua desconhecido. Nenhum acesso, Production, migration hospedada ou main foi alterado.
+
+# Bloqueios atuais — 2026-12-15T01:10:00Z
+
+- **CI/Preview do front-end:** código publicado no Draft PR #2, commit `10640451f70670c6f7b0497dfc833165a07dbe30`. CI #109 concluiu: app/Gitleaks SUCCESS; falha ao iniciar Supabase local (unclassified). Preview Vercel READY, protegido.
+- **CI de banco:** run #106 falhou em `Start isolated local Supabase stack`; aplicação e Gitleaks passaram. Migrations, pgTAP, Auth/MFA e testes de corrida foram ignorados. O resumo sanitizado não identifica a causa.
+- **Readiness DEV:** último valor registrado é HTTP 503 por `publicSignupPolicy=enabled`; não revalidado nesta rodada.
+- **Protótipo vs operação:** telas usam dados sintéticos e estado local; persistência, APIs e fluxos reais permanecem pendentes por módulo.
+- **Homologação institucional:** acessos, papéis, permissões clínicas e Production permanecem bloqueados até aprovação humana.
+
+# Bloqueios atualizados — Aceleração 09, CI #79 — 2026-12-14T19:03:15Z
+
+- **Startup Supabase:** CI #79 falhou de novo com categoria `unclassified`; logs brutos não estão disponíveis e não podemos deduzir a causa. O app e o Gitleaks passaram. A próxima execução terá `--debug` capturado e sanitizado; migrations/pgTAP/Auth/MFA/races continuam sem resultado neste checkpoint.
+
+- **CI do banco:** o run 49347560223 falhou ao iniciar a stack Supabase; diagnóstico sanitizado marcou `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não rodaram. O log bruto foi descartado, então não há causa recuperável. Novo run precisa trazer diagnóstico de ambiente sem log cru.
+- **Gitleaks:** três detecções `generic-api-key` são UUIDs sintéticos da fixture `01b_organization_units.test.sql`; não há evidência de credenciais operacionais. A correção local registra fingerprints exatos das ocorrências históricas e anota as fixtures atuais. O CI novo ainda precisa comprovar a supressão.
+- **M03:** a corrida SQL de duas sessões ainda não foi executada. A etapa CI foi atualizada para buscar a senha apenas do `DB_URL` do Supabase local, depois de validar loopback/porta e aplicar mascaramento; nenhum valor está codificado no script.
+- **Build local:** Turbopack não resolve a dependência Next.js através do junction `node_modules` deste worktree; `next build --webpack` passou. O CI anterior compilou Preview/Production no runner Linux.
+- **Institucional/produção:** F01–F08 não persistem dados operacionais; RBAC/RLS/grants, migrations hospedadas, acessos institucionais e Production seguem fechados. Readiness DEV continua sem revalidação; última resposta registrada HTTP 503 por cadastro público habilitado.
+- **Módulos:** 37 responsáveis concluíram relatórios; 17 entregaram teste/contrato candidato, 20 permaneceram sem alteração segura por gates/falta de superfície. Nenhum desses relatórios equivale a módulo homologado.
+
 ## Atualização — 2026-12-14T15:15:58Z
 
 - Draft PR #1, código 19866368f22d86760218f6a19daa8ab3b04a9f5a; CI #69 SUCCESS (run 49318657126). CI #67 também SUCCESS. Execução completa no [CI #69](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126).
@@ -22,6 +71,14 @@
 - CI #55 SUCCESS em 232be5c segue histórico e inclui 01j 22/22; não é o CI corrente.
 - Escrita de PII, RBAC/RLS, M08, readiness DEV e Production permanecem bloqueados/pendentes.
 
+# Atualização de bloqueios — Aceleração 09 continuação — 2026-12-14T17:14:31Z
+
+- **CI banco:** run #75 continua falho na inicialização Supabase. O log original foi descartado pelo workflow, então sua causa exata não pode ser recuperada. Um resumo sanitizado por categorias está integrado localmente; a próxima execução deve revelar a classe sem expor segredos. Banco/pgTAP, Auth/MFA e corrida 01B ainda não foram validados no código candidato mais novo.
+- **M03 simultaneidade:** harness de duas sessões foi criado e ligado ao workflow; apenas `bash -n` foi executado localmente. A corrida SQL aguarda stack local/CI.
+- **Readiness DEV:** consulta pública recente confirmou HTTP 503, `publicSignupPolicy=enabled`. Não foi alterada a configuração hospedada. Requer ação administrativa aprovada e revalidação depois.
+- **Homologação e acesso:** F01–F08 continuam prévia sem persistência; grants/RLS, acessos institucionais, migrations hospedadas, main e Production permanecem fechados.
+- **Próxima ação técnica:** publicar checkpoint íntegro sem force push e observar o novo CI. Se a inicialização voltar a falhar, usar somente a categoria sanitizada para escolher a correção; não imprimir log bruto.
+
 # Bloqueios e pendências atuais
 
 Atualizado: 2026-12-14T13:46:14Z.
@@ -34,3 +91,22 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Readiness DEV último HTTP 503 por cadastro público habilitado, não revalidado.
 - Sem migration hospedada, grants/RLS abertos, acesso institucional, main ou Production.
 
+
+
+## Atualização — 2026-12-15T02:02:00Z
+
+- CI #115: app e Gitleaks passaram; Supabase local falhou no startup. O log bruto não está disponível e o resumo foi `unclassified`, então causa específica não comprovada.
+- Commit `711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07` amplia o classificador com categorias sanitizadas; testes focais 8/8 e Biome passaram. CI #116 concluiu com a mesma falha: app/Gitleaks SUCCESS, Supabase startup FAILURE unclassified; a causa não foi recuperada.
+- As 37 telas demonstrativas já estão publicadas; build local atual gerou 69 páginas. Não têm backend/persistência.
+
+## Atualização — 2026-12-15T02:02:00Z
+
+- CI #115: app e Gitleaks passaram; Supabase local falhou no startup. O log bruto não está disponível e o resumo foi unclassified, então causa específica não comprovada.
+- Commit 711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07 amplia o classificador com categorias sanitizadas; testes focais 8/8 e Biome passaram. CI #116 está em andamento.
+- As 37 telas demonstrativas já estão publicadas; build local atual gerou 69 páginas. Não têm backend/persistência.
+
+## Resultado CI #116 — 2026-12-15T02:09:00Z
+
+- Aplicação e Gitleaks SUCCESS; `Start isolated local Supabase stack` FAILURE; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
+- Diagnóstico sanitizado: Docker disponível, log 4.271 bytes, categoria `unclassified`; o texto original foi removido pelo workflow. A mudança 711e6c6 não identificou a assinatura específica.
+- A Preview selecionada `amigosolidariosofc` está READY; `/prototype` e `/prototype/m05` responderam HTTP 200. O deployment secundário `amigosolidarios` terminou ERROR por diretório `public` ausente; nenhum target Production foi alterado.

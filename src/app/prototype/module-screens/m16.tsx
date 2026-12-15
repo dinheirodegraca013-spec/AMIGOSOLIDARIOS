@@ -1,0 +1,289 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { PrototypeModule } from "@/lib/prototype/types";
+
+type M16View = "teams" | "assignments" | "occurrences" | "gates";
+
+const views: { id: M16View; label: string }[] = [
+  { id: "teams", label: "Equipes" },
+  { id: "assignments", label: "Atividades e atribuições" },
+  { id: "occurrences", label: "Ocorrências" },
+  { id: "gates", label: "Regras e homologação" },
+];
+
+export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const [view, setView] = useState<M16View>("teams");
+  const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+
+  const records = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase("pt-BR");
+    if (!term) return module.records;
+    return module.records.filter((record) =>
+      Object.values(record.values).some((value) =>
+        value.toLocaleLowerCase("pt-BR").includes(term),
+      ),
+    );
+  }, [module.records, query]);
+
+  const selectedRecord = records.find(({ id }) => id === selectedId);
+
+  return (
+    <section className="space-y-6" aria-labelledby="m16-title">
+      <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <strong>Demonstração fictícia:</strong> sem agenda, despacho,
+        localização, registro de ocorrência, API ou persistência. Não insira
+        dados reais.
+      </div>
+
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-emerald-800">
+            {module.group} · {module.id}
+          </p>
+          <h1
+            id="m16-title"
+            className="mt-1 text-3xl font-semibold tracking-tight"
+          >
+            {module.name}
+          </h1>
+          <p className="mt-2 max-w-3xl text-slate-600">{module.description}</p>
+        </div>
+        <span className="rounded-full border border-amber-300 bg-white px-3 py-1.5 text-sm font-medium text-amber-900">
+          Proposta · homologação pendente
+        </span>
+      </header>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {module.metrics.map((metric) => (
+          <article
+            className="rounded-xl border border-slate-200 bg-white p-4"
+            key={metric.label}
+          >
+            <p className="text-sm text-slate-600">{metric.label}</p>
+            <p className="mt-1 text-xl font-semibold">{metric.value}</p>
+            <p className="mt-1 text-xs leading-5 text-slate-500">
+              {metric.note}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M16">
+        {views.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={view === item.id}
+            onClick={() => {
+              setView(item.id);
+              setNotice("");
+            }}
+            className={`rounded-lg border px-3 py-2 text-sm font-medium ${
+              view === item.id
+                ? "border-emerald-800 bg-emerald-800 text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+
+      {notice && (
+        <p
+          className="rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-950"
+          role="status"
+        >
+          {notice}
+        </p>
+      )}
+
+      {view === "teams" || view === "assignments" ? (
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
+            <div>
+              <h2 className="font-semibold">
+                {view === "teams"
+                  ? "Equipes demonstrativas"
+                  : "Atribuições propostas"}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Exemplos sintéticos; nenhum serviço externo será acionado.
+              </p>
+            </div>
+            <label className="w-full sm:max-w-xs">
+              <span className="sr-only">
+                Filtrar equipes e atividades de exemplo
+              </span>
+              <input
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  const nextQuery = event.target.value;
+                  const term = nextQuery.trim().toLocaleLowerCase("pt-BR");
+                  const nextRecords = term
+                    ? module.records.filter((record) =>
+                        Object.values(record.values).some((value) =>
+                          value.toLocaleLowerCase("pt-BR").includes(term),
+                        ),
+                      )
+                    : module.records;
+
+                  setQuery(nextQuery);
+                  setSelectedId((currentId) =>
+                    nextRecords.some((record) => record.id === currentId)
+                      ? currentId
+                      : null,
+                  );
+                }}
+                placeholder="Filtrar exemplos"
+              />
+            </label>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <caption className="sr-only">
+                Equipes e atividades externas fictícias do protótipo M16
+              </caption>
+              <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                <tr>
+                  {module.columns.map((column) => (
+                    <th
+                      className="px-4 py-3 font-semibold"
+                      key={column.id}
+                      scope="col"
+                    >
+                      {column.label}
+                    </th>
+                  ))}
+                  <th className="px-4 py-3 font-semibold" scope="col">
+                    Detalhes
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {records.map((record) => {
+                  const expanded = selectedId === record.id;
+                  return (
+                    <tr
+                      key={record.id}
+                      className={expanded ? "bg-emerald-50/60" : undefined}
+                    >
+                      {module.columns.map((column) => (
+                        <td className="px-4 py-3 align-top" key={column.id}>
+                          {record.values[column.id] ?? "—"}
+                        </td>
+                      ))}
+                      <td className="px-4 py-3 align-top">
+                        <button
+                          type="button"
+                          className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                          aria-expanded={expanded}
+                          onClick={() =>
+                            setSelectedId(expanded ? null : record.id)
+                          }
+                        >
+                          {expanded ? "Fechar" : "Ver exemplo"}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {records.length === 0 && (
+                  <tr>
+                    <td
+                      className="px-4 py-8 text-center text-slate-600"
+                      colSpan={module.columns.length + 1}
+                    >
+                      Nenhum exemplo corresponde ao filtro.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p
+            className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500"
+            aria-live="polite"
+          >
+            {records.length} exemplos fictícios · sem atribuições operacionais
+          </p>
+        </div>
+      ) : view === "occurrences" ? (
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-semibold">
+            Ocorrências — fluxo ainda não homologado
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Campos, responsáveis, acesso, retenção e vínculo da ocorrência com a
+            atividade precisam ser definidos antes de qualquer registro real.
+            Esta demonstração não oferece formulário de ocorrência.
+          </p>
+          <button
+            type="button"
+            className="mt-4 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700"
+            onClick={() =>
+              setNotice(
+                "Ação demonstrativa: nenhuma ocorrência foi criada ou salva.",
+              )
+            }
+          >
+            Ver aviso do fluxo
+          </button>
+        </article>
+      ) : (
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-semibold">
+            Regras a homologar antes do uso institucional
+          </h2>
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700">
+            {module.flow.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </article>
+      )}
+
+      {selectedRecord && (
+        <aside
+          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+          aria-live="polite"
+        >
+          <h2 className="font-semibold">Detalhes do exemplo selecionado</h2>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {module.columns.map((column) => (
+              <div key={column.id}>
+                <dt className="text-xs font-semibold uppercase text-slate-600">
+                  {column.label}
+                </dt>
+                <dd className="mt-1 text-sm text-slate-900">
+                  {selectedRecord.values[column.id] ?? "—"}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            className="mt-4 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900"
+            onClick={() =>
+              setNotice(
+                "Este registro é fictício e existe apenas na demonstração.",
+              )
+            }
+          >
+            Confirmar visualização
+          </button>
+        </aside>
+      )}
+
+      <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+        {module.notice ?? "Uso institucional bloqueado até homologação."}
+      </p>
+    </section>
+  );
+}

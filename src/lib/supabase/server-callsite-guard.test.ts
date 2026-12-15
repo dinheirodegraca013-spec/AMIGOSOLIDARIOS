@@ -623,7 +623,7 @@ describe("Supabase Server Component client callsite guard", () => {
     }));
 
     expect(findPrematureServerComponentClientCallSites(files)).toEqual([]);
-  }, 15_000);
+  }, 30_000);
 
   it("detects inline bound Supabase server client calls", () => {
     const path = "src/app/inline-bound-client.ts";

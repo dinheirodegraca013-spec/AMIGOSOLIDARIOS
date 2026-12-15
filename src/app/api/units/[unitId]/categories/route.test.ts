@@ -150,6 +150,29 @@ describe("GET candidate categories", () => {
     expect((await GET(request("GET"), context())).status).toBe(403);
     expect(mocks.from).not.toHaveBeenCalled();
   });
+
+  it("fails closed when the catalog contains a malformed row", async () => {
+    categoryQuery = makeQuery({
+      data: [
+        {
+          id: categoryId,
+          name: "Categoria sintética",
+          status: "active",
+          version: 0,
+        },
+      ],
+      error: null,
+    });
+    mocks.from.mockImplementation((table: string) =>
+      table === "units" ? unitQuery : categoryQuery,
+    );
+
+    const response = await GET(request("GET"), context());
+    const body = await response.json();
+    expect(response.status).toBe(503);
+    expect(body).toEqual({ ok: false });
+    expect(JSON.stringify(body)).not.toContain("Categoria sintética");
+  });
 });
 
 describe("POST candidate categories", () => {
@@ -187,6 +210,10 @@ describe("POST candidate categories", () => {
       { name: "Categoria" },
       { name: "Categoria", status: "active", unitId },
       { name: " ", status: "active" },
+      { name: " Categoria", status: "active" },
+      { name: "Categoria ", status: "active" },
+      { name: "Categoria", status: "disabled" },
+      { name: "Categoria", status: null },
     ]) {
       expect((await POST(request("POST", body), context())).status).toBe(400);
     }

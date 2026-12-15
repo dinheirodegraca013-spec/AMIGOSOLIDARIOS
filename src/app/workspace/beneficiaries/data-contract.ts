@@ -3,6 +3,7 @@ export type BeneficiaryIdentity = {
   id: string;
   fullName: string;
   socialName: string | null;
+  profileVersion?: number;
 };
 export type BeneficiaryPage = {
   beneficiaries: BeneficiaryIdentity[];
@@ -75,17 +76,24 @@ export function parseBeneficiaryList(value: unknown): BeneficiaryPage | null {
   for (const item of value.beneficiaries) {
     if (
       !isRecord(item) ||
-      !hasOnlyKeys(item, ["id", "fullName", "socialName"]) ||
+      !hasOnlyKeys(item, ["id", "fullName", "socialName", "profileVersion"]) ||
       typeof item.id !== "string" ||
       !UUID_PATTERN.test(item.id) ||
       typeof item.fullName !== "string" ||
-      (item.socialName !== null && typeof item.socialName !== "string")
+      (item.socialName !== null && typeof item.socialName !== "string") ||
+      (item.profileVersion !== undefined &&
+        (typeof item.profileVersion !== "number" ||
+          !Number.isSafeInteger(item.profileVersion) ||
+          item.profileVersion < 1))
     )
       return null;
     beneficiaries.push({
       id: item.id.toLowerCase(),
       fullName: item.fullName,
       socialName: item.socialName,
+      ...(typeof item.profileVersion === "number"
+        ? { profileVersion: item.profileVersion }
+        : {}),
     });
   }
   return {

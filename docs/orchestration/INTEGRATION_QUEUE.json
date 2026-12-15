@@ -1,6 +1,43 @@
 {
-  "updated_at": "2026-12-14T14:48:33Z",
+  "updated_at": "2026-12-15T01:10:00Z",
   "items": [
+    {
+      "id": "INT-FE-001",
+      "scope": "37 dedicated synthetic frontend module demos",
+      "branch": "codex/sigs-frontend-2026-12-14",
+      "head_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+      "status": "CI_PARTIAL_FAILURE",
+      "checks": [
+        "37/37 module routes included in static build",
+        "Vitest 1157/1157; focused prototype tests 44/44",
+        "Node 33/33",
+        "Biome 40 files PASS",
+        "TypeScript PASS",
+        "Webpack build PASS: 69 routes",
+        "Fast-forward publicado no Draft PR #2; tree remoto confere com tree local",
+        "CI #109 concluído: aplicação SUCCESS; Gitleaks SUCCESS; DB falhou ao iniciar Supabase local (Docker available; unclassified).",
+        "CI #109 concluído: aplicação SUCCESS; Gitleaks SUCCESS; DB falhou ao iniciar Supabase local (Docker available; unclassified)."
+      ],
+      "pending": [
+        "Diagnosticar startup Supabase (resumo público sanitizado: exit 1, 4.271 bytes, unclassified); migrations/pgTAP/Auth/MFA/corridas não executaram.",
+        "Preview READY; verificação visual externa depende da Deployment Protection."
+      ],
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
+      "production": "main and Production unchanged",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
+      "preview": {
+        "project": "amigosolidariosofc",
+        "state": "READY",
+        "target": null,
+        "code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+        "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
+        "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
+        "observed_at": "2026-12-15T01:10:00Z",
+        "production_changed": false,
+        "access": "Deployment Protection habilitada; navegador externo sem sessão não validado",
+        "api_ready": "not checked"
+      }
+    },
     {
       "id": "INT-006",
       "scope": "M03 CPF checksum SQL candidate + pgTAP 01r",

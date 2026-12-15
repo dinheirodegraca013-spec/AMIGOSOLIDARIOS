@@ -479,6 +479,10 @@ describe("BeneficiariesClient", () => {
       `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
       expect.objectContaining({
         method: "PATCH",
+        headers: expect.objectContaining({
+          "content-type": "application/json",
+          "if-match": '"1"',
+        }),
         body: JSON.stringify({
           fullName: updatedPerson.fullName,
           socialName: updatedPerson.socialName,
@@ -542,6 +546,88 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Dados atualizados.");
     expect(container.textContent).not.toContain("Nome Social Antigo");
+  });
+
+  it("refreshes a stale edit without saving and reopens with the latest profile version", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 3 }],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 412))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 4 }],
+          nextPage: null,
+        }),
+      )
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [{ ...person, profileVersion: 5 }],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    await act(async () => editForm?.requestSubmit());
+
+    expect(container.textContent).toContain(
+      "Este cadastro mudou desde a abertura da edição",
+    );
+    expect(container.textContent).not.toContain("Dados atualizados.");
+    const refreshButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Atualizar lista",
+    );
+    await act(async () => refreshButton?.click());
+    expect(container.textContent).not.toContain(
+      "Este cadastro mudou desde a abertura da edição",
+    );
+    expect(
+      Array.from(container.querySelectorAll("button")).some(
+        (button) => button.textContent === "Editar Pessoa Sintética",
+      ),
+    ).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+
+    const refreshedEditButton = Array.from(
+      container.querySelectorAll("button"),
+    ).find((button) => button.textContent === "Editar Pessoa Sintética");
+    await act(async () => refreshedEditButton?.click());
+    const refreshedEditForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    if (!refreshedEditForm) throw new Error("Refreshed edit form not found");
+
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    await act(async () => refreshedEditForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      5,
+      `/api/units/${unitId}/beneficiaries/${firstPersonId}`,
+      expect.objectContaining({
+        method: "PATCH",
+        headers: expect.objectContaining({ "if-match": '"4"' }),
+      }),
+    );
+    expect(container.textContent).toContain("Dados atualizados.");
   });
 
   it("clears displayed identity and fails closed when an update is denied", async () => {

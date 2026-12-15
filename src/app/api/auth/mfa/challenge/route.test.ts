@@ -153,6 +153,31 @@ it("blocks CSRF before creating an Auth client", async () => {
 });
 
 it.each([
+  { data: { user: null }, error: null },
+  { data: { user: null }, error: { message: "expired session" } },
+])(
+  "requires an authenticated session before starting an MFA challenge",
+  async (identity) => {
+    const challenge = vi.fn();
+    createServerClient.mockImplementationOnce(() => ({
+      auth: {
+        getUser: vi.fn().mockResolvedValue(identity),
+        getClaims: vi.fn(),
+        mfa: { challenge, verify },
+      },
+    }));
+
+    const response = await POST(request({ factorId, code: "012345" }));
+
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(response.headers.get("Set-Cookie")).toBeNull();
+    expect(challenge).not.toHaveBeenCalled();
+    expect(verify).not.toHaveBeenCalled();
+  },
+);
+
+it.each([
   { factorId: "../other", code: "012345" },
   { factorId, code: "12345" },
   { factorId, code: 123456 },

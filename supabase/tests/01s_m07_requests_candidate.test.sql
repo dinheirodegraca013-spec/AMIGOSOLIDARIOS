@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(33);
+SELECT plan(35);
 SELECT has_table('public','requests','M07 request candidate table exists');
 SELECT has_table('public','request_events','M07 append-only event candidate exists');
 SELECT has_column('public','requests','unit_id','request carries explicit unit scope');
@@ -99,6 +99,14 @@ SELECT throws_ok($$SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
   'F08',1,NULL,NULL)$$,'23514',NULL,'F08 requires its equipment field');
+SELECT throws_ok($$SELECT public.sigs_request_create(
+  (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
+  'F01',1,'   ',NULL)$$,'23514',NULL,'whitespace-only indication is rejected');
+SELECT throws_ok($$SELECT public.sigs_request_create(
+  (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),
+  'F08',1,NULL,'   ')$$,'23514',NULL,'whitespace-only equipment request is rejected');
 SELECT public.sigs_request_create(
   (SELECT id FROM public.units WHERE name='M07 atomic request unit A'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M07 synthetic beneficiary A'),

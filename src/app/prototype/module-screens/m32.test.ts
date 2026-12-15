@@ -1,0 +1,76 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m32 } from "../../../lib/prototype/modules/m32";
+import { M32PrototypeScreen } from "./m32";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", vi.fn());
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M32PrototypeScreen, { module: m32 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function selectValue(id: string, value: string) {
+  const select = container.querySelector<HTMLSelectElement>(`#${id}`);
+  if (!select) throw new Error(`Seletor não encontrado: ${id}`);
+  act(() => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+function clickButton(label: string) {
+  const button = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent?.trim() === label,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M32 — prévia local de comunicação", () => {
+  it("exige as três escolhas antes de montar a prévia", () => {
+    clickButton("Gerar prévia local");
+
+    expect(container.textContent).toContain(
+      "Selecione uma finalidade, canal e modelo",
+    );
+    expect(container.querySelector("#m32-preview-title")).toBeNull();
+  });
+
+  it("renderiza uma mensagem neutra e mantém envio desativado", () => {
+    selectValue("m32-purpose", "Lembrete");
+    selectValue("m32-channel", "Notificação interna");
+    selectValue(
+      "m32-template",
+      "Lembrete demonstrativo — sem pessoa, data ou endereço real",
+    );
+    clickButton("Gerar prévia local");
+
+    expect(container.querySelector("#m32-preview-title")?.textContent).toBe(
+      "Lembrete",
+    );
+    expect(container.textContent).toContain(
+      "Nenhum atendimento, data ou pessoa foi incluído",
+    );
+    expect(container.textContent).toContain("Não foi enviado, enfileirado ou");
+
+    const sendButton = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.trim() === "Enviar — indisponível",
+    );
+    expect(sendButton?.hasAttribute("disabled")).toBe(true);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});

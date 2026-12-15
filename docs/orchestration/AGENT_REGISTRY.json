@@ -357,15 +357,39 @@
       "started_at": "unavailable",
       "specialty": "SIGS acceleration 09",
       "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "frontend_coverage",
+      "task": "auditar cobertura visual e interatividade M01-M37",
+      "status": "COMPLETED",
+      "result": "37/37 rotas dedicadas; interação local observada em código; sem validação clique-a-clique; protótipo não integrado.",
+      "specialty": "frontend",
+      "observed_at": "2026-12-15T02:13:00Z"
+    },
+    {
+      "id": "backend_coverage",
+      "task": "mapear backend e estado M01-M37",
+      "status": "COMPLETED",
+      "result": "33 arquivos route.ts API; 6 IN_PROGRESS, 2 BLOCKED, 2 SPECIFIED, 27 PLANNED; nenhum módulo integrado/testado/homologado no snapshot.",
+      "specialty": "backend",
+      "observed_at": "2026-12-15T02:13:00Z"
+    },
+    {
+      "id": "prototype_qa",
+      "task": "revisar interações, a11y e evidências do protótipo",
+      "status": "COMPLETED",
+      "result": "Diálogos sem foco/Escape comprovados; sem teste de teclado/leitor de tela; não executou suítes.",
+      "specialty": "qa",
+      "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-15T02:47:48Z",
   "agents": [
     {
       "id": "root",
       "status": "IN_PROGRESS",
-      "task": "preflight de publicação, checkpoint íntegro e CI #73",
-      "branch": "PR #1; head 070f307ea794b71f7ef8663569b43ee382b88c62",
+      "task": "corrigir integridade dos registros remotos, acompanhar CI #115 e avançar M01–M08",
+      "branch": "Draft PR #2; head 91eade023d05ed8c59bc56f551d1e0f55d380729",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
@@ -482,15 +506,697 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-14T16:05:41Z",
+    "observed_at": "2026-12-15T02:47:48Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": null,
-    "capacity_source": "Runtime anuncia 101 slots incluindo agente raiz; 100 subagentes máximos não foram testados.",
-    "note": "16 tarefas de subagente concluídas. O pico simultâneo desta onda não foi medido; não afirmar 15 ou 30 ativos.",
-    "dispatched_tasks_this_wave": 16,
-    "completed_tasks_this_wave": 16
+    "capacity_source": "Runtime anuncia capacidade, mas a concorrência real não foi contabilizada neste snapshot.",
+    "note": "2 subagentes concluíram tarefas de implementação nesta rodada; 0 ativos observados ao encerrar. Limite de 100 é capacidade anunciada, não atividade."
+  },
+  "latest_wave_acceleration_09_review": {
+    "observed_at": "2026-12-14T16:53:55Z",
+    "dispatched_tasks": 15,
+    "completed_tasks": 15,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "agents": [
+      "m03_route_review",
+      "m03_migration_review",
+      "pgtap_plan_review",
+      "ui_conflict_review",
+      "api_contract_review",
+      "race_semantics_review",
+      "privacy_scope_review",
+      "encoding_integrity_review",
+      "publication_integrity_review",
+      "route_tests_review",
+      "rbac_diff_review",
+      "integration_contract_review",
+      "error_mapping_review",
+      "changed_files_hygiene",
+      "ci_workflow_review"
+    ],
+    "second_wave_30": "not_started",
+    "reason": "Depois da revisão M03, não restaram 30 tarefas independentes de código seguras neste checkpoint; nenhuma capacidade foi contabilizada como ativa sem evidência."
+  },
+  "current_wave_followup": {
+    "observed_at": "2026-12-14T17:14:31Z",
+    "dispatched_tasks": 20,
+    "completed_tasks": 20,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "second_wave_30": "not_started",
+    "unavailable": [
+      "pico simultâneo exato",
+      "tempos individuais"
+    ],
+    "tasks": [
+      {
+        "id": "ci_startup_diagnosis",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "workflow_diagnostics",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_followthrough",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "independent_local_work",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "publication_integrity_audit",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "ci_diag_implementation",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_concurrency_test",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m03_api_acceptance",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m02_local_catalogs",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m07_idempotency_contract",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "publication_preflight",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m06_fail_closed_tests",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "forms_no_pii_acceptance",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "readiness_local_contract",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "m09_gate_preparation",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "auth_local_regression",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "scope_traceability_22",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "preview_readiness_verification",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "unit_lifecycle_tests",
+        "status": "COMPLETED"
+      },
+      {
+        "id": "default_deny_matrix_tests",
+        "status": "COMPLETED"
+      }
+    ],
+    "note": "Onda de 20 tarefas com revisões/entregas locais; não inferir 20 simultâneos. A onda de 30 não foi iniciada sem 30 tarefas independentes úteis."
+  },
+  "module_owner_wave": {
+    "observed_at": "2026-12-14T18:49:43Z",
+    "dispatched_tasks": 37,
+    "completed_tasks": 37,
+    "active_tasks": 0,
+    "peak_simultaneous_agents": null,
+    "with_local_candidate_changes": 17,
+    "blocked_without_safe_change": 20,
+    "agents": [
+      {
+        "id": "sigs_m01",
+        "module": "M01",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m02",
+        "module": "M02",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m03",
+        "module": "M03",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m04",
+        "module": "M04",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m05",
+        "module": "M05",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m06",
+        "module": "M06",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m07",
+        "module": "M07",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m08",
+        "module": "M08",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m09",
+        "module": "M09",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m10",
+        "module": "M10",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m11",
+        "module": "M11",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m12",
+        "module": "M12",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m13",
+        "module": "M13",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m14",
+        "module": "M14",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m15",
+        "module": "M15",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m16",
+        "module": "M16",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m17",
+        "module": "M17",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m18",
+        "module": "M18",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m19",
+        "module": "M19",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m20",
+        "module": "M20",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m21",
+        "module": "M21",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m22",
+        "module": "M22",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m23",
+        "module": "M23",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m24",
+        "module": "M24",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m25",
+        "module": "M25",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m26",
+        "module": "M26",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m27",
+        "module": "M27",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m28",
+        "module": "M28",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m29",
+        "module": "M29",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m30",
+        "module": "M30",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m31",
+        "module": "M31",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m32",
+        "module": "M32",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m33",
+        "module": "M33",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m34",
+        "module": "M34",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m35",
+        "module": "M35",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m36",
+        "module": "M36",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      },
+      {
+        "id": "sigs_m37",
+        "module": "M37",
+        "status": "COMPLETED_REPORT_RECEIVED"
+      }
+    ],
+    "note": "O estado COMPLETED significa que o relatório da atribuição foi recebido; não significa que o módulo foi implementado ou homologado."
+  },
+  "frontend_module_wave": {
+    "observed_at": "2026-12-15T00:57:52Z",
+    "assigned": 37,
+    "completed": 37,
+    "active_now": 0,
+    "peak_simultaneous": null,
+    "agents": [
+      {
+        "module": "M01",
+        "agent_id": "/root/prototype_m01",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m01.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M02",
+        "agent_id": "/root/prototype_m02",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m02.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M03",
+        "agent_id": "/root/prototype_m03",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m03.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M04",
+        "agent_id": "/root/prototype_m04",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m04.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M05",
+        "agent_id": "/root/prototype_m05",
+        "task": "tela dedicada de demonstração / revisão M05",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/m05-reception-demo.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M06",
+        "agent_id": "/root/prototype_m06",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m06.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M07",
+        "agent_id": "/root/prototype_m07",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m07.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M08",
+        "agent_id": "/root/prototype_view_qa",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m08.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M09",
+        "agent_id": "/root/prototype_m09",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m09.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M10",
+        "agent_id": "/root/prototype_m10",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m10.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M11",
+        "agent_id": "/root/prototype_m11",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m11.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M12",
+        "agent_id": "/root/prototype_m12",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m12.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M13",
+        "agent_id": "/root/prototype_m13",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m13.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M14",
+        "agent_id": "/root/sigs_m14",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m14.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M15",
+        "agent_id": "/root/prototype_m15",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m15.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M16",
+        "agent_id": "/root/prototype_m16",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m16.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M17",
+        "agent_id": "/root/prototype_m17",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m17.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M18",
+        "agent_id": "/root/prototype_m18",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m18.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M19",
+        "agent_id": "/root/prototype_m19",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m19.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M20",
+        "agent_id": "/root/sigs_m20",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m20.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M21",
+        "agent_id": "/root/prototype_m21",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m21.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M22",
+        "agent_id": "/root/prototype_m22",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m22.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M23",
+        "agent_id": "/root/prototype_m23",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m23.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M24",
+        "agent_id": "/root/prototype_m24",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m24.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M25",
+        "agent_id": "/root/prototype_m25",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m25.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M26",
+        "agent_id": "/root/prototype_m26",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m26.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M27",
+        "agent_id": "/root/prototype_m27",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m27.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M28",
+        "agent_id": "/root/sigs_m28",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m28.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M29",
+        "agent_id": "/root/prototype_m29",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m29.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M30",
+        "agent_id": "/root/sigs_m30",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m30.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M31",
+        "agent_id": "/root/prototype_m31",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m31.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M32",
+        "agent_id": "/root/prototype_m32",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m32.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M33",
+        "agent_id": "/root/prototype_m33",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m33.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M34",
+        "agent_id": "/root/prototype_view_qa",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m34.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M35",
+        "agent_id": "/root/prototype_m35",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m35.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M36",
+        "agent_id": "/root/prototype_m36",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m36.tsx",
+        "start_time": "not_available"
+      },
+      {
+        "module": "M37",
+        "agent_id": "/root/sigs_m37",
+        "task": "tela dedicada de demonstração",
+        "status": "COMPLETED",
+        "result_file": "src/app/prototype/module-screens/m37.tsx",
+        "start_time": "not_available"
+      }
+    ],
+    "note": "Os agentes foram designados por módulo e concluíram. O pico simultâneo não é observável/medido; algumas atribuições foram em sequência e não se afirma execução simultânea de 37."
+  },
+  "latest_frontend_wave": {
+    "observed_at": "2026-12-15T03:22:38Z",
+    "task": "revisão e fechamento de interações do protótipo por módulo",
+    "spawned_subagents": 33,
+    "completed_subagents": 33,
+    "active_subagents": 0,
+    "modules": [
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37"
+    ],
+    "result": "Alterações e testes limitados ao módulo; alguns agentes confirmaram que a jornada já era adequada e só acrescentaram teste. M01/M02/M07 vieram da onda anterior; M31 foi revisão sem mudança. Todas as alterações desta onda ficaram no checkout autorizado e foram verificadas em integração pelo orquestrador.",
+    "verification": {
+      "vitest": "1188/1188 em 130 arquivos",
+      "node": "39/39",
+      "biome": "331 arquivos PASS",
+      "typecheck": "PASS",
+      "build": "PASS, 69 rotas",
+      "diff_check": "PASS"
+    },
+    "uncommitted_local_edits": true,
+    "remote_publication": "published_to_draft_pr_2",
+    "production_changed": false,
+    "backend_or_persistence_added": false,
+    "remote_code_commit": "1880199820d01f84aac1042941fe87c5a76aea75",
+    "ci_run": 125,
+    "ci_run_id": 49454912363,
+    "ci_state": "FAILURE_DATABASE_STARTUP",
+    "preview": "READY on selected project amigosolidariosofc"
   }
 }

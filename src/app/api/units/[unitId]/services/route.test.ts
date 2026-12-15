@@ -243,6 +243,28 @@ describe("GET /api/units/[unitId]/services", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
+  it("fails closed when the service catalog returns a blank or untrimmed name", async () => {
+    for (const name of [
+      "",
+      "   ",
+      " Serviço sintético",
+      "Serviço sintético ",
+    ]) {
+      servicesQuery = makeQuery({
+        data: [{ ...rows[0], name }],
+        error: null,
+      });
+      mocks.from.mockImplementation((table: string) =>
+        table === "units" ? unitsQuery : servicesQuery,
+      );
+
+      const response = await GET(request("GET"), context());
+
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({ ok: false });
+    }
+  });
+
   it("filters active services through an active association in the exact unit and department", async () => {
     mocks.authorize
       .mockResolvedValueOnce({ serverResolved: true, subjectId: userId })

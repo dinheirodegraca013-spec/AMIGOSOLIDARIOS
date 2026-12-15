@@ -206,6 +206,35 @@ describe("M07 candidate API", () => {
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
+  it.each(["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08"])(
+    "rejects duplicated beneficiary PII from %s instead of copying it into a request",
+    async (formId) => {
+      const response = await POST(
+        writeRequest({
+          beneficiaryId,
+          formId,
+          formVersion: 1,
+          referral: null,
+          fullName: "Nome sintético",
+          cpf: "52998224725",
+          rg: "RG sintético",
+          susCard: "898001234567890",
+          address: "Endereço sintético",
+          neighborhood: "Bairro sintético",
+          postalCode: "12345678",
+          phone: "11999999999",
+          birthDate: "1990-01-01",
+          professional: "Profissional sintético",
+        }),
+        { params: Promise.resolve({ unitId }) },
+      );
+
+      expect(response.status).toBe(400);
+      expect(mocks.create).not.toHaveBeenCalled();
+      expect(mocks.rpc).not.toHaveBeenCalled();
+    },
+  );
+
   it("denies when a required capability is absent", async () => {
     mocks.authorize
       .mockResolvedValueOnce({ serverResolved: true })

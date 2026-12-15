@@ -1,0 +1,87 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m07 } from "../../../lib/prototype/modules/m07";
+import { M07PrototypeScreen } from "./m07";
+
+let root: Root;
+let container: HTMLDivElement;
+
+function getStatusFilter() {
+  const filter =
+    container.querySelector<HTMLSelectElement>("#m07-status-filter");
+  if (!filter) throw new Error("Status filter not found");
+  return filter;
+}
+
+function getProtocolButton(protocol: string) {
+  const button = [...container.querySelectorAll("tbody button")].find(
+    (item) => item.textContent === protocol,
+  );
+  if (!button) throw new Error(`Protocol ${protocol} not found`);
+  return button;
+}
+
+function getAdvanceButton() {
+  const button = [...container.querySelectorAll("button")].find((item) =>
+    item.textContent?.includes("Avançar estado candidato"),
+  );
+  if (!button) throw new Error("Candidate-state simulation button not found");
+  return button;
+}
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", vi.fn());
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M07PrototypeScreen, { module: m07 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+describe("workspace demonstrativo M07", () => {
+  it("filtra por estado e abre o detalhe correspondente em memória", () => {
+    const filter = getStatusFilter();
+    const targetStatus = m07.records[1]?.values.status;
+    if (!targetStatus) throw new Error("Expected synthetic status not found");
+
+    act(() => {
+      filter.value = targetStatus;
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(getProtocolButton("DEMO-M07-0002")).toBeTruthy();
+    expect(
+      container.querySelector("#m07-detail-title")?.parentElement?.textContent,
+    ).toContain("DEMO-M07-0002");
+  });
+
+  it("avança estados candidatos apenas em memória, sem ciclo ou chamada de API", () => {
+    const originalStatus = m07.records[0]?.values.status;
+
+    for (let step = 0; step < 5; step += 1) {
+      const advance = getAdvanceButton();
+      expect(advance.hasAttribute("disabled")).toBe(false);
+      act(() =>
+        advance.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+      );
+    }
+
+    const completedStatus = "Concluída (estado candidato)";
+    expect(container.textContent).toContain(completedStatus);
+    expect(container.textContent).toContain(
+      "Nenhuma solicitação real foi atualizada",
+    );
+    expect(getAdvanceButton().hasAttribute("disabled")).toBe(true);
+    expect(m07.records[0]?.values.status).toBe(originalStatus);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});

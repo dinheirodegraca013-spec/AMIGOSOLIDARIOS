@@ -1,0 +1,59 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m02 } from "../../../lib/prototype/modules/m02";
+import { M02PrototypeScreen } from "./m02";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M02PrototypeScreen, { module: m02 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function clickButton(label: string) {
+  const button = [...container.querySelectorAll("button")].find(
+    (candidate) => candidate.textContent?.trim() === label,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M02 — parâmetros pendentes de homologação", () => {
+  it("explica a decisão pendente para o parâmetro selecionado", () => {
+    clickButton("Parâmetros");
+    const select = container.querySelector<HTMLSelectElement>(
+      "#m02-parameter-select",
+    );
+    if (!select) throw new Error("Seletor de parâmetro não encontrado");
+
+    act(() => {
+      select.value = "Dias úteis, feriados e fechamentos";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Feriados e fechamentos aplicáveis",
+    );
+    expect(container.textContent).toContain("Nenhum valor está definido");
+  });
+
+  it("mantém a aplicação do parâmetro bloqueada até homologação", () => {
+    clickButton("Parâmetros");
+    const applyButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Aplicação bloqueada",
+    );
+    expect(applyButton?.hasAttribute("disabled")).toBe(true);
+  });
+});

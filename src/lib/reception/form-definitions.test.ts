@@ -149,6 +149,24 @@ describe("reception form definitions", () => {
     }
   });
 
+  it("freezes the published form registry and nested field metadata at runtime", () => {
+    expect(Object.isFrozen(receptionFormDefinitions)).toBe(true);
+
+    for (const form of receptionFormDefinitions) {
+      expect(Object.isFrozen(form)).toBe(true);
+      expect(Object.isFrozen(form.fields)).toBe(true);
+      for (const field of form.fields) {
+        expect(Object.isFrozen(field)).toBe(true);
+      }
+    }
+
+    const originalLabel = receptionFormDefinitions[0].fields[1].label;
+    expect(
+      Reflect.set(receptionFormDefinitions[0].fields[1], "label", "Alterado"),
+    ).toBe(false);
+    expect(receptionFormDefinitions[0].fields[1].label).toBe(originalLabel);
+  });
+
   it("marks registration dates as server generated in every form", () => {
     for (const form of receptionFormDefinitions) {
       const date = form.fields.find(({ id }) => id === "registrationDate");

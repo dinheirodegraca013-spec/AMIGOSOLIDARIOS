@@ -1,0 +1,288 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { PrototypeModule } from "@/lib/prototype/types";
+
+type DemoBeneficiary = {
+  reference: string;
+  status: string;
+  requests: string;
+  version: string;
+};
+
+const demoServices = [
+  "Psicologia",
+  "Fisioterapia",
+  "Currículo",
+  "Atendimento institucional",
+  "Equipamentos hospitalares",
+];
+
+const initialRecords: DemoBeneficiary[] = [
+  {
+    reference: "FICTÍCIO-001",
+    status: "Cadastro demonstrativo",
+    requests: "Psicologia · Currículo",
+    version: "v1 — demonstração",
+  },
+  {
+    reference: "FICTÍCIO-002",
+    status: "Cadastro provisório demonstrativo",
+    requests: "Fisioterapia",
+    version: "v1 — demonstração",
+  },
+  {
+    reference: "FICTÍCIO-003",
+    status: "Cadastro demonstrativo",
+    requests: "Atendimento institucional · Equipamentos",
+    version: "v2 — demonstração",
+  },
+];
+
+export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
+  const [query, setQuery] = useState("");
+  const [records, setRecords] = useState(initialRecords);
+  const [selectedReference, setSelectedReference] = useState<string | null>(
+    null,
+  );
+  const [selectedService, setSelectedService] = useState(demoServices[0]);
+  const [notice, setNotice] = useState("");
+
+  const filteredRecords = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+    if (!normalizedQuery) return records;
+
+    return records.filter((record) =>
+      [record.reference, record.status, record.requests, record.version]
+        .join(" ")
+        .toLocaleLowerCase("pt-BR")
+        .includes(normalizedQuery),
+    );
+  }, [query, records]);
+
+  const selectedRecord = records.find(
+    (record) => record.reference === selectedReference,
+  );
+
+  function addDemoRequest() {
+    if (!selectedRecord) {
+      setNotice("Selecione um cadastro fictício antes de vincular um serviço.");
+      return;
+    }
+
+    const existingServices = selectedRecord.requests
+      .split(" · ")
+      .map((service) => service.trim());
+    if (existingServices.includes(selectedService)) {
+      setNotice(`${selectedService} já está vinculado a esta ficha fictícia.`);
+      return;
+    }
+
+    setRecords((current) =>
+      current.map((record) =>
+        record.reference === selectedRecord.reference
+          ? {
+              ...record,
+              requests: [...existingServices, selectedService].join(" · "),
+            }
+          : record,
+      ),
+    );
+    setNotice(
+      `${selectedService} foi vinculado à ficha ${selectedRecord.reference} somente nesta demonstração, sem duplicar o cadastro central.`,
+    );
+  }
+
+  return (
+    <section className="space-y-6" aria-labelledby="m03-title">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        Protótipo visual com registros fictícios. Não informe dados pessoais:
+        busca por CPF, RG, telefone e endereço não está disponível. Sem API ou
+        persistência.
+      </div>
+
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-emerald-800">
+            {module.group} · {module.id}
+          </p>
+          <h2 id="m03-title" className="mt-1 text-2xl font-semibold">
+            CRM Social — cadastro central
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">
+            {module.description} Pesquise a referência fictícia antes de iniciar
+            uma solicitação e reutilize o cadastro central.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-end gap-2">
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m03-request-service"
+          >
+            Serviço fictício
+            <select
+              id="m03-request-service"
+              className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              value={selectedService}
+              onChange={(event) => setSelectedService(event.target.value)}
+            >
+              {demoServices.map((service) => (
+                <option key={service} value={service}>
+                  {service}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={addDemoRequest}
+            disabled={!selectedReference}
+            className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            Vincular serviço demonstrativo
+          </button>
+        </div>
+      </header>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <label
+          htmlFor="m03-demo-search"
+          className="block text-sm font-medium text-slate-800"
+        >
+          Buscar registros demonstrativos
+        </label>
+        <p className="mt-1 text-xs text-slate-500">
+          Pesquise somente pela referência, serviço ou situação fictícia.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <input
+            id="m03-demo-search"
+            type="search"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSelectedReference(null);
+              setNotice("");
+            }}
+            placeholder="Ex.: FICTÍCIO-001 ou Psicologia"
+            autoComplete="off"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setSelectedReference(null);
+              setNotice("");
+            }}
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
+          >
+            Limpar busca
+          </button>
+        </div>
+      </div>
+
+      {notice && (
+        <p
+          role="status"
+          className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"
+        >
+          {notice}
+        </p>
+      )}
+
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="border-b border-slate-100 px-5 py-4">
+          <h3 className="font-semibold">Cadastros demonstrativos</h3>
+          <p className="mt-1 text-sm text-slate-500">
+            {filteredRecords.length} resultado(s) · dados fictícios
+          </p>
+        </div>
+        {filteredRecords.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Referência fictícia
+                  </th>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Situação
+                  </th>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Solicitações vinculadas
+                  </th>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Versão
+                  </th>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Ação
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {filteredRecords.map((record) => (
+                  <tr key={record.reference}>
+                    <td className="px-5 py-4 font-medium text-slate-900">
+                      {record.reference}
+                    </td>
+                    <td className="px-5 py-4 text-slate-700">
+                      {record.status}
+                    </td>
+                    <td className="px-5 py-4 text-slate-700">
+                      {record.requests}
+                    </td>
+                    <td className="px-5 py-4 text-slate-600">
+                      {record.version}
+                    </td>
+                    <td className="px-5 py-4">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedReference(record.reference);
+                          setNotice(
+                            "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
+                          );
+                        }}
+                        className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                        aria-pressed={selectedReference === record.reference}
+                      >
+                        Ver cadastro
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="px-5 py-12 text-center" role="status">
+            <p className="font-medium text-slate-800">
+              Nenhum exemplo corresponde à busca.
+            </p>
+            <p className="mt-1 text-sm text-slate-600">
+              Tente uma referência ou serviço fictício, ou limpe a busca.
+            </p>
+          </div>
+        )}
+        {selectedRecord && (
+          <aside className="border-t border-emerald-100 bg-emerald-50/70 px-5 py-4">
+            <h4 className="font-medium text-emerald-950">
+              Cadastro {selectedRecord.reference}
+            </h4>
+            <p className="mt-1 text-sm text-emerald-900">
+              Solicitações associadas: {selectedRecord.requests}. Esta seleção
+              existe somente na memória desta página.
+            </p>
+          </aside>
+        )}
+      </div>
+
+      <p className="text-xs text-slate-500">
+        Ao solicitar outro serviço no sistema real, a identidade central deverá
+        ser reutilizada. Atualizações cadastrais exigem autorização,
+        versionamento e trilha de auditoria sem duplicar valores pessoais.
+      </p>
+    </section>
+  );
+}

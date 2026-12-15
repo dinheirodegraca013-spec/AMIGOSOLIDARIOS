@@ -1,7 +1,23 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(21);
+SELECT plan(27);
+
+SELECT has_column(
+  'public', 'beneficiaries', 'profile_version',
+  'the central beneficiary record has a profile concurrency token'
+);
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.beneficiaries'::regclass
+      AND tgname = 'beneficiaries_profile_version_before_update'
+      AND NOT tgisinternal
+      AND (tgtype & 16) = 16
+      AND (tgtype & 2) = 2
+  ),
+  'allowlisted profile changes use a BEFORE UPDATE version trigger'
+);
 
 SELECT has_column(
   'private', 'sigs_security_audit_events', 'unit_id',
@@ -182,6 +198,38 @@ SET full_name = 'Nome sintético atualizado',
     postal_code = '12345678',
     phone = '5511999999999'
 WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid;
+SELECT is(
+  (SELECT profile_version FROM public.beneficiaries
+   WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid),
+  2,
+  'a successful central profile update increments the concurrency token once'
+);
+SELECT is(
+  (WITH stale_update AS (
+     UPDATE public.beneficiaries
+     SET full_name = 'Nome sintético obsoleto'
+     WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid
+       AND profile_version = 1
+     RETURNING id
+   ) SELECT count(*)::integer FROM stale_update),
+  0,
+  'a stale profile version cannot overwrite a newer profile'
+);
+SELECT is(
+  (SELECT full_name FROM public.beneficiaries
+   WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid),
+  'Nome sintético atualizado',
+  'a stale update leaves the current profile unchanged'
+);
+UPDATE public.beneficiaries
+SET profile_version = 99, social_name = 'Nome social sintético'
+WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid;
+SELECT is(
+  (SELECT profile_version FROM public.beneficiaries
+   WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid),
+  2,
+  'a direct version change without profile edits is ignored'
+);
 SELECT is(
   (SELECT count(*)::integer
    FROM private.sigs_security_audit_events

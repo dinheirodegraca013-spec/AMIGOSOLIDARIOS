@@ -103,6 +103,28 @@ describe("PATCH /api/units/[unitId]", () => {
     });
     expect(mocks.eq).toHaveBeenCalledExactlyOnceWith("id", id);
   });
+  it("denies a combined update before database access when status permission is missing", async () => {
+    mocks.authorize
+      .mockResolvedValueOnce({ serverResolved: true })
+      .mockResolvedValueOnce(null);
+
+    const response = await PATCH(
+      request('{"name":"Unidade B","status":"inactive"}'),
+      { params: Promise.resolve({ unitId: id }) },
+    );
+
+    expect(response.status).toBe(403);
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, client, {
+      permissionCode: "institution.units.metadata.update",
+      scope: { type: "institution" },
+    });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(2, client, {
+      permissionCode: "institution.units.status.update",
+      scope: { type: "institution" },
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
   it("requires only metadata permission for name/code and denies before table access", async () => {
     mocks.authorize.mockResolvedValueOnce(null);
     const response = await PATCH(request('{"name":"Unidade B"}'), {

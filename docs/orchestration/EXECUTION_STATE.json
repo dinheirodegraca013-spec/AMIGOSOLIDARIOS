@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T16:05:41Z",
+  "updated_at": "2026-12-15T01:10:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -10,14 +10,19 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/sigs-foundation-preview",
-    "checkpoint_branch": "codex/sigs-2.2-checkpoint-2026-12-14",
-    "checkpoint_head": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "checkpoint_files": 113,
-    "pull_request": 1,
+    "local_branch": "codex/sigs-acceleration-09-diag-2026-12-14",
+    "checkpoint_branch": "codex/sigs-acceleration-09-2026-12-14",
+    "checkpoint_head": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "checkpoint_files": 15,
+    "pull_request": 2,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-    "main_modified": false
+    "main_modified": false,
+    "code_files": 9,
+    "working_head": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
+    "remote_head_observed_at": "2026-12-15T01:10:00Z",
+    "note": "Front-end M01–M37 publicado em Draft PR #2 no commit 1064045; CI #109 concluiu com aplicação/Gitleaks SUCCESS e falha de startup Supabase; Preview Vercel READY em target Preview.",
+    "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30"
   },
   "ci": {
     "latest_green": {
@@ -36,18 +41,18 @@
     },
     "pending": null,
     "latest_completed": {
-      "run": 73,
-      "run_id": 49328920523,
-      "state": "SUCCESS",
-      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-      "observed_at": "2026-12-14T16:05:41Z",
+      "run": 109,
+      "run_id": 49435075055,
+      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
+      "observed_at": "2026-12-15T01:10:00Z",
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
         "gitleaks": "SUCCESS"
       },
-      "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+      "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
     },
     "duplicate_push_run": {
       "run": 60,
@@ -77,27 +82,31 @@
       }
     ],
     "current": {
-      "run": 71,
-      "run_id": 49322911175,
-      "state": "SUCCESS",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175",
-      "observed_at": "2026-12-14T15:36:16Z",
+      "run": 109,
+      "run_id": 49435075055,
+      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
+      "observed_at": "2026-12-15T01:10:00Z",
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
         "gitleaks": "SUCCESS"
       },
-      "summary": "CI completo: aplicação, migrations/pgTAP/Auth/MFA/01B e Gitleaks passaram; 01j 22 assertions sem enfraquecer auditoria."
+      "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
     }
   },
   "preview": {
     "project": "amigosolidariosofc",
     "state": "READY",
     "target": null,
-    "api_health": 200,
-    "api_ready": 503,
-    "reason": "publicSignupPolicy=enabled"
+    "code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
+    "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
+    "observed_at": "2026-12-15T01:10:00Z",
+    "production_changed": false,
+    "access": "Deployment Protection habilitada; navegador externo sem sessão não validado",
+    "api_ready": "not checked"
   },
   "migrations": {
     "m06_in_remote_draft_pr": true,
@@ -114,11 +123,11 @@
     "snapshot": {
       "active_subagents": 0,
       "root_active": true,
-      "peak_concurrent_subagents_this_wave": 5,
+      "peak_concurrent_subagents_this_wave": null,
       "total_slots": 101,
       "max_subagents": 100,
-      "observed_at": "2026-12-14T15:36:16Z",
-      "note": "Cinco subagentes simultâneos observados; sete tarefas delegadas concluídas nesta rodada; nenhum ativo no snapshot final. Máximo 100 não testado."
+      "observed_at": "2026-12-15T00:57:52Z",
+      "note": "37 atribuições, uma por módulo, concluídas. O pico simultâneo não foi medido; não afirmar que 37 agentes trabalharam simultaneamente."
     },
     "wave_2026_12_14_acceleration_09": {
       "dispatched_tasks": 16,
@@ -127,6 +136,33 @@
       "peak_simultaneous_agents": null,
       "observed_at": "2026-12-14T16:05:41Z",
       "note": "Dezesseis tarefas delegadas terminaram; não há medição confiável do pico simultâneo nem evidência de 15 ou 30 agentes ativos."
+    },
+    "wave_2026_12_14_acceleration_09_followup": {
+      "dispatched_tasks": 20,
+      "completed_tasks": 20,
+      "active_tasks_in_this_wave": 0,
+      "peak_simultaneous_agents": null,
+      "observed_at": "2026-12-14T17:14:31Z",
+      "second_wave_30": "not_started",
+      "note": "20 tarefas de revisão e implementação/testes locais concluídas nesta continuação; pico simultâneo não medido. Não abrir onda de 30 sem pacotes independentes úteis no escopo com gates fechados."
+    },
+    "module_owner_wave": {
+      "dispatched": 37,
+      "completed": 37,
+      "active_now": 0,
+      "peak_simultaneous": null,
+      "modules_with_candidate_changes": 18,
+      "modules_without_safe_change": 19,
+      "observed_at": "2026-12-14T19:17:08Z",
+      "note": "Uma atribuição por módulo. Pico simultâneo não medido; não afirmar 37 simultâneos."
+    },
+    "frontend_module_wave": {
+      "dispatched_modules": 37,
+      "completed_modules": 37,
+      "active_now": 0,
+      "peak_simultaneous": null,
+      "observed_at": "2026-12-15T00:57:52Z",
+      "note": "Uma tarefa por módulo; M05 recebeu revisão do fluxo e teste do filtro. Todos os componentes seguem sem backend/persistência."
     }
   },
   "gates": {
@@ -150,56 +186,55 @@
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
   "latest_local_verification": {
-    "vitest": "975/975, 78 arquivos",
-    "node": "19/19",
-    "lint": "Biome PASS",
-    "diff_check": "PASS",
-    "publication_integrity": "PASS; readback remoto byte a byte antes e depois da atualização da branch",
-    "build": "CI #73 PASS"
+    "observed_at": "2026-12-15T01:10:00Z",
+    "frontend_screens": "37/37 rotas de demonstração construídas e integradas localmente; M05 tem fluxo dedicado; nenhuma tela usa backend ou persistência.",
+    "full_vitest": "1157/1157 em 94 arquivos",
+    "focused_vitest": "44/44 em 2 arquivos",
+    "node_tests": "33/33",
+    "biome": "PASS em 40 arquivos do protótipo",
+    "typecheck": "PASS",
+    "webpack_build": "PASS; Next gerou 69 rotas, incluindo /prototype/m01 a /prototype/m37",
+    "database": "não executado localmente; CI #106 falhou no startup da stack",
+    "publication": "Publicado no Draft PR #2 em 10640451f70670c6f7b0497dfc833165a07dbe30; CI #109 concluiu parcialmente; Preview READY.",
+    "ci_after_publish": "CI #109: aplicação SUCCESS e Gitleaks SUCCESS; Supabase local falhou no startup (unclassified). Migrations/pgTAP/Auth/MFA/races não rodaram."
   },
-  "active_work": [],
+  "active_work": [
+    "Investigar causa do startup Supabase do CI #109 usando evidência sanitizada; não repetir CI sem hipótese verificável.",
+    "Prosseguir integração real de backend por marcos, mantendo acesso institucional e Production bloqueados."
+  ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 73,
-    "run_id": 49328920523,
-    "state": "SUCCESS",
-    "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "observed_at": "2026-12-14T16:05:41Z",
+    "run": 109,
+    "run_id": 49435075055,
+    "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+    "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
+    "observed_at": "2026-12-15T01:10:00Z",
     "jobs": {
       "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
       "gitleaks": "SUCCESS"
     },
-    "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+    "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
   },
-  "latest_ci_result": {
-    "run": 73,
-    "run_id": 49328920523,
-    "state": "SUCCESS",
-    "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-    "observed_at": "2026-12-14T16:05:41Z",
-    "jobs": {
-      "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
-      "gitleaks": "SUCCESS"
-    },
-    "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
-  },
+  "latest_ci_result": "CI #109 no commit 1064045: aplicação e Gitleaks SUCCESS; falha de startup Supabase com Docker disponível, categoria unclassified. Testes de banco/Auth/MFA/races ignorados.",
   "pending_ci": null,
   "execution_split": {
-    "historical_ci": "CI #69 SUCCESS no código 1986636; inclui 01j com 22 assertions. CI #21 é baseline histórica 21102b.",
-    "current_ci": "CI #73 SUCCESS em 070f307; aplicação, migrations/pgTAP e Gitleaks.",
-    "pending_ci": "Nenhuma execução pendente para o checkpoint atual."
+    "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
+    "current_ci": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas.",
+    "pending_ci": "Diagnosticar o startup Supabase sem expor logs sensíveis e executar novamente somente após correção baseada em evidência."
   },
   "local_full_verification": {
-    "vitest": "975/975, 78 arquivos",
-    "node": "19/19",
-    "lint": "Biome PASS",
-    "diff_check": "PASS",
-    "publication_integrity": "PASS; readback remoto byte a byte antes e depois da atualização da branch",
-    "build": "CI #73 PASS"
+    "vitest": "1074/1074 (89 arquivos)",
+    "node": "31/31",
+    "lint": "Biome PASS (208 arquivos)",
+    "typecheck": "PASS",
+    "diff_check": "PASS com core.whitespace=cr-at-eol",
+    "publication_integrity": "16/16; testes cobrem truncamento, UTF-8, branch avançada e conteúdo exato",
+    "gitleaks_sanitizer": "3/3 testes; somente regra/caminho/linha/commit podem ser emitidos",
+    "m03_race": "bash -n PASS; corrida SQL ainda não executada",
+    "database": "não executado localmente: sem Docker/Supabase CLI/psql/pg_prove",
+    "build": "npm run build padrão falhou pelo junction node_modules fora da raiz Turbopack; npm run build -- --webpack PASS; CI remoto anterior também compilou Preview/Production"
   },
   "latest_green": {
     "run": 73,
@@ -215,5 +250,64 @@
     },
     "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
   },
-  "pending": null
+  "pending": {
+    "code_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "ci_run": 109,
+    "ci_run_id": 49435075055,
+    "remote_push": "completed",
+    "ci": "failure_database_startup_unclassified",
+    "preview": "ready"
+  },
+  "latest_pr_preview": {
+    "project": "amigosolidariosofc",
+    "state": "READY",
+    "target": null,
+    "code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
+    "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
+    "observed_at": "2026-12-15T01:10:00Z",
+    "production_changed": false,
+    "access": "Deployment Protection habilitada; navegador externo sem sessão não validado",
+    "api_ready": "not checked"
+  },
+  "frontend_m05": {
+    "state": "interactive_demo",
+    "forms": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "multiple_requests_per_synthetic_beneficiary": true,
+    "protocol": "DEMO-####, session-only",
+    "indication": "predefined synthetic categories only",
+    "api": "none",
+    "persistence": "none",
+    "sensitive_fields": "listed as blocked, not collected",
+    "professional": "blocked"
+  },
+  "frontend_prototype_checkpoint": {
+    "code_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
+    "remote_base": "55061f7a5a184d3cf831728009d9eee1c72b2bd8",
+    "publication": "published_to_draft_pr_2",
+    "modules": 37,
+    "dedicated_screens": 37,
+    "backend_or_persistence": false,
+    "synthetic_data_only": true,
+    "verification": {
+      "vitest": "1157/1157",
+      "node": "33/33",
+      "focused_vitest": "44/44",
+      "biome_files": 40,
+      "typecheck": "PASS",
+      "webpack_routes": 69
+    },
+    "note": "Protótipo navegável, não sistema institucional operacional.",
+    "remote_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
+    "local_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57"
+  }
 }

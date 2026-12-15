@@ -31,6 +31,8 @@ function isServiceRow(value: unknown): value is ServiceRow {
     typeof row.id === "string" &&
     uuidPattern.test(row.id) &&
     typeof row.name === "string" &&
+    row.name.trim().length > 0 &&
+    row.name === row.name.trim() &&
     (row.status === "active" || row.status === "inactive") &&
     Number.isSafeInteger(row.version) &&
     (row.version as number) > 0

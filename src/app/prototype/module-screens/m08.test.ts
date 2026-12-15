@@ -1,0 +1,51 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { m08 } from "../../../lib/prototype/modules/m08";
+import { M08PrototypeScreen } from "./m08";
+
+let container: HTMLDivElement;
+let root: Root;
+
+beforeEach(() => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  act(() => root.render(createElement(M08PrototypeScreen, { module: m08 })));
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  vi.unstubAllGlobals();
+});
+
+function clickAccessibleButton(label: string) {
+  const button = container.querySelector<HTMLButtonElement>(
+    `button[aria-label="${label}"]`,
+  );
+  if (!button) throw new Error(`Botão não encontrado: ${label}`);
+  act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+}
+
+describe("protótipo M08 — filtro e detalhe", () => {
+  it("fecha detalhes quando o registro selecionado deixa de corresponder ao filtro", () => {
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-002");
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    const destination =
+      container.querySelector<HTMLSelectElement>("#m08-destination");
+    if (!destination) throw new Error("Filtro de destino não encontrado");
+    act(() => {
+      destination.value = "internal";
+      destination.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(container.textContent).toContain(
+      "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
+    );
+  });
+});

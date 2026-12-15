@@ -497,6 +497,40 @@ describe("GET /api/ready", () => {
     });
   });
 
+  it("keeps Production readiness diagnostics generic when an upstream error contains secrets", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv(
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "https://production-project.supabase.co",
+    );
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
+    vi.stubEnv(
+      "NEXT_PUBLIC_SIGS_SUPABASE_PRODUCTION_HOST",
+      "production-project.supabase.co",
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockRejectedValue(
+          new Error(
+            `upstream failure ${publishableKey} https://user:password@production-project.supabase.co`,
+          ),
+        ),
+    );
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(body).toEqual({ status: "not_ready", service: "sigs-web" });
+    expect(JSON.stringify(body)).not.toContain(publishableKey);
+    expect(JSON.stringify(body)).not.toContain("password");
+    expect(JSON.stringify(body)).not.toContain("production-project");
+  });
+
   it("does not report ready for a local production-mode process using production Supabase config", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("VERCEL_ENV", "");

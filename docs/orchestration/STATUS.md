@@ -1,3 +1,123 @@
+## Resultado do CI #119 e Preview — 15/12/2026
+
+- CI [run 49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) terminou: aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE ao iniciar a stack Supabase local.
+- Resumo sanitizado: exit code 1, Docker disponível, categoria unclassified; snapshot capturado, mas não havia containers Supabase reconhecidos. Migrations, pgTAP, Auth/MFA e corridas não rodaram. A causa-raiz segue desconhecida.
+- Vercel amigosolidariosofc: Preview READY para e6efd3d. O projeto secundário amigosolidarios falhou em deployment de Preview. Production não foi alterada.
+- Próximo passo: obter diagnóstico da etapa anterior à criação do primeiro container, mantendo logs brutos ocultos; repetir CI antes de marcar testes de banco como aprovados.
+
+## Checkpoint de interações M01/M02/M07 — 15/12/2026
+
+- Melhorias candidatas em três telas demonstrativas: ciclo local de inativação/reativação e vínculo em M01; orientação para parâmetros institucionais ainda pendentes em M02; transição demonstrativa de estados em M07 sem ciclo reverso.
+- Testes focados: 5/5; suíte completa: Vitest 1.141/1.141 e testes Node 39/39; Biome 299 arquivos, typecheck e build de 69 rotas aprovados; `git diff --check` aprovado.
+- Escopo da entrega: interação em memória e dados sintéticos. Nenhuma API, persistência, permissão institucional ou produção foi alterada. CI remoto aguardando publicação deste checkpoint.
+
+## Resultado do CI #121 — 15/12/2026
+
+- Run [49452708679](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679): aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE em “Start isolated local Supabase stack”. Migrations, pgTAP, Auth/MFA e testes de concorrência foram ignorados.
+- O resultado repete o bloqueio de inicialização; causa-raiz continua não determinada. A falha não foi causada pelas alterações demonstrativas de M01/M02/M07, pois o job de aplicação passou.
+
+
+## Checkpoint local de recuperação do CI e acessibilidade — 2026-12-15
+
+- **Entrega candidata ainda não publicada:** após falha no `supabase start`, CI agora captura estado restrito e sanitizado dos containers Supabase. O helper aceita apenas serviços/estados conhecidos e não revela logs ou texto arbitrário.
+- **Acessibilidade compartilhada:** diálogos de demonstração recebem foco, mantêm Tab/Shift+Tab dentro do diálogo, fecham com Escape e devolvem foco ao acionador.
+- **Verificações locais:** Vitest 1136/1136 (95 arquivos), testes Node 39/39, Biome 296 arquivos, typecheck e build Webpack com 69 rotas passaram. `diff --check` e CI remoto ainda pendentes neste registro.
+- **Agentes desta rodada:** 2 subagentes de implementação concluíram; zero ativos ao encerrar. A capacidade de 100 continua sendo limite anunciado, não atividade comprovada.
+- **Limites:** sem novas rotas de módulo neste checkpoint; as demonstrações continuam sem persistência. CI #116 não foi diagnosticado retroativamente; a nova instrumentação aguarda execução remota. `main`, Production, Supabase hospedado e acessos institucionais não foram alterados.
+
+## Estratégia frontend-first — estado atual (2026-12-15T02:13:00Z)
+
+- **Fase visual:** 37/37 telas demonstrativas dedicadas e rotas M01–M37 publicadas no Draft PR #2. A revisão de código encontrou controles/estado local nas 37 jornadas (M05 tem fluxo próprio F01–F08).
+- **Validação de interação:** 0/37 jornadas foram verificadas clique a clique em navegador nesta revisão. O build e o smoke HTTP já registrados confirmam compilação/resposta, não a jornada completa.
+- **Integração:** protótipos usam exemplos sintéticos em memória. A camada de backend existente é parcial (33 arquivos de rota API); o inventário lista M01–M08 em desenvolvimento/bloqueados, M36–M37 especificados e M09–M35 planejados. Nenhum módulo consta como integrado, testado ou homologado no snapshot.
+- **Próxima prioridade:** integração progressiva dos fluxos M01–M08 e recuperação do CI de banco. Não duplicar telas existentes com 74 atribuições; módulos seguintes continuam navegáveis no protótipo e entram no backend conforme dependências e decisões aprovadas.
+- **CI #116:** aplicação e Gitleaks SUCCESS; startup Supabase FAILURE sem causa identificada. Os testes de banco foram ignorados; o diagnóstico segue como bloqueio.
+- **Agentes desta revisão:** 3 análises somente leitura concluídas; 0 subagentes ativos ao encerrar. O limite de 100 anunciados não foi usado como medida de trabalho.
+- Prazos de 24h/24–72h são metas de planejamento, não previsões medidas. Nenhuma alteração em main, Production, Supabase hospedado ou acessos institucionais.
+
+## Snapshot atual — 2026-12-15 02:02 UTC
+
+- **Front-end:** 37/37 demonstrações dedicadas já estão publicadas no PR #2. Build Webpack local após a auditoria passou, compilou TypeScript e gerou 69 páginas; demos continuam sintéticas e sem persistência.
+- **CI:** commit 711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07 no PR #2; CI #116 (run 49443180694) concluiu: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE unclassified. O log bruto foi removido, então a causa continua desconhecida.
+- **Causa raiz:** não recuperável no #115: workflow remove o log de 4.271 bytes e publicou somente unclassified. O classificador ampliado passou 8/8 testes e Biome, mas não reconheceu a assinatura desta falha; será necessário aprimorar a captura sanitizada.
+- **Agentes:** 0 subagentes ativos após a análise de CI; 1 agente principal ativo.
+- **Gates:** sem acesso institucional, migration hospedada, mudança em main, Production ou dados reais.
+
+## Atualização — matriz oficial F01–F08 refinada (2026-12-15T00:34:20Z)
+
+- A prévia M05 agora lista os campos de cada formulário conforme a matriz recebida: F02 inclui RG/CPF/Cartão SUS/CEP; F04–F07 incluem os mesmos campos e profissional designado. Todos aparecem explicitamente como bloqueados e sem coleta. F08 exige a seleção de uma categoria fictícia de equipamento.
+- Indicação usa categorias demonstrativas predefinidas, sem campo livre para nomes reais. Solicitações de demonstração registram essa categoria e continuam temporárias.
+- Validação local desta revisão: 45 testes focados, 1.156 testes Vitest/94 arquivos + 33 Node, typecheck, lint 256 arquivos, diff-check e build Webpack passaram.
+- CI #104 do checkpoint anterior: aplicação SUCCESS e Gitleaks SUCCESS; startup Supabase FAILURE com exit code 1, Docker disponível e `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não executaram. [CI #104](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49394339930).
+- CI deste checkpoint ainda aguardando o push. Protótipo sem API/persistência; M01–M37 ainda não são módulos integrados ou homologados.
+
+## Atualização — fluxo dedicado de recepção M05 (2026-12-14T21:13:47Z)
+
+- M05 agora tem interface própria de demonstração: busca apenas exemplos fictícios, seleção obrigatória do cadastro antes do formulário, seleção entre F01–F08, campos cadastrais reaproveitados sem exibição/cópia, restrições clínicas sinalizadas e categoria do equipamento em F08.
+- A sessão permite gerar protocolos fictícios e múltiplas solicitações para o mesmo exemplo; os dados existem somente em memória e nenhum botão envia ao servidor.
+- Testes locais após a alteração: 45 testes focalizados; suíte completa 1.156 Vitest/94 arquivos + 33 testes Node; typecheck, lint (256 arquivos), diff-check e build Webpack passaram. O CI do checkpoint novo aguarda a atualização do branch.
+- Restante do front-end: outros módulos ainda compartilham o componente genérico; isto não representa conclusão visual/funcional dos 37 módulos. Nenhuma integração ou acesso institucional foi habilitado.
+
+## Atualização — CI #99 concluído, causa Supabase ainda não classificada (2026-12-14T20:59:00Z)
+
+- Checkpoint de código: `d69c327e4c639835a1b804f52df211509519399d` no Draft PR #2. O script Gitleaks foi conferido por SHA local/remoto; LF, sanitização de diagnóstico presente.
+- CI #99: aplicação SUCCESS; Gitleaks SUCCESS; banco FAILURE ao iniciar Supabase local. Resumo sanitizado: exit code 1, Docker disponível, 4.271 bytes, categoria `unclassified`; migrations/pgTAP/Auth/MFA/corridas não executaram. [CI #99](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115).
+- Protótipo frontend: 37 rotas demonstrativas já existem; este checkpoint não acrescentou telas. A integração real/persistência e homologação permanecem pendentes.
+- Sem agentes ativos observados nesta atualização; pico histórico da onda de 37 continua desconhecido. Nenhum acesso, Production, migration hospedada ou main foi alterado.
+
+# Snapshot do checkpoint frontend — 2026-12-15T01:00:00Z
+
+- **Frente visual:** 37/37 módulos têm tela demonstrativa dedicada e rota `/prototype/m01` a `/prototype/m37`; M05 usa o fluxo próprio F01–F08. Publicado no Draft PR #2, commit `10640451f70670c6f7b0497dfc833165a07dbe30`.
+- **Validação local:** 1.157/1.157 Vitest; 44/44 testes focados; 33/33 Node; Biome em 40 arquivos; typecheck aprovado; build Webpack aprovou e gerou 69 rotas.
+- **Limite funcional:** protótipos usam dados sintéticos e estado local; nenhum deles está conectado ao backend ou persiste dados. Não equivalem aos módulos operacionais nem à homologação institucional.
+- **CI #106 anterior (histórico):** #106 no commit `55061f7`: aplicação SUCCESS e Gitleaks SUCCESS; falha ao iniciar Supabase local. Migrations, pgTAP, Auth/MFA e corridas não executaram; causa `unclassified`. [CI #106](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49430309256).
+- **Estado observado às 01:00 UTC (histórico):** CI #109 e Preview estavam em andamento naquele snapshot; os resultados finais constam abaixo. [CI #109](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055).
+- **Agentes:** 37 tarefas individuais foram concluídas; 0 subagentes ativos no snapshot. O pico simultâneo não foi medido; não afirmar 37 trabalhando ao mesmo tempo.
+- **Proteções:** `main`, Supabase hospedado, dados reais, acessos institucionais e Production não foram alterados. Preview anterior está protegido por login; às 01:00 UTC, o Preview novo ainda não estava pronto.
+
+## Operação SIGS — Aceleração 09, revisão M01–M37 e CI #85 — 2026-12-14T19:29:57Z
+
+- **Agentes:** um agente foi direcionado para cada módulo M01–M37; os 37 retornaram. Não há subagentes ativos agora e o pico simultâneo não está medido. A regra de 1 agente por módulo foi atendida como atribuição, sem afirmar que os 37 executaram simultaneamente.
+- **Mudanças locais desta rodada:** testes M01 (negação antes de acesso ao banco em atualização combinada), M03 (duas gravações com a mesma versão: 200/412), M04 (canal não substitui origem), M13 (negação de acesso clínico sem grant explícito) e correção M18 (rejeita caracteres de controle nas extremidades). M02/M05 e demais módulos foram rechecados; não houve mudança adicional quando já estavam completos ou dependiam de homologação.
+- **Verificação desta integração local:** Vitest focal 5 arquivos, 88/88; Biome nos 6 arquivos alterados, passou; `npm run typecheck`, passou; `git -c core.whitespace=cr-at-eol diff --check`, passou. Nenhum teste de banco/pgTAP foi executado nesta rodada.
+- **Módulos prontos:** nenhum pode ser declarado homologado com base nesta rodada. Foram fortalecidos testes/contratos candidatos; os módulos funcionais permanecem parciais ou bloqueados conforme `MODULE_STATUS.json`. M13 continua sem fluxo clínico e M18 sem integração operacional.
+- **Checkpoint externo:** commit [`6734985`](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/commit/6734985e67a6b694d798b9af3ff0cca8b82fa42f) publicado no Draft PR #2; os 11 blobs foram comparados por SHA local/remoto e coincidem.
+- **CI #83:** [workflow 49371359404](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49371359404) — aplicação e Gitleaks passaram; falhou em “Start isolated local Supabase stack”. Migrations, pgTAP, Auth/MFA e corridas foram ignorados. A causa permanece não identificada pelo resumo sanitizado.
+- **Diagnóstico do CI:** commit [`84a2d20`](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/commit/84a2d20bcb7c56416401de7721e257f4f4917efa) adiciona pré-checagem silenciosa de `docker info`; só emite `available/unavailable`. CI #85 está em andamento para validar. [Run #85](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49373071277).
+- **Vercel:** Preview do commit 84a2d20 está BUILDING (`target=null`). A Preview anterior 6734985 estava READY; `/api/ready` respondeu 503 por `publicSignupPolicy=enabled`. A produção não foi alterada.
+- **Proteções:** Production, `main`, permissões/RLS hospedadas e dados reais permanecem intocados.
+
+## Operação SIGS — Aceleração 09, onda de responsáveis por módulo — 2026-12-14T18:34:21Z
+
+- **Agentes:** um responsável foi designado para cada M01–M37. Os 37 relatórios chegaram; 17 módulos tiveram uma entrega candidata local de código/teste e 20 não receberam alteração porque falta superfície executável ou homologação. Agora há 0 subagentes ativos. O pico simultâneo desta onda não está disponível e não será inferido.
+- **Verificação local:** `npm test` passou (1.074 Vitest/89 arquivos + 31 testes Node); `npm run lint` (208 arquivos), `npm run typecheck` e `npm run test:integrity` (16/16) passaram. `npm run build -- --webpack` passou. O build Turbopack padrão não resolveu Next.js por causa do `node_modules` junction deste worktree; a build anterior do CI remoto passou.
+- **CI remoto mais recente:** run [49347560223](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49347560223), no head `fba5e72`. Aplicação SUCCESS; Gitleaks FAILURE com três falsos positivos de UUIDs sintéticos na fixture pgTAP; job de banco FAILURE em `Start isolated local Supabase stack`, categoria sanitizada `unclassified`. Migrations/pgTAP/Auth/MFA e corridas não foram executados. A causa do startup não é recuperável do log descartado.
+- **Correções locais ainda não publicadas:** Gitleaks passa a gerar relatório temporário e expor apenas regra/caminho/linha/commit, com teste para nunca imprimir `Secret`/`Match`; as três ocorrências históricas têm fingerprints exatos na allowlist e as fixtures atuais têm comentários `gitleaks:allow`. A corrida M03 exige senha local fornecida pelo runtime; o workflow valida host/porta do `DB_URL`, mascara a senha e não a imprime. O status real do próximo CI ainda está pendente.
+- **Módulos:** M03 conserva auditoria mínima e versionamento; M04/M09/M10/M15/M17/M18/M21 receberam parsers/contratos candidatos, não integrados à API/banco. M01/M02/M05–M08/M12/M14/M19 receberam testes; suas limitações permanecem registradas no `MODULE_STATUS.json`. M11 e vários módulos posteriores seguem sem implementação por gates institucionais.
+- **Publicação/gates:** o PR #2 remoto segue Draft no head `fba5e72`; o checkpoint local está em integração. `main`, Supabase hospedado, grants/RLS, acessos institucionais e Production não foram alterados. F01–F08 continuam sem persistência operacional; readiness DEV não foi revalidada (última medida 503).
+
+## Operação SIGS — Aceleração 09, continuação — 2026-12-14T17:14:31Z
+
+- Trabalho local preparado sobre o Draft PR #2, branch `codex/sigs-acceleration-09-2026-12-14`, cujo último HEAD remoto verificado era `72c1dd11fffbd2ccdf9e6b959d4e8d6af70880db`. Este novo checkpoint ainda não foi publicado.
+- CI #75 permanece a última execução remota: aplicação e Gitleaks passaram; a stack Supabase falhou ao iniciar, então migrations/pgTAP/Auth/MFA/01B não rodaram. A causa desta falha segue indisponível; o próximo CI emitirá somente categorias allowlisted, sem log bruto.
+- Integrado harness de duas sessões para M03 e etapa correspondente no workflow. `bash -n` passou; a corrida real e o pgTAP aguardam o CI, pois o ambiente local não tem PostgreSQL/Supabase CLI/Docker.
+- Adicionado preflight de publicação que faz fetch antes/depois, verifica SHA de base/ref remoto e compara tamanho, SHA-256, OID Git e bytes. Testes de integridade: 13/13, incluindo branch avançada, truncamento, Unicode/CRLF e arquivo alterado durante a leitura.
+- Regressão local: Vitest 1001/1001 (79 arquivos), Node 28/28, Biome PASS (189 arquivos), typecheck PASS e diff-check PASS com CRLF preexistente tratado. M01/M02/M03/M05/M06, Auth, readiness e F01–F08 ganharam testes adicionais; não foram abertas permissões.
+- F01–F08 seguem sem envio/persistência operacional; M09–M11 e decisões institucionais continuam pendentes. Preview anterior READY, mas `/api/ready` retorna 503 enquanto `publicSignupPolicy=enabled`. Nenhuma mudança em Production, main, Supabase hospedado, grants ou RLS.
+- 20 tarefas delegadas concluídas nesta continuação; o pico simultâneo não foi medido. A onda de 30 não foi aberta sem 30 tarefas independentes úteis sob os gates atuais.
+
+## Operação SIGS — Aceleração 09 — 2026-12-14T16:53:55Z
+
+- Draft PR #2: [39ecd91](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2), branch `codex/sigs-acceleration-09-2026-12-14`, base `15967aa`. `main` permanece intacta.
+- M03 ganhou `profile_version`, ETag/If-Match e proteção contra atualização obsoleta (HTTP 412). A interface mostra o conflito junto ao editor e permite recarregar a lista. Auditoria mínima, cadastro central e gates RBAC/RLS/grants foram preservados.
+- Integridade: 9 blobs foram criados sem referência; OIDs Git e conteúdo de cada readback coincidiram com os bytes locais antes de criar a branch. Após a publicação, os 9 arquivos foram novamente comparados com o GitHub.
+- Verificação local: 122 testes focados, typecheck, Biome focal, `git diff --check` e 4 testes do verificador de publicação passaram.
+- CI #75 / [run 49339373437](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437): **falhou duas vezes ao iniciar a stack Supabase local**. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e 01B não foram executados. A workflow oculta o log do CLI; causa exata indisponível. Sem Docker/Supabase CLI/psql/pg_prove localmente, o SQL continua sem validação.
+- Vercel `amigosolidariosofc`: deployment `dpl_8bqn2cVcPFGnSJKkyxnrgdpoG2ce` ficou **READY** para o commit de código `39ecd91`; `target=null` (Preview). Nenhuma promoção para Production; API readiness não foi revalidada e a última medição segue 503.
+- CI #73 foi o último CI integral aprovado no commit-base `070f307`; CI #67 de `4c9ce8b` é histórico e não valida mudanças posteriores.
+- 15 tarefas independentes de revisão foram concluídas; não há medição confiável do pico simultâneo. A onda de 30 não foi aberta sem 30 tarefas independentes úteis.
+- M03 continua candidata e não homologada. Sem migrations hospedadas, grants/RLS, acesso institucional, mudança em Production ou merge.
+
 ## Checkpoint de publicação íntegra — 2026-12-14T16:05:41Z
 
 - Draft PR #1, branch `codex/sigs-2.2-checkpoint-2026-12-14`, atualizado no commit `070f307ea794b71f7ef8663569b43ee382b88c62`; `main` não foi alterada.
@@ -79,3 +199,43 @@ Draft PR #1 permanece aberto. HEAD remoto `f69666150f4424589e7ab07e70a310d5801d3
 - Readiness DEV: última medição HTTP 503 por cadastro público habilitado; não revalidada.
 
 Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração de main ou Production.
+## Atualização de verificação local — 2026-12-14T18:49:43Z
+
+- Candidato local `ae40bb3`, baseado no head remoto `fba5e72` do Draft PR #2. A revisão de CI não encontrou vazamento de senha ou log; revisão do diff não encontrou credenciais/dados reais. O PR ainda não recebeu este commit.
+- Verificações: 1.074/1.074 Vitest, 31/31 Node, Biome (208 arquivos), typecheck, integridade (16/16) e build Webpack passaram. SQL/pgTAP não foi executado localmente.
+- CI remoto mais recente continua sendo o run 49347560223, com falha no startup do Supabase e no Gitleaks; o novo CI só começa após publicar o checkpoint.
+## CI #79 e diagnóstico do startup — 2026-12-14T19:03:15Z
+
+- Commit publicado: `ad49a0a6b3f38d866268ddb2306a6cb6997f2bef`; PR #2 segue Draft. Preflight confirmou os 40 arquivos remotos por bytes/OID.
+- CI #79: aplicação e Gitleaks SUCCESS; stack Supabase falhou no startup com categoria `unclassified`. Migrations, pgTAP, Auth/MFA e corridas não executaram. [Execução #79](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49366583910).
+- Instrumentação local agora invoca `supabase --debug`, mantendo a saída capturada e sanitizada; teste de rastreabilidade 49/49, lint, typecheck e diff-check passaram. Aguarda novo CI para identificar a causa; não há correção de raiz confirmada.
+
+# SIGS — status executivo — 2026-12-15T01:10:00Z
+
+- **Frente visual:** 37/37 rotas demonstrativas publicadas no Draft PR #2, commit `10640451f70670c6f7b0497dfc833165a07dbe30`; dados sintéticos e estado local, sem persistência/backend.
+- **Validação local:** Vitest 1.157/1.157, Node 33/33, focados 44/44, Biome 40 arquivos, typecheck e build Webpack aprovados (69 rotas).
+- **CI #109:** aplicação SUCCESS e Gitleaks SUCCESS; job DB falhou ao iniciar Supabase local (exit 1, Docker disponível, diagnóstico `unclassified`). Migrations, pgTAP, Auth/MFA e corridas foram ignorados. [Run #109](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055).
+- **Vercel:** Preview READY em [https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app](https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app); target Preview, Deployment Protection habilitada. A interface não foi validada sem sessão.
+- **Agentes:** atribuições individuais M01–M37 concluídas; 0 subagentes ativos agora, simultaneidade histórica não mensurada.
+- **Limite e proteção:** protótipo não é sistema operacional; backend/persistência e homologação pendentes. `main`, Production, Supabase hospedado e acessos institucionais não foram alterados.
+
+## Atualização — CI #112/#113, Preview e divergência DEV (2026-12-15T01:39:00Z)
+
+- Commit `5e5e2f73d874220c75775c0d784b36ce8a7cdf38` atualizou Supabase CLI para 3.6.0 e `experimental.stack.enabled`. CI #112 e #113 ainda falharam ao iniciar Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corridas foram pulados. O diagnóstico sanitizado continua `unclassified`; causa-raiz não confirmada. [CI #113](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49438404567)
+- `supabase stack outdated` CLI 3.6.0: `stale=0`, `failed=0`; lock desatualizado não explica a falha observada.
+- Preview do projeto escolhido `amigosolidariosofc`: READY no commit 5e5e2f7. `/prototype` e `/prototype/m05` responderam HTTP 200; a página M05 contém os formulários demonstrativos. Não houve validação visual clique-a-clique.
+- Supabase DEV `ephujmowttoqckmlizpm`: `ACTIVE_HEALTHY`; o conector lista 5 migrations hospedadas, última `20261211211621`, versus 51 arquivos locais. A diferença segue pendente de validação; nenhuma migration foi aplicada.
+- O protótipo M01–M37 continua separado da operação real: sintético, sem persistência. Nenhuma permissão institucional ou Production foi liberada.
+
+## Onda de interações do frontend M01–M37 — 2026-12-15T03:22:38Z
+
+- 33 subagentes concluíram atribuições por módulo; 0 ativos ao fechar a onda. Alterações de M01/M02/M07 vieram da onda anterior; M31 foi revisado sem modificação.
+- Melhorias locais em seleção central, formulários, filtros, detalhes, estados e avisos de bloqueio; testes focados cobrem 36/37 módulos (M31 teve revisão de código sem novo teste focal).
+- Verificação integrada: Vitest 1188/1188 em 130 arquivos, Node 39/39, Biome 331 arquivos, TypeScript e build de 69 rotas PASS; diff-check PASS.
+- As telas permanecem protótipos sintéticos sem persistência/API. O CI #121 ainda falha na inicialização da stack Supabase; banco não validado.
+
+## Publicação do frontend M01–M37 — 2026-12-15T03:27:42Z
+
+- Commit `1880199820d01f84aac1042941fe87c5a76aea75` publicado no Draft PR #2. Vercel Preview lookup do projeto `amigosolidariosofc` retornou READY para esse commit.
+- CI #125 [49454912363](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363): aplicação SUCCESS e Gitleaks SUCCESS; banco FAILURE em `Start isolated local Supabase stack`. Migrations/pgTAP/Auth/MFA/corridas foram ignorados; causa-raiz não identificada.
+- Production, `main`, acesso institucional e Supabase hospedado não foram alterados.
