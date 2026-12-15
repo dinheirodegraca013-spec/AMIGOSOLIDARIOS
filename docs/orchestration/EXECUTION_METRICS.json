@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:15:00Z",
+  "updated_at": "2026-12-15T03:20:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -459,7 +459,7 @@
       "build": "PASS, 69 rotas",
       "diff_check": "PASS"
     },
-    "remote_status": "Checkpoint local validado; publicação no PR #2 pendente.",
+    "remote_status": "Checkpoint publicado no Draft PR #2; CI run 121 em andamento.",
     "code_deliveries": [
       "M01: simulação de ciclo de unidade e vínculo com histórico preservado.",
       "M02: orientação interativa D00-09 com aplicação bloqueada até homologação.",
@@ -501,6 +501,13 @@
       "note": "Production não alterada."
     },
     "active_subagents_at_snapshot": 0,
-    "ci_current": "CI #119: aplicação e Gitleaks SUCCESS; falha ao iniciar Supabase local, causa não identificada."
+    "ci_current": "CI #119: aplicação e Gitleaks SUCCESS; falha ao iniciar Supabase local, causa não identificada.",
+    "remote_commit": "e2e5edf8ec3f72b0732e4e97ae2696df10525bd4",
+    "ci_run": {
+      "run_number": 121,
+      "run_id": 49452708679,
+      "state": "in_progress",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679"
+    }
   }
 }
