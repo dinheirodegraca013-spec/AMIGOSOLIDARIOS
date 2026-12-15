@@ -81,6 +81,15 @@ beforeEach(() => {
             { id: beneficiaryId, full_name: "Maria Silva", social_name: null },
           ],
         });
+      if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
+        return Response.json({
+          ok: true,
+          beneficiary: {
+            id: beneficiaryId,
+            fullName: "Maria Silva",
+            socialName: null,
+          },
+        });
       if (url.includes(`/queue/${caseId}?departmentId=`))
         return Response.json({
           ok: true,
@@ -93,8 +102,10 @@ beforeEach(() => {
 async function settle() {
   await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
 }
-async function render() {
-  await act(async () => root.render(createElement(QueueBoard, { unitId })));
+async function render(initialBeneficiaryId?: string) {
+  await act(async () =>
+    root.render(createElement(QueueBoard, { unitId, initialBeneficiaryId })),
+  );
   await settle();
 }
 async function selectDepartment(id = departmentId) {
@@ -123,6 +134,85 @@ afterEach(() => {
   container.remove();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it("prefills a beneficiary only after validating the unit-scoped detail response", async () => {
+  await render(beneficiaryId);
+  await selectDepartment();
+  const beneficiary = container.querySelector(
+    "form select:nth-of-type(1)",
+  ) as HTMLSelectElement;
+  expect(beneficiary.value).toBe(beneficiaryId);
+  expect(beneficiary.options[beneficiary.selectedIndex]?.textContent).toBe(
+    "Maria Silva",
+  );
+  expect(
+    fetchMock.mock.calls.some(
+      ([url, init]) =>
+        String(url).endsWith(`/beneficiaries/${beneficiaryId}`) &&
+        (init as RequestInit | undefined)?.method === "GET",
+    ),
+  ).toBe(true);
+  expect(
+    fetchMock.mock.calls.some(
+      ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+    ),
+  ).toBe(false);
+});
+
+it("fails closed for invalid or unvalidated beneficiary deep links", async () => {
+  await render("not-a-uuid");
+  await selectDepartment();
+  expect(container.textContent).toContain("Link de beneficiário inválido");
+  expect(
+    fetchMock.mock.calls.some(([url]) =>
+      String(url).includes("/beneficiaries/not-a-uuid"),
+    ),
+  ).toBe(false);
+  expect(
+    fetchMock.mock.calls.some(
+      ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+    ),
+  ).toBe(false);
+});
+
+it("does not preselect or create an entry when beneficiary lookup is denied", async () => {
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
+      return Response.json({ ok: false }, { status: 403 });
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?")) return queue();
+    if (url.includes("/services?"))
+      return Response.json({
+        ok: true,
+        canRead: true,
+        canManage: true,
+        services: [
+          { id: serviceId, name: "Acolhimento", status: "active", version: 1 },
+        ],
+      });
+    return Response.json({ ok: true });
+  });
+  await render(beneficiaryId);
+  await selectDepartment();
+  expect(container.textContent).toContain("Não foi possível validar");
+  expect(
+    [...container.querySelectorAll("form select")].some((select) =>
+      [...(select as HTMLSelectElement).options].some(
+        (option) => option.value === beneficiaryId,
+      ),
+    ),
+  ).toBe(false);
+  expect(
+    fetchMock.mock.calls.some(
+      ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+    ),
+  ).toBe(false);
 });
 
 it("lists only after selecting an authorized sector and shows minimal identity/actions", async () => {

@@ -91,6 +91,7 @@ export function ReceptionDesk({
   const [searchMode, setSearchMode] = useState<SearchMode>("name");
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
   const [selectedId, setSelectedId] = useState("");
+  const [checkedInBeneficiaryId, setCheckedInBeneficiaryId] = useState("");
   const [formId, setFormId] = useState<ReceptionFormId | "">("");
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formStatus, setFormStatus] = useState("");
@@ -211,16 +212,18 @@ export function ReceptionDesk({
   async function checkIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!uuidPattern.test(selectedId)) return;
+    const beneficiaryId = selectedId;
     setBusy(true);
     setError("");
     try {
       const response = await fetch(`/api/units/${unitId}/reception`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ beneficiaryId: selectedId }),
+        body: JSON.stringify({ beneficiaryId }),
       });
       if (!response.ok)
         throw new Error("Check-in não autorizado ou indisponível.");
+      setCheckedInBeneficiaryId(beneficiaryId);
       setSelectedId("");
       setQuery("");
       setBeneficiaries([]);
@@ -369,6 +372,21 @@ export function ReceptionDesk({
           </button>
         </form>
       </section>
+      {checkedInBeneficiaryId ? (
+        <p
+          className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-950"
+          role="status"
+        >
+          Check-in registrado. Você pode abrir a fila para escolher setor e
+          serviço; nenhuma entrada na fila será criada automaticamente.{" "}
+          <a
+            className="font-medium underline"
+            href={`/workspace/units/${encodeURIComponent(unitId)}/queue?beneficiaryId=${encodeURIComponent(checkedInBeneficiaryId)}`}
+          >
+            Abrir fila de atendimento
+          </a>
+        </p>
+      ) : null}
       {selectedId ? (
         <section
           aria-labelledby="official-form-heading"

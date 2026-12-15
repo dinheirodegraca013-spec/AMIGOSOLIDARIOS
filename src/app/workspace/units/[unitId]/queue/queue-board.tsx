@@ -185,7 +185,13 @@ const eventLabels: Record<string, string> = {
   transferred: "Transferência",
 };
 
-export function QueueBoard({ unitId }: { unitId: string }) {
+export function QueueBoard({
+  unitId,
+  initialBeneficiaryId,
+}: {
+  unitId: string;
+  initialBeneficiaryId?: string;
+}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [departments, setDepartments] = useState<Department[]>([]);
   const [departmentsState, setDepartmentsState] = useState<
@@ -195,6 +201,8 @@ export function QueueBoard({ unitId }: { unitId: string }) {
   const isManageable = state.kind === "ready" && state.canManage;
   const [services, setServices] = useState<Service[]>([]);
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
+  const [prefilledBeneficiary, setPrefilledBeneficiary] =
+    useState<Beneficiary | null>(null);
   const [query, setQuery] = useState("");
   const [selectedBeneficiary, setSelectedBeneficiary] = useState("");
   const [serviceId, setServiceId] = useState("");
@@ -207,6 +215,64 @@ export function QueueBoard({ unitId }: { unitId: string }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+
+  useEffect(() => {
+    if (!initialBeneficiaryId) return;
+    if (!uuidPattern.test(initialBeneficiaryId)) {
+      setNotice("Link de beneficiário inválido. Nenhuma entrada foi criada.");
+      return;
+    }
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await fetch(
+          `/api/units/${encodeURIComponent(unitId)}/beneficiaries/${encodeURIComponent(initialBeneficiaryId)}`,
+          {
+            method: "GET",
+            mode: "same-origin",
+            credentials: "same-origin",
+            cache: "no-store",
+            redirect: "error",
+            signal: controller.signal,
+          },
+        );
+        const body: unknown = response.ok ? await response.json() : null;
+        const row = object(body) && body.ok === true ? body.beneficiary : null;
+        if (
+          !object(row) ||
+          row.id !== initialBeneficiaryId ||
+          typeof row.fullName !== "string" ||
+          (row.socialName !== null && typeof row.socialName !== "string")
+        ) {
+          if (!controller.signal.aborted)
+            setNotice(
+              "Não foi possível validar o beneficiário do link. Nenhuma entrada foi criada.",
+            );
+          return;
+        }
+        if (!controller.signal.aborted) {
+          const person = {
+            id: row.id,
+            fullName: row.fullName,
+            socialName: row.socialName,
+          };
+          setPrefilledBeneficiary(person);
+          setBeneficiaries((current) =>
+            current.some((entry) => entry.id === person.id)
+              ? current
+              : [person, ...current],
+          );
+          setSelectedBeneficiary(person.id);
+        }
+      } catch {
+        if (!controller.signal.aborted)
+          setNotice(
+            "Não foi possível validar o beneficiário do link. Nenhuma entrada foi criada.",
+          );
+      }
+    })();
+    return () => controller.abort();
+  }, [unitId, initialBeneficiaryId]);
 
   const refresh = useCallback(async () => {
     if (!departmentId) return false;
@@ -656,7 +722,12 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                       disabled={busy}
                     />
                   </label>
-                  {beneficiaries.length ? (
+                  {(query.trim().length >= 3
+                    ? beneficiaries
+                    : prefilledBeneficiary
+                      ? [prefilledBeneficiary]
+                      : beneficiaries
+                  ).length ? (
                     <label className="mt-3 block text-sm font-medium">
                       Beneficiário
                       <select
@@ -667,7 +738,12 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                         }
                       >
                         <option value="">Selecione</option>
-                        {beneficiaries.map((person) => (
+                        {(query.trim().length >= 3
+                          ? beneficiaries
+                          : prefilledBeneficiary
+                            ? [prefilledBeneficiary]
+                            : beneficiaries
+                        ).map((person) => (
                           <option key={person.id} value={person.id}>
                             {displayName(person)}
                           </option>

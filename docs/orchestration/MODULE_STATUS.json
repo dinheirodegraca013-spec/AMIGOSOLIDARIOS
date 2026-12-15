@@ -170,8 +170,8 @@
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "reception_ui_api_candidate_restricted_identity_modes_hidden",
-      "evidence": "UI mantém check-in/out e busca por nome/ID; CPF/telefone agora ficam ocultos até aprovação D00, com aviso ao usuário. ReceptionDesk 26/26, Biome, TypeScript e diff-check passaram localmente. API gate unchanged; persistência hosted 0/37.",
+      "code_state": "reception_search_gate_and_manual_queue_handoff_candidate",
+      "evidence": "UI mantém check-in/out e busca por nome/ID; CPF/telefone agora ficam ocultos até aprovação D00, com aviso ao usuário. ReceptionDesk 26/26, Biome, TypeScript e diff-check passaram localmente. API gate unchanged; persistência hosted 0/37. Check-in bem-sucedido agora oferece navegação manual ao M06 com UUID; não cria fila automaticamente. Validação cruzada M05/M06 41/41 local; remoto pendente.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
@@ -186,8 +186,8 @@
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "queue_fail_closed_tests_added",
-      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada.",
+      "code_state": "queue_deep_link_revalidates_unit_scoped_beneficiary",
+      "evidence": "CI #151 aprovou pgTAP da jornada candidata e migrations/seed no Supabase local. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted verificada. Link vindo do check-in preenche beneficiário somente após GET autorizado e validação do payload; erro falha fechado e não envia POST. Testes M06 15/15 locais; CI remoto pendente.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",

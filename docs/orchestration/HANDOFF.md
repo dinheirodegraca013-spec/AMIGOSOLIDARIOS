@@ -118,3 +118,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CPF/telefone deixaram de aparecer no seletor da recepção enquanto D00 não aprova esses modos; busca por nome e ID interno permanece disponível. O texto da tela comunica a restrição. Rota/API não foi alterada e mantém bloqueio de servidor.
 - Verificações locais: ReceptionDesk 26/26, Biome nos dois arquivos, TypeScript e `git diff --check` PASS. CI remoto pendente de publicação.
 - Nenhum dado hosted/permission foi alterado. Próximo: publicar no PR autorizado, observar CI e manter pesquisa restrita até aprovação institucional.
+
+## Ponte M05→M06 — 2026-12-15 21:21Z
+- Após check-in M05 bem-sucedido, a recepção apresenta link manual para a fila M06 com o UUID do beneficiário. O GET de detalhe unit-scoped revalida o beneficiário antes de preselecioná-lo; link inválido, resposta negada ou payload malformado falham fechados. Não há POST automático para criar entrada na fila.
+- Commits locais: `56d05c0` (M06 prefill), `e5ad5f0` (link pós-check-in M05) e `980cd81` (tipagem de teste). Publicação/CI remoto pendentes.
+- Verificação local: 41 testes focados M05/M06, Vitest 1283/1283, Node 39/39, Biome em cinco arquivos, TypeScript e `git diff --check` PASS.
+- Squads: 1 subagente concluído, 0 ativos, pico simultâneo observado 1. Telemetria Codex: 4% da janela de 5h e 26% semanal usados no snapshot 21:21Z.
+- Supabase DEV e Production não foram alterados. A ponte é candidata e não prova persistência operacional hosted nem homologação institucional.
+- Próximo passo: publicar o checkpoint no PR #4 sem force-push; observar CI e continuar o núcleo M01–M11 em worktree isolada, respeitando os gates de hosted DEV.

@@ -67,7 +67,7 @@
     },
     "local_working_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f"
   },
-  "updated_at": "2026-12-15T21:04:15Z",
+  "updated_at": "2026-12-15T21:21:31Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -650,25 +650,33 @@
     }
   },
   "latest_ui_delivery_checkpoint": {
-    "observed_at": "2026-12-15T04:29:22Z",
+    "observed_at": "2026-12-15T21:21:31Z",
     "pr": 4,
-    "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
-    "scope": "link de protótipo no login; M03 busca por nome/ID interno; ajuste somente demonstrativo M04",
+    "local_commit": "980cd8175e534dfbdc77577f6bdaf6d2b3724bbe",
+    "scope": "M05 check-in → M06 queue manual handoff; M06 validates unit-scoped GET prefill, no automatic queue POST",
     "local_validation": {
-      "vitest": "1195/1195 em 130 arquivos",
+      "focused_m05_m06": "41/41",
+      "full_vitest": "1283/1283",
       "node": "39/39",
-      "biome": "PASS em 331 arquivos",
+      "biome": "PASS, 5 changed files",
       "typecheck": "PASS",
-      "build": "PASS; Webpack; 69 rotas",
       "diff_check": "PASS"
     },
-    "remote_ci": "CI #131: application SUCCESS; Gitleaks SUCCESS; database startup FAILURE; cause unclassified; database tests skipped",
+    "remote_ci": "pending publication",
     "subagents": {
-      "spawned": 3,
-      "completed": 3,
+      "spawned": 1,
+      "completed": 1,
       "active": 0,
-      "peak_simultaneous": 3
+      "peak_simultaneous": 1
     },
-    "limits": "M04 permanece sem gravação de origem; demonstrações usam estado local; sem homologação institucional, mudança em main, Production ou Supabase hospedado."
+    "limits": {
+      "five_hour_used_percent": 4,
+      "five_hour_remaining_percent": 96,
+      "weekly_used_percent": 26,
+      "weekly_remaining_percent": 74,
+      "observed_at": "2026-12-15T21:21:31Z",
+      "note": "usage-limit snapshot; reset schedule tracked separately; productive wave sized conservatively"
+    },
+    "scope_limits": "Sem hosted DEV, Production, dados reais, grants, migrations ou políticas alterados. Persistência operacional hosted continua sem evidência."
   }
 }

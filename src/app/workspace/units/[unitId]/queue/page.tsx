@@ -12,12 +12,19 @@ const uuidPattern =
 
 export default async function UnitQueuePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ unitId: string }>;
+  searchParams: Promise<{ beneficiaryId?: string | string[] }>;
 }) {
   await connection();
-  const { unitId } = await params;
+  const [{ unitId }, query] = await Promise.all([params, searchParams]);
   if (!uuidPattern.test(unitId)) redirect("/workspace/units");
+  const beneficiaryId =
+    typeof query.beneficiaryId === "string" &&
+    uuidPattern.test(query.beneficiaryId)
+      ? query.beneficiaryId.toLowerCase()
+      : undefined;
   let sessionExpired = false;
   let allowed = false;
   let requiresMfa = false;
@@ -45,7 +52,8 @@ export default async function UnitQueuePage({
   } catch {
     allowed = false;
   }
-  if (allowed) return <QueueBoard unitId={unitId} />;
+  if (allowed)
+    return <QueueBoard unitId={unitId} initialBeneficiaryId={beneficiaryId} />;
   if (requiresMfa) redirect("/mfa");
   redirect(sessionExpired ? "/?session=expired" : "/");
 }

@@ -164,6 +164,7 @@ it("shows open check-ins with unit-local check-out and records no estimated exit
 
 it("searches an existing beneficiary and posts only the selected id for check-in", async () => {
   await render();
+  expect(container.querySelector('a[href*="/queue?"]')).toBeNull();
   const input = container.querySelector(
     "#beneficiary-search",
   ) as HTMLInputElement;
@@ -186,6 +187,15 @@ it("searches an existing beneficiary and posts only the selected id for check-in
       body: JSON.stringify({ beneficiaryId }),
     }),
   );
+  expect(
+    container.querySelector('a[href*="/queue?"]')?.getAttribute("href"),
+  ).toBe(`/workspace/units/${unitId}/queue?beneficiaryId=${beneficiaryId}`);
+  expect(container.textContent).toContain(
+    "nenhuma entrada na fila será criada automaticamente",
+  );
+  expect(
+    fetchMock.mock.calls.some(([url]) => String(url).includes("/queue/")),
+  ).toBe(false);
 });
 
 it("revalidates a deep-linked beneficiary and preselects without checking in", async () => {
