@@ -357,9 +357,33 @@
       "started_at": "unavailable",
       "specialty": "SIGS acceleration 09",
       "observed_at": "2026-12-14T16:05:41Z"
+    },
+    {
+      "id": "frontend_coverage",
+      "task": "auditar cobertura visual e interatividade M01-M37",
+      "status": "COMPLETED",
+      "result": "37/37 rotas dedicadas; interação local observada em código; sem validação clique-a-clique; protótipo não integrado.",
+      "specialty": "frontend",
+      "observed_at": "2026-12-15T02:13:00Z"
+    },
+    {
+      "id": "backend_coverage",
+      "task": "mapear backend e estado M01-M37",
+      "status": "COMPLETED",
+      "result": "33 arquivos route.ts API; 6 IN_PROGRESS, 2 BLOCKED, 2 SPECIFIED, 27 PLANNED; nenhum módulo integrado/testado/homologado no snapshot.",
+      "specialty": "backend",
+      "observed_at": "2026-12-15T02:13:00Z"
+    },
+    {
+      "id": "prototype_qa",
+      "task": "revisar interações, a11y e evidências do protótipo",
+      "status": "COMPLETED",
+      "result": "Diálogos sem foco/Escape comprovados; sem teste de teclado/leitor de tela; não executou suítes.",
+      "specialty": "qa",
+      "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-15T01:39:00Z",
+  "updated_at": "2026-12-15T02:13:00Z",
   "agents": [
     {
       "id": "root",
@@ -482,14 +506,14 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-15T01:39:00Z",
+    "observed_at": "2026-12-15T02:13:00Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": null,
     "capacity_source": "Runtime anuncia capacidade, mas a concorrência real não foi contabilizada neste snapshot.",
-    "note": "Snapshot desta sessão: agente principal ativo; 0 subagentes ativos observados. Capacidade máxima anunciada pelo runtime não equivale à concorrência atual; não há execução simultânea comprovada."
+    "note": "Três subagentes fizeram análise somente leitura e concluíram; nenhum editou o código. Zero subagentes ativos após a revisão. Capacidade anunciada não equivale a agentes em execução."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",

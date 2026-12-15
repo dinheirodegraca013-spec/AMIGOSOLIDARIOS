@@ -83,3 +83,22 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Readiness DEV último HTTP 503 por cadastro público habilitado, não revalidado.
 - Sem migration hospedada, grants/RLS abertos, acesso institucional, main ou Production.
 
+
+
+## Atualização — 2026-12-15T02:02:00Z
+
+- CI #115: app e Gitleaks passaram; Supabase local falhou no startup. O log bruto não está disponível e o resumo foi `unclassified`, então causa específica não comprovada.
+- Commit `711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07` amplia o classificador com categorias sanitizadas; testes focais 8/8 e Biome passaram. CI #116 concluiu com a mesma falha: app/Gitleaks SUCCESS, Supabase startup FAILURE unclassified; a causa não foi recuperada.
+- As 37 telas demonstrativas já estão publicadas; build local atual gerou 69 páginas. Não têm backend/persistência.
+
+## Atualização — 2026-12-15T02:02:00Z
+
+- CI #115: app e Gitleaks passaram; Supabase local falhou no startup. O log bruto não está disponível e o resumo foi unclassified, então causa específica não comprovada.
+- Commit 711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07 amplia o classificador com categorias sanitizadas; testes focais 8/8 e Biome passaram. CI #116 está em andamento.
+- As 37 telas demonstrativas já estão publicadas; build local atual gerou 69 páginas. Não têm backend/persistência.
+
+## Resultado CI #116 — 2026-12-15T02:09:00Z
+
+- Aplicação e Gitleaks SUCCESS; `Start isolated local Supabase stack` FAILURE; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
+- Diagnóstico sanitizado: Docker disponível, log 4.271 bytes, categoria `unclassified`; o texto original foi removido pelo workflow. A mudança 711e6c6 não identificou a assinatura específica.
+- A Preview selecionada `amigosolidariosofc` está READY; `/prototype` e `/prototype/m05` responderam HTTP 200. O deployment secundário `amigosolidarios` terminou ERROR por diretório `public` ausente; nenhum target Production foi alterado.

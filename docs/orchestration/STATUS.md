@@ -1,3 +1,21 @@
+## Estratégia frontend-first — estado atual (2026-12-15T02:13:00Z)
+
+- **Fase visual:** 37/37 telas demonstrativas dedicadas e rotas M01–M37 publicadas no Draft PR #2. A revisão de código encontrou controles/estado local nas 37 jornadas (M05 tem fluxo próprio F01–F08).
+- **Validação de interação:** 0/37 jornadas foram verificadas clique a clique em navegador nesta revisão. O build e o smoke HTTP já registrados confirmam compilação/resposta, não a jornada completa.
+- **Integração:** protótipos usam exemplos sintéticos em memória. A camada de backend existente é parcial (33 arquivos de rota API); o inventário lista M01–M08 em desenvolvimento/bloqueados, M36–M37 especificados e M09–M35 planejados. Nenhum módulo consta como integrado, testado ou homologado no snapshot.
+- **Próxima prioridade:** integração progressiva dos fluxos M01–M08 e recuperação do CI de banco. Não duplicar telas existentes com 74 atribuições; módulos seguintes continuam navegáveis no protótipo e entram no backend conforme dependências e decisões aprovadas.
+- **CI #116:** aplicação e Gitleaks SUCCESS; startup Supabase FAILURE sem causa identificada. Os testes de banco foram ignorados; o diagnóstico segue como bloqueio.
+- **Agentes desta revisão:** 3 análises somente leitura concluídas; 0 subagentes ativos ao encerrar. O limite de 100 anunciados não foi usado como medida de trabalho.
+- Prazos de 24h/24–72h são metas de planejamento, não previsões medidas. Nenhuma alteração em main, Production, Supabase hospedado ou acessos institucionais.
+
+## Snapshot atual — 2026-12-15 02:02 UTC
+
+- **Front-end:** 37/37 demonstrações dedicadas já estão publicadas no PR #2. Build Webpack local após a auditoria passou, compilou TypeScript e gerou 69 páginas; demos continuam sintéticas e sem persistência.
+- **CI:** commit 711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07 no PR #2; CI #116 (run 49443180694) concluiu: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE unclassified. O log bruto foi removido, então a causa continua desconhecida.
+- **Causa raiz:** não recuperável no #115: workflow remove o log de 4.271 bytes e publicou somente unclassified. O classificador ampliado passou 8/8 testes e Biome, mas não reconheceu a assinatura desta falha; será necessário aprimorar a captura sanitizada.
+- **Agentes:** 0 subagentes ativos após a análise de CI; 1 agente principal ativo.
+- **Gates:** sem acesso institucional, migration hospedada, mudança em main, Production ou dados reais.
+
 ## Atualização — matriz oficial F01–F08 refinada (2026-12-15T00:34:20Z)
 
 - A prévia M05 agora lista os campos de cada formulário conforme a matriz recebida: F02 inclui RG/CPF/Cartão SUS/CEP; F04–F07 incluem os mesmos campos e profissional designado. Todos aparecem explicitamente como bloqueados e sem coleta. F08 exige a seleção de uma categoria fictícia de equipamento.

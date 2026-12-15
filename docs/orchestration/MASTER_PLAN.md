@@ -1,3 +1,7 @@
+## Ajuste de execução — frontend-first (2026-12-15T02:13:00Z)
+
+A camada demonstrativa das 37 telas já está construída e publicada. Não iniciar uma segunda onda de telas redundantes. A frente principal agora é integração funcional, começando por M01–M08 e executando em paralelo apenas tarefas independentes e seguras. A construção de backend para M09–M37 respeitará dependências e gates institucionais. O CI de banco continua bloqueado no startup do Supabase; os testes de banco não contam como aprovados até rodarem.
+
 # Orquestração do SIGS
 
 Atualização mais recente: 2026-12-15T01:10:00Z.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T01:10:00Z",
+  "updated_at": "2026-12-15T02:13:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,29 +7,29 @@
       "pr": 2,
       "state": "open_draft",
       "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
+      "head_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
       "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
       "changed_files": 64,
-      "observed_at": "2026-12-15T01:00:00Z",
-      "latest_code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "note": "PR #2 atualizado por fast-forward; 37 telas dedicadas publicadas; contagem de arquivos totais não reconsultada.",
+      "observed_at": "2026-12-15T02:09:00Z",
+      "latest_code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+      "note": "PR #2 atualizado via conexão GitHub com commit de diagnóstico; git push da sessão local retornou 403. main permaneceu intacta.",
       "code_files": 9,
       "documentation_files": 6
     },
     "ci": {
       "current": {
-        "run": 109,
-        "run_id": 49435075055,
+        "run": 116,
+        "run_id": 49443180694,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
-        "observed_at": "2026-12-15T01:10:00Z",
+        "commit": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49443180694",
+        "observed_at": "2026-12-15T02:09:00Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
+        "summary": "Aplicação (testes, lint, typecheck, auditoria e builds) e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado unclassified, Docker disponível, 4.271 bytes. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
       },
       "historical": [
         {
@@ -322,12 +322,16 @@
       "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
     },
     "vercel_preview": {
-      "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
-      "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
+      "deployment_id": "dpl_5m52T2CuTAhYZu58KsJYNe5Qd9sP",
+      "url": "https://amigosolidariosofc-4m0vfm8k9-dinheirodegraca013-specs-projects.vercel.app",
       "state": "READY",
-      "target": null,
-      "observed_at": "2026-12-15T01:10:00Z",
-      "production_changed": false
+      "target": "preview",
+      "observed_at": "2026-12-15T02:09:00Z",
+      "production_changed": false,
+      "smoke": {
+        "prototype": 200,
+        "m05": 200
+      }
     },
     "acceleration_09_followup": {
       "delegated_tasks": 20,
@@ -353,6 +357,14 @@
         "lint": "Biome 208 arquivos PASS",
         "typecheck": "PASS",
         "diff_check": "PASS"
+      },
+      "latest": {
+        "observed_at": "2026-12-15T02:09:00Z",
+        "commit": "200fe1d73efb0de84a9510c17a1e7b9c9450d499",
+        "typecheck": "PASS during Next.js build",
+        "webpack_build": "PASS; 69 pages, including prototype index and M01-M37",
+        "supabase_start_classifier_tests": "8/8 PASS",
+        "biome_targeted": "PASS"
       }
     },
     "local_m05_frontend": {
@@ -415,8 +427,24 @@
     "publication": "published_to_draft_pr_2",
     "note": "Não converter a conclusão do protótipo em percentual de maturidade de backend ou do sistema total.",
     "remote_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-    "ci": "CI #109: aplicação SUCCESS, Gitleaks SUCCESS, falha startup Supabase unclassified",
+    "ci": "#116 app/Gitleaks SUCCESS; Supabase startup FAILURE unclassified",
     "preview": "READY (target Preview; protegido)",
-    "observed_at": "2026-12-15T01:10:00Z"
+    "observed_at": "2026-12-15T02:09:00Z"
+  },
+  "frontend_strategy_review": {
+    "observed_at": "2026-12-15T02:13:00Z",
+    "dedicated_demo_routes": "37/37",
+    "stateful_interactions_by_code_review": "37/37",
+    "browser_journeys_verified_in_this_review": "0/37",
+    "api_route_files": 33,
+    "module_status_snapshot": {
+      "IN_PROGRESS": 6,
+      "BLOCKED": 2,
+      "SPECIFIED": 2,
+      "PLANNED": 27,
+      "INTEGRATED_TESTED_HOMOLOGATED": 0
+    },
+    "next_priority": "Integrar M01-M08 progressivamente; recuperar o CI de banco antes de contar testes DB como aprovados.",
+    "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
   }
 }

@@ -65,3 +65,22 @@ Estas telas usam dados fictícios e estado local; não acessam APIs, banco, arma
 
 - CI #109: aplicação SUCCESS e Gitleaks SUCCESS; Supabase local FAILURE_STARTUP (Docker disponível, diagnóstico `unclassified`); migrations/pgTAP/Auth/MFA/races não executaram. [Evidência](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055).
 - Vercel deployment `dpl_A8t4ujHUqSX32W13wTfF4moj7Eea`: READY, target Preview; Deployment Protection segue habilitada.
+
+## Revalidação local — 2026-12-15T02:02:00Z
+
+- Build `npm run build -- --webpack` aprovado após a auditoria; TypeScript terminou sem erros e foram geradas 69 páginas, incluindo /prototype e /prototype/m01 a /prototype/m37. M05 permanece na rota própria de recepção F01–F08.
+- O protótipo é demonstrativo, sintético e sem persistência. Não foi feito teste clique-a-clique nesta revalidação.
+
+## Preview do checkpoint 711e6c6 — 2026-12-15T02:09:00Z
+
+- Projeto Vercel selecionado `amigosolidariosofc`: Preview READY, commit `711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07`.
+- Smoke por HTTP: `/prototype` 200 e catálogo M01–M37 presente; `/prototype/m05` 200 e F01–F08 presentes. Isso valida disponibilidade e conteúdo, não interação clique-a-clique.
+## Reavaliação da estratégia por frentes — 2026-12-15T02:13:00Z
+
+- **Telas dedicadas:** 37/37 (M01–M04 e M06–M37 em componentes próprios; M05 em fluxo especial). As 37 rotas são interativas em memória, conforme inspeção de código.
+- **Jornadas comprovadas em navegador:** 0/37 nesta revisão. Smoke HTTP e build não substituem teste de teclado, foco, formulário e navegação real.
+- **Backend:** existem 33 arquivos de rota API, com cobertura parcial concentrada na fundação, cadastros, recepção, fila, solicitações e encaminhamentos. O snapshot de módulos registra 6 IN_PROGRESS, 2 BLOCKED, 2 SPECIFIED e 27 PLANNED; nenhum integrado/testado/homologado.
+- **Acessibilidade a validar:** foco inicial e retorno de foco nos diálogos; Escape e navegação por teclado ainda não foram comprovados.
+- **Decisão operacional:** considerar concluída a construção do protótipo visual, não o front-end operacional. A próxima frente é integração incremental M01–M08 e desbloqueio do CI de banco. Manter M09–M37 navegáveis como prévia; criar APIs/persistência conforme dependências e requisitos homologados.
+- **Agentes nesta revisão:** três revisores fizeram leituras independentes (cobertura visual, backend e QA); todos concluíram sem editar código.
+- As metas de 24 horas para protótipo e 24–72 horas para backend permanecem estimativas de planejamento, sem throughput observado para sustentá-las.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T01:10:00Z",
+  "updated_at": "2026-12-15T02:09:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -12,21 +12,21 @@
   ],
   "checkpoint": {
     "pr": 2,
-    "code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
-    "ci_run": 109,
+    "code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+    "ci_run": 116,
     "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
-    "verified_at": "2026-12-15T01:10:00Z",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49443180694",
+    "verified_at": "2026-12-15T02:09:00Z",
     "preview_state": "Vercel Preview READY, target=null, Deployment Protection habilitada",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49435075055,
-    "latest_remote_note": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas.",
+    "ci_run_id": 49443180694,
+    "latest_remote_note": "CI #116: app e Gitleaks SUCCESS; Supabase local FAILURE no startup, categoria unclassified. Migrations e testes de banco foram ignorados. Root cause não recuperável. Preview selecionada READY; /prototype e /prototype/m05 HTTP 200.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "10640451f70670c6f7b0497dfc833165a07dbe30",
-    "publication": "published"
+    "remote_head": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+    "publication": "published_to_draft_pr_2"
   },
   "modules": [
     {
@@ -520,25 +520,23 @@
     "rn081_rn100": "adendo proposals awaiting approval"
   },
   "latest_local_checkpoint": {
-    "observed_at": "2026-12-15T01:00:00Z",
-    "local_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "publication": "published_to_draft_pr_2",
-    "frontend": "37/37 dedicated module demos integrated in route registry",
-    "verification": "Vitest 1157/1157; Node 33/33; Biome 40 files; typecheck PASS; Webpack build 69 routes PASS",
-    "backend": "unchanged by this front-end checkpoint",
+    "observed_at": "2026-12-15T02:09:00Z",
+    "local_commit": "200fe1d73efb0de84a9510c17a1e7b9c9450d499",
+    "publication": "diagnostic_fix_published_to_draft_pr_2",
+    "frontend": "37/37 dedicated demo routes already published; no new screen in this CI fix",
+    "verification": "Webpack build PASS; TypeScript PASS; 69 generated pages; CI failure classifier tests 8/8; Biome targeted PASS",
+    "backend": "unchanged by this checkpoint",
     "institutional_access": "blocked",
     "production": "unchanged",
-    "remote_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-    "ci": "#109 IN_PROGRESS; Gitleaks SUCCESS; application tests and Supabase startup pending",
+    "remote_commit": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
+    "ci": "#116 completed: application/Gitleaks SUCCESS; Supabase startup FAILURE unclassified",
     "preview": {
       "project": "amigosolidariosofc",
-      "deployment_id": "dpl_A8t4ujHUqSX32W13wTfF4moj7Eea",
-      "url": "https://amigosolidariosofc-aw9g6rv5w-dinheirodegraca013-specs-projects.vercel.app",
-      "state": "QUEUED",
-      "target": null,
-      "code_sha": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "observed_at": "2026-12-15T01:00:00Z",
-      "production_changed": false
+      "state": "READY",
+      "url": "https://amigosolidariosofc-4m0vfm8k9-dinheirodegraca013-specs-projects.vercel.app",
+      "target": "preview",
+      "production_changed": false,
+      "smoke": "/prototype 200; /prototype/m05 200"
     }
   }
 }
