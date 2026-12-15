@@ -4,7 +4,7 @@
 - O backend continua exigindo sessão AAL2 e capacidades explícitas por unidade. 403 é exibido como não autorizado; protocolo provisório só aparece após resposta válida. Nenhuma permissão, RLS, migration hospedada, acesso institucional ou Production foi alterada.
 - Verificações locais: 22/22 testes focados; `npm test` 1.190 Vitest/130 arquivos + 39 Node; Biome 331 arquivos, typecheck, build Webpack (69 rotas) e `git diff --check` passaram. Dois revisores independentes não encontraram bypass.
 - A integração real ainda não foi verificada com Auth/Supabase: CI #125 passou aplicação e Gitleaks, mas falhou ao iniciar Supabase e pulou migrations/pgTAP/Auth/MFA. A causa-raiz continua desconhecida.
-- Estado: candidato local em revisão/teste; sem deployment deste branch e sem homologação institucional. O CI #85 citado no alerta é anterior; o CI #125 não mostra regressão do job da aplicação.
+- Estado: candidato publicado no [Draft PR #3](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3); CI #127 está em andamento no commit de código `91962fb`. Ainda não encontrei deployment Preview para esse SHA. Sem homologação institucional. O CI #85 citado no alerta é anterior; o CI #125 não mostra regressão do job da aplicação.
 
 ## Resultado do CI #119 e Preview — 15/12/2026
 

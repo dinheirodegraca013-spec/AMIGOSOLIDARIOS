@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:43:16Z",
+  "updated_at": "2026-12-15T03:54:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -30,8 +30,8 @@
       ],
       "acceptance": "F01-F08 send only beneficiaryId, formId/version, referral and equipmentRequested for F08; backend remains authoritative for AAL2 and unit capabilities; UI claims provisional protocol only on valid success; personal/clinical fields omitted",
       "evidence": "22 focused component tests pass; full npm test: 1190 Vitest tests across 130 files plus 39 Node tests; Biome 331 files, typecheck, Webpack build (69 routes), and diff-check pass. Independent security review found no authorization bypass.",
-      "commit": null,
-      "pr": null,
+      "commit": "91962fb79cfcf64432182d57e7f07f018298e1ac",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3",
       "tests": "UI uses mocked fetch; live Auth/RLS/RPC/pgTAP not verified because CI #125 failed at local Supabase startup. Institutional approval remains required."
     },
     {
