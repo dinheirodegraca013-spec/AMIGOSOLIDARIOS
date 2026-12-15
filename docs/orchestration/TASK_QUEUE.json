@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:54:00Z",
+  "updated_at": "2026-12-15T03:58:02Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -32,7 +32,7 @@
       "evidence": "22 focused component tests pass; full npm test: 1190 Vitest tests across 130 files plus 39 Node tests; Biome 331 files, typecheck, Webpack build (69 routes), and diff-check pass. Independent security review found no authorization bypass.",
       "commit": "91962fb79cfcf64432182d57e7f07f018298e1ac",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3",
-      "tests": "UI uses mocked fetch; live Auth/RLS/RPC/pgTAP not verified because CI #125 failed at local Supabase startup. Institutional approval remains required."
+      "tests": "UI uses mocked fetch; CI #127 application and Gitleaks passed, but local Supabase startup failed and migrations/pgTAP/Auth were skipped. Live Auth/RLS/RPC is unverified. Institutional approval remains required."
     },
     {
       "id": "FE-PROTOTYPE-001",

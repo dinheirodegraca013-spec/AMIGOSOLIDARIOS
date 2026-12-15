@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:54:00Z",
+  "updated_at": "2026-12-15T03:58:02Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -539,7 +539,7 @@
       "head_sha": "91962fb79cfcf64432182d57e7f07f018298e1ac",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3"
     },
-    "remote_ci": "CI #127 (run 49458405246) in progress for code commit 91962fb; previous CI #125 passed application and Gitleaks but failed starting Supabase; database tests skipped.",
+    "remote_ci": "CI #127 (run 49458405246) completed for code commit 91962fb: application and Gitleaks SUCCESS; database job FAILURE at local Supabase startup. Migrations, pgTAP and Auth/MFA were skipped. The latest PR head is docs-only commit 3e846f0; code commit remains unchanged.",
     "remaining_gate": "Verify actual authenticated DEV request and DB migrations/pgTAP after CI Supabase startup is recovered; institutional homologation still required."
   }
 }
