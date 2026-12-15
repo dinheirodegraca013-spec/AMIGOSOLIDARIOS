@@ -11,6 +11,11 @@
 - Testes focados: 5/5; suíte completa: Vitest 1.141/1.141 e testes Node 39/39; Biome 299 arquivos, typecheck e build de 69 rotas aprovados; `git diff --check` aprovado.
 - Escopo da entrega: interação em memória e dados sintéticos. Nenhuma API, persistência, permissão institucional ou produção foi alterada. CI remoto aguardando publicação deste checkpoint.
 
+## Resultado do CI #121 — 15/12/2026
+
+- Run [49452708679](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49452708679): aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE em “Start isolated local Supabase stack”. Migrations, pgTAP, Auth/MFA e testes de concorrência foram ignorados.
+- O resultado repete o bloqueio de inicialização; causa-raiz continua não determinada. A falha não foi causada pelas alterações demonstrativas de M01/M02/M07, pois o job de aplicação passou.
+
 
 ## Checkpoint local de recuperação do CI e acessibilidade — 2026-12-15
 
