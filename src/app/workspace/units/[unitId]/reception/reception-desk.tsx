@@ -45,6 +45,22 @@ function parseBeneficiaries(value: unknown): Beneficiary[] | null {
     ? (items as Beneficiary[])
     : null;
 }
+function parseBeneficiary(
+  value: unknown,
+  expectedId: string,
+): Beneficiary | null {
+  if (
+    !object(value) ||
+    value.ok !== true ||
+    !object(value.beneficiary) ||
+    value.beneficiary.id !== expectedId ||
+    typeof value.beneficiary.fullName !== "string" ||
+    (value.beneficiary.socialName !== null &&
+      typeof value.beneficiary.socialName !== "string")
+  )
+    return null;
+  return value.beneficiary as Beneficiary;
+}
 function parseVisits(value: unknown): Visit[] | null {
   if (!object(value) || value.ok !== true || !Array.isArray(value.visits))
     return null;
@@ -63,7 +79,13 @@ function parseVisits(value: unknown): Visit[] | null {
     : null;
 }
 
-export function ReceptionDesk({ unitId }: { unitId: string }) {
+export function ReceptionDesk({
+  unitId,
+  initialBeneficiaryId,
+}: {
+  unitId: string;
+  initialBeneficiaryId?: string;
+}) {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<SearchMode>("name");
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
@@ -105,6 +127,41 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
       setError("Não foi possível carregar as visitas autorizadas."),
     );
   }, [refreshVisits]);
+  useEffect(() => {
+    if (!initialBeneficiaryId || !uuidPattern.test(initialBeneficiaryId))
+      return;
+    let active = true;
+    void fetch(`/api/units/${unitId}/beneficiaries/${initialBeneficiaryId}`, {
+      cache: "no-store",
+    })
+      .then(async (response) => ({
+        response,
+        payload: await response.json().catch(() => null),
+      }))
+      .then(({ response, payload }) => {
+        const beneficiary = response.ok
+          ? parseBeneficiary(payload, initialBeneficiaryId)
+          : null;
+        if (!active) return;
+        if (!beneficiary) {
+          setError(
+            "Cadastro não autorizado ou indisponível para esta unidade.",
+          );
+          return;
+        }
+        setBeneficiaries([beneficiary]);
+        setSelectedId(beneficiary.id);
+      })
+      .catch(() => {
+        if (active)
+          setError(
+            "Cadastro não autorizado ou indisponível para esta unidade.",
+          );
+      });
+    return () => {
+      active = false;
+    };
+  }, [initialBeneficiaryId, unitId]);
   useEffect(() => {
     const q = query.trim();
     if (searchMode === "name" && Array.from(q).length < 3) {
@@ -169,7 +226,13 @@ export function ReceptionDesk({ unitId }: { unitId: string }) {
       setFormId("");
       setFormValues({});
       setFormStatus("");
-      await refreshVisits();
+      try {
+        await refreshVisits();
+      } catch {
+        setError(
+          "Check-in registrado, mas não foi possível atualizar a lista de visitas.",
+        );
+      }
     } catch {
       setError("Check-in não autorizado ou indisponível.");
     } finally {

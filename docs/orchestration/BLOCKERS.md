@@ -120,3 +120,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aplicação e Gitleaks SUCCESS; `Start isolated local Supabase stack` FAILURE; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
 - Diagnóstico sanitizado: Docker disponível, log 4.271 bytes, categoria `unclassified`; o texto original foi removido pelo workflow. A mudança 711e6c6 não identificou a assinatura específica.
 - A Preview selecionada `amigosolidariosofc` está READY; `/prototype` e `/prototype/m05` responderam HTTP 200. O deployment secundário `amigosolidarios` terminou ERROR por diretório `public` ausente; nenhum target Production foi alterado.
+
+## Atualização operacional — 2026-12-15
+- CI Supabase: sem causa reproduzida. A combinação CLI/config foi comparada com o último CI verde; a hipótese de regressão está em validação, sem logs brutos publicados.
+- DEV: última leitura conhecida mostrou cinco migrações e nenhuma tabela operacional pública verificada. Nenhuma alteração hospedada nesta onda.
+- Vercel: sem deployment manual; cota diária anteriormente atingida.
+
+## Hipótese de recuperação do CI — 2026-12-15
+- O último CI de banco verde observado (commit 070f307, run #73) usava Supabase CLI 3.5.0 e experimental.stack=true. O commit 5e5e2f7 mudou para CLI 3.6.0 e a forma de configuração experimental; falhas de startup vieram depois.
+- Restaurado localmente o par conhecido como funcional. O restante do diagnóstico sanitizado permanece. A hipótese só será confirmada se o próximo job iniciar o Supabase; migrations/pgTAP seguem sem resultado.

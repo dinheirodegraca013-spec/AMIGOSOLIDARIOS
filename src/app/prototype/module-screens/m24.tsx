@@ -65,6 +65,10 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     [events, monthIndex, year],
   );
+  const availableStages = useMemo(
+    () => [...new Set(events.map((event) => event.stage))],
+    [events],
+  );
   const filteredEvents = useMemo(
     () =>
       monthEvents.filter((event) => {
@@ -214,13 +218,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={stageFilter}
               >
                 <option value="all">Todas</option>
-                {[...new Set(monthEvents.map((event) => event.stage))].map(
-                  (stage) => (
-                    <option key={stage} value={stage}>
-                      {stage}
-                    </option>
-                  ),
-                )}
+                {availableStages.map((stage) => (
+                  <option key={stage} value={stage}>
+                    {stage}
+                  </option>
+                ))}
               </select>
             </div>
             {(stageFilter !== "all" || selectedDate) && (

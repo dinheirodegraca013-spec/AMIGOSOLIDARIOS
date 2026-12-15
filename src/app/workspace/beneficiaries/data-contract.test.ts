@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildBeneficiaryListPath,
+  buildReceptionRegistrationPath,
   parseAuthorizedUnits,
   parseBeneficiaryList,
 } from "./data-contract";
@@ -9,6 +10,14 @@ const unitId = "6ba7b810-9dad-41d1-80b4-00c04fd430c8";
 const personId = "6ba7b811-9dad-41d1-80b4-00c04fd430c8";
 
 describe("beneficiaries UI response contracts", () => {
+  it("builds the reception link with only unit and beneficiary UUIDs", () => {
+    expect(buildReceptionRegistrationPath(unitId, personId)).toBe(
+      `/workspace/units/${unitId}/reception?beneficiaryId=${personId}`,
+    );
+    expect(buildReceptionRegistrationPath("invalid", personId)).toBeNull();
+    expect(buildReceptionRegistrationPath(unitId, "invalid")).toBeNull();
+  });
+
   it("builds an encoded search path and preserves q across pages", () => {
     expect(buildBeneficiaryListPath(unitId, 1, " Ana Silva ")).toBe(
       `/api/units/${unitId}/beneficiaries?page=1&q=Ana+Silva`,

@@ -90,6 +90,10 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Unidade A");
     expect(container.textContent).toContain("Pessoa Sintética");
+    const registrationLink = container.querySelector<HTMLAnchorElement>(
+      'a[href="/workspace/units/6ba7b810-9dad-41d1-80b4-00c04fd430c8/reception?beneficiaryId=6ba7b811-9dad-41d1-80b4-00c04fd430c8"]',
+    );
+    expect(registrationLink?.textContent).toBe("Registrar entrada");
     expect(
       container.querySelector<HTMLButtonElement>('button[type="submit"]')
         ?.disabled,
@@ -216,7 +220,9 @@ describe("BeneficiariesClient", () => {
     );
     const rows = Array.from(container.querySelectorAll("li"));
     expect(
-      rows.filter((row) => row.textContent === "Pessoa Sintética"),
+      rows.filter(
+        (row) => row.querySelector("p")?.textContent === "Pessoa Sintética",
+      ),
     ).toHaveLength(1);
     expect(container.textContent).toContain("Outra Pessoa Sintética");
   });

@@ -477,3 +477,34 @@ it("reads detail from case and renders passage events from the API contract", as
   );
   expect(String(historyCall?.[0])).toContain(`departmentId=${departmentId}`);
 });
+
+it.each([401, 403])(
+  "clears visible queue data when history returns %i",
+  async (status) => {
+    fetchMock.mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/queue/departments"))
+        return Response.json({
+          ok: true,
+          departments: [{ id: departmentId, name: "Acolhimento" }],
+        });
+      if (url.includes("/queue?") && url.includes("departmentId="))
+        return queue();
+      if (url.includes(`/queue/${caseId}?departmentId=`))
+        return Response.json({ ok: false }, { status });
+      return Response.json({ ok: true, services: [] });
+    });
+    await render();
+    await selectDepartment();
+    expect(container.textContent).toContain("Maria Silva");
+
+    const historyButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Histórico",
+    ) as HTMLButtonElement;
+    await act(async () => historyButton.click());
+    await settle();
+
+    expect(container.textContent).not.toContain("Maria Silva");
+    expect(container.textContent).toContain("Nenhuma entrada foi exibida");
+  },
+);

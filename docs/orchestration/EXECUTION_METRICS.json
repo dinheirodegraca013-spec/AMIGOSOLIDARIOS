@@ -1,4 +1,5 @@
 {
+  "current_execution_wave": {"observed_at":"2026-12-15T08:00:26Z","branch":"codex/op-sigs-integration-2026-12-15","local_head":"1223bbe","active_subagents":0,"agents_started":5,"agents_completed":5,"peak_simultaneous_subagents":3,"usage":{"five_hour_used_percent":38,"five_hour_remaining_percent":62,"weekly_used_percent":21,"weekly_remaining_percent":79,"token_budget_remaining":"unavailable"},"local_validation":{"vitest":"1271/1271 in 132 files; Node 39/39 after cross-module commit","node":"39/39","biome":"PASS, 334 files","typecheck":"PASS","build":"PASS, 69 routes","diff_check":"PASS"},"scope":{"prototype_routes":"37/37; demonstration only","hosted_dev_operational_persistence":"0/37 verified","core_e2e":"0/1 accepted; M03-M07 pgTAP candidate added but not run","production_changed":false,"hosted_dev_changed":false},"next":"Run full suite after last regression test; consolidate and publish one fast-forward PR #4 checkpoint; inspect CI, no manual Vercel deployment."},
   "updated_at": "2026-12-15T05:33:19Z",
   "verified": {
     "active_subagents": 0,

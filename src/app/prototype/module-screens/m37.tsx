@@ -172,7 +172,11 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                           aria-controls="m37-selected-record"
                           aria-expanded={selectedRecordId === record.id}
                           className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-                          onClick={() => setSelectedRecordId(record.id)}
+                          onClick={() =>
+                            setSelectedRecordId((current) =>
+                              current === record.id ? null : record.id,
+                            )
+                          }
                           type="button"
                         >
                           {record.values[column.id] ?? "Abrir exemplo"}

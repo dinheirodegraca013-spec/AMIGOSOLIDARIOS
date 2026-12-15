@@ -395,6 +395,24 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         },
       );
       if (!response.ok) throw new Error("failed");
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("invalid response");
+      }
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        Array.isArray(result) ||
+        (result as Record<string, unknown>).ok !== true ||
+        typeof (result as Record<string, unknown>).associationId !== "string" ||
+        !uuidPattern.test(
+          (result as Record<string, unknown>).associationId as string,
+        )
+      ) {
+        throw new Error("invalid response");
+      }
       setDepartmentChoice("");
       setNotice("Associação registrada.");
       await loadDepartments(departmentPanel.serviceId);
@@ -433,6 +451,22 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         return;
       }
       if (!response.ok) throw new Error("failed");
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("invalid response");
+      }
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        Array.isArray(result) ||
+        (result as Record<string, unknown>).ok !== true ||
+        (result as Record<string, unknown>).associationId !== association.id ||
+        (result as Record<string, unknown>).version !== association.version + 1
+      ) {
+        throw new Error("invalid response");
+      }
       setNotice("Associação encerrada.");
       await loadDepartments(departmentPanel.serviceId);
     } catch {

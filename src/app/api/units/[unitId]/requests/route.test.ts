@@ -8,7 +8,6 @@ const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   aal2: vi.fn(),
   authorize: vi.fn(),
-  from: vi.fn(),
   rpc: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
@@ -32,7 +31,6 @@ import { GET, POST } from "./route";
 
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const beneficiaryId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
-const requestId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const origin = "http://127.0.0.1:3000";
 function readRequest(path = `/api/units/${unitId}/requests`) {
   return new NextRequest(`${origin}${path}`, {
@@ -55,24 +53,14 @@ function writeRequest(body: unknown) {
     body: JSON.stringify(body),
   });
 }
-function query(data: unknown) {
-  const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq"]) q[method] = vi.fn(() => q);
-  q.maybeSingle = vi.fn().mockResolvedValue({ data, error: null });
-  return q;
-}
-
 beforeEach(() => {
   mocks.origin.mockReset().mockReturnValue(true);
   mocks.allowedPost.mockReset().mockReturnValue(true);
   mocks.allowedTransport.mockReset().mockReturnValue(true);
-  mocks.create
-    .mockReset()
-    .mockReturnValue({ from: mocks.from, rpc: mocks.rpc });
+  mocks.create.mockReset().mockReturnValue({ rpc: mocks.rpc });
   mocks.aal2.mockReset().mockResolvedValue(true);
   mocks.authorize.mockReset().mockResolvedValue({ serverResolved: true });
-  mocks.from.mockReset().mockImplementation(() => query({ id: unitId }));
-  mocks.rpc.mockReset().mockResolvedValue({ data: requestId, error: null });
+  mocks.rpc.mockReset();
 });
 
 describe("M07 candidate API", () => {
@@ -97,10 +85,7 @@ describe("M07 candidate API", () => {
     expect(mocks.authorize).toHaveBeenCalledTimes(2);
   });
 
-  it("creates F01 atomically with existing central beneficiary reference", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
+  it("keeps valid request creation closed while D00/M07 remain unapproved", async () => {
     const response = await POST(
       writeRequest({
         beneficiaryId,
@@ -110,44 +95,10 @@ describe("M07 candidate API", () => {
       }),
       { params: Promise.resolve({ unitId }) },
     );
-    expect(response.status).toBe(201);
-    expect(await response.json()).toMatchObject({
-      requestId,
-      protocolCode: "REQ-CCCCCCCCCCCC4CCC8CCCCCCCCCCCCCCC",
-      protocolCodeStatus: "provisional",
-    });
-    expect(mocks.rpc).toHaveBeenCalledWith("sigs_request_create", {
-      p_unit_id: unitId,
-      p_beneficiary_id: beneficiaryId,
-      p_form_id: "F01",
-      p_form_version: 1,
-      p_referral: "Busca espontânea",
-      p_equipment_requested: null,
-    });
-  });
-
-  it("accepts equipment only for F08", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F08",
-        formVersion: 1,
-        referral: null,
-        equipmentRequested: "Cadeira de rodas",
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(201);
-    expect(mocks.rpc).toHaveBeenCalledWith(
-      "sigs_request_create",
-      expect.objectContaining({
-        p_form_id: "F08",
-        p_equipment_requested: "Cadeira de rodas",
-      }),
-    );
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -234,80 +185,4 @@ describe("M07 candidate API", () => {
       expect(mocks.rpc).not.toHaveBeenCalled();
     },
   );
-
-  it("denies when a required capability is absent", async () => {
-    mocks.authorize
-      .mockResolvedValueOnce({ serverResolved: true })
-      .mockResolvedValueOnce(null);
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(403);
-    expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
-  });
-
-  it("denies without AAL2 before capability checks or data access", async () => {
-    mocks.aal2.mockResolvedValue(false);
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(403);
-    expect(mocks.authorize).not.toHaveBeenCalled();
-    expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
-  });
-
-  it("never returns a protocol code when request creation fails", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    mocks.rpc.mockResolvedValueOnce({
-      data: null,
-      error: { code: "42501", message: "denied" },
-    });
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-
-    expect(response.status).toBe(403);
-    expect(await response.json()).not.toHaveProperty("protocolCode");
-  });
-
-  it("does not return a protocol code for a malformed database request ID", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    mocks.rpc.mockResolvedValueOnce({ data: "invalid-id", error: null });
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-
-    expect(response.status).toBe(503);
-    expect(await response.json()).not.toHaveProperty("protocolCode");
-  });
 });

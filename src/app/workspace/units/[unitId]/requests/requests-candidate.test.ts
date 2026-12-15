@@ -11,7 +11,7 @@ describe("M07 candidate screen", () => {
       }),
     );
     expect(html).toContain("Solicitações e protocolos");
-    expect(html).toContain("acesso permanece bloqueado");
-    expect(html).toContain('role="status"');
+    expect(html).toContain("Consultando disponibilidade do módulo");
+    expect(html).toContain('aria-live="polite"');
   });
 });

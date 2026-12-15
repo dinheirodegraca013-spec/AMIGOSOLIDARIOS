@@ -35,6 +35,11 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
   it("abre e fecha detalhes sem executar movimentação", () => {
     selectExample("F08 de exemplo");
 
+    const exampleButton = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.includes("F08 de exemplo"),
+    );
+    expect(exampleButton?.getAttribute("aria-expanded")).toBe("true");
+
     expect(container.textContent).toContain("Detalhes do exemplo selecionado");
     expect(container.textContent).toContain("Nenhuma movimentação");
     expect(container.textContent).toContain(
@@ -49,6 +54,17 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
       closeButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
 
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+  });
+
+  it("fecha os detalhes ao acionar novamente o mesmo item", () => {
+    selectExample("F08 de exemplo");
+    selectExample("F08 de exemplo");
+
+    const exampleButton = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.includes("F08 de exemplo"),
+    );
+    expect(exampleButton?.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("#m37-selected-record")).toBeNull();
   });
 

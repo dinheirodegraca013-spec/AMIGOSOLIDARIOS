@@ -15,6 +15,18 @@ export type BeneficiarySearchMode = "name" | "id";
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+export function buildReceptionRegistrationPath(
+  unitId: string,
+  beneficiaryId: string,
+): string | null {
+  if (!UUID_PATTERN.test(unitId) || !UUID_PATTERN.test(beneficiaryId))
+    return null;
+  const params = new URLSearchParams({
+    beneficiaryId: beneficiaryId.toLowerCase(),
+  });
+  return `/workspace/units/${encodeURIComponent(unitId.toLowerCase())}/reception?${params.toString()}`;
+}
+
 export function buildBeneficiaryListPath(
   unitId: string,
   page: number,

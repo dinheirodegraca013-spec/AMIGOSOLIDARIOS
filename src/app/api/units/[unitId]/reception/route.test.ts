@@ -147,6 +147,24 @@ describe("M05 reception API candidate", () => {
     });
   });
 
+  it("fails closed when the public check-in RPC is unavailable", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "PGRST202", message: "Function not found" },
+    });
+    const response = await POST(
+      request(`/api/units/${unitId}/reception`, "POST", { beneficiaryId }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_reception_visit_create", {
+      p_unit_id: unitId,
+      p_beneficiary_id: beneficiaryId,
+    });
+  });
+
   it("does not accept caller-supplied check-in times or exception decisions", async () => {
     const response = await POST(
       request(`/api/units/${unitId}/reception`, "POST", {

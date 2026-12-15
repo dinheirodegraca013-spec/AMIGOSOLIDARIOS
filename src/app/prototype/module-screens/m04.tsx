@@ -2,6 +2,32 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { parseBeneficiaryOriginCandidateInput } from "../../../lib/origins/input";
+
+const syntheticIds = {
+  beneficiaries: {
+    "BEN-DEMO-001": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "BEN-DEMO-002": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+  },
+  origins: {
+    "Procura espontânea": "10000000-0000-4000-8000-000000000001",
+    "Divulgação institucional": "10000000-0000-4000-8000-000000000002",
+    "Redes sociais do projeto": "10000000-0000-4000-8000-000000000003",
+    "Evento comunitário": "10000000-0000-4000-8000-000000000004",
+    "Não informado": "10000000-0000-4000-8000-000000000005",
+    "Outra origem": "10000000-0000-4000-8000-000000000006",
+  },
+  services: {
+    "Atendimento institucional": "20000000-0000-4000-8000-000000000001",
+    Psicologia: "20000000-0000-4000-8000-000000000002",
+    Fisioterapia: "20000000-0000-4000-8000-000000000003",
+    "Currículos e empregabilidade (proposta)":
+      "20000000-0000-4000-8000-000000000004",
+    "Equipamentos (proposta)": "20000000-0000-4000-8000-000000000005",
+    "Outro serviço": "20000000-0000-4000-8000-000000000006",
+    "Ainda não definido": "20000000-0000-4000-8000-000000000007",
+  },
+} as const;
 
 type CategoryDimension = "origin" | "referral" | "service" | "channel";
 
@@ -256,6 +282,21 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-4 grid gap-4 border-t border-slate-200 pt-4 md:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
+              const contract = parseBeneficiaryOriginCandidateInput({
+                beneficiaryId:
+                  syntheticIds.beneficiaries[
+                    beneficiaryId as keyof typeof syntheticIds.beneficiaries
+                  ],
+                originId:
+                  syntheticIds.origins[
+                    initialOrigin as keyof typeof syntheticIds.origins
+                  ],
+                serviceId:
+                  syntheticIds.services[
+                    requestedService as keyof typeof syntheticIds.services
+                  ],
+              });
+              if (!contract) return;
               const lines = [
                 `Cadastro central: ${beneficiaryId}`,
                 `Origem inicial: ${initialOrigin}`,
@@ -270,6 +311,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                   : []),
                 `Serviço procurado: ${requestedService}`,
                 `Canal de contato: ${contactChannel}`,
+                "Contrato M04 validado estruturalmente com identificadores sintéticos.",
               ];
               setSimulatedEntry(lines);
               setFormOpen(false);

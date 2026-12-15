@@ -3,6 +3,7 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, type Mock, vi } from "vitest";
 import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
+import { buildReceptionRegistrationPath } from "../../../beneficiaries/data-contract";
 
 const component = Object.values(
   import.meta.glob("./reception-desk.tsx", { eager: true }),
@@ -14,6 +15,8 @@ const visitId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 let root: Root;
 let container: HTMLDivElement;
 let fetchMock: Mock<typeof fetch>;
+let failVisitRefresh = false;
+let denyBeneficiaryDeepLink = false;
 let currentVisits = [
   {
     id: visitId,
@@ -38,12 +41,30 @@ beforeEach(() => {
       version: 1,
     },
   ];
+  failVisitRefresh = false;
+  denyBeneficiaryDeepLink = false;
   fetchMock = vi
     .spyOn(globalThis, "fetch")
     .mockImplementation(async (input, init) => {
       const url = String(input);
-      if (url.endsWith("/reception"))
-        return Response.json({ ok: true, visits: currentVisits });
+      if (
+        url.endsWith("/reception") &&
+        (!init?.method || init.method === "GET")
+      )
+        return failVisitRefresh
+          ? Response.json({ ok: false }, { status: 503 })
+          : Response.json({ ok: true, visits: currentVisits });
+      if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
+        return denyBeneficiaryDeepLink
+          ? Response.json({ ok: false }, { status: 403 })
+          : Response.json({
+              ok: true,
+              beneficiary: {
+                id: beneficiaryId,
+                fullName: "Nome sintético",
+                socialName: null,
+              },
+            });
       if (url.includes("/beneficiaries?"))
         return Response.json({
           ok: true,
@@ -74,8 +95,10 @@ beforeEach(() => {
 async function settle(delay = 0) {
   await act(async () => new Promise((resolve) => setTimeout(resolve, delay)));
 }
-async function render() {
-  await act(async () => root.render(createElement(ReceptionDesk, { unitId })));
+async function render(initialBeneficiaryId?: string) {
+  await act(async () =>
+    root.render(createElement(ReceptionDesk, { unitId, initialBeneficiaryId })),
+  );
   await settle();
 }
 async function selectBeneficiary() {
@@ -162,6 +185,94 @@ it("searches an existing beneficiary and posts only the selected id for check-in
       method: "POST",
       body: JSON.stringify({ beneficiaryId }),
     }),
+  );
+});
+
+it("revalidates a deep-linked beneficiary and preselects without checking in", async () => {
+  await render(beneficiaryId);
+
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/beneficiaries/${beneficiaryId}`,
+    { cache: "no-store" },
+  );
+  expect(
+    (container.querySelector("#beneficiary-choice") as HTMLSelectElement).value,
+  ).toBe(beneficiaryId);
+  expect(container.textContent).toContain("Nome sintético");
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+});
+
+it("connects the M03 registration link to M05's authorized, non-mutating preselection", async () => {
+  const link = buildReceptionRegistrationPath(unitId, beneficiaryId);
+  expect(link).not.toBeNull();
+  const [path, query] = link?.split("?") ?? [];
+  const parameters = new URLSearchParams(query);
+
+  expect(path).toBe(`/workspace/units/${unitId}/reception`);
+  expect([...parameters.keys()]).toEqual(["beneficiaryId"]);
+  expect(parameters.get("beneficiaryId")).toBe(beneficiaryId);
+
+  await render(parameters.get("beneficiaryId") ?? undefined);
+
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/beneficiaries/${beneficiaryId}`,
+    { cache: "no-store" },
+  );
+  expect(
+    (container.querySelector("#beneficiary-choice") as HTMLSelectElement).value,
+  ).toBe(beneficiaryId);
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+});
+
+it("does not preselect a deep-linked beneficiary rejected by the authorized API", async () => {
+  denyBeneficiaryDeepLink = true;
+  await render(beneficiaryId);
+
+  expect(
+    (container.querySelector("#beneficiary-choice") as HTMLSelectElement).value,
+  ).toBe("");
+  expect(container.textContent).toContain(
+    "Cadastro não autorizado ou indisponível para esta unidade.",
+  );
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+});
+
+it("ignores an invalid deep-link identifier without calling the API", async () => {
+  await render("not-a-uuid");
+
+  expect(
+    fetchMock.mock.calls.some(([input]) =>
+      String(input).includes("/beneficiaries/not-a-uuid"),
+    ),
+  ).toBe(false);
+  expect(
+    (container.querySelector("#beneficiary-choice") as HTMLSelectElement).value,
+  ).toBe("");
+});
+
+it("reports a successful check-in when refreshing the visit list fails", async () => {
+  await render();
+  await selectBeneficiary();
+  failVisitRefresh = true;
+  const form = container.querySelector("form") as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+
+  expect(fetchMock).toHaveBeenCalledWith(
+    `/api/units/${unitId}/reception`,
+    expect.objectContaining({ method: "POST" }),
+  );
+  expect(container.textContent).toContain(
+    "Check-in registrado, mas não foi possível atualizar a lista de visitas.",
   );
 });
 

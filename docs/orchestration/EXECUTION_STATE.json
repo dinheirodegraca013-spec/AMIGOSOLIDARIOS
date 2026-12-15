@@ -1,4 +1,5 @@
 {
+  "current_operational_checkpoint": {"observed_at":"2026-12-15T08:00:26Z","branch":"codex/op-sigs-integration-2026-12-15","working_code_head":"1223bbe","remote_pr":4,"remote_head":"d8961243b255f51d25a40126be3e27f3087b0fe6","status":"local_candidate_unpublished","latest_local_tests":{"vitest":"1270/1270 before latest test-only commit; targeted 25/25 after","node":"39/39","biome":"PASS 334 files","typecheck":"PASS","build":"PASS 69 routes","diff_check":"PASS"},"database_ci":{"latest_observed_run":139,"state":"Supabase startup failed; unclassified","application":"PASS","gitleaks":"PASS","database_tests":"not_run","root_cause":"hypothesis under test: CLI 3.6/config shape introduced after last green CLI 3.5; raw output withheld"},"dev":{"project":"ephujmowttoqckmlizpm","hosted_schema":"no public operational tables verified at last observation","migration_records":"5 at last observation","changed_this_wave":false},"production_changed":false},
   "updated_at": "2026-12-15T08:10:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {

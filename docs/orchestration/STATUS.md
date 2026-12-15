@@ -272,3 +272,11 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Commit local em worktree isolada baseada no head remoto `faf975a94d339ba7cf365c68a1abba039834cf87`; push ao PR #4 recebeu 403 e a atualização de ref pelo conector GitHub falhou. Head remoto segue inalterado; CI pós-patch pendente.
 - CI #138 no head anterior: aplicação e Gitleaks SUCCESS; startup Supabase FAILURE; pgTAP/Auth/MFA não executados. Vercel havia informado limite diário superior a 100 deployments.
 - 0 agentes ativos; pico observado nesta rodada: 7 simultâneos. Protótipos seguem sem API/persistência. `main`, Production, Supabase hospedado, policies e grants não foram alterados.
+
+## Checkpoint de integração 2026-12-15
+- M03→M05 protegido por teste cruzado focal 25/25. Suíte local completa: 1271 Vitest/132 arquivos e 39 Node; Biome, TypeScript e build/69 rotas passaram.
+- CI #139: aplicação e Gitleaks passaram; Supabase falhou antes das migrations/pgTAP. Causa não identificada; nenhuma repetição sem hipótese.
+- PR #4 Draft remoto d896124; integração local ainda não publicada. Sem deployment ou alteração em ambiente hospedado, main ou Production.
+
+## Hipótese CI — 2026-12-15
+- Restabelecida localmente a combinação Supabase CLI 3.5.0 + experimental.stack=true do último CI verde (#73). Logs atuais permanecem protegidos; validação aguarda a execução do checkpoint consolidado.

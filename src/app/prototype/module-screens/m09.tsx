@@ -21,14 +21,16 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
     return allRecords.filter((record) => {
       const matchesQuery =
         !normalizedQuery ||
-        Object.values(record.values).some((value) =>
-          value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+        module.columns.some((column) =>
+          (record.values[column.id] ?? "")
+            .toLocaleLowerCase("pt-BR")
+            .includes(normalizedQuery),
         );
       const matchesStatus =
         !statusFilter || record.values.status === statusFilter;
       return matchesQuery && matchesStatus;
     });
-  }, [allRecords, query, statusFilter]);
+  }, [allRecords, module.columns, query, statusFilter]);
   const selectedRecord = records.find(({ id }) => id === selectedId);
 
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {

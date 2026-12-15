@@ -1,11 +1,9 @@
 import type { NextRequest } from "next/server";
 import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
-import { formatCandidateProtocolCode } from "../../../../../lib/requests/protocol-code";
 import {
   authJson,
   authorizeRequests,
   authResponse,
-  dbFailure,
   exactObject,
   jsonContentType,
   type RouteContext,
@@ -80,56 +78,9 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return authResponse(400, { ok: false });
   const parsed = await authJson(request);
   if (!parsed.ok) return authResponse(parsed.status, { ok: false });
-  const input = parseRequestInput(parsed.value);
-  if (!input) return authResponse(400, { ok: false });
+  if (!parseRequestInput(parsed.value)) return authResponse(400, { ok: false });
 
-  const unitId = rawUnitId.toLowerCase();
-  const checked = await authorizeRequests(request, unitId, "write");
-  if ("denied" in checked) return checked.denied;
-  try {
-    const [unit, beneficiary] = await Promise.all([
-      checked.client
-        .from("units")
-        .select("id")
-        .eq("id", unitId)
-        .eq("status", "active")
-        .maybeSingle(),
-      checked.client
-        .from("beneficiaries")
-        .select("id")
-        .eq("id", input.beneficiaryId)
-        .eq("origin_unit_id", unitId)
-        .maybeSingle(),
-    ]);
-    if (unit.error || beneficiary.error)
-      return authResponse(503, { ok: false }, checked.response);
-    if (
-      unit.data?.id !== unitId ||
-      beneficiary.data?.id !== input.beneficiaryId
-    )
-      return authResponse(404, { ok: false }, checked.response);
-    const { data, error } = await checked.client.rpc("sigs_request_create", {
-      p_unit_id: unitId,
-      p_beneficiary_id: input.beneficiaryId,
-      p_form_id: input.formId,
-      p_form_version: input.formVersion,
-      p_referral: input.referral,
-      p_equipment_requested: input.equipmentRequested ?? null,
-    });
-    if (error) return dbFailure(error, checked.response);
-    if (!validUuid(data))
-      return authResponse(503, { ok: false }, checked.response);
-    return authResponse(
-      201,
-      {
-        ok: true,
-        requestId: data.toLowerCase(),
-        protocolCode: formatCandidateProtocolCode(data),
-        protocolCodeStatus: "provisional",
-      },
-      checked.response,
-    );
-  } catch {
-    return authResponse(503, { ok: false }, checked.response);
-  }
+  // D00 collection/access rules and institutional M07 contracts remain open.
+  // Keep schema validation live, but do not authorize writes or mint codes.
+  return authResponse(403, { ok: false });
 }

@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type AuthorizedUnit,
   type BeneficiaryIdentity,
   type BeneficiarySearchMode,
   buildBeneficiaryListPath,
+  buildReceptionRegistrationPath,
   parseAuthorizedUnits,
   parseBeneficiaryList,
 } from "./data-contract";
@@ -680,6 +682,15 @@ export function BeneficiariesClient() {
                             Editar {person.fullName}
                           </button>
                         ) : null}
+                        <Link
+                          className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                          href={
+                            buildReceptionRegistrationPath(unitId, person.id) ??
+                            "/workspace/units"
+                          }
+                        >
+                          Registrar entrada
+                        </Link>
                       </>
                     )}
                   </li>

@@ -8,6 +8,9 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [localEvents, setLocalEvents] = useState<
+    Record<string, { id: number; label: string }[]>
+  >({});
   const statusColumn = module.columns.find(
     (column) => column.id === "followUpStatus",
   );
@@ -260,6 +263,41 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
           <dl className="mt-3 divide-y divide-slate-100">
             {renderRecordDetails(selectedRecord)}
           </dl>
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Histórico desta sessão
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Interação fictícia local; não muda situação ou prazo e não é
+              salva.
+            </p>
+            <button
+              className="mt-3 rounded-md border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              onClick={() =>
+                setLocalEvents((events) => ({
+                  ...events,
+                  [selectedRecord.id]: [
+                    ...(events[selectedRecord.id] ?? []),
+                    {
+                      id: (events[selectedRecord.id]?.at(-1)?.id ?? 0) + 1,
+                      label: "Interação demonstrativa registrada nesta sessão.",
+                    },
+                  ],
+                }))
+              }
+              type="button"
+            >
+              Registrar interação demonstrativa
+            </button>
+            <ol
+              aria-live="polite"
+              className="mt-3 list-inside list-disc text-sm text-slate-700"
+            >
+              {(localEvents[selectedRecord.id] ?? []).map((event) => (
+                <li key={event.id}>{event.label}</li>
+              ))}
+            </ol>
+          </div>
         </section>
       )}
 

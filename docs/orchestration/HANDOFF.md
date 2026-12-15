@@ -75,3 +75,18 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #79 no commit `ad49a0a6`: aplicação e Gitleaks passaram; Supabase local falhou no startup com categoria `unclassified`. Nenhuma migration, pgTAP, Auth/MFA ou corrida rodou.
 - Alteração diagnóstica local: `supabase --debug` com log privado em arquivo temporário e saída por allowlist; o teste de rastreabilidade passou 49/49. Ainda não publicado.
 - Próximo passo: validar a instrumentação em novo CI; corrigir somente com base na assinatura identificada.
+
+## Checkpoint de integração — 2026-12-15
+
+- Branch local codex/op-sigs-integration-2026-12-15; commits 8b42a76, 8b04fe1, ed7ee4d, 8fc2aa1 e 1223bbe. PR #4 remoto permanece em d896124; alterações locais ainda não publicadas.
+- M03→M05: deep link envia somente UUIDs; recepção valida e consulta a unidade por GET autorizado; nenhum POST/check-in automático. Teste cruzado focal 25/25.
+- Local: 1271 Vitest/132 arquivos e 39 Node passaram; Biome 334 arquivos, TypeScript, build Webpack/69 rotas e diff-check passaram.
+- O teste pgTAP M03–M07 está no branch, sem execução: CI #139 falhou no startup Supabase, classificação unclassified.
+- 37/37 rotas continuam demonstrações; persistência operacional DEV comprovada 0/37. Sem migration/grant/policy hospedada, main ou Production alteradas.
+- Telemetria: 38% usado em 5h e 21% semanal; restante de tokens indisponível. Cinco subagentes concluídos; pico simultâneo observado três.
+- Próximo: publicar checkpoint fast-forward; validar hipótese do CI e executar pgTAP. Jornada DEV depende de schema/roles e gates institucionais autorizados.
+
+## Teste de hipótese do CI — 2026-12-15
+- Diff 070f307..HEAD mostrou que a combinação CLI/config mudou no commit 5e5e2f7 após o CI #73 aprovado.
+- Alteração candidata local: CLI 3.5.0 + experimental.stack=true, combinação do checkpoint verde. Diagnóstico sanitizado permanece ativo.
+- Resultado pendente: PR #4 e o único CI gerado pelo checkpoint consolidado.

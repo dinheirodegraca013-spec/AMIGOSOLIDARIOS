@@ -169,6 +169,51 @@ it("loads service departments and exposes no association writes without its own 
   expect(container.textContent).not.toContain("Encerrar");
 });
 
+it("requires the association API to confirm its ID before reporting success", async () => {
+  const departmentId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const fetchMock = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(Response.json(payload({ canManage: true })))
+    .mockResolvedValueOnce(
+      Response.json({
+        ok: true,
+        canManageDepartments: true,
+        departments: [{ id: departmentId, name: "Recepção" }],
+        associations: [],
+      }),
+    )
+    .mockResolvedValueOnce(Response.json({ ok: true }, { status: 201 }));
+  await act(async () =>
+    root.render(createElement(ServicesCatalog, { unitId })),
+  );
+  const openPanel = Array.from(
+    container.querySelectorAll<HTMLButtonElement>("button"),
+  ).find((button) => button.textContent === "Setores associados");
+  if (!openPanel) throw new Error("Association panel button not found");
+  await act(async () => openPanel.click());
+
+  const form = container.querySelector<HTMLFormElement>(
+    '[aria-label="Associar setor"]',
+  );
+  const select = form?.querySelector<HTMLSelectElement>("select");
+  if (!form || !select) throw new Error("Association form not found");
+  setFieldValue(select, departmentId);
+  await act(async () => form.requestSubmit());
+
+  expect(fetchMock).toHaveBeenCalledTimes(3);
+  expect(fetchMock.mock.calls[2][0]).toBe(
+    `/api/units/${unitId}/services/${activeId}/departments`,
+  );
+  expect(fetchMock.mock.calls[2][1]).toMatchObject({
+    method: "POST",
+    body: JSON.stringify({ departmentId }),
+  });
+  expect(container.textContent).toContain(
+    "Não foi possível registrar a associação.",
+  );
+  expect(container.textContent).not.toContain("Associação registrada.");
+});
+
 it("requires an explicit status when creating a service and confirms the returned ID", async () => {
   const fetchMock = vi
     .spyOn(globalThis, "fetch")

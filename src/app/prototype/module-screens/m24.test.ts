@@ -60,6 +60,26 @@ describe("protótipo M24 — seleção de eventos", () => {
     );
   });
 
+  it("preserva a etapa selecionada ao navegar para um mês sem exemplos", () => {
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+
+    act(() => {
+      filter.value = "Preparação";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    clickButton("→");
+
+    expect(filter.value).toBe("Preparação");
+    expect(
+      [...filter.options].some((option) => option.value === "Preparação"),
+    ).toBe(true);
+    expect(container.textContent).toContain(
+      "0 exemplo(s) fictício(s) visíveis",
+    );
+  });
+
   it("limpa os detalhes quando o filtro oculta o evento selecionado", () => {
     clickButton("Lista");
     const eventTitle = m24.records[0]?.values.title;

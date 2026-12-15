@@ -105,4 +105,43 @@ describe("protótipo M09 — registro local de atendimento", () => {
       "Nenhuma pessoa real, API ou registro institucional foi alterado",
     );
   });
+
+  it("não usa campos fora da allowlist administrativa para filtrar a fila", () => {
+    act(() => root.unmount());
+    const contaminatedModule = {
+      ...m09,
+      records: [
+        {
+          ...m09.records[0],
+          values: {
+            ...m09.records[0].values,
+            clinicalNote: "Fixture sintética: campo reservado de teste",
+          },
+        },
+      ],
+    };
+    root = createRoot(container);
+    act(() =>
+      root.render(
+        createElement(M09PrototypeScreen, { module: contaminatedModule }),
+      ),
+    );
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m09-demo-search");
+    if (!search) throw new Error("Busca demonstrativa não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "campo reservado de teste");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à pesquisa e ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Fixture sintética");
+  });
 });

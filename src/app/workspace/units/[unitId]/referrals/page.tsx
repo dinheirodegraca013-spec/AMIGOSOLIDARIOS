@@ -14,5 +14,5 @@ export default async function UnitReferralsPage({
   await connection();
   const { unitId } = await params;
   if (!uuidPattern.test(unitId)) redirect("/workspace/units");
-  return <ReferralsCandidate unitId={unitId} />;
+  return <ReferralsCandidate />;
 }

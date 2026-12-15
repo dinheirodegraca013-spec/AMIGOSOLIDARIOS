@@ -493,6 +493,12 @@ export function QueueBoard({ unitId }: { unitId: string }) {
           redirect: "error",
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        setState({ kind: "error" });
+        setHistory(null);
+        setNotice("Acesso não autorizado. Nenhuma entrada foi exibida.");
+        return;
+      }
       if (!response.ok) {
         setHistory(null);
         setNotice("Não foi possível consultar o histórico.");

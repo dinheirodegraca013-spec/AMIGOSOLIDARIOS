@@ -95,4 +95,25 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     expect(filter.value).toBe("all");
     expect(container.textContent).toContain("2 de 2 exemplos visíveis");
   });
+
+  it("registra interação demonstrativa no histórico local sem mudar estado", () => {
+    openFirstRecord();
+    const before = container.textContent;
+    const button = [...container.querySelectorAll("button")].find((item) =>
+      item.textContent?.includes("Registrar interação demonstrativa"),
+    );
+    if (!button) throw new Error("Ação demonstrativa não encontrada");
+
+    act(() => button.click());
+
+    expect(container.textContent).toContain(
+      "Interação demonstrativa registrada nesta sessão.",
+    );
+    expect(container.textContent).toContain("não muda situação ou prazo");
+    expect(container.textContent).toContain(
+      "Aguardando definição institucional",
+    );
+    expect(container.textContent).toContain("Não definido");
+    expect(container.textContent).not.toBe(before);
+  });
 });
