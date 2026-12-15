@@ -99,7 +99,7 @@ SELECT ok(
   'the audit table remains private and all API-role grants remain revoked'
 );
 SELECT ok(
-  (SELECT relrowsecurity
+  (SELECT relrowsecurity AND relforcerowsecurity
    FROM pg_class
    WHERE oid = 'public.beneficiaries'::regclass)
   AND NOT has_table_privilege(
