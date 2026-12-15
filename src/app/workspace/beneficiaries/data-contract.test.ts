@@ -30,6 +30,15 @@ describe("beneficiaries UI response contracts", () => {
     );
   });
 
+  it("supports exact internal-ID search and rejects malformed IDs", () => {
+    expect(
+      buildBeneficiaryListPath(unitId, 1, ` ${personId.toUpperCase()} `, "id"),
+    ).toBe(`/api/units/${unitId}/beneficiaries?page=1&mode=id&q=${personId}`);
+    expect(buildBeneficiaryListPath(unitId, 1, "not-an-id", "id")).toBe(
+      `/api/units/${unitId}/beneficiaries?page=1`,
+    );
+  });
+
   it("accepts only units returned in a successful authorized response", () => {
     expect(
       parseAuthorizedUnits({

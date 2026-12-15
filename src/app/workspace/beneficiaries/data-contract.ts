@@ -10,6 +10,7 @@ export type BeneficiaryPage = {
   nextPage: number | null;
   canUpdate: boolean;
 };
+export type BeneficiarySearchMode = "name" | "id";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -18,11 +19,20 @@ export function buildBeneficiaryListPath(
   unitId: string,
   page: number,
   query = "",
+  mode: BeneficiarySearchMode = "name",
 ): string {
   const params = new URLSearchParams({ page: String(page) });
   const normalizedQuery = query.trim();
-  const queryLength = Array.from(normalizedQuery).length;
-  if (queryLength >= 3 && queryLength <= 100) params.set("q", normalizedQuery);
+  if (mode === "id") {
+    if (UUID_PATTERN.test(normalizedQuery)) {
+      params.set("mode", "id");
+      params.set("q", normalizedQuery.toLowerCase());
+    }
+  } else {
+    const queryLength = Array.from(normalizedQuery).length;
+    if (queryLength >= 3 && queryLength <= 100)
+      params.set("q", normalizedQuery);
+  }
   return `/api/units/${encodeURIComponent(unitId)}/beneficiaries?${params.toString()}`;
 }
 

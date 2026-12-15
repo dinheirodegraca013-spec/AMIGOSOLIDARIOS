@@ -32,6 +32,40 @@ function selectValue(id: string, value: string) {
 }
 
 describe("protótipo M04 — registro separado de origem e indicação", () => {
+  it("filtra as categorias sintéticas por dimensão e pesquisa, e limpa os filtros", () => {
+    selectValue("m04-dimension-filter", "referral");
+    const search = container.querySelector<HTMLInputElement>(
+      "#m04-category-search",
+    );
+    if (!search) throw new Error("Busca de categoria ausente");
+    act(() => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(search, "instituição");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Instituição parceira");
+    expect(container.textContent).not.toContain("Procura espontânea");
+    expect(container.textContent).toContain(
+      "1 categorias demonstrativas visíveis",
+    );
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clearButton) throw new Error("Ação para limpar filtros ausente");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(container.textContent).toContain(
+      "13 categorias demonstrativas visíveis",
+    );
+  });
+
   it("simula origem, indicação, serviço e canal como dimensões independentes", () => {
     const openButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Nova simulação",
@@ -41,6 +75,7 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
       openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
 
+    selectValue("m04-beneficiary-select", "BEN-DEMO-002");
     selectValue("m04-origin-select", "Evento comunitário");
     selectValue("m04-referral-select", "Sem indicação");
     selectValue("m04-service-select", "Fisioterapia");
@@ -56,6 +91,7 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
 
     const result =
       container.querySelector('[role="status"]')?.textContent ?? "";
+    expect(result).toContain("Cadastro central: BEN-DEMO-002");
     expect(result).toContain("Origem inicial: Evento comunitário");
     expect(result).toContain("Indicação: Sem indicação");
     expect(result).toContain("Serviço procurado: Fisioterapia");

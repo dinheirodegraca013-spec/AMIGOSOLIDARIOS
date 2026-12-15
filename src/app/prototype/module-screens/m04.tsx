@@ -123,6 +123,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [dimension, setDimension] = useState<CategoryDimension | "all">("all");
   const [query, setQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
+  const [beneficiaryId, setBeneficiaryId] = useState("BEN-DEMO-001");
   const [initialOrigin, setInitialOrigin] = useState("Procura espontânea");
   const [referralType, setReferralType] = useState("Sem indicação");
   const [requestedService, setRequestedService] = useState(
@@ -254,6 +255,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
             onSubmit={(event) => {
               event.preventDefault();
               const lines = [
+                `Cadastro central: ${beneficiaryId}`,
                 `Origem inicial: ${initialOrigin}`,
                 `Indicação: ${referralType}`,
                 `Serviço procurado: ${requestedService}`,
@@ -267,9 +269,10 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
               Cadastro central fictício
               <select
                 className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
-                defaultValue="BEN-DEMO-001"
                 id="m04-beneficiary-select"
                 name="beneficiary"
+                onChange={(event) => setBeneficiaryId(event.target.value)}
+                value={beneficiaryId}
               >
                 <option>BEN-DEMO-001</option>
                 <option>BEN-DEMO-002</option>

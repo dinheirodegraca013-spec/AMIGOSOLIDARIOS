@@ -44,6 +44,15 @@ function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
+function setSelectValue(select: HTMLSelectElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(
+    HTMLSelectElement.prototype,
+    "value",
+  )?.set;
+  setter?.call(select, value);
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   container = document.createElement("div");
@@ -385,6 +394,90 @@ describe("BeneficiariesClient", () => {
     expect(container.textContent).not.toMatch(
       /\b\d+\s+(resultado|beneficiário)/i,
     );
+  });
+
+  it("searches an exact internal ID through the authorized API", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const modeSelect = container.querySelector<HTMLSelectElement>(
+      '[aria-label="Buscar beneficiário por"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!modeSelect || !searchForm)
+      throw new Error("Internal-ID search controls not found");
+
+    await act(async () => {
+      setSelectValue(modeSelect, "id");
+      await Promise.resolve();
+    });
+    const idInput = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Número interno do beneficiário"]',
+    );
+    if (!idInput) throw new Error("Internal-ID input not found");
+    setInputValue(idInput, firstPersonId.toUpperCase());
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      4,
+      `/api/units/${unitId}/beneficiaries?page=1&mode=id&q=${firstPersonId}`,
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(container.textContent).toContain("Pessoa Sintética");
+  });
+
+  it("clears previously displayed records when internal-ID search is denied", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 403));
+
+    await renderClient();
+    const modeSelect = container.querySelector<HTMLSelectElement>(
+      '[aria-label="Buscar beneficiário por"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!modeSelect || !searchForm)
+      throw new Error("Internal-ID search controls not found");
+    await act(async () => {
+      setSelectValue(modeSelect, "id");
+      await Promise.resolve();
+    });
+    const idInput = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Número interno do beneficiário"]',
+    );
+    if (!idInput) throw new Error("Internal-ID input not found");
+    setInputValue(idInput, firstPersonId);
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      4,
+      `/api/units/${unitId}/beneficiaries?page=1&mode=id&q=${firstPersonId}`,
+      expect.objectContaining({ method: "GET" }),
+    );
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
   });
 
   it("clears previously displayed records when a search is denied", async () => {
