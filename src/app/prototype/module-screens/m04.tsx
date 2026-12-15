@@ -126,6 +126,8 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [beneficiaryId, setBeneficiaryId] = useState("BEN-DEMO-001");
   const [initialOrigin, setInitialOrigin] = useState("Procura espontânea");
   const [referralType, setReferralType] = useState("Sem indicação");
+  const [referralInstitution, setReferralInstitution] = useState("");
+  const [referralReference, setReferralReference] = useState("");
   const [requestedService, setRequestedService] = useState(
     "Atendimento institucional",
   );
@@ -258,6 +260,14 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 `Cadastro central: ${beneficiaryId}`,
                 `Origem inicial: ${initialOrigin}`,
                 `Indicação: ${referralType}`,
+                ...(referralType === "Instituição parceira"
+                  ? [
+                      `Instituição de origem: ${referralInstitution || "Não informada"}`,
+                      ...(referralReference.trim()
+                        ? [`Referência: ${referralReference.trim()}`]
+                        : []),
+                    ]
+                  : []),
                 `Serviço procurado: ${requestedService}`,
                 `Canal de contato: ${contactChannel}`,
               ];
@@ -299,7 +309,13 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m04-referral-select"
-                onChange={(event) => setReferralType(event.target.value)}
+                onChange={(event) => {
+                  setReferralType(event.target.value);
+                  if (event.target.value !== "Instituição parceira") {
+                    setReferralInstitution("");
+                    setReferralReference("");
+                  }
+                }}
                 value={referralType}
               >
                 <option>Sem indicação</option>
@@ -309,6 +325,42 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <option>Outra indicação</option>
               </select>
             </label>
+            {referralType === "Instituição parceira" && (
+              <>
+                <label className="text-sm font-medium text-slate-800">
+                  Instituição de origem (exemplo)
+                  <select
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                    id="m04-referral-institution"
+                    onChange={(event) =>
+                      setReferralInstitution(event.target.value)
+                    }
+                    value={referralInstitution}
+                  >
+                    <option value="">Não informada</option>
+                    <option>INSTITUIÇÃO-DEMO-01</option>
+                    <option>INSTITUIÇÃO-DEMO-02</option>
+                  </select>
+                </label>
+                <label className="text-sm font-medium text-slate-800">
+                  Referência do encaminhamento (opcional)
+                  <input
+                    autoComplete="off"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                    id="m04-referral-reference"
+                    maxLength={40}
+                    onChange={(event) =>
+                      setReferralReference(event.target.value)
+                    }
+                    placeholder="Ex.: REF-DEMO-001"
+                    value={referralReference}
+                  />
+                  <span className="mt-1 block text-xs font-normal text-slate-500">
+                    Use apenas um código fictício; não insira dados pessoais.
+                  </span>
+                </label>
+              </>
+            )}
             <label className="text-sm font-medium text-slate-800">
               Serviço procurado
               <select

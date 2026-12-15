@@ -178,6 +178,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
         .includes(normalizedQuery),
     );
   }, [activeTab, query, unitAStatus, unitALinkStatus]);
+  const expandedRow = visibleRows.find((row) => row.id === expandedId);
 
   function selectTab(tab: M01Tab) {
     setActiveTab(tab);
@@ -355,14 +356,12 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
           </table>
         </div>
 
-        {expandedId && (
+        {expandedId && expandedRow && (
           <div
             className="border-t border-slate-100 bg-slate-50 px-5 py-4"
             id={`m01-detail-${expandedId}`}
           >
-            <p className="text-sm text-slate-700">
-              {visibleRows.find((row) => row.id === expandedId)?.detail}
-            </p>
+            <p className="text-sm text-slate-700">{expandedRow.detail}</p>
             {activeTab === "organization" && expandedId === "unit-a" && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <button

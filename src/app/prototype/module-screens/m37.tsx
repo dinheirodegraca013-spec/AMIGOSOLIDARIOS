@@ -217,6 +217,10 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-3 text-sm text-slate-600">
                 Nenhuma movimentação ou disponibilidade real foi consultada.
               </p>
+              <p className="mt-2 text-sm text-slate-700">
+                <span className="font-medium">Próxima etapa candidata: </span>
+                {record.values.nextStep ?? "Aguardando definição institucional"}
+              </p>
             </aside>
           ))}
         <p

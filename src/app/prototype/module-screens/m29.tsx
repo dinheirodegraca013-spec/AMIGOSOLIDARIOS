@@ -101,7 +101,11 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
             Tipo documental fictício
             <select
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-              onChange={(event) => setDocumentType(event.target.value)}
+              onChange={(event) => {
+                setDocumentType(event.target.value);
+                setSelectedId(null);
+                setNotice("");
+              }}
               value={documentType}
             >
               <option value="all">Todos os tipos</option>
@@ -116,7 +120,11 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
             Estado demonstrativo
             <select
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-              onChange={(event) => setStatus(event.target.value)}
+              onChange={(event) => {
+                setStatus(event.target.value);
+                setSelectedId(null);
+                setNotice("");
+              }}
               value={status}
             >
               <option value="all">Todos os estados</option>

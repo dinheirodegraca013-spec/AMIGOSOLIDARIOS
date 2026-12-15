@@ -1256,5 +1256,202 @@
       }
     ],
     "root_implementation": "link de acesso ao protótipo no login, suíte completa, lint/typecheck/build, integração das entregas, CI #131 e sincronização GitHub/Notion."
+  },
+  "latest_snapshot": {
+    "snapshot_at": "2026-12-15T04:51:14Z",
+    "scope": "frontend interaction review M01–M37",
+    "spawned_this_wave": 37,
+    "completed_this_wave": 37,
+    "active_at_snapshot": 0,
+    "failed_this_wave": 0,
+    "peak_concurrency_this_wave": 37,
+    "results": [
+      {
+        "agent_id": "frontend_m01",
+        "module": "M01",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m02",
+        "module": "M02",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m03",
+        "module": "M03",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m04",
+        "module": "M04",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m05",
+        "module": "M05",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m06",
+        "module": "M06",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m07",
+        "module": "M07",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m08",
+        "module": "M08",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m09",
+        "module": "M09",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m10",
+        "module": "M10",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m11",
+        "module": "M11",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m12",
+        "module": "M12",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m13",
+        "module": "M13",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m14",
+        "module": "M14",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m15",
+        "module": "M15",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m16",
+        "module": "M16",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m17",
+        "module": "M17",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m18",
+        "module": "M18",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m19",
+        "module": "M19",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m20",
+        "module": "M20",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m21",
+        "module": "M21",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m22",
+        "module": "M22",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m23",
+        "module": "M23",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m24",
+        "module": "M24",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m25",
+        "module": "M25",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m26",
+        "module": "M26",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m27",
+        "module": "M27",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m28",
+        "module": "M28",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m29",
+        "module": "M29",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m30",
+        "module": "M30",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m31",
+        "module": "M31",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m32",
+        "module": "M32",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m33",
+        "module": "M33",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m34",
+        "module": "M34",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m35",
+        "module": "M35",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m36",
+        "module": "M36",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m37",
+        "module": "M37",
+        "status": "COMPLETED"
+      }
+    ],
+    "summary": "24 modules changed; 18 screen components changed; 6 test-only; 13 reviewed with no code change"
   }
 }

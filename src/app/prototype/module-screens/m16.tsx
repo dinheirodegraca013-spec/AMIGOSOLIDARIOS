@@ -184,6 +184,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
+                          aria-label={`${expanded ? "Fechar" : "Ver detalhes de"} ${record.values.team ?? "equipe demonstrativa"}`}
                           onClick={() =>
                             setSelectedId(expanded ? null : record.id)
                           }

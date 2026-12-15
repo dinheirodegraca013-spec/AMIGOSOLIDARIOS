@@ -55,4 +55,29 @@ describe("protótipo M30 — filtro de categorias sintéticas", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
     expect(container.textContent).toContain("6 de 6 itens fictícios");
   });
+
+  it("mostra e oculta os controles pendentes sem liberar o fluxo", () => {
+    const toggle = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Ver controles pendentes"),
+    );
+    if (!toggle) throw new Error("Controle pendente não encontrado");
+
+    expect(container.querySelector("#m30-gates-list")).toBeNull();
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(container.querySelector("#m30-gates-list")?.textContent).toContain(
+      "classificação, severidade, responsáveis e resposta",
+    );
+    expect(container.textContent).toContain("Nenhuma etapa de registro");
+
+    const hide = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Ocultar controles"),
+    );
+    if (!hide)
+      throw new Error("Controle para ocultar pendências não encontrado");
+    act(() => hide.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(container.querySelector("#m30-gates-list")).toBeNull();
+    expect(container.textContent).toContain("Fluxo operacional");
+  });
 });

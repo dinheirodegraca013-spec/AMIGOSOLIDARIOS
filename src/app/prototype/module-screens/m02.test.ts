@@ -56,4 +56,31 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     );
     expect(applyButton?.hasAttribute("disabled")).toBe(true);
   });
+
+  it("adiciona um rascunho sintético somente à demonstração local", () => {
+    clickButton("Criar rascunho demonstrativo");
+    const resource = container.querySelector("#m02-resource");
+    const label = container.querySelector("#m02-label");
+    const form = container.querySelector("form");
+    if (
+      !(resource instanceof HTMLSelectElement) ||
+      !(label instanceof HTMLInputElement) ||
+      !(form instanceof HTMLFormElement)
+    ) {
+      throw new Error("Campos do rascunho demonstrativo não encontrados");
+    }
+
+    act(() => {
+      resource.value = "Categorias";
+      resource.dispatchEvent(new Event("change", { bubbles: true }));
+      label.value = "CATEGORIA-DEMO-01";
+      form.requestSubmit();
+    });
+
+    expect(container.textContent).toContain("CATEGORIA-DEMO-01");
+    expect(container.textContent).toContain(
+      "Rascunho demonstrativo adicionado apenas nesta tela",
+    );
+    expect(container.textContent).toContain("Nada foi enviado ou salvo.");
+  });
 });

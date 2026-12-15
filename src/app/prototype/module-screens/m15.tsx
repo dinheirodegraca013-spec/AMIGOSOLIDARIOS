@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type QueueFilter = "todas" | "pendentes" | "agenda";
@@ -32,6 +32,13 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   const selectedVisit =
     visits.find((record) => record.id === selectedId) ?? visits[0];
+
+  useEffect(() => {
+    if (selectedId && !visits.some((record) => record.id === selectedId)) {
+      setSelectedId(visits[0]?.id ?? "");
+    }
+  }, [selectedId, visits]);
+
   const flow = module.flow.length
     ? module.flow
     : ["Solicitação demonstrativa", "Revisão dos gates", "Encerrar prévia"];

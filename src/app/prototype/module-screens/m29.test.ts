@@ -57,4 +57,33 @@ describe("protótipo M29 — metadados documentais", () => {
         ?.hasAttribute("disabled"),
     ).toBe(true);
   });
+
+  it("limpa seleção e aviso ao filtrar para outro registro", () => {
+    const button = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.trim() === "Ver metadados",
+    );
+    if (!button) throw new Error("Ação de metadados não encontrada");
+
+    act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(container.textContent).toContain(
+      "metadados fictícios foram selecionados",
+    );
+
+    const filter = [...container.querySelectorAll<HTMLLabelElement>("label")]
+      .find((label) => label.textContent?.includes("Estado demonstrativo"))
+      ?.querySelector("select");
+    if (!filter) throw new Error("Filtro de estado não encontrado");
+
+    act(() => {
+      filter.value = "Classificação pendente";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).not.toContain(
+      "metadados fictícios foram selecionados",
+    );
+    expect(container.textContent).not.toContain(
+      "Termo administrativo — exemplo",
+    );
+  });
 });

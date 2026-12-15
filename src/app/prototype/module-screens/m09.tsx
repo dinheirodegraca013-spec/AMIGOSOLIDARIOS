@@ -24,7 +24,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     );
   }, [allRecords, query]);
-  const selectedRecord = allRecords.find(({ id }) => id === selectedId);
+  const selectedRecord = records.find(({ id }) => id === selectedId);
 
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

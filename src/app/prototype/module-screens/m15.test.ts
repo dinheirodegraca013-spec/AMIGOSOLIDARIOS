@@ -57,4 +57,43 @@ describe("protótipo M15 — fila domiciliar local", () => {
     expect(container.textContent).toContain("vínculo profissional ativo");
     expect(m15.records).toHaveLength(2);
   });
+
+  it("sincroniza a seleção quando um filtro oculta a solicitação atual", () => {
+    const secondRequest = [...container.querySelectorAll("ul button")].find(
+      (button) => button.textContent?.includes("HC-DEMO-02"),
+    );
+    if (!secondRequest) throw new Error("Segunda solicitação fictícia ausente");
+
+    act(() =>
+      secondRequest.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const pendingFilter = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Agenda/designação",
+    );
+    if (!pendingFilter) throw new Error("Filtro de pendentes ausente");
+
+    act(() =>
+      pendingFilter.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const visibleRequest = container.querySelector("ul button");
+    expect(visibleRequest?.textContent).toContain("HC-DEMO-01");
+    expect(visibleRequest?.getAttribute("aria-pressed")).toBe("true");
+    expect(container.textContent).toContain(
+      "HC-DEMO-01 · Fisioterapia domiciliar",
+    );
+
+    const allFilter = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Todas",
+    );
+    if (!allFilter) throw new Error("Filtro de todas ausente");
+
+    act(() =>
+      allFilter.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain(
+      "HC-DEMO-01 · Fisioterapia domiciliar",
+    );
+  });
 });

@@ -41,4 +41,31 @@ describe("M34 — recortes gerenciais bloqueados", () => {
       "Catálogo de indicadores candidatos",
     );
   });
+
+  it("fecha a definição quando a busca muda para outro recorte", () => {
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum indicador candidato foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    const search = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    if (!search) throw new Error("A busca do catálogo não foi encontrada");
+
+    act(() => {
+      const setInputValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setInputValue?.call(search, "sem correspondência");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
 });

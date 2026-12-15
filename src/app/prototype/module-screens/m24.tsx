@@ -259,7 +259,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                   ? dateKey(year, monthIndex, day)
                   : `blank-${index}`;
                 const dayEvents = day
-                  ? monthEvents.filter((event) => event.date === key)
+                  ? monthEvents.filter(
+                      (event) =>
+                        event.date === key &&
+                        (stageFilter === "all" || event.stage === stageFilter),
+                    )
                   : [];
                 const activeDay = selectedDate === key;
                 return (

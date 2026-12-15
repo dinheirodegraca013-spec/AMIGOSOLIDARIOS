@@ -94,7 +94,10 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
                   : "border-slate-300 text-slate-800 hover:bg-slate-50"
               }`}
               key={screen}
-              onClick={() => setActiveScreen(screen)}
+              onClick={() => {
+                setActiveScreen(screen);
+                setExpandedRecordId(null);
+              }}
               type="button"
             >
               {screen}
@@ -115,7 +118,10 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
               id="m28-demo-filter"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setExpandedRecordId(null);
+              }}
               aria-describedby="m28-filter-help m28-filter-results"
               placeholder="Buscar nesta demonstração"
             />

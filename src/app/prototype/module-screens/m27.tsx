@@ -5,6 +5,7 @@ import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
+  const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
   const filteredAssets = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     if (!normalizedQuery) return module.records;
@@ -109,6 +110,26 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Demonstração
                   </span>
                 </div>
+                <button
+                  aria-expanded={selectedAssetId === asset.id}
+                  className="mt-3 rounded-md text-sm font-medium text-emerald-900 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                  onClick={() =>
+                    setSelectedAssetId((current) =>
+                      current === asset.id ? null : asset.id,
+                    )
+                  }
+                  type="button"
+                >
+                  {selectedAssetId === asset.id
+                    ? "Fechar ficha demonstrativa"
+                    : "Ver ficha demonstrativa"}
+                </button>
+                {selectedAssetId === asset.id ? (
+                  <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                    Ficha visual de exemplo. Nenhuma alteração ou movimentação é
+                    registrada.
+                  </p>
+                ) : null}
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                   {module.columns.map((column) => (
                     <div className="min-w-0" key={column.id}>

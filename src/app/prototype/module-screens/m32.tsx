@@ -30,6 +30,12 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
     module.fields.find((field) => field.id === "templatePreview")?.options ??
     [];
 
+  function updateChoice(update: () => void) {
+    update();
+    setPreviewVisible(false);
+    setNotice("");
+  }
+
   function showPreview() {
     if (!purpose || !channel || !template) {
       setNotice(
@@ -125,7 +131,9 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-purpose"
-                  onChange={(event) => setPurpose(event.target.value)}
+                  onChange={(event) =>
+                    updateChoice(() => setPurpose(event.target.value))
+                  }
                   value={purpose}
                 >
                   <option value="">Selecione uma finalidade</option>
@@ -141,7 +149,9 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-channel"
-                  onChange={(event) => setChannel(event.target.value)}
+                  onChange={(event) =>
+                    updateChoice(() => setChannel(event.target.value))
+                  }
                   value={channel}
                 >
                   <option value="">Selecione um canal</option>
@@ -160,7 +170,9 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-template"
-                  onChange={(event) => setTemplate(event.target.value)}
+                  onChange={(event) =>
+                    updateChoice(() => setTemplate(event.target.value))
+                  }
                   value={template}
                 >
                   <option value="">Selecione um modelo</option>

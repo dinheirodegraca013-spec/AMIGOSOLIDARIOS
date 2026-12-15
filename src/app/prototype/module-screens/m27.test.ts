@@ -23,6 +23,25 @@ afterEach(() => {
 });
 
 describe("protótipo M27 — busca local de patrimônio", () => {
+  it("abre e fecha a ficha apenas para consulta demonstrativa", () => {
+    const open = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Ver ficha demonstrativa"),
+    );
+    if (!open) throw new Error("Ação de ficha demonstrativa não encontrada");
+
+    act(() => open.click());
+    expect(open.getAttribute("aria-expanded")).toBe("true");
+    expect(container.textContent).toContain(
+      "Ficha visual de exemplo. Nenhuma alteração ou movimentação é registrada.",
+    );
+
+    act(() => open.click());
+    expect(open.getAttribute("aria-expanded")).toBe("false");
+    expect(container.textContent).not.toContain(
+      "Ficha visual de exemplo. Nenhuma alteração ou movimentação é registrada.",
+    );
+  });
+
   it("filtra somente exemplos fictícios e comunica o resultado", () => {
     const search =
       container.querySelector<HTMLInputElement>("#m27-asset-filter");

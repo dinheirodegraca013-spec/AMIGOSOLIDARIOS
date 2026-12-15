@@ -51,4 +51,21 @@ describe("protótipo M14 — agenda demonstrativa", () => {
     );
     expect(container.textContent).toContain("acesso clínico bloqueado");
   });
+
+  it("abre e fecha a explicação de um cartão fictício", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+
+    expect(container.textContent).toContain(
+      "Não é um horário, reserva ou compromisso disponível.",
+    );
+    expect(
+      container.querySelector('button[aria-expanded="true"]'),
+    ).not.toBeNull();
+
+    clickButton("Ocultar explicação");
+    expect(container.textContent).not.toContain(
+      "Não é um horário, reserva ou compromisso disponível.",
+    );
+  });
 });

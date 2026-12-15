@@ -98,4 +98,46 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     expect(result).toContain("Canal de contato: Presencial (exemplo)");
     expect(result).toContain("somente nesta tela");
   });
+
+  it("mostra instituição e referência somente para indicação institucional", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    selectValue("m04-referral-select", "Instituição parceira");
+    expect(container.querySelector("#m04-referral-institution")).toBeTruthy();
+    expect(container.querySelector("#m04-referral-reference")).toBeTruthy();
+
+    selectValue("m04-referral-institution", "INSTITUIÇÃO-DEMO-02");
+    const reference = container.querySelector<HTMLInputElement>(
+      "#m04-referral-reference",
+    );
+    if (!reference) throw new Error("Campo de referência ausente");
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(reference, "REF-DEMO-001");
+      reference.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    const result =
+      container.querySelector('[role="status"]')?.textContent ?? "";
+    expect(result).toContain("Instituição de origem: INSTITUIÇÃO-DEMO-02");
+    expect(result).toContain("Referência: REF-DEMO-001");
+    expect(result).toContain("somente nesta tela");
+  });
 });

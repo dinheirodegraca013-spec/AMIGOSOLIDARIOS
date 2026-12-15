@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:29:22Z",
+  "updated_at": "2026-12-15T04:51:14Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -41,7 +41,7 @@
         "source": "src/app/prototype/module-screens/m01.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -57,7 +57,7 @@
         "source": "src/app/prototype/module-screens/m02.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -73,7 +73,7 @@
         "source": "src/app/prototype/module-screens/m03.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       },
       "workspace_ui": {
@@ -98,7 +98,7 @@
         "source": "src/app/prototype/module-screens/m04.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       },
       "workspace_ui": {
@@ -122,7 +122,7 @@
         "source": "src/app/prototype/m05-reception-demo.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -138,7 +138,7 @@
         "source": "src/app/prototype/module-screens/m06.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -154,7 +154,7 @@
         "source": "src/app/prototype/module-screens/m07.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -170,7 +170,7 @@
         "source": "src/app/prototype/module-screens/m08.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -186,7 +186,7 @@
         "source": "src/app/prototype/module-screens/m09.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -202,7 +202,7 @@
         "source": "src/app/prototype/module-screens/m10.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -218,7 +218,7 @@
         "source": "src/app/prototype/module-screens/m11.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -234,7 +234,7 @@
         "source": "src/app/prototype/module-screens/m12.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -250,7 +250,7 @@
         "source": "src/app/prototype/module-screens/m13.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -266,7 +266,7 @@
         "source": "src/app/prototype/module-screens/m14.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -282,7 +282,7 @@
         "source": "src/app/prototype/module-screens/m15.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -298,7 +298,7 @@
         "source": "src/app/prototype/module-screens/m16.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -314,7 +314,7 @@
         "source": "src/app/prototype/module-screens/m17.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -330,7 +330,7 @@
         "source": "src/app/prototype/module-screens/m18.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -346,7 +346,7 @@
         "source": "src/app/prototype/module-screens/m19.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -362,7 +362,7 @@
         "source": "src/app/prototype/module-screens/m20.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -378,7 +378,7 @@
         "source": "src/app/prototype/module-screens/m21.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -394,7 +394,7 @@
         "source": "src/app/prototype/module-screens/m22.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -410,7 +410,7 @@
         "source": "src/app/prototype/module-screens/m23.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -426,7 +426,7 @@
         "source": "src/app/prototype/module-screens/m24.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -442,7 +442,7 @@
         "source": "src/app/prototype/module-screens/m25.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -458,7 +458,7 @@
         "source": "src/app/prototype/module-screens/m26.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -474,7 +474,7 @@
         "source": "src/app/prototype/module-screens/m27.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -490,7 +490,7 @@
         "source": "src/app/prototype/module-screens/m28.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -506,7 +506,7 @@
         "source": "src/app/prototype/module-screens/m29.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -522,7 +522,7 @@
         "source": "src/app/prototype/module-screens/m30.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -537,8 +537,8 @@
         "route": "/prototype/m31",
         "source": "src/app/prototype/module-screens/m31.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "CODE_REVIEW_ONLY",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -554,7 +554,7 @@
         "source": "src/app/prototype/module-screens/m32.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -570,7 +570,7 @@
         "source": "src/app/prototype/module-screens/m33.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -586,7 +586,7 @@
         "source": "src/app/prototype/module-screens/m34.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -602,7 +602,7 @@
         "source": "src/app/prototype/module-screens/m35.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -618,7 +618,7 @@
         "source": "src/app/prototype/module-screens/m36.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -634,7 +634,7 @@
         "source": "src/app/prototype/module-screens/m37.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     }
@@ -684,5 +684,13 @@
     "validation": "Vitest 1195/1195; Node 39/39; Biome 331; TypeScript; build 69 rotas; CI app/Gitleaks PASS, Supabase startup FAIL.",
     "functional_scope": "M03 internal ID search via existing API; M04 demo-only state consistency; login link to M01-M37 prototype.",
     "institutional_state": "Not homologated; no production/main/hosted Supabase changes."
+  },
+  "frontend_sweep": {
+    "reviewed_at": "2026-12-15T04:51:14Z",
+    "reviewed_modules": 37,
+    "result": "FOCUSED_INTERACTION_TEST_PASS",
+    "code_commit": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
+    "verification": "Vitest 1219/1219, TypeScript PASS, build 69 paths PASS",
+    "scope": "existing prototype screens; synthetic data, in-memory only; no operational integration"
   }
 }

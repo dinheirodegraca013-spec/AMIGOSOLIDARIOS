@@ -50,4 +50,31 @@ describe("protótipo M20 — detalhe local da solicitação", () => {
     );
     expect(m20.records[0]?.values.stage).toBe("Avaliação humana pendente");
   });
+
+  it("filtra etapas locais e remove o detalhe quando ele deixa de corresponder", () => {
+    const requestButton = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.trim() === "DEMO-20-001",
+    );
+    if (!requestButton) throw new Error("Exemplo M20 não encontrado");
+    act(() =>
+      requestButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhe do exemplo selecionado");
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m20-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+    act(() => {
+      filter.value = "Lista de espera — exemplo";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(container.textContent).toContain("DEMO-20-002");
+    expect(container.textContent).not.toContain("DEMO-20-001");
+    expect(container.textContent).not.toContain(
+      "Detalhe do exemplo selecionado",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

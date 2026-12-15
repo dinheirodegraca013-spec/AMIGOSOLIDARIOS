@@ -23,6 +23,35 @@ afterEach(() => {
 });
 
 describe("protótipo M09 — registro local de atendimento", () => {
+  it("fecha os detalhes quando a busca oculta o exemplo selecionado", () => {
+    const viewButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver exemplo"),
+    );
+    if (!viewButton) throw new Error("Ação de detalhes não encontrada");
+
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo fictício");
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m09-demo-search");
+    if (!search) throw new Error("Busca demonstrativa não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "sem-correspondencia");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à busca.",
+    );
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+  });
+
   it("adiciona atendimento fictício à fila e informa que não houve gravação real", () => {
     const form = container.querySelector<HTMLFormElement>("form");
     const selects = form?.querySelectorAll("select");

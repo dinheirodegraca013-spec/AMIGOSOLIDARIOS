@@ -98,7 +98,10 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
           <input
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
             id="m34-search"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSelected(null);
+            }}
             placeholder="Nome ou fonte do indicador"
             type="search"
             value={query}
@@ -134,6 +137,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
             key={screen}
             onClick={() => {
               setActiveScreen(screen);
+              setSelected(null);
               setNotice(
                 `${screen}: visualização local do catálogo. Nenhum resultado foi consultado ou calculado.`,
               );

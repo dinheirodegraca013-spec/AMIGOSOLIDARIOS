@@ -30,6 +30,20 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function setSearch(value: string) {
+  const input = container.querySelector<HTMLInputElement>("#m01-search");
+  if (!input) throw new Error("Campo de filtro não encontrado");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 function openDetailsFor(rowLabel: string) {
   const row = [...container.querySelectorAll("tbody tr")].find((candidate) =>
     candidate.textContent?.includes(rowLabel),
@@ -40,6 +54,19 @@ function openDetailsFor(rowLabel: string) {
 }
 
 describe("protótipo M01 — ciclo de vínculo da unidade", () => {
+  it("não mantém detalhes ou ações de uma unidade escondida pelo filtro", () => {
+    openDetailsFor("Unidade fictícia A");
+    expect(container.textContent).toContain("Simular inativação");
+
+    setSearch("não existe");
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Simular inativação");
+    expect(container.textContent).not.toContain("Código opcional: DEMO-A");
+  });
+
   it("encerra vínculo ao inativar e exige vínculo novo ao reativar", () => {
     openDetailsFor("Unidade fictícia A");
     clickButton("Simular inativação");

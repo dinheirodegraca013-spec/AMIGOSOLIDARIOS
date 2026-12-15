@@ -23,6 +23,26 @@ afterEach(() => {
 });
 
 describe("protótipo M16 — seleção consistente ao filtrar", () => {
+  it("expõe nomes acessíveis e alterna os detalhes do exemplo", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    expect(openButton?.getAttribute("aria-label")).toBe(
+      "Ver detalhes de Equipe demonstrativa A",
+    );
+    expect(openButton?.getAttribute("aria-expanded")).toBe("false");
+
+    act(() =>
+      openButton?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+    expect(openButton?.getAttribute("aria-expanded")).toBe("true");
+    expect(openButton?.getAttribute("aria-label")).toBe(
+      "Fechar Equipe demonstrativa A",
+    );
+  });
+
   it("limpa os detalhes quando o filtro oculta o exemplo selecionado", () => {
     const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
       row.textContent?.includes("Equipe demonstrativa A"),

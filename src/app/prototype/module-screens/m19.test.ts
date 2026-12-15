@@ -31,6 +31,17 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M19 — detalhes compatíveis com filtros", () => {
+  it("mantém qualquer ação assistencial desativada até homologação", () => {
+    clickButton("Ver detalhes de DEMO-01");
+
+    const action = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Ação bloqueada até homologação"),
+    );
+
+    expect(action).toBeDefined();
+    expect(action?.disabled).toBe(true);
+  });
+
   it("fecha os detalhes quando o filtro de situação esconde o registro", () => {
     clickButton("Ver detalhes de DEMO-02");
     expect(container.textContent).toContain("Detalhes de DEMO-02");

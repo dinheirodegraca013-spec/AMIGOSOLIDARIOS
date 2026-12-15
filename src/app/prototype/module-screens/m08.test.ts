@@ -48,4 +48,27 @@ describe("protótipo M08 — filtro e detalhe", () => {
       "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
     );
   });
+
+  it("fecha detalhes quando a pesquisa oculta o encaminhamento selecionado", () => {
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    const search = container.querySelector<HTMLInputElement>("#m08-search");
+    if (!search) throw new Error("Campo de pesquisa não encontrado");
+    const valueSetter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!valueSetter) throw new Error("Setter de pesquisa não encontrado");
+    act(() => {
+      valueSetter.call(search, "ENC-DEMO-002");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(container.textContent).toContain(
+      "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
+    );
+    expect(container.textContent).toContain("ENC-DEMO-002");
+  });
 });

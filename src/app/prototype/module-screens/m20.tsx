@@ -8,16 +8,20 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [showFlow, setShowFlow] = useState(true);
   const [notice, setNotice] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [stageFilter, setStageFilter] = useState("all");
 
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    return module.records.filter((record) =>
-      Object.values(record.values)
+    return module.records.filter((record) => {
+      const matchesQuery = Object.values(record.values)
         .join(" ")
         .toLocaleLowerCase("pt-BR")
-        .includes(normalizedQuery),
-    );
-  }, [module.records, query]);
+        .includes(normalizedQuery);
+      const matchesStage =
+        stageFilter === "all" || record.values.stage === stageFilter;
+      return matchesQuery && matchesStage;
+    });
+  }, [module.records, query, stageFilter]);
   const selectedRecord = visibleRecords.find(
     (record) => record.id === selectedId,
   );
@@ -94,6 +98,27 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="search"
             value={query}
           />
+          <label
+            className="mt-4 block text-sm font-medium text-slate-700"
+            htmlFor="m20-stage-filter"
+          >
+            Filtrar por etapa demonstrativa
+          </label>
+          <select
+            className="mt-1 w-full max-w-xl rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            id="m20-stage-filter"
+            onChange={(event) => setStageFilter(event.target.value)}
+            value={stageFilter}
+          >
+            <option value="all">Todas as etapas</option>
+            {[
+              ...new Set(module.records.map((record) => record.values.stage)),
+            ].map((stage) => (
+              <option key={stage} value={stage}>
+                {stage}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="overflow-x-auto">

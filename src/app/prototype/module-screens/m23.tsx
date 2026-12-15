@@ -158,7 +158,10 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                   autoComplete="off"
                   className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                   id="m23-search"
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setSelectedId(null);
+                  }}
                   placeholder="Nome ou área temática"
                   type="search"
                   value={query}
@@ -169,7 +172,10 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                   id="m23-area"
-                  onChange={(event) => setArea(event.target.value)}
+                  onChange={(event) => {
+                    setArea(event.target.value);
+                    setSelectedId(null);
+                  }}
                   value={area}
                 >
                   {areas.map((option) => (

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:29:22Z",
+  "updated_at": "2026-12-15T04:51:14Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,11 +7,11 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "head_sha": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
       "changed_files": 8,
-      "observed_at": "2026-12-15T04:29:22Z",
+      "observed_at": "2026-12-15T04:51:14Z",
       "note": "PR #4 é um Draft baseado no PR #2; apresenta link para protótipo M01–M37, busca M03 por ID interno e melhoria demonstrativa M04. Nenhuma mudança em main/Production."
     },
     "ci": {
@@ -372,6 +372,22 @@
       "typecheck": "PASS",
       "lint": "PASS — 256 files",
       "build": "PASS — webpack"
+    },
+    "local_frontend_validation": {
+      "commit": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
+      "observed_at": "2026-12-15T04:51:14Z",
+      "reviewed_modules": 37,
+      "changed_modules": 24,
+      "changed_screens": 18,
+      "test_only_modules": 6,
+      "modules_without_change": 13,
+      "vitest": "PASS 1219/1219, 131 files",
+      "node": "PASS 39/39",
+      "biome": "PASS 332 files",
+      "typecheck": "PASS",
+      "build": "PASS, 69 app/prototype paths",
+      "ci_remote": "PENDING for this commit",
+      "prototype_mode": "synthetic data and in-memory only"
     }
   },
   "unavailable": [

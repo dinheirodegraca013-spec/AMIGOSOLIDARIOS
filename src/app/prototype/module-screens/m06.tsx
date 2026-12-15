@@ -101,6 +101,10 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     setNotice(
       "A fila voltou aos exemplos iniciais; nenhuma operação real ocorreu.",
     );
+    setQuery("");
+    setStatusFilter("Todos");
+    setUnitFilter("Todas");
+    setPriorityFilter("Todas");
   }
 
   const counts = ["Aguardando", "Chamado", "Em atendimento"].map((status) => ({
