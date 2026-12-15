@@ -381,25 +381,9 @@
       "result": "Diálogos sem foco/Escape comprovados; sem teste de teclado/leitor de tela; não executou suítes.",
       "specialty": "qa",
       "observed_at": "2026-12-15T02:13:00Z"
-    },
-    {
-      "id": "ci_safe_service_snapshot",
-      "task": "registrar snapshot sanitizado de containers Supabase após falha do startup",
-      "status": "COMPLETED",
-      "specialty": "CI/observability",
-      "result": "Helper e testes; focal 5/5 e Biome PASS. Aguarda nova execução remota; não diagnostica o CI #116 retroativamente.",
-      "observed_at": "2026-12-15T02:38:19Z"
-    },
-    {
-      "id": "prototype_qa",
-      "task": "melhorar teclado e foco do diálogo compartilhado dos protótipos",
-      "status": "COMPLETED",
-      "specialty": "frontend/accessibility",
-      "result": "Foco inicial, contenção de Tab/Shift+Tab, Escape e restauração do foco; Vitest focal 4/4 e Biome PASS.",
-      "observed_at": "2026-12-15T02:38:19Z"
     }
   ],
-  "updated_at": "2026-12-15T02:38:19Z",
+  "updated_at": "2026-12-15T02:47:48Z",
   "agents": [
     {
       "id": "root",
@@ -522,14 +506,14 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-15T02:38:19Z",
+    "observed_at": "2026-12-15T02:47:48Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
     "peak_concurrent_subagents_this_wave": null,
-    "capacity_source": "Runtime anuncia capacidade; pico simultâneo não medido nesta revisão.",
-    "note": "2 subagentes concluíram tarefas de implementação nesta rodada; nenhum ativo no encerramento. Capacidade anunciada não equivale a agentes ativos."
+    "capacity_source": "Runtime anuncia capacidade, mas a concorrência real não foi contabilizada neste snapshot.",
+    "note": "2 subagentes concluíram tarefas de implementação nesta rodada; 0 ativos observados ao encerrar. Limite de 100 é capacidade anunciada, não atividade."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",

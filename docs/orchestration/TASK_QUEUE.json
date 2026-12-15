@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:37:21Z",
+  "updated_at": "2026-12-15T02:47:48Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -809,11 +809,12 @@
         "scripts/ci/summarize-supabase-start-failure.mjs"
       ],
       "acceptance": "CI expõe somente categoria sanitizada; boot e migrações passam ou a falha raiz fica identificada sem log bruto",
-      "evidence": "CI #116 continua sem causa raiz identificável porque o log original foi descartado. Novo snapshot sanitizado implementado para futura execução; nunca divulga saída bruta. Local: 5/5 testes focados, Biome PASS; verificação de integração pendente de novo CI.",
-      "commit": null,
+      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
+      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "Draft PR #2",
-      "tests": "Local: scripts/ci/summarize-supabase-containers.test.mjs 5/5; lint focal incluído no Biome 296 arquivos PASS. CI remoto pendente.",
-      "blocker": "Supabase CLI/Docker indisponíveis no host local; é necessária nova execução do workflow para obter o estado sanitizado de cada serviço e prosseguir aos testes de banco."
+      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
+      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
+      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
     },
     {
       "id": "MODULE-WAVE-2026-12-14-FOLLOWUP",
@@ -870,11 +871,12 @@
         "scripts/ci/summarize-supabase-start-failure.mjs"
       ],
       "acceptance": "startup Supabase passa e suíte de banco/pgTAP/Auth/MFA/corridas termina ou evidência sanitizada identifica falha raiz",
-      "evidence": "CI #116 continua sem causa raiz identificável porque o log original foi descartado. Novo snapshot sanitizado implementado para futura execução; nunca divulga saída bruta. Local: 5/5 testes focados, Biome PASS; verificação de integração pendente de novo CI.",
-      "commit": null,
+      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
+      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local: scripts/ci/summarize-supabase-containers.test.mjs 5/5; lint focal incluído no Biome 296 arquivos PASS. CI remoto pendente.",
-      "blocker": "Supabase CLI/Docker indisponíveis no host local; é necessária nova execução do workflow para obter o estado sanitizado de cada serviço e prosseguir aos testes de banco."
+      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
+      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
+      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
     },
     {
       "id": "FE-M05-F01-F08-INTERACTIVE",
@@ -919,7 +921,7 @@
       "requirement": "validar localmente e publicar diagnóstico seguro e correção de teclado/foco",
       "priority": "P0",
       "owner": "root",
-      "status": "INTEGRATION",
+      "status": "BLOCKED",
       "depends_on": [
         "CI-STARTUP-DIAG-005"
       ],
@@ -933,10 +935,10 @@
         "docs/orchestration/**"
       ],
       "acceptance": "checks locais passam; arquivos publicados com integridade e CI remoto observado sem alterar main/Production.",
-      "evidence": "Vitest 1136/1136; Node 39/39; Biome 296 arquivos; TypeScript e build Webpack (69 rotas) passaram. Sem diff-check ainda; branch remota ainda não atualizada.",
-      "commit": null,
+      "evidence": "Local checks pass: Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check. Commit e6efd3d published; all 10 local/remote blobs match. CI #119 app/Gitleaks PASS, database startup FAILURE; Vercel selected Preview READY. See EXECUTION_METRICS.",
+      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "Draft PR #2",
-      "tests": "Vitest, Node, lint, typecheck, build PASS; CI remoto pendente."
+      "tests": "Local suite PASS; CI #119 database startup blocker."
     }
   ]
 }

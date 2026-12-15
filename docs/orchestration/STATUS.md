@@ -1,3 +1,11 @@
+## Resultado do CI #119 e Preview — 15/12/2026
+
+- CI [run 49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) terminou: aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE ao iniciar a stack Supabase local.
+- Resumo sanitizado: exit code 1, Docker disponível, categoria unclassified; snapshot capturado, mas não havia containers Supabase reconhecidos. Migrations, pgTAP, Auth/MFA e corridas não rodaram. A causa-raiz segue desconhecida.
+- Vercel amigosolidariosofc: Preview READY para e6efd3d. O projeto secundário amigosolidarios falhou em deployment de Preview. Production não foi alterada.
+- Próximo passo: obter diagnóstico da etapa anterior à criação do primeiro container, mantendo logs brutos ocultos; repetir CI antes de marcar testes de banco como aprovados.
+
+
 ## Checkpoint local de recuperação do CI e acessibilidade — 2026-12-15
 
 - **Entrega candidata ainda não publicada:** após falha no `supabase start`, CI agora captura estado restrito e sanitizado dos containers Supabase. O helper aceita apenas serviços/estados conhecidos e não revela logs ou texto arbitrário.

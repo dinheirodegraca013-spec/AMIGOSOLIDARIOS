@@ -1,3 +1,11 @@
+## CI #119 — Supabase local ainda bloqueado
+
+- Run [49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) falhou em Start isolated local Supabase stack; Docker disponível, exit code 1, categoria unclassified.
+- Snapshot sanitizado foi capturado com zero containers Supabase reconhecidos. Isso delimita a falha antes de containers reconhecíveis, mas não determina a causa.
+- Migrações, pgTAP, Auth/MFA e testes de concorrência foram pulados. Não contabilizar como validados.
+- A Preview do projeto escolhido amigosolidariosofc está READY; o projeto secundário teve erro em Preview. Production intacta.
+
+
 ## Atualização — matriz oficial F01–F08 refinada (2026-12-15T00:34:20Z)
 
 - A prévia M05 agora lista os campos de cada formulário conforme a matriz recebida: F02 inclui RG/CPF/Cartão SUS/CEP; F04–F07 incluem os mesmos campos e profissional designado. Todos aparecem explicitamente como bloqueados e sem coleta. F08 exige a seleção de uma categoria fictícia de equipamento.

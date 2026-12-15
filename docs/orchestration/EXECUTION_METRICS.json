@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:37:21Z",
+  "updated_at": "2026-12-15T02:47:48Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -456,13 +456,47 @@
       "lint": "PASS, Biome 296 arquivos",
       "typecheck": "PASS",
       "build": "PASS, Webpack, 69 rotas",
-      "diff_check": "pending"
+      "diff_check": "PASS"
     },
-    "remote_status": "não publicado; CI remoto ainda não executado",
+    "remote_status": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
     "code_deliveries": [
       "Snapshot sanitizado de serviços Docker Supabase após falha do startup; sem logs, comandos, URLs, variáveis ou status arbitrários.",
       "Acessibilidade do diálogo compartilhado: foco inicial, contenção de teclado, Escape e restauração do foco."
     ],
-    "scope_limit": "37 rotas demonstrativas já existiam; esta revisão não acrescenta novas rotas nem integra persistência."
+    "scope_limit": "37 rotas demonstrativas já existiam; esta revisão não acrescenta novas rotas nem integra persistência.",
+    "ci": {
+      "run_number": 119,
+      "run_id": 49448856756,
+      "conclusion": "failure",
+      "application": "success",
+      "gitleaks": "success",
+      "database": "failure at Supabase startup",
+      "sanitized": {
+        "exitCode": 1,
+        "dockerDaemon": "available",
+        "categories": [
+          "unclassified"
+        ],
+        "containerSnapshot": "captured; 0 recognized containers"
+      },
+      "databaseTests": "skipped",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756"
+    },
+    "vercel": {
+      "selected": {
+        "project": "amigosolidariosofc",
+        "state": "READY",
+        "target": "preview",
+        "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
+        "url": "https://amigosolidariosofc-1hhukcvqw-dinheirodegraca013-specs-projects.vercel.app"
+      },
+      "secondary": {
+        "project": "amigosolidarios",
+        "state": "ERROR",
+        "target": "preview",
+        "commit": "e6efd3d207d71d07f43e1663217a7165609607b7"
+      },
+      "note": "Production não alterada."
+    }
   }
 }
