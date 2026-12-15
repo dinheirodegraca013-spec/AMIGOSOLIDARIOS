@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:51:14Z",
+  "updated_at": "2026-12-15T05:03:30Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -689,8 +689,14 @@
     "reviewed_at": "2026-12-15T04:51:14Z",
     "reviewed_modules": 37,
     "result": "FOCUSED_INTERACTION_TEST_PASS",
-    "code_commit": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
+    "code_commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
     "verification": "Vitest 1219/1219, TypeScript PASS, build 69 paths PASS",
-    "scope": "existing prototype screens; synthetic data, in-memory only; no operational integration"
+    "scope": "existing prototype screens; synthetic data, in-memory only; no operational integration",
+    "remote_ci": {
+      "run": 133,
+      "state": "application_and_gitleaks_pass_database_startup_failure",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49467153599",
+      "database_tests": "SKIPPED"
+    }
   }
 }

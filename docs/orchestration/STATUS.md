@@ -2,8 +2,8 @@
 
 - 37/37 módulos receberam uma revisão individual em paralelo; pico observado nesta rodada: 37 subagentes, todos concluídos e 0 ativos ao registrar.
 - As 37 rotas demonstrativas já existiam; este checkpoint adiciona correções de interação e testes em 24 módulos (telas ajustadas: 18; testes sem mudança de tela: 6). 13 módulos foram revisados sem alteração necessária.
-- Commit de código: 9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe. Validação da branch candidata: Vitest 1219/1219 em 131 arquivos; testes Node 39/39; Biome 332 arquivos; TypeScript PASS; build Next.js PASS com 69 caminhos, incluindo M01–M37; git diff --check PASS.
-- Os protótipos continuam com dados sintéticos/estado local. Nenhuma API, banco, permissão ou Production foi habilitada. CI #131 é evidência histórica para o commit anterior; o novo commit ainda aguarda CI remoto.
+- Commit de código: b3dc0d74a0e2fa84427afa667893028a9730bf5b. Validação da branch candidata: Vitest 1219/1219 em 131 arquivos; testes Node 39/39; Biome 332 arquivos; TypeScript PASS; build Next.js PASS com 69 caminhos, incluindo M01–M37; git diff --check PASS.
+- Os protótipos continuam com dados sintéticos/estado local. Nenhuma API, banco, permissão ou Production foi habilitada. CI #133 [run](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49467153599) para o commit de código: aplicação e Gitleaks passaram; o job de banco falhou na inicialização do Supabase local; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
 - PR #4 segue em rascunho e baseado na branch de aceleração (PR #2). Sem merge em main, mudança no Supabase hospedado ou homologação institucional.
 ## Checkpoint UI/CI — 2026-12-15 04:29 UTC
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:51:14Z",
+  "updated_at": "2026-12-15T05:03:30Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1092,10 +1092,10 @@
         "src/lib/prototype/modules/m24.ts"
       ],
       "acceptance": "37 módulos revisados individualmente; estados coerentes com filtros; campos/ações bloqueados permanecem bloqueados; dados exclusivamente sintéticos; suíte e build passam",
-      "evidence": "commit 9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe; local only; remote CI pending",
-      "commit": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
+      "evidence": "Publicado no Draft PR #4, commit b3dc0d74a0e2fa84427afa667893028a9730bf5b. CI #133: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local; testes de banco ignorados.",
+      "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "Vitest 1219/1219; Node 39/39; Biome 332 files; TypeScript PASS; Next build PASS (69 paths); diff-check PASS"
+      "tests": "Vitest 1219/1219; Node 39/39; Biome 332 files; TypeScript PASS; Next build PASS (69 paths); CI #133 application/Gitleaks PASS, database startup FAILURE."
     }
   ]
 }

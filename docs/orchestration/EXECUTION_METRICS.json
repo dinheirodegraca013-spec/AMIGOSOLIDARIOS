@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T04:51:14Z",
+  "updated_at": "2026-12-15T05:03:30Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,27 +7,27 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
+      "head_sha": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
-      "changed_files": 8,
-      "observed_at": "2026-12-15T04:51:14Z",
+      "changed_files": 54,
+      "observed_at": "2026-12-15T05:03:30Z",
       "note": "PR #4 é um Draft baseado no PR #2; apresenta link para protótipo M01–M37, busca M03 por ID interno e melhoria demonstrativa M04. Nenhuma mudança em main/Production."
     },
     "ci": {
       "current": {
-        "run": 131,
-        "run_id": 49462730756,
+        "run": 133,
+        "run_id": 49467153599,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49462730756",
-        "observed_at": "2026-12-15T04:29:22Z",
+        "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49467153599",
+        "observed_at": "2026-12-15T05:03:30Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou em Start isolated local Supabase stack; resumo remoto unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
+        "summary": "Aplicação e Gitleaks passaram. O Supabase local falhou em Start isolated local Supabase stack; migrations, pgTAP, Auth/MFA e testes de corrida foram ignorados. Causa não classificada."
       },
       "historical": [
         {
@@ -157,6 +157,20 @@
           "commit": "52b303f40efc9466cbc0754dc0e9f054c9e0ebe6",
           "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49317019172",
           "note": "same transfer/EOF issue; corrected in later commit."
+        },
+        {
+          "run": 131,
+          "run_id": 49462730756,
+          "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+          "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49462730756",
+          "observed_at": "2026-12-15T04:29:22Z",
+          "jobs": {
+            "application": "SUCCESS",
+            "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+            "gitleaks": "SUCCESS"
+          },
+          "summary": "Aplicação e Gitleaks passaram. Supabase local falhou em Start isolated local Supabase stack; resumo remoto unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
         }
       ],
       "pending": {
@@ -374,8 +388,8 @@
       "build": "PASS — webpack"
     },
     "local_frontend_validation": {
-      "commit": "9ec3afb4bff3505a2bd9cbbaa72a75e4210f3bfe",
-      "observed_at": "2026-12-15T04:51:14Z",
+      "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+      "observed_at": "2026-12-15T05:03:30Z",
       "reviewed_modules": 37,
       "changed_modules": 24,
       "changed_screens": 18,
@@ -386,7 +400,7 @@
       "biome": "PASS 332 files",
       "typecheck": "PASS",
       "build": "PASS, 69 app/prototype paths",
-      "ci_remote": "PENDING for this commit",
+      "ci_remote": "CI #133: application and Gitleaks PASS; database startup FAIL; migrations/pgTAP/Auth/MFA/race tests skipped",
       "prototype_mode": "synthetic data and in-memory only"
     }
   },
