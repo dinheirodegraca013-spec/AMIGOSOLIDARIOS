@@ -720,9 +720,9 @@
     "scope_limit": "No hosted DEV, Production, migrations, grants, policies or real data altered. No hosted persistence claim."
   },
   "latest_backend_checkpoint": {
-    "observed_at": "2026-12-15T22:03:19Z",
+    "observed_at": "2026-12-15T22:16:21Z",
     "branch": "codex/sigs-migration-unique-version",
-    "local_head": "98fc1e5",
+    "local_head": "e3d3d86",
     "scope": "M03 beneficiary creation direct table insert replaced by candidate atomic RPC with independent DB auth checks; function execution stays revoked",
     "local_validation": {
       "focused_route": "54/54",
@@ -732,8 +732,8 @@
       "pgtap": "not run locally: Supabase CLI/Docker unavailable"
     },
     "remote_status": {
-      "head": "907c6fb7916dcd54631c5c777297449ce6869779",
-      "ci": "#155 SUCCESS for previous checkpoint; new RPC candidate not published yet",
+      "head": "3f84c73d80563764012c806cebbedcc5499019d5",
+      "ci": "#156 SUCCESS: application, migrations/pgTAP, Auth/MFA/races and Gitleaks (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230)",
       "draft_pr": 4
     },
     "agents": {
@@ -755,6 +755,7 @@
       "observed_rate": "unavailable",
       "calculator": "reserve 12; conservative wave; 19.278086 pp/h short window, 0.416390 pp/h weekly"
     },
-    "scope_limit": "No hosted DEV or Production changes, no grants/policies/RLS opened, no real data; authenticated PostgREST persistence remains intentionally disabled pending institutional approval."
+    "scope_limit": "No hosted DEV or Production changes, no grants/policies/RLS opened, no real data; authenticated PostgREST persistence remains intentionally disabled pending institutional approval.",
+    "hosted_dev_and_production": "unchanged; table/RPC privileges remain closed; no hosted persistence claim"
   }
 }

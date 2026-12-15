@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:03:19Z",
+  "updated_at": "2026-12-15T22:16:21Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -882,7 +882,7 @@
       "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
       "priority": "P0",
       "owner": "root",
-      "status": "IN_PROGRESS",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -891,11 +891,11 @@
         "scripts/ci/summarize-supabase-start-failure.mjs"
       ],
       "acceptance": "startup Supabase passa e suíte de banco/pgTAP/Auth/MFA/corridas termina ou evidência sanitizada identifica falha raiz",
-      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada. CI #153–#155 iniciaram a stack; #155 concluiu aplicação, migrations/pgTAP, Auth/MFA e corridas com sucesso em 2026-12-15. Isso confirma recuperação observada e repetida, mas não identifica a causa das falhas históricas intermitentes.",
+      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada. CI #153–#155 iniciaram a stack; #155 concluiu aplicação, migrations/pgTAP, Auth/MFA e corridas com sucesso em 2026-12-15. Isso confirma recuperação observada e repetida, mas não identifica a causa das falhas históricas intermitentes. CI #156 também passou a inicialização, migrations/pgTAP, Auth/MFA/corridas, aplicação e Gitleaks (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); a causa exata das falhas históricas intermitentes continua desconhecida.",
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.; CI #155 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49653242295",
-      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.; CI #155 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49653242295; CI #156 SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230",
+      "blocker": "Nenhum bloqueio aos testes atuais; causa raiz da intermitência histórica não classificada.",
       "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
     },
     {
@@ -1241,7 +1241,7 @@
       "requirement": "offer a manual reception handoff after authorized beneficiary creation",
       "priority": "P1",
       "owner": "m03_created_to_reception",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "existing AAL2/RBAC-gated beneficiary POST",
         "M05 same-unit detail GET"
@@ -1251,10 +1251,10 @@
         "src/app/workspace/beneficiaries/beneficiaries-client.test.ts"
       ],
       "acceptance": "show reception link only for a valid UUID returned by the successful create response; M05 revalidates it; never check in automatically",
-      "evidence": "Local commit b7e7caa65faf3ea8a97c51672666ba412a7d6e1c (integrated locally as 76b5f59). Focal tests 22/22; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome 7 files, TypeScript and diff-check PASS. Remote CI pending.",
+      "evidence": "Local commit b7e7caa65faf3ea8a97c51672666ba412a7d6e1c (integrated locally as 76b5f59). Focal tests 22/22; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome 7 files, TypeScript and diff-check PASS. CI #156 SUCCESS (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); PR #4 permanece Draft. O escopo continua candidato, sem acesso operacional hospedado.",
       "commit": "76b5f59",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "M03 focal 22/22; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check"
+      "tests": "M03 focal 22/22; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check; CI #156 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230"
     },
     {
       "id": "M06-DEEPLINK-UX-FAIL-CLOSED",
@@ -1262,7 +1262,7 @@
       "requirement": "surface malformed/duplicate beneficiary links and preserve manual selection across delayed lookup",
       "priority": "P1",
       "owner": "m05_m06_security_review",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M06 unit-scoped authorized beneficiary GET"
       ],
@@ -1272,10 +1272,10 @@
         "src/app/workspace/units/[unitId]/queue/queue-board.test.ts"
       ],
       "acceptance": "invalid or duplicated beneficiaryId displays a warning in the actual page flow; a late GET never overrides user input; no unauthorized fetch or automatic POST",
-      "evidence": "Local commit 99c656cbe26947702688362efdc74beab011ce36. Queue/reception focused tests 43/43; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome, TypeScript and diff-check PASS. Remote CI pending.",
+      "evidence": "Local commit 99c656cbe26947702688362efdc74beab011ce36. Queue/reception focused tests 43/43; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome, TypeScript and diff-check PASS. CI #156 SUCCESS (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); PR #4 permanece Draft. O escopo continua candidato, sem acesso operacional hospedado.",
       "commit": "99c656cbe26947702688362efdc74beab011ce36",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "M05/M06 focused 43/43; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check"
+      "tests": "M05/M06 focused 43/43; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check; CI #156 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230"
     },
     {
       "id": "M03-IDENTITY-CREATE-RPC-CANDIDATE",
@@ -1283,7 +1283,7 @@
       "requirement": "replace the direct table insert with a narrow atomic DB RPC that independently enforces AAL2, active unit assignment, and approved unit-scoped identity-create permission",
       "priority": "P1",
       "owner": "m03_create_rpc_candidate",
-      "status": "TESTING",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "existing M03 candidate schema and permission catalog",
         "institutional approval before any API EXECUTE grant"
@@ -1295,10 +1295,12 @@
         "supabase/tests/02_m03_beneficiary_create_rpc_candidate.test.sql"
       ],
       "acceptance": "API calls an atomic candidate RPC; DB derives actor and checks exact scope; RLS/table access/policies and RPC EXECUTE remain closed for all API roles",
-      "evidence": "Local commits 0032ce9 and 98fc1e5. Route tests 54/54, TypeScript, Biome and diff-check PASS. pgTAP asserts current_user=postgres and covers success, AAL1, missing permission, other unit, invalid values, ended assignment and revoked privileges; not run locally because Supabase CLI/Docker are unavailable. CI pending publication.",
-      "commit": "98fc1e5",
+      "evidence": "Commit local 0032ce9 + 98fc1e5 publicado no head 3f84c73d80563764012c806cebbedcc5499019d5. Testes de rota 54/54, TypeScript, Biome e diff-check PASS; CI #156 SUCCESS: migrations/pgTAP (inclui current_user=postgres), Auth/MFA/corridas, aplicação e Gitleaks. https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230. RPC e tabela seguem sem grants para papéis API; candidato não operacional.",
+      "commit": "3f84c73d80563764012c806cebbedcc5499019d5",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "beneficiary API route 54/54; typecheck; Biome (2 files); diff-check; pgTAP pending CI"
+      "tests": "Rota 54/54; TypeScript, Biome, diff-check PASS; CI #156 SUCCESS em aplicação, migrations/pgTAP, Auth/MFA/corridas e Gitleaks: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230",
+      "blocker": "Acesso operacional permanece fechado; qualquer grant EXECUTE depende de aprovação institucional.",
+      "next_step": "Manter EXECUTE revogado até homologação; só então avaliar o fluxo autorizado de ativação em DEV."
     }
   ]
 }

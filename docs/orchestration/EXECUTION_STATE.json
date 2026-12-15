@@ -1,11 +1,11 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T21:04:15Z",
+    "observed_at": "2026-12-15T22:16:21Z",
     "branch": "codex/sigs-migration-unique-version",
-    "working_code_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
+    "working_code_head": "e3d3d86",
     "remote_pr": 4,
-    "remote_head": "01e520d091c87767f412736d6d45b85a956931b2",
-    "status": "local_m05_restricted_search_gate_validated_remote_ci_pending",
+    "remote_head": "3f84c73d80563764012c806cebbedcc5499019d5",
+    "status": "m03_closed_rpc_candidate_ci_156_success_institutional_access_still_closed",
     "latest_local_tests": {
       "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
       "M02": "14/14 focused; Biome/diff-check PASS",
@@ -16,12 +16,12 @@
       "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
     },
     "database_ci": {
-      "latest_observed_run": 151,
-      "state": "SUCCESS isolated Supabase stack, REST schema, migrations/seed, pgTAP, Auth/MFA/recovery, M01/M03 races",
+      "latest_observed_run": 156,
+      "state": "SUCCESS isolated Supabase stack, migrations/pgTAP, Auth/MFA/races",
       "application": "PASS",
       "gitleaks": "PASS",
       "database_tests": "PASS",
-      "root_cause": "intermittent prior startup failure remains unclassified; runs #148–#151 started successfully"
+      "root_cause": "historical intermittent startup failure remains unclassified; latest run succeeded"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -35,7 +35,7 @@
     },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T21:04:15Z",
+  "updated_at": "2026-12-15T22:16:21Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
