@@ -1214,7 +1214,9 @@
       {"agent_id": "/root/m05_test_review", "task": "revisão independente dos testes M05", "status": "COMPLETED", "result": "sugeriu UUID v4 e testes para erro/malformed success, incluídos"}
     ],
     "scope": "análises read-only e revisões; implementação M05 pelo agente principal",
-    "remote_publication": "pending",
+    "remote_publication": "published_to_draft_pr_3",
+    "remote_commit": "91962fb79cfcf64432182d57e7f07f018298e1ac",
+    "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/3",
     "production_changed": false,
     "hosted_database_changed": false
   }
