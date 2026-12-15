@@ -1,3 +1,13 @@
+## Checkpoint — 2026-12-15 05:33 UTC
+
+- PR #4 continua Draft, head 90dfe5994a1e547a6672e9cec6051693f20f4f96, 56 arquivos alterados; main permanece em 9c9dbf9.
+- Smoke HTTP do Preview: 37/37 rotas M01–M37 responderam 200 e mostraram aviso de dados fictícios. Isso valida resposta das páginas, não todas as interações.
+- Corrigido título/descrição por módulo. Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb confirmou M01 e M05 com títulos próprios.
+- CI #137: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local. Docker disponível, saída sanitizada unclassified, sem serviços Supabase reconhecidos; migrations, pgTAP, Auth/MFA e corridas não executaram.
+- Workflow limita push a main e mantém validação de PR; uma única execução (#137) foi observada para o commit.
+- Deployment do head 90dfe599 foi bloqueado pelo limite diário da Vercel (>100 deployments/dia). Preview pronto anterior permanece em 7297cdb; Production, Supabase hospedado e main não foram alterados.
+- Agentes: 0 subagentes ativos neste turno. A onda anterior revisou M01–M37 (37/37 concluídos).
+
 # Handoff — front-end M01–M37 — 2026-12-15T01:10:00Z
 
 - Um componente demonstrativo dedicado por módulo foi integrado às rotas `/prototype/m01`–`/prototype/m37`; M05 usa o fluxo separado de recepção. Dados fictícios, sem API, persistência ou operação institucional.

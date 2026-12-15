@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-15T04:29:22Z",
+  "updated_at": "2026-12-15T05:33:19Z",
   "agents": [
     {
       "id": "root",
@@ -536,14 +536,14 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-15T04:29:22Z",
+    "observed_at": "2026-12-15T05:33:19Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 3,
-    "capacity_source": "Capacidade anunciada não é atividade; snapshot aferido pelo runtime da conversa.",
-    "note": "Esta rodada: 3 subagentes iniciados (M03, M04 e diagnóstico CI), 3 concluíram, 0 ativos no encerramento; o agente principal implementou o link do protótipo e integrou/publicou."
+    "peak_concurrent_subagents_this_wave": 0,
+    "capacity_source": "100 é capacidade anunciada do runtime; não significa agentes ativos.",
+    "note": "Nenhum subagente foi iniciado neste turno. A onda anterior de 37 agentes M01–M37 concluiu 37/37; 0 ativos agora."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:03:30Z",
+  "updated_at": "2026-12-15T05:33:19Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1025,7 +1025,7 @@
       "requirement": "obter causa classificada para falha de inicialização do Supabase local sem expor logs/segredos",
       "priority": "P0",
       "owner": "orquestrador",
-      "status": "READY",
+      "status": "BLOCKED",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -1033,10 +1033,10 @@
         "scripts/ci/summarize-supabase-start-failure.test.mjs"
       ],
       "acceptance": "diagnóstico sanitizado identifica etapa/causa permitida; só então migrations, pgTAP, Auth/MFA e corridas voltam a executar; não publicar saída bruta",
-      "evidence": "CI #131 DB job falha em Start isolated local Supabase stack; resumo unclassified; nenhum container reconhecido.",
-      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "CI #131 application/Gitleaks PASS; banco não executou testes."
+      "tests": "CI #137 app/Gitleaks PASS; database startup FAILURE; migrations/pgTAP/Auth/MFA/race tests skipped."
     },
     {
       "id": "FE-PROTOTYPE-SWEEP-20261215",
@@ -1096,6 +1096,40 @@
       "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
       "tests": "Vitest 1219/1219; Node 39/39; Biome 332 files; TypeScript PASS; Next build PASS (69 paths); CI #133 application/Gitleaks PASS, database startup FAILURE."
+    },
+    {
+      "id": "CI-DEDUPLICATION-001",
+      "module": "CI",
+      "requirement": "evitar executar duas vezes os mesmos jobs em push de branch e pull_request",
+      "priority": "P1",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance": "branches de trabalho verificadas uma vez por pull_request; pushes em main continuam validados",
+      "evidence": "Workflow 90dfe restringe push a main e mantém pull_request. Uma execução #137 foi observada no commit.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Commit 90dfe: uma única execução de CI #137; app/Gitleaks PASS."
+    },
+    {
+      "id": "FE-PROTOTYPE-METADATA-001",
+      "module": "M01–M37",
+      "requirement": "cada página demonstrativa apresenta título e descrição próprios",
+      "priority": "P2",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/[moduleId]/page.tsx"
+      ],
+      "acceptance": "37 títulos gerados a partir do módulo; aviso de demonstração preservado",
+      "evidence": "Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb retornou M01/M05 HTTP 200 com título próprio. Head 90dfe aguarda deploy por limite diário da Vercel.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #137 application SUCCESS; build local 69 rotas; spot check remoto M01/M05."
     }
   ]
 }
