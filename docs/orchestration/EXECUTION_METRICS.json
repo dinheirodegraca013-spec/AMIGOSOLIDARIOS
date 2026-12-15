@@ -761,7 +761,7 @@
   "latest_m07_checkpoint": {
     "observed_at": "2026-12-15T23:00:01Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "remote_head": "27afaca55397626574e33bd335b7a6161f96aa45",
+    "remote_head": "47708c1404da51641ecd610ee2dda7f2f4f8ecda",
     "scope": "M07 closed request submission candidate plus manual M06→M07 UUID handoff; no hosted permission or Production change",
     "local_validation": {
       "focused_tests": "52/52 across five files",
@@ -771,15 +771,15 @@
       "pgtap_local": "not available; CI exercised migrations and pgTAP"
     },
     "remote_ci": {
-      "run": 159,
-      "run_id": 49668721514,
+      "run": 160,
+      "run_id": 49670442704,
       "state": "SUCCESS",
       "jobs": {
         "application": "SUCCESS",
         "migrations_seed_pgtap_auth_mfa_races": "SUCCESS",
         "gitleaks": "SUCCESS"
       },
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49668721514",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49670442704",
       "draft_pr": 4
     },
     "agents": {

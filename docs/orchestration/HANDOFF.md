@@ -155,3 +155,4 @@ Atualizado: 2026-12-14T13:46:14Z.
 - PR #4 segue Draft. DEV hosted e Production não foram alterados; último inventário DEV somente leitura registrado: 5 migrations, 0 tabelas públicas operacionais. A jornada de persistência hosted permanece pendente de homologação institucional.
 - Orquestração: 3 subagentes concluídos, 0 ativos, pico observado 2 simultâneos (3 agentes contando o orquestrador). Limites de cinco horas/semanal não foram expostos nesta etapa; última medição ficou stale e não foi projetada.
 - Próxima prioridade executável: atualizar checkpoint/descrição do PR, depois selecionar próxima fatia vertical liberada; manter M08 e escritas hosted fechadas até decisão institucional.
+- O checkpoint de orquestração `47708c1` também passou no CI #160: aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks SUCCESS. PR #4 permanece Draft.
