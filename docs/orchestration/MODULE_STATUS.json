@@ -214,16 +214,16 @@
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
-      "code_state": "fail_closed_candidate_body_not_read_tested",
-      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso. 3/3 testes; API continua fechada até homologação.",
+      "code_state": "fail_closed_candidate_api_pending_institutional_approval",
+      "evidence": "Endpoint permanece 403 fail-closed; RBAC, estados e homologação pendentes. Protótipo sintético: Escape fecha o detalhe sem alterar o exemplo nem desbloquear envio. Nenhuma API/persistência operacional. Testes focados 4/4.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m08",
         "source": "src/app/prototype/module-screens/m08.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-15T09:07:00Z",
+        "interaction_scope": "detalhe sintético fecha com Escape; permanece em memória, sem API, envio ou persistência"
       }
     },
     {

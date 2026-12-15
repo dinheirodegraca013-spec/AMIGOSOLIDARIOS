@@ -1,48 +1,55 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T08:55:56Z",
-    "branch": "codex/op-sigs-integration-2026-12-15",
-    "local_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
+    "observed_at": "2026-12-15T09:10:23Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_head": "2f671ec (M07 candidate worktree); M08 local commit 111f753",
     "remote_pr": 4,
-    "remote_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
-    "remote_tree_matches_local": "433c1186568455a3e3a99964a5b80c63e3f0e3d8",
+    "remote_head": "730088f438ad31a9c4280182590c1938249fc9ae",
+    "remote_tree": "28b5ef7d8efe3102d9eadf9cbe9cc840b3d225ca",
     "active_subagents": 0,
     "agents_spawned_this_wave": 0,
-    "unique_reused_subagents": 2,
-    "follow_up_tasks": 3,
-    "peak_simultaneous_subagents_this_wave": 1,
+    "unique_reused_subagents": 0,
+    "follow_up_tasks": 0,
+    "peak_simultaneous_subagents_this_wave": 0,
     "usage": {
-      "five_hour_used_percent": 44,
-      "five_hour_remaining_percent": 56,
+      "five_hour_used_percent": 48,
+      "five_hour_remaining_percent": 52,
       "five_hour_reset": "2026-12-15T10:33:06Z",
-      "five_hour_hours_to_reset": 1.8569,
-      "weekly_used_percent": 22,
-      "weekly_remaining_percent": 78,
+      "five_hour_hours_to_reset": 1.38,
+      "weekly_used_percent": 23,
+      "weekly_remaining_percent": 77,
       "weekly_reset": "2026-12-22T00:33:26Z",
-      "weekly_hours_to_reset": 159.8625,
+      "weekly_hours_to_reset": 159.4,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": 12,
       "token_budget_remaining": "unavailable"
     },
+    "budget_calculator": {
+      "state": "conservative wave; rate unavailable",
+      "weekly_sustainable_pp_h": 0.407779
+    },
     "local_validation": {
-      "focused_m07": "4/4 PASS",
-      "vitest": "1274/1274 in 132 files; Node 39/39",
-      "biome": "PASS, 334 files",
-      "typecheck": "PASS when rerun sequentially after build; first concurrent run raced .next/types",
-      "build": "PASS, webpack, 69 routes",
-      "diff_check": "PASS"
+      "M07": "focused 4/4; prior full suite 1274/1274, 132 files; Node 39/39; Biome; typecheck; Webpack build 69 routes",
+      "M08": "focused 4/4; Biome; typecheck; diff-check PASS",
+      "latest_remote_application_ci": "SUCCESS #143 and #144"
     },
     "scope": {
-      "prototype_routes": "37/37; demonstration only",
+      "prototype_routes": "37/37; demonstrations only",
       "hosted_dev_operational_persistence": "0/37 verified",
-      "core_e2e": "0/1 accepted; database pgTAP not run",
+      "core_e2e": "0/1 accepted; pgTAP not run due Supabase startup failure",
       "production_changed": false,
       "hosted_dev_changed": false
     },
-    "remote_ci_141": {
+    "remote_ci_143": {
       "application": "SUCCESS",
-      "gitleaks": "SUCCESS",
-      "database": "FAILURE at Supabase startup; CLI 3.5.0, Docker available, 4271-byte valid UTF-8 log, unclassified, zero containers",
+      "security": "SUCCESS",
+      "database": "FAILURE at Start isolated local Supabase stack",
+      "migrations_pgtap_auth_mfa_races": "NOT RUN"
+    },
+    "remote_ci_144": {
+      "application": "SUCCESS",
+      "security": "SUCCESS",
+      "database": "FAILURE at Start isolated local Supabase stack",
       "migrations_pgtap_auth_mfa_races": "NOT RUN"
     },
     "dev": {
@@ -51,11 +58,14 @@
       "hosted_migrations": 5,
       "public_tables": 0,
       "public_signup": "enabled",
-      "auth_setting_update": "unavailable through connected Supabase tools",
-      "security_advisor": "leaked-password protection disabled; Free plan limitation",
       "changed_this_wave": false
     },
-    "next": "Checkpoint M07 preview locally validated; publish fast-forward and inspect resulting CI. DEV readiness remains blocked on admin disabling public signup and authorized schema/RBAC; CI root cause remains unclassified."
+    "integrity": {
+      "remote_module_status_json": "valid JSON; 37 modules",
+      "remote_task_queue_json": "valid JSON; 57 tasks",
+      "restored_commit": "730088f438ad31a9c4280182590c1938249fc9ae"
+    },
+    "next": "Keep M08 operational endpoint blocked; fix CI Supabase startup only from a concrete sanitized signature; continue synthetic, test-backed core UI work without opening permissions or persistence."
   },
   "updated_at": "2026-12-15T05:33:19Z",
   "verified": {

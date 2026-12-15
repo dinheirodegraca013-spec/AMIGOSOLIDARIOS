@@ -1,27 +1,23 @@
 {
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-15T08:55:56Z",
-    "branch": "codex/op-sigs-integration-2026-12-15",
-    "working_code_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
+    "observed_at": "2026-12-15T09:10:23Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_head": "730088f438ad31a9c4280182590c1938249fc9ae",
     "remote_pr": 4,
-    "remote_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
-    "status": "local_m07_candidate_validated_unpublished",
+    "remote_head": "730088f438ad31a9c4280182590c1938249fc9ae",
+    "status": "published_candidate_draft; operational_permissions_closed",
     "latest_local_tests": {
-      "vitest": "1274/1274 in 132 files",
-      "node": "39/39",
-      "focused_m07": "4/4",
-      "biome": "PASS 334 files",
-      "typecheck": "PASS sequentially after build",
-      "build": "PASS 69 routes",
-      "diff_check": "PASS"
+      "M07": "focused 4/4; prior full suite 1274/1274 in 132 files",
+      "M08": "focused 4/4, Biome, typecheck, diff-check PASS",
+      "application_ci": "SUCCESS #143/#144"
     },
     "database_ci": {
-      "latest_observed_run": 141,
-      "state": "Supabase startup failed; unclassified",
+      "latest_observed_run": 144,
+      "state": "Supabase startup failed before migrations",
       "application": "PASS",
       "gitleaks": "PASS",
       "database_tests": "not_run",
-      "root_cause": "unknown; do not repeat CLI/config test without new signature"
+      "root_cause": "unclassified, same startup blocker; signature unavailable; no speculative workflow edit"
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -31,9 +27,13 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
+    "integrity": {
+      "module_status_json": "37 modules, valid JSON on remote branch",
+      "task_queue_json": "57 tasks, valid JSON on remote branch"
+    },
     "production_changed": false
   },
-  "updated_at": "2026-12-15T08:55:56Z",
+  "updated_at": "2026-12-15T09:10:23Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -44,9 +44,9 @@
   },
   "repository": {
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
-    "local_branch": "codex/op-sigs-integration-2026-12-15",
+    "local_branch": "codex/sigs-m07-preview-2026-12-15",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "411adbd4ad5dd47e2426ccf31e1db3387801ba83",
+    "checkpoint_head": "730088f438ad31a9c4280182590c1938249fc9ae",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
@@ -54,8 +54,8 @@
     "main_modified": false,
     "code_files": 9,
     "working_head": "30ea4173b08a3e27edccb504537aac14a8ae0c95",
-    "remote_head_observed_at": "2026-12-15T08:55:56Z",
-    "note": "M07 field preview locally validated; changes being consolidated into fast-forward checkpoint; PR #4 remains Draft.",
+    "remote_head_observed_at": "2026-12-15T09:10:23Z",
+    "note": "PR #4 Draft includes M07 field preview and M08 keyboard dismissal; orchestration JSON truncation from d17 was repaired and verified from origin.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
       "docs/orchestration/BLOCKERS.md",
@@ -65,7 +65,7 @@
       "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
       "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
     ],
-    "remote_head_note": "PR #4 Draft em 411adbd. Preview M07 ainda local; sem push até consolidar evidências."
+    "remote_head_note": "Head 730088f; MODULE_STATUS and TASK_QUEUE were restored from full local sources, blob SHAs matched and remote JSON parsed successfully."
   },
   "ci": {
     "latest_green": {

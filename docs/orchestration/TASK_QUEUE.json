@@ -154,10 +154,10 @@
         "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
+      "evidence": "Endpoint continua fail-closed (403); em 2026-12-15 a interação sintética M08 passou a fechar por Escape. Sem API operacional, escrita, grants ou homologação.",
       "commit": "63522577653d1a6afba99738f75372bd687901a9",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
+      "tests": "M08 foco 4/4, Biome, typecheck e diff-check PASS; CI #143/#144: aplicação SUCCESS, Supabase startup FAILURE antes de migrations/pgTAP."
     },
     {
       "id": "GATES-001",
