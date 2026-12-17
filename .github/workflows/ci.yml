@@ -501,9 +501,12 @@ jobs:
           fi
           rm -f "$dry_run_log"
 
-          if ! supabase --workdir "$fixture_dir" db push --local --include-all --yes >/dev/null 2>&1; then
-            echo "::error::Local mixed-history migration apply failed; CLI output was withheld from public logs."
-            exit 1
+          if supabase --workdir "$fixture_dir" db push --local --include-all --yes; then
+            :
+          else
+            apply_status=$?
+            echo "::error::Local mixed-history migration apply failed; review the local-only CLI diagnostics above."
+            exit "$apply_status"
           fi
 
           history_log="$RUNNER_TEMP/sigs-dev-mixed-history-list.log"
