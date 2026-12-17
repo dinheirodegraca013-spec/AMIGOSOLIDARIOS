@@ -102,4 +102,32 @@ describe("M11 — agenda demonstrativa", () => {
     expect(container.textContent).toContain("4 exemplos");
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("limpa o anúncio de detalhes quando um filtro invalida a seleção", () => {
+    clickButton("Lista");
+    const detailsButton = container.querySelector("tbody button");
+    if (!detailsButton) throw new Error("Exemplo inicial não encontrado");
+    act(() =>
+      detailsButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const liveAnnouncements = () =>
+      [...container.querySelectorAll('[aria-live="polite"]')].map(
+        (node) => node.textContent,
+      );
+    expect(
+      liveAnnouncements().some((text) =>
+        text?.includes("Detalhes de um cenário fictício"),
+      ),
+    ).toBe(true);
+
+    selectValue("m11-service-filter", "Fisioterapia — exemplo fictício");
+
+    expect(container.querySelector("#m11-demo-detail-heading")).toBeNull();
+    expect(
+      liveAnnouncements().some((text) =>
+        text?.includes("Detalhes de um cenário fictício"),
+      ),
+    ).toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

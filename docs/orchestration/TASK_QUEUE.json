@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:25:25Z",
+  "updated_at": "2026-12-17T05:32:58Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1322,10 +1322,42 @@
         "supabase/tests/05_m01_unit_metadata_create_rpc_candidate.test.sql"
       ],
       "acceptance": "POST delegates only name/code to the candidate RPC; database repeats AAL2 and exact approved institution RBAC checks under FOR SHARE; RPC/table grants and policies remain closed",
-      "evidence": "PR #4 candidate commit 4077e3e. API unit tests 26/26. CI #199 passed application, isolated migrations/seed, pgTAP (14/14), Auth/MFA/recovery, races, and Gitleaks. Security review found no bypass; the route remains non-operational until an approved RBAC read path/grants and institutional authority/field allowlist exist. No hosted DEV or Production writes.",
+      "evidence": "PR #4 candidate commit 4077e3e. API unit tests 26/26. CI #199 passed application, isolated migrations/seed, pgTAP (14/14), Auth/MFA/recovery, races, and Gitleaks. Security review found no bypass; the route remains non-operational until an approved RBAC read path/grants and institutional authority/field allowlist exist. No hosted DEV or Production writes. M01 interface regression: duplicate success live announcement removed; units-list 26/26, Biome PASS.",
       "commit": "4077e3e77ac4b98878f5b3c546cd0d6eec20be4e",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
       "tests": "Vitest 26/26; Biome and TypeScript PASS; CI #199 SUCCESS; pgTAP assertions 14/14."
+    },
+    {
+      "id": "M01-UNIT-LIST-STATUS-ANNOUNCEMENT",
+      "module": "M01 organization units UI",
+      "requirement": "Announce a successful unit creation only once to assistive technology",
+      "priority": "P2",
+      "owner": "m01_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/workspace/units/units-list.tsx",
+        "src/app/workspace/units/units-list.test.ts"
+      ],
+      "acceptance": "One status region announces successful creation; authorization failure still clears/does not announce success; no database or access behavior changes",
+      "evidence": "Regression fixed: removed the duplicate live region. Focused units-list tests 26/26 and Biome passed locally; CI #201 pending. UI interaction only, no operational persistence.",
+      "tests": "Vitest units-list 26/26; Biome PASS."
+    },
+    {
+      "id": "M11-STALE-DETAIL-ANNOUNCEMENT",
+      "module": "M11 schedule demonstration UI",
+      "requirement": "Clear the live detail announcement when a filter or week reset closes the selected event",
+      "priority": "P2",
+      "owner": "m11_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m11.tsx",
+        "src/app/prototype/module-screens/m11.test.ts"
+      ],
+      "acceptance": "Changing service/unit/professional filter and resetting demo week clears selection and stale aria-live detail message; no booking or persistence is added",
+      "evidence": "Regression fixed in synthetic schedule. Focused M11 test 4/4; combined M01/M11 tests 30/30; Biome and diff-check passed locally. CI #201 pending.",
+      "tests": "Vitest M11 4/4 (combined run 30/30); Biome PASS."
     }
   ]
 }

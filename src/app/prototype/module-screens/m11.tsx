@@ -187,6 +187,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
             onChange={(event) => {
               setServiceFilter(event.target.value);
               setSelectedEvent(null);
+              setNotice("");
             }}
             value={serviceFilter}
           >
@@ -206,6 +207,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
             onChange={(event) => {
               setUnitFilter(event.target.value);
               setSelectedEvent(null);
+              setNotice("");
             }}
             value={unitFilter}
           >
@@ -234,6 +236,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
             onChange={(event) => {
               setProfessionalFilter(event.target.value);
               setSelectedEvent(null);
+              setNotice("");
             }}
             value={professionalFilter}
           >
@@ -269,6 +272,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
               onClick={() => {
                 setWeekStart(getMonday(new Date(2026, 11, 14)));
                 setSelectedEvent(null);
+                setNotice("");
               }}
               type="button"
             >

@@ -200,3 +200,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Execution remains revoked for PUBLIC, `anon`, `authenticated`, and `service_role`; no role mapping, policy, table grant, or hosted schema change was made. The route cannot yet operate through the user client because RBAC table read privileges/policies remain closed; formal authority and field allowlist are also pending.
 - API tests 26/26, Biome and TypeScript passed. CI #199 / run 49983068031 passed application, migrations/seed, all pgTAP (M01 14/14), Auth/MFA/recovery, concurrency checks, and Gitleaks. Independent security review found no authorization bypass. The pgTAP description now accurately says RLS enabled (not FORCE RLS) on `units`.
 - PR #4 remains Draft. Hosted operational persistence remains 0/37; Production unchanged. An independent reviewer was used (peak one subagent, two agents including the orchestrator). Five-hour and weekly usage telemetry was unavailable in this turn.
+
+## Interações M01/M11 — validação local — 2026-12-17 05:33Z
+
+- M01 remove a segunda região `role=status` que repetia o anúncio de sucesso; a regressão garante uma única mensagem para tecnologia assistiva.
+- M11 agora limpa a seleção e o anúncio `aria-live` de detalhes obsoletos quando filtros mudam ou a semana demonstrativa é reiniciada.
+- Testes focados combinados: 30/30; Biome nos quatro arquivos e `git diff --check` passaram. CI #201 ainda pendente para o checkpoint com essas mudanças.
+- M04 foi revisado sem falha reproduzível (1 teste e Biome passaram; sem edição). Três subagentes atuaram em paralelo no pico (quatro agentes incluindo o principal). Nenhuma rota, migration, permissão ou ambiente hosted foi alterado por estas correções de UI.
