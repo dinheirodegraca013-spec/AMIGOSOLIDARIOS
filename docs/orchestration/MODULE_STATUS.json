@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T11:05:45Z",
+  "updated_at": "2026-12-17T11:18:31Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -991,5 +991,14 @@
     },
     "hosted_dev_changed": false,
     "production_changed": false
+  },
+  "latest_m07_form_preview_checkpoint": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "task_id": "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+    "state": "local candidate; awaiting CI",
+    "change": "actual M07 page renders selected form safe field list",
+    "verification": "11/11 focal; Biome, TypeScript, diff-check PASS",
+    "no_permission_change": true,
+    "no_hosted_database_change": true
   }
 }

@@ -1638,5 +1638,20 @@
       "read-only M05-M07 safe-gap review"
     ],
     "notes": "The M05-M07 reviewer identified a reproducible stale-selection bug implemented and verified in CI #232; the M01-M04 review confirmed remaining core changes need institutional decisions."
+  },
+  "latest_wave_2026_12_17_1118": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "agents_started": 4,
+    "agents_completed": 4,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "task_groups": [
+      "M07 detail delta compared with PR; duplicate, already integrated",
+      "M07 request UI pending work compared with PR; older component rejected; preview gap confirmed",
+      "M08/M11/M17/M18/M36 prototype deltas; relevant M08/M11/M17 fixes already integrated",
+      "M01 department API delta compared with PR; least-privilege guard already integrated"
+    ],
+    "notes": "No old worktree was modified or reset; only the actual missing M07 preview was implemented in the active PR worktree."
   }
 }

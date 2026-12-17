@@ -86,6 +86,52 @@ describe("M07 candidate screen", () => {
     expect(labels).not.toContain("Cartão SUS");
   });
 
+  it("shows the selected form's safe field preview in the actual screen", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(() =>
+        Promise.resolve(Response.json({ ok: false }, { status: 403 })),
+      );
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const selector =
+      container.querySelector<HTMLSelectElement>("#request-form");
+    const submit = container.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (!selector || !submit) throw new Error("Request form controls missing");
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLSelectElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(selector, "F04");
+      selector.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    const preview = container.querySelector(
+      "#request-preview-heading",
+    )?.parentElement;
+    expect(preview?.textContent).toContain("Psicologia");
+    expect(preview?.textContent).toContain("Profissional designado");
+    expect(preview?.textContent).toContain(
+      "Data do cadastro — gerada pelo servidor",
+    );
+    expect(preview?.textContent).not.toMatch(/\b(?:RG|CPF|Cartão SUS)\b/);
+    expect(submit.disabled).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      fetchMock.mock.calls.some(([, init]) => init?.method === "POST"),
+    ).toBe(false);
+  });
+
   it("announces an invalid beneficiary ID and associates the message with its field", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(() =>
       Promise.resolve(Response.json({ ok: false }, { status: 403 })),

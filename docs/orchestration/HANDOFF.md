@@ -314,3 +314,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - A atualização de fila, status dos módulos, estado, métricas e registro de agentes foi validada localmente e será publicada no próximo checkpoint consolidado.
 - Dois subagentes read-only concluídos; pico 2 subagentes simultâneos (3 incluindo orquestrador), ativos 0. Uso observado: 5% da janela de 5h e 49% semanal; créditos zero.
 - Nenhuma escrita hosted/Production, alteração de grants/RLS, dado real ou deploy manual. Não há tarefas READY; próximos passos de persistência/API seguem condicionados aos gates institucionais.
+
+## M07 preview dos campos do formulário — 2026-12-17
+
+- A tela interna agora mostra a lista de campos não restritos para o formulário selecionado; sinaliza a data gerada pelo servidor e omite RG, CPF e Cartão SUS. O preview usa as definições existentes, não copia dados do beneficiário e não muda o contrato de envio.
+- O teste DOM do F04 confirma Psicologia, Profissional designado, data server-generated, ausência de campos restritos e ausência de POST; envio segue desabilitado sem ID válido. M07 focal 11/11; Biome, TypeScript e diff-check PASS.
+- CI pendente do checkpoint consolidado. Nenhuma permissão, migration, Supabase hosted ou Production foi alterada.

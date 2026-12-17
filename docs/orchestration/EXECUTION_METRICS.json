@@ -1334,5 +1334,31 @@
     },
     "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
     "next": "choose an independently authorized local functional slice; institutional gates remain closed"
+  },
+  "latest_goal_wave_2026_12_17_1118": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "tasks": [
+      "read-only review of pending M07 detail, M07 UI, prototypes, and M01 departments changes",
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001"
+    ],
+    "agents": {
+      "started": 4,
+      "completed": 4,
+      "active": 0,
+      "peak_simultaneous_subagents": 3,
+      "peak_including_orchestrator": 4
+    },
+    "usage_api": {
+      "five_hour_used_percent": 9,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 50,
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "credits_balance": "0"
+    },
+    "verification": {
+      "M07": "requests-candidate.test.ts 11/11; Biome; tsc; diff-check PASS; CI pending"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
+    "next": "verify candidate preview on CI; continue only unblocked scope"
   }
 }

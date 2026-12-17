@@ -187,6 +187,27 @@ export function RequestsCandidate({
               ))}
             </select>
           </label>
+          <section
+            aria-labelledby="request-preview-heading"
+            aria-live="polite"
+            className="rounded border border-slate-200 p-3"
+          >
+            <h3 className="font-medium" id="request-preview-heading">
+              Prévia dos campos — {selectedForm?.name ?? selectedFormId}
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Campos previstos para o formulário. Dados restritos não são
+              exibidos nem copiados do cadastro do beneficiário.
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {getPreviewFields(selectedFormId).map((field) => (
+                <li key={field.id}>
+                  {field.label}
+                  {field.serverGenerated ? " — gerada pelo servidor" : ""}
+                </li>
+              ))}
+            </ul>
+          </section>
           <label className="block space-y-1" htmlFor="request-beneficiary-id">
             <span>ID interno do beneficiário</span>
             <input
