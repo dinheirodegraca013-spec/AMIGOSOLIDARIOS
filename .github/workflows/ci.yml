@@ -514,25 +514,19 @@ jobs:
             echo "::error::Local migration history could not be read; CLI output was withheld from public logs."
             exit 1
           fi
-          awk -F '│' '
-            {
-              columns = split($0, cells, "│")
-              if (columns < 3) next
-              local_cell = cells[1]
-              database_cell = cells[2]
-              timestamp = "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]"
-              if (!match(local_cell, timestamp)) next
-              local_version = substr(local_cell, RSTART, RLENGTH)
-              if (!match(database_cell, timestamp)) next
-              database_version = substr(database_cell, RSTART, RLENGTH)
-              if (local_version != database_version) mismatch = 1
-              count++
-            }
-            END {
-              printf "Verified %d matching local migration history entries.\n", count
-              if (count != 56 || mismatch) exit 1
-            }
-          ' "$history_log"
+          node - "$history_log" <<'NODE'
+          const assert = require("node:assert/strict");
+          const fs = require("node:fs");
+
+          const history = fs.readFileSync(process.argv[2], "utf8");
+          const rows = history.split(/\r?\n/).flatMap((line) => {
+            const versions = [...line.matchAll(/\b\d{14}\b/g)].map((match) => match[0]);
+            return versions.length >= 2 ? [[versions[0], versions[1]]] : [];
+          });
+          assert.equal(rows.length, 56, `Expected 56 migration history rows, found ${rows.length}.`);
+          assert.ok(rows.every(([local, applied]) => local === applied), "Local migrations and applied history differ.");
+          console.log(`Verified ${rows.length} matching local migration history entries.`);
+          NODE
           rm -f "$history_log"
 
       - name: Stop isolated local bundle stack
