@@ -44,6 +44,9 @@ const passageId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const serviceId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
 const destinationId = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
 const beneficiaryId = "ffffffff-ffff-4fff-8fff-ffffffffffff";
+const nextPassageId = "cacacaca-caca-4aca-8aca-cacacacacaca";
+const nextCaseId = "bcbcbcbc-bcbc-4bcb-8bcb-bcbcbcbcbcbc";
+const pageCursor = { arrivedAt: "2026-12-14T12:00:00.000Z", id: passageId };
 const item = {
   id: passageId,
   caseId,
@@ -57,8 +60,13 @@ const item = {
   version: 1,
   arrivedAt: "2026-12-14T12:00:00.000Z",
 };
-function queue(items = [item], canRead = true, canManage = true) {
-  return Response.json({ ok: true, canRead, canManage, items });
+function queue(
+  items = [item],
+  canRead = true,
+  canManage = true,
+  nextCursor: { arrivedAt: string; id: string } | null = null,
+) {
+  return Response.json({ ok: true, canRead, canManage, items, nextCursor });
 }
 let root: Root;
 let container: HTMLDivElement;
@@ -372,6 +380,112 @@ it("lists only after selecting an authorized sector and shows minimal identity/a
     String(url).includes("/queue?departmentId="),
   );
   expect(String(queueCall?.[0])).toContain(`departmentId=${departmentId}`);
+});
+
+it("loads queue pages by cursor and appends without duplicate passages", async () => {
+  const nextItem = {
+    ...item,
+    id: nextPassageId,
+    caseId: nextCaseId,
+    beneficiaryName: "Pessoa da próxima página",
+    arrivedAt: "2026-12-14T12:01:00.000Z",
+  };
+  const nextPageItems = [
+    item,
+    ...Array.from({ length: 49 }, (_, index) => {
+      const sequence = String(index + 1).padStart(12, "0");
+      return {
+        ...nextItem,
+        id: `50000000-0000-4000-8000-${sequence}`,
+        caseId: `60000000-0000-4000-8000-${sequence}`,
+        beneficiaryName: `Fila paginada ${index + 1}`,
+        arrivedAt: new Date(
+          Date.parse(item.arrivedAt) + (index + 1) * 60_000,
+        ).toISOString(),
+      };
+    }),
+  ];
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?") && url.includes("cursorArrivedAt="))
+      return queue(nextPageItems);
+    if (url.includes("/queue?")) return queue([item], true, true, pageCursor);
+    return Response.json({ ok: true, services: [] });
+  });
+  await render();
+  await selectDepartment();
+
+  const loadMore = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent === "Carregar mais entradas",
+  );
+  expect(loadMore).toBeTruthy();
+  await act(async () => loadMore?.click());
+  await settle();
+
+  const pageCall = fetchMock.mock.calls.find(([url]) =>
+    String(url).includes("cursorArrivedAt="),
+  );
+  expect(String(pageCall?.[0])).toContain(
+    `cursorArrivedAt=${encodeURIComponent(pageCursor.arrivedAt)}`,
+  );
+  expect(String(pageCall?.[0])).toContain(`cursorId=${passageId}`);
+  expect(container.textContent).toContain("Fila paginada 49");
+  expect(
+    container.querySelectorAll('[aria-label="Entradas da fila"] li'),
+  ).toHaveLength(50);
+  expect(
+    [...container.querySelectorAll("button")].some(
+      (button) => button.textContent === "Carregar mais entradas",
+    ),
+  ).toBe(false);
+});
+
+it("ignores a pending queue page after switching departments", async () => {
+  const staleItem = {
+    ...item,
+    id: nextPassageId,
+    caseId: nextCaseId,
+    beneficiaryName: "Entrada obsoleta",
+  };
+  const otherItem = { ...item, beneficiaryName: "Fila de outro setor" };
+  let releasePage: ((response: Response) => void) | undefined;
+  const pendingPage = new Promise<Response>((resolve) => {
+    releasePage = resolve;
+  });
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [
+          { id: departmentId, name: "Acolhimento" },
+          { id: otherDepartmentId, name: "Orientação" },
+        ],
+      });
+    if (url.includes("cursorArrivedAt=")) return pendingPage;
+    if (url.includes(`departmentId=${otherDepartmentId}`))
+      return queue([otherItem]);
+    if (url.includes("/queue?")) return queue([item], true, true, pageCursor);
+    return Response.json({ ok: true, services: [] });
+  });
+  await render();
+  await selectDepartment();
+  const loadMore = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent === "Carregar mais entradas",
+  );
+  await act(async () => loadMore?.click());
+  await selectDepartment(otherDepartmentId);
+  expect(container.textContent).toContain("Fila de outro setor");
+
+  await act(async () => releasePage?.(queue([staleItem])));
+  await settle();
+  expect(container.textContent).not.toContain("Entrada obsoleta");
+  expect(container.textContent).toContain("Fila de outro setor");
 });
 
 it("marks an inactive service on an existing passage without offering it as a destination", async () => {

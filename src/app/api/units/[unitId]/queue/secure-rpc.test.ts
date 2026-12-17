@@ -132,9 +132,11 @@ describe("M06 uses only scoped RPCs for queue data", () => {
         },
       ],
     });
-    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list", {
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list_page", {
       p_unit_id: unitId,
       p_department_id: departmentId,
+      p_after_arrived_at: null,
+      p_after_id: null,
     });
     expect(mocks.from).not.toHaveBeenCalled();
   });

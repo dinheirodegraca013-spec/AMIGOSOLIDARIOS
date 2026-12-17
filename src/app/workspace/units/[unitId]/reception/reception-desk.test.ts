@@ -214,6 +214,75 @@ it("shows closed visits in a separate history view without check-out controls", 
   ).toBe(true);
 });
 
+it("returns to open visits after checking in from history", async () => {
+  await render();
+  const history = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Encerradas",
+  );
+  await act(async () => history?.click());
+  await settle();
+  await selectBeneficiary();
+
+  const form = container.querySelector("form") as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+  await settle();
+
+  expect(container.textContent).toContain("Visitas sem check-out");
+  expect(container.textContent).not.toContain("Histórico de visitas");
+  expect(
+    [...container.querySelectorAll("button")].some(
+      (item) => item.textContent === "Registrar check-out",
+    ),
+  ).toBe(true);
+});
+
+it("ignores a delayed open-visit response after switching to history", async () => {
+  let resolveOpenRequest: ((response: Response) => void) | undefined;
+  const delayedOpenRequest = new Promise<Response>((resolve) => {
+    resolveOpenRequest = resolve;
+  });
+  const defaultFetch = fetchMock.getMockImplementation();
+  if (!defaultFetch) throw new Error("Expected the reception fetch mock.");
+  fetchMock.mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (
+      url.includes(`/api/units/${unitId}/reception`) &&
+      (!init?.method || init.method === "GET") &&
+      !url.includes("view=history")
+    )
+      return delayedOpenRequest;
+    return defaultFetch(input, init);
+  });
+
+  await render();
+  const history = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Encerradas",
+  );
+  await act(async () => history?.click());
+  await settle();
+  expect(container.textContent).toContain("Saída:");
+
+  await act(async () => {
+    resolveOpenRequest?.(
+      Response.json({ ok: true, visits: currentVisits, nextPage: null }),
+    );
+    await delayedOpenRequest;
+  });
+  await settle();
+
+  expect(container.textContent).toContain("Histórico de visitas");
+  expect(container.textContent).toContain("Saída:");
+  expect(
+    [...container.querySelectorAll("button")].some(
+      (item) => item.textContent === "Registrar check-out",
+    ),
+  ).toBe(false);
+});
+
 it("loads the next visit page and appends it to the current list", async () => {
   nextVisitsPage = 2;
   await render();
