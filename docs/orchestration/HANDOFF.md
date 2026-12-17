@@ -290,3 +290,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Alterações integradas localmente em `4c00c62` e `1f7db71`, sobre o head `90bada6`. Ainda não publicadas; PR/CI deverão ser atualizados após consolidação.
 - Onda: 2 subagentes, pico 2 simultâneos (3 incluindo orquestrador), zero ativos ao concluir. Telemetria 5h/semanal indisponível.
 - Sem escrita hosted, Production, dados reais, permissões ou deployment. A fila operacional e persistência hospedada permanecem inalteradas.
+
+## Correções do CI #217 — 2026-12-17T08:53Z
+
+- CI #217 / run `50013751158`: aplicação e Gitleaks, além do job principal de migrations/seed/pgTAP/Auth/MFA/corridas, foram observados com: application FAILURE somente no teste de contagem de checkouts fixados (a nova etapa adicionou o 4º); Gitleaks SUCCESS; banco principal SUCCESS; o job novo do bundle falhou ao iniciar porque `--frozen` exige `supabase/supabase.lock`.
+- Corrigidos os dois pontos: o bundle copia `supabase.lock` e `config.jsonc` byte a byte, mantém `seed.sql` vazio gerado e exclui M08; teste focal do bundle 9/9. Expectativa de checkout atualizada; requisitos 49/49. Biome e diff-check PASS.
+- Ajustes integrados localmente nos commits `ca8688b` e `bc63de0` sobre o checkpoint publicado `1d18cc3`. O novo CI ainda será disparado pela consolidação; a árvore atual não foi publicada neste registro.
+- Onda: 3 agentes distintos concluídos, pico 2 simultâneos (3 incluindo o orquestrador), zero ativos. Telemetria 5h/semanal indisponível.
+- Sem alteração hosted/Production, permissões, dados reais ou deploy manual. O check Vercel `amigosolidariosofc` informou limite de build diário, sem deployment manual criado.

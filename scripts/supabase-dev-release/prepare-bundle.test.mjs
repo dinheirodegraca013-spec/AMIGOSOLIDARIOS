@@ -29,6 +29,10 @@ async function fixture(
     '{"project_id":"fixture","db":{"seed":{"enabled":true,"sql_paths":["./seed.sql"]}}}\n',
     "utf8",
   );
+  await writeFile(
+    join(supabase, "supabase.lock"),
+    Buffer.from([0x7b, 0x22, 0x76, 0x22, 0x3a, 0x31, 0x7d, 0x0a]),
+  );
   for (const name of [...included, ...excluded]) {
     await writeFile(join(sourceDir, name), `-- ${name}\n`, "utf8");
   }
@@ -68,6 +72,10 @@ test("copies only the explicit versioned allowlist and preserves original bytes"
   const source = await readFile(
     join(options.sourceDir, "20261213010000_rbac.sql"),
   );
+  const sourceConfig = await readFile(options.configPath);
+  const sourceLock = await readFile(
+    join(options.root, "supabase", "supabase.lock"),
+  );
 
   const result = await runBundle(options);
   const files = await readdir(
@@ -79,16 +87,20 @@ test("copies only the explicit versioned allowlist and preserves original bytes"
   const generated = JSON.parse(
     await readFile(join(options.outputDir, "manifest.json"), "utf8"),
   );
+  const copiedConfig = await readFile(
+    join(options.outputDir, "supabase", "config.jsonc"),
+  );
+  const copiedLock = await readFile(
+    join(options.outputDir, "supabase", "supabase.lock"),
+  );
 
   assert.deepEqual(files, ["20261213010000_rbac.sql"]);
   assert.deepEqual(copied, source);
   assert.deepEqual(result.excluded, [M08]);
   assert.equal(generated.database_operation_performed, false);
   assert.equal(generated.copied.includes(M08), false);
-  assert.equal(
-    await readFile(join(options.outputDir, "supabase", "config.jsonc"), "utf8"),
-    '{"project_id":"fixture","db":{"seed":{"enabled":true,"sql_paths":["./seed.sql"]}}}\n',
-  );
+  assert.deepEqual(copiedConfig, sourceConfig);
+  assert.deepEqual(copiedLock, sourceLock);
 });
 
 test("writes only an empty comment seed while preserving schema-only preflight", async (t) => {
@@ -128,6 +140,14 @@ test("rejects missing allowlisted migration files before creating output", async
     runBundle(options),
     /Manifest\/source mismatch; missing=20261213020000_missing\.sql/,
   );
+  await assert.rejects(readFile(options.outputDir), { code: "ENOENT" });
+});
+
+test("rejects a missing Supabase lockfile before creating output", async (t) => {
+  const options = await fixture(t);
+  await rm(join(options.root, "supabase", "supabase.lock"));
+
+  await assert.rejects(runBundle(options), /Supabase lockfile not found/);
   await assert.rejects(readFile(options.outputDir), { code: "ENOENT" });
 });
 

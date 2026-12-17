@@ -1184,5 +1184,38 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0853": {
+    "observed_at": "2026-12-17T08:53:34Z",
+    "prior_published_head": "1d18cc3586ddf086b140cf7ff5712408f3c2a9d3",
+    "ci_217": {
+      "run_id": 50013751158,
+      "state": "FAILURE",
+      "jobs": {
+        "dev_preflight_bundle": "FAILURE: frozen Supabase CLI requires supabase/supabase.lock; generator fix prepared",
+        "application": "FAILURE: pinned-checkout expectation still expected 3 after CI added a fourth pinned checkout; test fixed",
+        "database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "local_fixes": {
+      "bundle_tests": "9/9",
+      "requirements_test": "49/49",
+      "biome": "PASS",
+      "diff_check": "PASS",
+      "yaml_parse": "PASS"
+    },
+    "next_checkpoint_ci": "PENDING",
+    "subagents": {
+      "distinct_agents": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_including_orchestrator": 3,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
   }
 }

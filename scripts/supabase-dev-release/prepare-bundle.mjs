@@ -90,6 +90,7 @@ export async function prepareBundle({
   const output = resolve(outputDir);
   const manifestFile = resolve(manifestPath);
   const configFile = resolve(configPath);
+  const lockFile = join(dirname(configFile), "supabase.lock");
 
   if (output === source || inside(source, output)) {
     throw new Error(
@@ -130,12 +131,15 @@ export async function prepareBundle({
 
   if (!(await exists(configFile)))
     throw new Error(`Supabase config not found: ${configFile}`);
+  if (!(await exists(lockFile)))
+    throw new Error(`Supabase lockfile not found: ${lockFile}`);
 
   await mkdir(output, { recursive: false });
   const supabaseDir = join(output, "supabase");
   const destinationMigrations = join(supabaseDir, "migrations");
   await mkdir(destinationMigrations, { recursive: true });
   await copyFile(configFile, join(supabaseDir, "config.jsonc"));
+  await copyFile(lockFile, join(supabaseDir, "supabase.lock"));
   await writeFile(
     join(supabaseDir, "seed.sql"),
     "-- Schema-only preflight bundle: intentionally empty; no repository seed data included.\n",
