@@ -69,6 +69,30 @@ describe("protótipo M14 — agenda demonstrativa", () => {
     );
   });
 
+  it("mantém aria-controls válido ao abrir e fechar uma explicação", () => {
+    clickButton("Agenda fictícia");
+    const toggle = container.querySelector<HTMLButtonElement>(
+      "button[aria-expanded]",
+    );
+    if (!toggle) throw new Error("Explanation toggle not found");
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-controls")).toBeNull();
+
+    clickButton("Ver explicação");
+    const detailsId = toggle.getAttribute("aria-controls");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(detailsId).not.toBeNull();
+    expect(
+      detailsId ? document.getElementById(detailsId) : null,
+    ).not.toBeNull();
+
+    clickButton("Ocultar explicação");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-controls")).toBeNull();
+    expect(detailsId ? document.getElementById(detailsId) : null).toBeNull();
+  });
+
   it("limpa os detalhes abertos quando o filtro oculta o exemplo", () => {
     clickButton("Agenda fictícia");
     clickButton("Ver explicação");

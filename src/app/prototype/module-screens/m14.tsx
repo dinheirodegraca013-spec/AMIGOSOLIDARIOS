@@ -166,7 +166,11 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </p>
                 <button
                   aria-expanded={expandedAgendaExampleId === item.id}
-                  aria-controls={`m14-example-details-${item.id}`}
+                  aria-controls={
+                    expandedAgendaExampleId === item.id
+                      ? `m14-example-details-${item.id}`
+                      : undefined
+                  }
                   className="mt-4 rounded-lg border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                   onClick={() =>
                     setExpandedAgendaExampleId((current) =>
