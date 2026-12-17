@@ -447,7 +447,7 @@ export function BeneficiariesClient() {
                 className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
                 value={unitId}
                 onChange={(event) => void changeUnit(event.target.value)}
-                disabled={unitState !== "ready" || saving}
+                disabled={unitState !== "ready" || saving || editSaving}
               >
                 {units.map((unit) => (
                   <option key={unit.id} value={unit.id}>

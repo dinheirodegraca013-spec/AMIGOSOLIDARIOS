@@ -488,6 +488,66 @@ it("ignores a pending queue page after switching departments", async () => {
   expect(container.textContent).toContain("Fila de outro setor");
 });
 
+it("ignores a pending case history after switching departments", async () => {
+  const otherItem = {
+    ...item,
+    id: nextPassageId,
+    caseId: nextCaseId,
+    beneficiaryName: "Pessoa do outro setor",
+  };
+  let releaseHistory: ((response: Response) => void) | undefined;
+  const pendingHistory = new Promise<Response>((resolve) => {
+    releaseHistory = resolve;
+  });
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [
+          { id: departmentId, name: "Acolhimento" },
+          { id: otherDepartmentId, name: "Orientação" },
+        ],
+      });
+    if (url.includes(`/queue/${caseId}?departmentId=`)) return pendingHistory;
+    if (url.includes(`departmentId=${otherDepartmentId}`))
+      return queue([otherItem]);
+    if (url.includes("/queue?")) return queue([item]);
+    return Response.json({ ok: true, services: [] });
+  });
+
+  await render();
+  await selectDepartment();
+  const historyButton = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent === "Histórico",
+  ) as HTMLButtonElement;
+  await act(async () => historyButton.click());
+  await selectDepartment(otherDepartmentId);
+  expect(container.textContent).toContain("Pessoa do outro setor");
+
+  await act(async () =>
+    releaseHistory?.(
+      Response.json({
+        ok: true,
+        case: { id: caseId, beneficiaryName: "Histórico obsoleto" },
+        passages: [
+          {
+            id: passageId,
+            serviceName: "Acolhimento",
+            status: "completed",
+            arrivedAt: "2026-12-14T12:00:00.000Z",
+            events: [],
+          },
+        ],
+      }),
+    ),
+  );
+  await settle();
+
+  expect(container.textContent).not.toContain("Histórico: Histórico obsoleto");
+  expect(container.textContent).toContain("Pessoa do outro setor");
+});
+
 it("marks an inactive service on an existing passage without offering it as a destination", async () => {
   fetchMock.mockImplementation(async (input) => {
     const url = String(input);

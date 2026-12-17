@@ -574,6 +574,71 @@ describe("BeneficiariesClient", () => {
     ).toBe(false);
   });
 
+  it("locks the unit selector while a profile update is pending", async () => {
+    const twoUnits = {
+      ok: true,
+      units: [
+        { id: unitId, name: "Unidade A", code: null, status: "active" },
+        {
+          id: "6ba7b813-9dad-41d1-80b4-00c04fd430c8",
+          name: "Unidade B",
+          code: null,
+          status: "active",
+        },
+      ],
+    };
+    let finishPatch: ((value: Response) => void) | undefined;
+    const pendingPatch = new Promise<Response>((resolve) => {
+      finishPatch = resolve;
+    });
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(twoUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      )
+      .mockReturnValueOnce(pendingPatch)
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const unitSelect = container.querySelector<HTMLSelectElement>(
+      'select:not([aria-label="Buscar beneficiário por"])',
+    );
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    if (!unitSelect || !editForm || !finishPatch)
+      throw new Error("Pending profile update controls not found");
+
+    await act(async () => {
+      editForm.requestSubmit();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const lockedWhileSaving = unitSelect.disabled;
+
+    await act(async () => {
+      finishPatch?.(response({ ok: true }));
+    });
+
+    expect(lockedWhileSaving).toBe(true);
+    expect(unitSelect.disabled).toBe(false);
+  });
+
   it("updates only identity fields when the server grants permission", async () => {
     const updatedPerson = {
       ...person,

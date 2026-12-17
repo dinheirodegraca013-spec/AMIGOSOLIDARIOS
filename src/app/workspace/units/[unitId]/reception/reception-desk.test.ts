@@ -16,6 +16,7 @@ let root: Root;
 let container: HTMLDivElement;
 let fetchMock: Mock<typeof fetch>;
 let failVisitRefresh = false;
+let failBeneficiarySearch = false;
 let denyBeneficiaryDeepLink = false;
 let nextVisitsPage: number | null = null;
 let currentVisits = [
@@ -45,6 +46,7 @@ beforeEach(() => {
     },
   ];
   failVisitRefresh = false;
+  failBeneficiarySearch = false;
   denyBeneficiaryDeepLink = false;
   nextVisitsPage = null;
   fetchMock = vi
@@ -97,6 +99,8 @@ beforeEach(() => {
                 socialName: null,
               },
             });
+      if (url.includes("/beneficiaries?") && failBeneficiarySearch)
+        return Response.json({ ok: false }, { status: 503 });
       if (url.includes("/beneficiaries?"))
         return Response.json({
           ok: true,
@@ -369,6 +373,25 @@ it("searches an existing beneficiary and posts only the selected id for check-in
   expect(
     fetchMock.mock.calls.some(([url]) => String(url).includes("/queue/")),
   ).toBe(false);
+});
+
+it("clears an obsolete beneficiary-search error when the query becomes too short", async () => {
+  failBeneficiarySearch = true;
+  await render();
+  const input = container.querySelector(
+    "#beneficiary-search",
+  ) as HTMLInputElement;
+  setValue(input, "Nome");
+  await settle(300);
+  expect(container.textContent).toContain(
+    "Busca de cadastros indisponível para esta unidade.",
+  );
+
+  setValue(input, "No");
+  await settle();
+  expect(container.textContent).not.toContain(
+    "Busca de cadastros indisponível para esta unidade.",
+  );
 });
 
 it("revalidates a deep-linked beneficiary and preselects without checking in", async () => {

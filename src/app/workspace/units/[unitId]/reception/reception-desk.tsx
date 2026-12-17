@@ -23,6 +23,8 @@ const formDescriptions: Partial<Record<ReceptionFormId, string>> = {
   F01: "atendimento institucional",
   F02: "atendimento com Márcia",
 };
+const beneficiarySearchError =
+  "Busca de cadastros indisponível para esta unidade.";
 const restrictedFieldAccessApproved = false;
 const restrictedIdentitySearchApproved = false;
 const uuidPattern =
@@ -207,11 +209,17 @@ export function ReceptionDesk({
     if (searchMode === "name" && Array.from(q).length < 3) {
       setBeneficiaries([]);
       setSelectedId("");
+      setError((current) =>
+        current === beneficiarySearchError ? "" : current,
+      );
       return;
     }
     if (searchMode !== "name" && q.length === 0) {
       setBeneficiaries([]);
       setSelectedId("");
+      setError((current) =>
+        current === beneficiarySearchError ? "" : current,
+      );
       return;
     }
     let active = true;
@@ -229,7 +237,7 @@ export function ReceptionDesk({
           if (!active) return;
           if (!parsed) {
             setBeneficiaries([]);
-            setError("Busca de cadastros indisponível para esta unidade.");
+            setError(beneficiarySearchError);
             return;
           }
           setError("");
@@ -237,8 +245,7 @@ export function ReceptionDesk({
           setSelectedId("");
         })
         .catch(() => {
-          if (active)
-            setError("Busca de cadastros indisponível para esta unidade.");
+          if (active) setError(beneficiarySearchError);
         });
     }, 250);
     return () => {

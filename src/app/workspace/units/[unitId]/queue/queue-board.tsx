@@ -239,6 +239,14 @@ export function QueueBoard({
     caseId: string;
     data: CaseHistory;
   } | null>(null);
+  const historyRequestId = useRef(0);
+  const historyController = useRef<AbortController | null>(null);
+  const clearHistory = useCallback(() => {
+    historyRequestId.current += 1;
+    historyController.current?.abort();
+    historyController.current = null;
+    setHistory(null);
+  }, []);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
@@ -400,7 +408,7 @@ export function QueueBoard({
     setDepartmentId("");
     departmentIdRef.current = "";
     setServices([]);
-    setHistory(null);
+    clearHistory();
     setState({ kind: "loading" });
     setDepartmentsState("loading");
     void (async () => {
@@ -442,8 +450,11 @@ export function QueueBoard({
       pageRequestId.current += 1;
       pageController.current?.abort();
       pageController.current = null;
+      historyRequestId.current += 1;
+      historyController.current?.abort();
+      historyController.current = null;
     };
-  }, [unitId]);
+  }, [unitId, clearHistory]);
   useEffect(() => {
     if (
       !departmentId ||
@@ -454,7 +465,7 @@ export function QueueBoard({
     }
     const controller = new AbortController();
     setState({ kind: "loading" });
-    setHistory(null);
+    clearHistory();
     void readQueue(unitId, departmentId, null, controller.signal)
       .then((payload) => {
         if (!controller.signal.aborted)
@@ -464,7 +475,7 @@ export function QueueBoard({
         if (!controller.signal.aborted) setState({ kind: "error" });
       });
     return () => controller.abort();
-  }, [unitId, departmentId, departments]);
+  }, [unitId, departmentId, departments, clearHistory]);
   useEffect(() => {
     if (!isManageable) return;
     const controller = new AbortController();
@@ -671,16 +682,33 @@ export function QueueBoard({
     }
   }
   async function showHistory(caseId: string) {
+    const selectedDepartment = departmentId;
+    const requestId = ++historyRequestId.current;
+    historyController.current?.abort();
+    const controller = new AbortController();
+    historyController.current = controller;
+    setHistory(null);
+
+    function isCurrentRequest() {
+      return (
+        !controller.signal.aborted &&
+        requestId === historyRequestId.current &&
+        departmentIdRef.current === selectedDepartment
+      );
+    }
+
     try {
       const response = await fetch(
-        `/api/units/${encodeURIComponent(unitId)}/queue/${encodeURIComponent(caseId)}?departmentId=${encodeURIComponent(departmentId)}`,
+        `/api/units/${encodeURIComponent(unitId)}/queue/${encodeURIComponent(caseId)}?departmentId=${encodeURIComponent(selectedDepartment)}`,
         {
           mode: "same-origin",
           credentials: "same-origin",
           cache: "no-store",
           redirect: "error",
+          signal: controller.signal,
         },
       );
+      if (!isCurrentRequest()) return;
       if (response.status === 401 || response.status === 403) {
         setState({ kind: "error" });
         setHistory(null);
@@ -693,6 +721,7 @@ export function QueueBoard({
         return;
       }
       const body: unknown = await response.json();
+      if (!isCurrentRequest()) return;
       if (
         !object(body) ||
         body.ok !== true ||
@@ -732,10 +761,16 @@ export function QueueBoard({
         },
       });
     } catch {
-      setHistory(null);
-      setNotice("Não foi possível consultar o histórico.");
+      if (isCurrentRequest()) {
+        setHistory(null);
+        setNotice("Não foi possível consultar o histórico.");
+      }
+    } finally {
+      if (requestId === historyRequestId.current)
+        historyController.current = null;
     }
   }
+
   function startTransfer(caseId: string) {
     setTransferFor(caseId);
     setDestinationServiceId("");
@@ -786,11 +821,11 @@ export function QueueBoard({
               value={departmentId}
               onChange={(event) => {
                 resetPagination();
+                clearHistory();
                 departmentIdRef.current = event.target.value;
                 setDepartmentId(event.target.value);
                 setState({ kind: "loading" });
                 setServices([]);
-                setHistory(null);
                 setTransferFor(null);
               }}
             >
@@ -1061,7 +1096,7 @@ export function QueueBoard({
                     <button
                       type="button"
                       className="min-h-9 rounded-lg border px-3"
-                      onClick={() => setHistory(null)}
+                      onClick={clearHistory}
                     >
                       Fechar
                     </button>
