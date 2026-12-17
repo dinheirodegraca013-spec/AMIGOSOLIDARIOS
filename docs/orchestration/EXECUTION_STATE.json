@@ -624,5 +624,23 @@
       "state": "SUCCESS",
       "scope": "isolated CI only"
     }
+  },
+  "latest_goal_checkpoint_2026_12_17_1105": {
+    "observed_at": "2026-12-17T11:05:45Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "commit": "25f85c184e25d2638cd33ffd71808139d096004d",
+    "tree": "2644cac48c63e119b30ea74932e7fc07b1a961a2",
+    "pr": 4,
+    "pr_state": "open-draft",
+    "ci_232": {
+      "run_id": 50037384462,
+      "state": "SUCCESS"
+    },
+    "next_ready_tasks": 0,
+    "blockers": [
+      "hosted operational persistence and institutional grants remain gated"
+    ],
+    "hosted_dev_changed": false,
+    "production_changed": false
   }
 }

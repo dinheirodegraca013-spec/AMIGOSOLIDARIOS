@@ -305,3 +305,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - O novo preflight iniciou o Supabase local do runner, aplicou exatamente as 56 migrations do allowlist em suas versões originais e encerrou o stack; M08 foi excluída. O seed do bundle é somente comentário e não leva dados do repositório.
 - O head validado do PR #4 é `f2ee205a0148d490fc8a0d4d8e0ed0fc131b9777`, tree `46bfba82d28441a9c7774524c079a82d677ad06f`; PR continua aberto em Draft.
 - Checks Vercel Preview falharam pelo limite diário de builds, sem deployment manual. Sem alterações hosted/Production, permissões ou dados reais.
+
+## M05/M06 busca e seleção — checkpoint CI #232 — 2026-12-17
+
+- Head do PR #4: `25f85c184e25d2638cd33ffd71808139d096004d`, PR aberto em Draft.
+- M05: ao editar a busca, resultados, seleção anterior e formulário dependente são limpos. Regressão falhava antes da correção. Recepção 34/34; Biome, TypeScript, diff-check e CI #232 SUCCESS.
+- M06: resultados e seleção anteriores são limpos ao editar a busca. Testes focados 21/21; CI #231 SUCCESS.
+- A atualização de fila, status dos módulos, estado, métricas e registro de agentes foi validada localmente e será publicada no próximo checkpoint consolidado.
+- Dois subagentes read-only concluídos; pico 2 subagentes simultâneos (3 incluindo orquestrador), ativos 0. Uso observado: 5% da janela de 5h e 49% semanal; créditos zero.
+- Nenhuma escrita hosted/Production, alteração de grants/RLS, dado real ou deploy manual. Não há tarefas READY; próximos passos de persistência/API seguem condicionados aos gates institucionais.

@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T07:49:51Z",
+  "updated_at": "2026-12-17T11:05:45Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -880,7 +880,9 @@
     "public_tables": 0,
     "private_tables": 1,
     "critical_advisories": 0,
-    "security_warnings": ["auth_leaked_password_protection disabled"],
+    "security_warnings": [
+      "auth_leaked_password_protection disabled"
+    ],
     "hosted_changes": false,
     "production_changes": false,
     "hosted_operational_persistence": "0/37",
@@ -961,5 +963,33 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "operational_maturity_changed": false
+  },
+  "latest_frontend_search_integrity_checkpoint": {
+    "observed_at": "2026-12-17T11:05:45Z",
+    "commit": "25f85c184e25d2638cd33ffd71808139d096004d",
+    "ci_232": {
+      "run_id": 50037384462,
+      "state": "SUCCESS",
+      "jobs": [
+        "application",
+        "local M01-M07 migration preflight",
+        "database migrations/pgTAP/Auth/MFA/races",
+        "Gitleaks"
+      ]
+    },
+    "modules": {
+      "M05": {
+        "change": "query change clears stale beneficiary results, selection, and dependent form immediately",
+        "tests": "34/34",
+        "status": "candidate UI behavior; institutional permissions unchanged"
+      },
+      "M06": {
+        "change": "query change clears stale beneficiary results and selection immediately",
+        "tests": "21/21",
+        "status": "candidate UI behavior; institutional permissions unchanged"
+      }
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false
   }
 }

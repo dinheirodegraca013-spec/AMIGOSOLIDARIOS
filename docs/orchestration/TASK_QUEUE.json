@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:59:50Z",
+  "updated_at": "2026-12-17T11:05:45Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1534,7 +1534,7 @@
       "requirement": "clear stale beneficiary choices while a new reception search loads",
       "priority": "P1",
       "owner": "root",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "existing authorized same-unit beneficiary search"
       ],
@@ -1543,8 +1543,8 @@
         "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
       ],
       "acceptance": "changing the search immediately clears previous options, selected beneficiary and dependent form; check-in stays disabled until a result from the current search is explicitly selected; no POST while a new search is pending",
-      "evidence": "Regression reproduced before the fix: previous beneficiary remained selected after changing the query. The change handler now clears the prior result, selection and dependent form. Reception UI suite 34/34; Biome, TypeScript and git diff --check pass. CI pending.",
-      "tests": "reception-desk.test.ts 34/34; Biome 2 files; tsc --noEmit; git diff --check."
+      "evidence": "Commit 25f85c184e25d2638cd33ffd71808139d096004d; CI #232 / run 50037384462 SUCCESS nos quatro jobs (aplicação, preflight local, banco/pgTAP e Gitleaks). O teste reproduziu a falha antes da correção; recepção 34/34, Biome, TypeScript e diff-check passaram. Nenhum hosted/Production alterado.",
+      "tests": "reception-desk.test.ts 34/34; Biome 2 arquivos; tsc --noEmit; git diff --check; CI #232 SUCCESS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
