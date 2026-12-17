@@ -515,12 +515,17 @@ jobs:
             exit 1
           fi
           awk -F '│' '
-            /^[[:space:]]*[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {
-              local_version = $1
-              remote_version = $2
-              gsub(/[[:space:]]/, "", local_version)
-              gsub(/[[:space:]]/, "", remote_version)
-              if (local_version != remote_version) mismatch = 1
+            {
+              columns = split($0, cells, "│")
+              if (columns < 3) next
+              local_cell = cells[1]
+              database_cell = cells[2]
+              timestamp = "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]"
+              if (!match(local_cell, timestamp)) next
+              local_version = substr(local_cell, RSTART, RLENGTH)
+              if (!match(database_cell, timestamp)) next
+              database_version = substr(database_cell, RSTART, RLENGTH)
+              if (local_version != database_version) mismatch = 1
               count++
             }
             END {
