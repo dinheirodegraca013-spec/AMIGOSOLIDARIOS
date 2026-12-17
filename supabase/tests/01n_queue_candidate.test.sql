@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(17);
+SELECT plan(18);
 
 SELECT has_table('public','queue_cases','M06 queue case table exists');
 SELECT has_table('public','queue_passages','M06 passage table exists');
@@ -18,6 +18,7 @@ SELECT ok((SELECT count(*)=3 FROM pg_trigger WHERE tgrelid IN ('public.queue_cas
 SELECT ok(NOT EXISTS(SELECT 1 FROM pg_class c CROSS JOIN LATERAL aclexplode(COALESCE(c.relacl,acldefault('r',c.relowner))) a WHERE c.oid IN ('public.queue_cases'::regclass,'public.queue_passages'::regclass,'public.queue_passage_events'::regclass) AND a.grantee=0),'PUBLIC has no queue table privileges');
 SELECT ok(NOT has_function_privilege('anon','private.sigs_guard_queue_passage_write()','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_guard_queue_passage_write()','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_guard_queue_passage_write()','EXECUTE'),'queue trigger helper is not callable by API roles');
 SELECT ok(to_regprocedure('private.sigs_queue_create(uuid,uuid,uuid,uuid)') IS NOT NULL AND to_regprocedure('private.sigs_queue_transition(uuid,integer,text,uuid)') IS NOT NULL,'atomic create and transition procedures are present');
+SELECT ok(position('sigs_assert_queue_actor_department_scope' IN pg_get_functiondef('private.sigs_guard_queue_case_write()'::regprocedure)) > 0 AND position('sigs_assert_queue_actor_department_scope' IN pg_get_functiondef('private.sigs_guard_queue_passage_write()'::regprocedure)) > 0 AND position('sigs_assert_queue_actor_department_scope' IN pg_get_functiondef('private.sigs_guard_queue_event_write()'::regprocedure)) > 0 AND position('service_departments' IN pg_get_functiondef('private.sigs_guard_queue_passage_write()'::regprocedure)) > 0,'case, passage, and event triggers enforce actor and active service-department scope');
 SELECT ok(NOT has_function_privilege('anon','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_queue_create(uuid,uuid,uuid,uuid)','EXECUTE') AND NOT has_function_privilege('anon','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_queue_transition(uuid,integer,text,uuid)','EXECUTE'),'atomic procedures remain inaccessible to API roles pending approval');
 
 SELECT * FROM finish();
