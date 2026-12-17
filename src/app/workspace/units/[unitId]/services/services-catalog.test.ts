@@ -169,6 +169,57 @@ it("loads service departments and exposes no association writes without its own 
   expect(container.textContent).not.toContain("Encerrar");
 });
 
+it("ignores a late department response after another service panel is selected", async () => {
+  const departmentForActive = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const departmentForInactive = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+  const pending: Array<(response: Response) => void> = [];
+  vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+    if (String(input) === `/api/units/${unitId}/services`)
+      return Promise.resolve(Response.json(payload({ canManage: true })));
+    return new Promise((resolve) => pending.push(resolve));
+  });
+  await act(async () =>
+    root.render(createElement(ServicesCatalog, { unitId })),
+  );
+  const serviceRows = [...container.querySelectorAll("li")];
+  const activeButton = [
+    ...(serviceRows[0]?.querySelectorAll("button") ?? []),
+  ].find((button) => button.textContent === "Setores associados");
+  const inactiveButton = [
+    ...(serviceRows[1]?.querySelectorAll("button") ?? []),
+  ].find((button) => button.textContent === "Setores associados");
+  if (!activeButton || !inactiveButton)
+    throw new Error("Service association controls not found");
+  await act(async () => activeButton.click());
+  await act(async () => inactiveButton.click());
+  expect(pending).toHaveLength(2);
+
+  await act(async () =>
+    pending[1]?.(
+      Response.json({
+        ok: true,
+        canManageDepartments: false,
+        departments: [{ id: departmentForInactive, name: "Recepção" }],
+        associations: [],
+      }),
+    ),
+  );
+  await act(async () =>
+    pending[0]?.(
+      Response.json({
+        ok: true,
+        canManageDepartments: false,
+        departments: [{ id: departmentForActive, name: "Orientação" }],
+        associations: [],
+      }),
+    ),
+  );
+
+  expect(container.textContent).toContain("Serviço encerrado");
+  expect(container.textContent).toContain("Recepção");
+  expect(container.textContent).not.toContain("Orientação");
+});
+
 it("requires the association API to confirm its ID before reporting success", async () => {
   const departmentId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
   const fetchMock = vi

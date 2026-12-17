@@ -39,6 +39,7 @@ describe("M07 candidate screen", () => {
     expect(valid.props.initialBeneficiaryId).toBe(
       "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
     );
+    expect(valid.key).toBe("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
     expect(valid.props.invalidBeneficiaryLink).toBe(false);
 
     for (const beneficiaryId of ["not-a-uuid", ["bbbbbbbb", "cccccccc"]]) {
@@ -183,6 +184,118 @@ describe("M07 candidate screen", () => {
       container.querySelector<HTMLButtonElement>('button[type="submit"]')
         ?.disabled,
     ).toBe(false);
+  });
+
+  it("clears the draft on unit change and ignores the previous unit read", async () => {
+    let resolveFirstRead: ((response: Response) => void) | undefined;
+    const firstRead = new Promise<Response>((resolve) => {
+      resolveFirstRead = resolve;
+    });
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementationOnce(() => firstRead)
+      .mockImplementation(() =>
+        Promise.resolve(Response.json({ ok: false }, { status: 403 })),
+      );
+
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          initialBeneficiaryId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        }),
+      );
+    });
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(
+      container.querySelector<HTMLInputElement>("#request-beneficiary-id")
+        ?.value,
+    ).toBe("");
+    expect(container.textContent).toContain(
+      "A consulta da lista permanece bloqueada",
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      resolveFirstRead?.(Response.json({ ok: false }, { status: 503 }));
+      await firstRead;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.textContent).toContain(
+      "A consulta da lista permanece bloqueada",
+    );
+    expect(container.textContent).not.toContain(
+      "Não foi possível validar o acesso ao módulo",
+    );
+  });
+
+  it("does not show a prior unit submit result in the newly selected unit", async () => {
+    let resolvePriorSubmit: ((response: Response) => void) | undefined;
+    const priorSubmit = new Promise<Response>((resolve) => {
+      resolvePriorSubmit = resolve;
+    });
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementationOnce(() =>
+        Promise.resolve(Response.json({ ok: false }, { status: 403 })),
+      )
+      .mockImplementationOnce(() => priorSubmit)
+      .mockImplementation(() =>
+        Promise.resolve(Response.json({ ok: false }, { status: 403 })),
+      );
+
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          initialBeneficiaryId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Request form missing");
+    await act(async () => {
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+
+    await act(async () => {
+      resolvePriorSubmit?.(
+        Response.json(
+          { ok: true, id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" },
+          { status: 201 },
+        ),
+      );
+      await priorSubmit;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.textContent).not.toContain("Solicitação registrada");
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "A consulta da lista permanece bloqueada até a homologação institucional. O envio valida permissões próprias no servidor e no banco; nenhum histórico foi exibido.",
+    );
   });
 
   it("submits only request fields and reports the server-side access gate", async () => {

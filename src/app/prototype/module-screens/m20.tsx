@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -25,6 +25,15 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = visibleRecords.find(
     (record) => record.id === selectedId,
   );
+
+  useEffect(() => {
+    if (
+      selectedId &&
+      !visibleRecords.some((record) => record.id === selectedId)
+    ) {
+      setSelectedId(null);
+    }
+  }, [selectedId, visibleRecords]);
 
   return (
     <section aria-labelledby="m20-screen-title" className="space-y-6">

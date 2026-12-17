@@ -214,6 +214,37 @@ it("shows closed visits in a separate history view without check-out controls", 
   ).toBe(true);
 });
 
+it("refreshes the selected visits view from its first page", async () => {
+  await render();
+  const history = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Encerradas",
+  );
+  await act(async () => history?.click());
+  await settle();
+
+  const callsBeforeRefresh = fetchMock.mock.calls.length;
+  const refresh = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Atualizar visitas",
+  );
+  await act(async () => refresh?.click());
+  await settle();
+
+  const refreshCalls = fetchMock.mock.calls
+    .slice(callsBeforeRefresh)
+    .map(([url]) => String(url));
+  expect(
+    refreshCalls.some((url) => {
+      const parsed = new URL(url);
+      return (
+        parsed.pathname === `/api/units/${unitId}/reception` &&
+        parsed.searchParams.get("view") === "history" &&
+        parsed.searchParams.get("page") === null
+      );
+    }),
+  ).toBe(true);
+  expect(container.textContent).toContain("Histórico de visitas");
+});
+
 it("returns to open visits after checking in from history", async () => {
   await render();
   const history = [...container.querySelectorAll("button")].find(

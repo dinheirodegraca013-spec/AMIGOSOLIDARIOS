@@ -36,6 +36,9 @@ export async function GET(request: NextRequest) {
   if (!isAllowedAuthSameOriginRead(request)) {
     return authResponse(403, { ok: false });
   }
+  if (request.nextUrl.searchParams.size !== 0) {
+    return authResponse(400, { ok: false });
+  }
 
   let response: NextResponse | undefined;
   try {

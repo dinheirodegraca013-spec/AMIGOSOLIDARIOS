@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
   type ReceptionFieldDefinition,
   type ReceptionFormId,
@@ -38,6 +38,8 @@ export function RequestsCandidate({
   initialBeneficiaryId?: string;
   invalidBeneficiaryLink?: boolean;
 }) {
+  const activeUnitId = useRef(unitId);
+  const unitGeneration = useRef(0);
   const [state, setState] = useState<RequestsReadState | "loading">("loading");
   const [selectedFormId, setSelectedFormId] = useState<ReceptionFormId>("F01");
   const [beneficiaryId, setBeneficiaryId] = useState(
@@ -47,6 +49,19 @@ export function RequestsCandidate({
   const [equipmentRequested, setEquipmentRequested] = useState("");
   const [submissionMessage, setSubmissionMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (activeUnitId.current === unitId) return;
+    activeUnitId.current = unitId;
+    unitGeneration.current += 1;
+    setState("loading");
+    setSelectedFormId("F01");
+    setBeneficiaryId(initialBeneficiaryId ?? "");
+    setReferral("");
+    setEquipmentRequested("");
+    setSubmissionMessage("");
+    setSubmitting(false);
+  }, [initialBeneficiaryId, unitId]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,6 +82,7 @@ export function RequestsCandidate({
         } catch {
           body = null;
         }
+        if (controller.signal.aborted) return;
         setState(parseRequestsReadResponse(response.status, body));
       })
       .catch(() => {
@@ -90,6 +106,7 @@ export function RequestsCandidate({
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const submittedGeneration = unitGeneration.current;
     setSubmitting(true);
     setSubmissionMessage("");
     try {
@@ -115,6 +132,7 @@ export function RequestsCandidate({
         body = null;
       }
       const result = parseRequestsCreateResponse(response.status, body);
+      if (submittedGeneration !== unitGeneration.current) return;
       setSubmissionMessage(
         result.type === "created"
           ? `Solicitação registrada. Protocolo ${result.id}.`
@@ -123,11 +141,12 @@ export function RequestsCandidate({
             : "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
       );
     } catch {
+      if (submittedGeneration !== unitGeneration.current) return;
       setSubmissionMessage(
         "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
       );
     } finally {
-      setSubmitting(false);
+      if (submittedGeneration === unitGeneration.current) setSubmitting(false);
     }
   }
 

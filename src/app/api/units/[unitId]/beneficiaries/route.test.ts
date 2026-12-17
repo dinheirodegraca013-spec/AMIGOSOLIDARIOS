@@ -540,7 +540,13 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     ["missing required name", { socialName: "Nome" }],
     ["blank name", { fullName: " \u00a0 " }],
     ["client provenance", { fullName: "Pessoa", createdBy: userId }],
+    [
+      "forged creation timestamp",
+      { fullName: "Pessoa", created_at: "2026-01-01T00:00:00Z" },
+    ],
+    ["forged creation actor", { fullName: "Pessoa", created_by: userId }],
     ["client unit override", { fullName: "Pessoa", originUnitId: unitId }],
+    ["forged origin unit", { fullName: "Pessoa", origin_unit_id: unitId }],
     ["client ID override", { fullName: "Pessoa", id: userId }],
     ["extra personal data", { fullName: "Pessoa", cpf: "00000000000" }],
   ])("rejects %s without calling the RPC", async (_label, body) => {

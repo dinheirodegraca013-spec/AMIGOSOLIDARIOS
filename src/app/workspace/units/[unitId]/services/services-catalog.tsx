@@ -115,6 +115,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
   } | null>(null);
   const [departmentChoice, setDepartmentChoice] = useState("");
   const savingRef = useRef(false);
+  const departmentRequestRef = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -305,6 +306,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
   }
 
   async function loadDepartments(serviceId: string) {
+    const requestId = ++departmentRequestRef.current;
     setDepartmentPanel({
       serviceId,
       payload: null,
@@ -350,6 +352,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         )
       )
         throw new Error("invalid");
+      if (requestId !== departmentRequestRef.current) return;
       setDepartmentPanel({
         serviceId,
         payload: {
@@ -361,6 +364,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         error: false,
       });
     } catch {
+      if (requestId !== departmentRequestRef.current) return;
       setDepartmentPanel({
         serviceId,
         payload: null,
@@ -617,11 +621,14 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
                 <button
                   className="mt-3 min-h-10 rounded-lg border border-slate-300 px-3 text-sm"
                   type="button"
-                  onClick={() =>
-                    departmentPanel?.serviceId === service.id
-                      ? setDepartmentPanel(null)
-                      : void loadDepartments(service.id)
-                  }
+                  onClick={() => {
+                    if (departmentPanel?.serviceId === service.id) {
+                      departmentRequestRef.current += 1;
+                      setDepartmentPanel(null);
+                    } else {
+                      void loadDepartments(service.id);
+                    }
+                  }}
                 >
                   {departmentPanel?.serviceId === service.id
                     ? "Fechar setores"

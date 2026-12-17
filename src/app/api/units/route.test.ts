@@ -77,6 +77,13 @@ function request() {
   });
 }
 
+function queryRequest(search: string) {
+  return new NextRequest(`${origin}/api/units?${search}`, {
+    method: "GET",
+    headers: { Host: "127.0.0.1:3000" },
+  });
+}
+
 function postRequest(
   body: string,
   requestOrigin = origin,
@@ -128,6 +135,16 @@ describe("GET /api/units", () => {
     const response = await GET(request());
 
     expect(response.status).toBe(403);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("rejects unsupported query parameters before authentication or lookup", async () => {
+    const response = await GET(queryRequest("status=active&status=inactive"));
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ ok: false });
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.authorize).not.toHaveBeenCalled();
     expect(mocks.from).not.toHaveBeenCalled();

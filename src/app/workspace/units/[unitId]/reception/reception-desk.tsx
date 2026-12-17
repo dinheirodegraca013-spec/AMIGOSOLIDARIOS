@@ -335,6 +335,20 @@ export function ReceptionDesk({
     }
   }
 
+  async function reloadVisits() {
+    setBusy(true);
+    setError("");
+    try {
+      const firstPage = await refreshVisits(visitView);
+      setVisits(firstPage.visits);
+      setNextVisitsPage(firstPage.nextPage);
+    } catch {
+      setError("Não foi possível atualizar as visitas autorizadas.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <main className="mx-auto w-full max-w-5xl space-y-6 p-6">
       <header>
@@ -609,6 +623,14 @@ export function ReceptionDesk({
             Encerradas
           </button>
         </fieldset>
+        <button
+          className="mt-3 rounded border border-slate-400 px-3 py-2 disabled:opacity-50"
+          type="button"
+          disabled={busy}
+          onClick={() => void reloadVisits()}
+        >
+          Atualizar visitas
+        </button>
         {visits.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">
             {visitView === "open"

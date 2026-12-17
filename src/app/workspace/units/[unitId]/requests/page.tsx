@@ -24,6 +24,7 @@ export default async function UnitRequestsPage({
     rawBeneficiaryId !== undefined && initialBeneficiaryId === undefined;
   return (
     <RequestsCandidate
+      key={unitId}
       unitId={unitId}
       initialBeneficiaryId={initialBeneficiaryId}
       invalidBeneficiaryLink={invalidBeneficiaryLink}

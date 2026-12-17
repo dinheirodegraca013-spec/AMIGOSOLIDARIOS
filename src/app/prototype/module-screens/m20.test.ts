@@ -75,6 +75,18 @@ describe("protótipo M20 — detalhe local da solicitação", () => {
     expect(container.textContent).not.toContain(
       "Detalhe do exemplo selecionado",
     );
+
+    const clearFilters = [...container.querySelectorAll("button")].find(
+      (candidate) => candidate.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clearFilters) throw new Error("Limpar filtros não encontrado");
+    act(() =>
+      clearFilters.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(container.textContent).not.toContain(
+      "Detalhe do exemplo selecionado",
+    );
     expect(fetch).not.toHaveBeenCalled();
   });
 
