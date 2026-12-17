@@ -1,15 +1,15 @@
 {
   "current_execution_wave": {
-    "observed_at": "2026-12-15T21:04:15Z",
+    "observed_at": "2026-12-17T02:37:31Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
     "local_worktree": "sigs-migration-version",
     "remote_pr": 4,
-    "remote_head": "01e520d091c87767f412736d6d45b85a956931b2",
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
     "active_subagents": 0,
-    "agents_spawned_this_wave": 1,
-    "unique_reused_subagents": 0,
-    "follow_up_tasks": 0,
-    "peak_simultaneous_subagents_this_wave": 1,
+    "agents_spawned_this_wave": 2,
+    "unique_reused_subagents": 1,
+    "follow_up_tasks": 1,
+    "peak_simultaneous_subagents_this_wave": 2,
     "usage": {
       "five_hour_used_percent": 1,
       "five_hour_remaining_percent": 99,
@@ -59,13 +59,13 @@
       "public_signup": "enabled",
       "changed_this_wave": false
     },
-    "next": "Publish M05 UI privacy gate to PR #4 and verify CI; continue local candidate work while hosted schema/RBAC approval remains pending.",
+    "next": "Continue M01–M37 functional UI/API candidate work with synthetic data; hosted schema/access remain gated, and Production stays untouched.",
     "remote_ci_151": {
       "application": "SUCCESS",
       "security": "SUCCESS",
       "stack_migrations_pgtap_auth_mfa_races": "SUCCESS"
     },
-    "local_working_head": "7df6c7fcc739ac918154c37c00c086a00bdea37f"
+    "local_working_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14"
   },
   "updated_at": "2026-12-15T22:03:19Z",
   "verified": {
@@ -795,5 +795,22 @@
       "observed_rate": "unavailable"
     },
     "external_scope": "No hosted DEV or Production writes, no grants/policies/RLS changes, no real data; persistence remains disabled pending institutional approval."
+  },
+  "latest_autonomous_checkpoint": {
+    "observed_at": "2026-12-17T02:37:31Z",
+    "local_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14",
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "ci_run": 172,
+    "ci_state": "SUCCESS",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "modules_touched": ["M01", "M02", "M03", "M05", "M06", "M07", "M14", "M20", "M27"],
+    "peak_simultaneous_subagents": 2,
+    "effective_peak_including_orchestrator": 3,
+    "hosted_persistence_verified": "0/37",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false,
+    "usage_telemetry": "Current five-hour/weekly readings unavailable; prior snapshot remains historical only."
   }
 }

@@ -2,20 +2,20 @@
   "current_operational_scorecard": {
     "scope": "M01-M11 core; evidence counts only",
     "prototype_ui_routes": "11/11 core routes, 37/37 project routes present; demonstrations only",
-    "hosted_dev_persistence": "0/11 core modules verified with operational tables/data",
-    "accepted_operational_journeys": "0/1; synthetic M03-M07 pgTAP authored but not executed",
+    "hosted_dev_persistence": "0/11 core modules verified with operational hosted tables/data; synthetic DB work validated only in isolated CI.",
+    "accepted_operational_journeys": "0/1 hosted; M03-M07 candidate journey remains fail-closed.",
     "module_states": [
       {
         "id": "M01",
-        "state": "auth/unit APIs candidate; real login/MFA and roles unverified"
+        "state": "GET /api/units rejects unsupported/duplicate query params before auth/database work; 27 focused tests. CI #172 app pass; hosted roles/login remain unverified."
       },
       {
         "id": "M02",
-        "state": "catálogos/API candidate; associações escopadas; UI limpa estado após 401/403; persistência hospedada continua sem verificação."
+        "state": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified."
       },
       {
         "id": "M03",
-        "state": "beneficiary API candidate; safe link to reception; persisted journey unverified"
+        "state": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence."
       },
       {
         "id": "M04",
@@ -23,15 +23,15 @@
       },
       {
         "id": "M05",
-        "state": "authorized lookup/reception candidate; persisted check-in not verified"
+        "state": "Reception visit history refreshes first page of current view; 31 focused tests. Read access remains candidate; hosted persistence unverified."
       },
       {
         "id": "M06",
-        "state": "scoped queue API/RPC candidate; pgTAP awaits runnable CI"
+        "state": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed."
       },
       {
         "id": "M07",
-        "state": "API/UI candidate; protocol writes gated"
+        "state": "Request draft remounts on unit change, discarding prior unit state; 9 focused tests. RPC/access remain gated, no hosted persistence."
       },
       {
         "id": "M08",
@@ -48,10 +48,22 @@
       {
         "id": "M11",
         "state": "interactive schedule demo; reservation/persistence absent"
+      },
+      {
+        "id": "M14",
+        "state": "Synthetic agenda detail closes on section switch; 4 focused tests. Clinical operation remains institutionally gated."
+      },
+      {
+        "id": "M20",
+        "state": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned."
+      },
+      {
+        "id": "M27",
+        "state": "Synthetic asset detail persists while item matches filter and clears when hidden; 4 focused tests. Operational asset management remains planned."
       }
     ]
   },
-  "updated_at": "2026-12-15T21:04:15Z",
+  "updated_at": "2026-12-17T02:37:31Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -68,7 +80,7 @@
     "ci_run": 137,
     "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
     "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
-    "verified_at": "2026-12-15T05:33:19Z",
+    "verified_at": "2026-12-17T02:37:31Z",
     "preview_state": "Último Preview READY observado: commit 7297cdb; M01 e M05 respondem 200 com título correto. Deployment do head 90dfe599 está rate-limited pela cota diária.",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
@@ -77,12 +89,12 @@
     "ci_run_id": 49471096225,
     "latest_remote_note": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
-    "publication": "local_m01_candidate_committed_remote_push_blocked",
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "publication": "published_via_connected_github_account",
     "observed_at": "2026-12-15T10:22:19Z",
     "remote_pr": 4,
-    "latest_ci": 151,
-    "latest_ci_result": "SUCCESS: app, Gitleaks, isolated Supabase startup, REST schema, migrations/seed, pgTAP, Auth/MFA/recovery E2E, M01 assignment race e M03 profile race."
+    "latest_ci": 172,
+    "latest_ci_result": "SUCCESS: application, isolated Supabase stack, migrations/seed, pgTAP, Auth MFA/recovery, M01/M03 races, Gitleaks."
   },
   "modules": [
     {
@@ -90,7 +102,7 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
-      "evidence": "CI #151: Auth/MFA/recovery E2E e corrida de atribuição M01 em duas sessões passaram no stack local isolado; acesso/roles no DEV hospedado seguem sem validação institucional.",
+      "evidence": "GET /api/units rejects unsupported/duplicate query params before auth/database work; 27 focused tests. CI #172 app pass; hosted roles/login remain unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
@@ -106,7 +118,7 @@
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending. Vitest 16/16; nomes de serviço vazios/trim são rejeitados. Catálogos continuam candidatos. UI de associações remove dados/controles obsoletos após 401/403; quatro casos POST/PATCH, 14 testes focados, Biome e diff-check PASS. A autorização e persistência continuam institucionais/fechadas.",
+      "evidence": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
@@ -122,7 +134,7 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "beneficiary_create_rpc_candidate_fail_closed",
-      "evidence": "CI #151 aprovou migrations/seed, pgTAP, Auth/MFA e corrida M03 de duas sessões (v1→v2 e stale rejeitada; auditoria append-only). Código candidato; sem persistência hosted ou grants/policies abertos. Após POST 201, a UI aceita apenas UUID válido e oferece CTA para recepção; M05 revalida com GET. Não executa check-in. 22 testes focados e 65 testes integrados localmente; CI remoto da adição pendente. M03 POST substituiu INSERT direto por RPC atômica candidata com validação DB independente de AAL2, unidade/assignment ativa e permissão exata aprovada; grava somente nome/nome social, derive actor e não inventa evento de auditoria. EXECUTE segue revogado a todos os papéis API; UI/API real ainda não persiste até gate. API route 54/54, typecheck/Biome/diff PASS; pgTAP pendente CI.",
+      "evidence": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
@@ -171,7 +183,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "reception_search_gate_and_manual_queue_handoff_candidate",
-      "evidence": "UI mantém check-in/out e busca por nome/ID; CPF/telefone agora ficam ocultos até aprovação D00, com aviso ao usuário. ReceptionDesk 26/26, Biome, TypeScript e diff-check passaram localmente. API gate unchanged; persistência hosted 0/37. Check-in bem-sucedido agora oferece navegação manual ao M06 com UUID; não cria fila automaticamente. Validação cruzada M05/M06 41/41 local; remoto pendente.",
+      "evidence": "Reception visit history refreshes first page of current view; 31 focused tests. Read access remains candidate; hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
@@ -187,7 +199,7 @@
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
       "code_state": "queue_deep_link_fail_closed_manual_selection_and_m07_request_handoff",
-      "evidence": "CI #159 aprovou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery e corridas. Após seleção unit-scoped do beneficiário, M06 oferece link manual para M07; envio permanece ação separada. APIs/RPCs e permissões hosted seguem fechadas; nenhuma persistência operacional hosted foi verificada.",
+      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
@@ -203,7 +215,7 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "scoped_request_submission_candidate_manual_handoff_m06_m07_ci_159_success",
-      "evidence": "Formulário candidato envia somente unidade, UUID do beneficiário, tipo/versão, referência e equipamento F08; API verifica same-origin, AAL2 e permissões, RPC faz escrita atômica com checagens de unidade/atribuição/beneficiário. CI #159 passou migrations/seed e pgTAP; rota segue fail-closed sem grants e gates institucionais, sem persistência hosted comprovada.",
+      "evidence": "Request draft remounts on unit change, discarding prior unit state; 9 focused tests. RPC/access remain gated, no hosted persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
@@ -315,7 +327,7 @@
       "name": "Fisioterapia",
       "status": "PLANNED",
       "code_state": "clinical_access_fail_closed_tests_only",
-      "evidence": "requer homologação clínica e privacidade 2/2 testes; sem schema, grant ou fluxo clínico.",
+      "evidence": "Synthetic agenda detail closes on section switch; 4 focused tests. Clinical operation remains institutionally gated.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m14",
@@ -411,7 +423,7 @@
       "name": "Benefícios e cestas básicas",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m20",
@@ -523,7 +535,7 @@
       "name": "Patrimônio e manutenção",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "evidence": "Synthetic asset detail persists while item matches filter and clears when hidden; 4 focused tests. Operational asset management remains planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m27",
@@ -767,5 +779,18 @@
       "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
       "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225"
     }
+  },
+  "latest_verified_checkpoint": {
+    "draft": true,
+    "deployments_created": 0,
+    "hosted_dev_changed": false,
+    "observed_at": "2026-12-17T02:37:31Z",
+    "ci_state": "SUCCESS",
+    "local_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14",
+    "pr": 4,
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "production_changed": false,
+    "tree_match": "local tree 52d0d369583293c769070678105a7bd7bb2973ad equals GitHub tree",
+    "ci_run": 172
   }
 }
