@@ -181,3 +181,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #190 / run 49975645365 passed application, isolated Supabase migration/seed, all pgTAP, Auth/MFA/recovery, two-session races, and Gitleaks. `git diff --check` passed. CI #188 and #189 failed during this correction cycle; CI #190 is the final passing head.
 - PR #4 remains Draft. RLS FORCE, zero policies, grants and RPC execution remain closed. No hosted DEV, Production, real-data, or deployment changes. Hosted operational persistence remains 0/37.
 - One subagent reviewer was active (peak 1 simultaneous; 2 with the orchestrator); telemetry for 5h/weekly budgets is unavailable.
+## M07 request trigger authorization hardening — CI #192 — 2026-12-17
+
+- Request writes now require AAL2, active unit assignment, current approved role assignment, and both approved unit-scoped `requests.records.manage` and `beneficiary.identity.read` permissions. The trigger preserves same-unit beneficiary validation, server actor/time provenance, and starts requests only in `open`.
+- Request updates/deletes are blocked until a workflow is approved. Event insertion accepts only the actor’s initial `created`/`open` event; event update/delete are blocked. RLS FORCE, zero policies, and table/RPC revocations remain in force.
+- pgTAP adds checks for both trigger guards, direct request write denial without management permission, direct event denial without identity permission, and mutation denial; `plan(20)` matches 20 assertions.
+- Independent review found no blocking issues. CI #192 / run 49977506173 passed application, isolated Supabase migrations/seed, all pgTAP, Auth/MFA/recovery, both PostgreSQL races, and Gitleaks.
+- PR #4 remains Draft; no hosted DEV/Production changes or grants. Persistence remains 0/37. The M07 workflow remains a technical candidate pending institutional approval.

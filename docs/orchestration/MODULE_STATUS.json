@@ -31,7 +31,7 @@
       },
       {
         "id": "M07",
-        "state": "Request draft remounts on unit change, discarding prior unit state; 9 focused tests. RPC/access remain gated, no hosted persistence."
+        "state": "Request/event triggers now recheck AAL2, active unit assignment, approved manager + identity permissions and actor provenance; request updates/deletes and event mutation remain blocked. CI #192 all database/security jobs passed; hosted persistence remains unverified."
       },
       {
         "id": "M08",
