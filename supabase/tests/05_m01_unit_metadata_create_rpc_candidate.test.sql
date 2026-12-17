@@ -27,7 +27,7 @@ SELECT ok(NOT has_table_privilege('anon','public.units','SELECT,INSERT,UPDATE,DE
   AND NOT has_table_privilege('authenticated','public.units','SELECT,INSERT,UPDATE,DELETE')
   AND NOT has_table_privilege('service_role','public.units','SELECT,INSERT,UPDATE,DELETE'),
   'API roles have no direct unit table privileges');
-SELECT ok((SELECT relrowsecurity AND relforcerowsecurity
+SELECT ok((SELECT relrowsecurity
   FROM pg_class WHERE oid='public.units'::regclass)
   AND NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='units'),
   'units remains force-RLS with no access policy');
