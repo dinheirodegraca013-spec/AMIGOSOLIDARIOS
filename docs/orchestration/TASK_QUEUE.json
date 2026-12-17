@@ -1360,6 +1360,48 @@
       "acceptance": "Changing service/unit/professional filter and resetting demo week clears selection and stale aria-live detail message; no booking or persistence is added",
       "evidence": "Regression fixed in synthetic schedule. Focused M11 test 4/4; combined M01/M11 tests 30/30; Biome and diff-check passed locally. CI #201 passed application, isolated migrations/seed, pgTAP, Auth/MFA/recovery, races and Gitleaks.",
       "tests": "Vitest M11 4/4 (combined run 30/30); Biome PASS."
+    },
+    {
+      "id": "M02-KEYBOARD-TABS-001",
+      "module": "M02 service catalog",
+      "requirement": "operar abas do protótipo por teclado com foco e seleção coerentes",
+      "priority": "P1",
+      "owner": "ui_next_gap",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "ArrowLeft/ArrowRight movem foco e aba com retorno circular; aria-selected/tabIndex seguem a aba ativa e avisos obsoletos são limpos; sem persistência.",
+      "evidence": "Implementado localmente; CI #208 do head anterior SUCCESS.",
+      "tests": "Vitest 5/5; Biome 2 arquivos; typecheck e git diff --check PASS. Aguardando checkpoint e CI do novo head."
+    },
+    {
+      "id": "M07-DETAIL-FAIL-CLOSED-TEST-001",
+      "module": "M07 requests",
+      "requirement": "fixar por teste o contrato fechado de leitura do detalhe da solicitação",
+      "priority": "P1",
+      "owner": "api_next_gap",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "homologação institucional de RBAC permanece pendente"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
+      ],
+      "acceptance": "UUID/query inválidos retornam 400 antes da autorização; caso válido sem permissão retorna 403, sem consultar banco nem expor detalhe; rota e grants não mudam.",
+      "evidence": "Teste local novo; nenhum acesso operacional foi habilitado.",
+      "tests": "Vitest 4/4; Biome, typecheck e diff-check PASS. Aguardando checkpoint e CI do novo head."
     }
-  ]
+  ],
+  "latest_functional_increment_2026_12_17_0720": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "state": "local tests PASS; integration checkpoint pending",
+    "task_ids": [
+      "M02-KEYBOARD-TABS-001",
+      "M07-DETAIL-FAIL-CLOSED-TEST-001"
+    ],
+    "no_hosted_or_production_changes": true
+  }
 }

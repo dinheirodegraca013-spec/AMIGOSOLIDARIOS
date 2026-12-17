@@ -57,6 +57,46 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     expect(applyButton?.hasAttribute("disabled")).toBe(true);
   });
 
+  it("move foco e seleção entre abas pelas setas, inclusive com retorno circular", () => {
+    const tabButtons = [
+      ...container.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    ];
+    expect(tabButtons).toHaveLength(4);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("true");
+    expect(tabButtons[0].tabIndex).toBe(0);
+    expect(tabButtons[1].tabIndex).toBe(-1);
+
+    act(() => {
+      tabButtons[0].focus();
+      tabButtons[0].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[1]);
+    expect(tabButtons[1].getAttribute("aria-selected")).toBe("true");
+    expect(tabButtons[1].tabIndex).toBe(0);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("false");
+
+    act(() => {
+      tabButtons[1].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[0]);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("true");
+
+    act(() => {
+      tabButtons[0].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[3]);
+    expect(tabButtons[3].getAttribute("aria-selected")).toBe("true");
+  });
+
   it("adiciona um rascunho sintético somente à demonstração local", () => {
     clickButton("Criar rascunho demonstrativo");
     const resource = container.querySelector("#m02-resource");

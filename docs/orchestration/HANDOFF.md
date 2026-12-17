@@ -244,3 +244,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Supabase DEV read-only: ACTIVE_HEALTHY, 5 migrations, 0 public tables e 1 private table; sem advisory crítico e com warning de leaked-password protection desligada. Nenhum write ou ajuste Auth.
 - CI startup antigo não reproduziu nos #205–#207; tarefa marcada BLOCKED para evitar busca especulativa e reabrir somente diante de falha nova. SIGS-CORE-DEV-E2E segue bloqueado pela exigência específica de aprovação de migrations hospedadas e caminho RBAC fechado.
 - Próximo: continuar incremento local seguro do M01–M11 ou resolver gate institucional quando houver autorização específica. Preservar todos os worktrees e nenhum acesso Production.
+
+## M02 teclado e leitura M07 fechada — validação local — 2026-12-17 07:20Z
+
+- M02 agora opera as quatro abas pelas setas esquerda/direita, com foco circular, `aria-selected`/`tabIndex` sincronizados e limpeza do aviso antigo. Teste focal M02 5/5.
+- M07 ganhou teste para UUID/query inválidos (400 antes da autorização) e detalhe válido sem permissão (403, sem leitura no banco nem exposição do registro). A rota e as permissões permaneceram inalteradas; teste 4/4.
+- Vitest combinado 9/9, typecheck, Biome nos arquivos alterados e `git diff --check` PASS. CI #208 passou no checkpoint anterior; CI do novo checkpoint ainda pendente.
+- Registros de módulo, fila, estado, métricas, agentes e handoff atualizados preservando os snapshots anteriores. Nenhuma escrita Supabase hosted, migration, grant/RLS, Auth, Production ou deployment manual.

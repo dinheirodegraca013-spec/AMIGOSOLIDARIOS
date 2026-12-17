@@ -1,6 +1,13 @@
 "use client";
 
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import {
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 type CatalogTab = "Catálogos" | "Serviços e setores" | "Parâmetros" | "Versões";
@@ -61,6 +68,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     module.fields.find((field) => field.id === "operationalParameter")
       ?.options ?? [];
   const [activeTab, setActiveTab] = useState<CatalogTab>("Catálogos");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [selectedParameter, setSelectedParameter] = useState(
     parameterOptions[0] ?? "",
   );
@@ -145,6 +153,24 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     setFormOpen(false);
   }
 
+  function handleTabKeyDown(
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const nextIndex =
+      event.key === "ArrowRight"
+        ? (index + 1) % tabs.length
+        : event.key === "ArrowLeft"
+          ? (index - 1 + tabs.length) % tabs.length
+          : null;
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    setActiveTab(tabs[nextIndex]);
+    setNotice("");
+    tabRefs.current[nextIndex]?.focus();
+  }
+
   const pendingCount = records.filter((record) =>
     /candidato|pendente|não definido|não aprov/i.test(
       record.values.review ?? "",
@@ -219,11 +245,16 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 }`}
                 id={`m02-tab-${index}`}
                 key={tab}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 onClick={() => {
                   setActiveTab(tab);
                   setNotice("");
                 }}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
                 role="tab"
+                tabIndex={activeTab === tab ? 0 : -1}
                 type="button"
               >
                 {tab}

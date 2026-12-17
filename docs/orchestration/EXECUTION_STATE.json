@@ -431,6 +431,35 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "current_operational_checkpoint": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "remote_pr": 4,
+    "remote_head": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "state": "open_draft",
+    "ci_208": "SUCCESS",
+    "local_increment": [
+      "M02 accessible keyboard tabs",
+      "M07 detail route fail-closed tests"
+    ],
+    "verification": {
+      "vitest": "9/9 focused",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "diff_check": "PASS"
+    },
+    "local_changes_published": false,
+    "next": "integrate local tree by fast-forward-safe preflight and validate resulting CI",
+    "supabase_hosted_changed": false,
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "agents": {
+      "completed_this_wave": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 3,
+      "peak_including_orchestrator": 4
+    },
+    "budget_telemetry": "5-hour and weekly balances/reset times unavailable; conservative small wave"
+  },
+  "previous_operational_checkpoint_2026_12_17_0706": {
     "observed_at": "2026-12-17T07:06:00Z",
     "remote_pr": 4,
     "remote_head": "2e67658d76a9e3e0b73f5f09331ef896a0cb1e38",

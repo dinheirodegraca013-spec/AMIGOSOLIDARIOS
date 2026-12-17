@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T07:06:00Z",
+  "updated_at": "2026-12-17T07:20:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -134,6 +134,11 @@
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "latest_interaction_candidate": {
+        "observed_at": "2026-12-17T07:20:00Z",
+        "change": "Tabs operam por ArrowLeft/ArrowRight com foco circular; somente a aba ativa entra na ordem de tabulação; aviso anterior é limpo.",
+        "verification": "Vitest 5/5, Biome nos dois arquivos, typecheck e diff-check PASS; protótipo sintético, sem persistência."
       }
     },
     {
@@ -239,6 +244,11 @@
         "security": "AAL2/RBAC/unit checks and append-only event guard retained; API grants closed",
         "operational_maturity": "candidate only; hosted persistence and institutional homologation not achieved",
         "test_evidence": "CI #205 run 49993755494: all three jobs SUCCESS; CI #206 run 49994943227: application, isolated database/auth/concurrency and Gitleaks SUCCESS"
+      },
+      "latest_read_contract_test": {
+        "observed_at": "2026-12-17T07:20:00Z",
+        "change": "Cobertura da leitura do detalhe fail-closed; inválidos retornam 400 antes de autorização e IDs válidos não leem/exibem detalhe sem acesso.",
+        "verification": "Vitest 4/4, Biome, typecheck e diff-check PASS; rota e permissões inalteradas."
       }
     },
     {
@@ -837,5 +847,23 @@
     "hosted_operational_persistence": "0/37",
     "local_ci": "#205/#206/#207 SUCCESS; isolated Supabase only",
     "worktree_recovery": "M01 route/test and M08/M11/M17/unit-list pending file changes match PR blobs; older M07 request candidate is less complete and was not ported."
+  },
+  "latest_followup_2026_12_17_0720": {
+    "pr": 4,
+    "remote_head_at_start": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "ci_208": "SUCCESS",
+    "local_tests": {
+      "m02": "5/5",
+      "m07_request_detail": "4/4",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "diff_check": "PASS"
+    },
+    "working_tree_changes": [
+      "src/app/prototype/module-screens/m02.tsx",
+      "src/app/prototype/module-screens/m02.test.ts",
+      "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
+    ],
+    "publication": "pending fast-forward preflight and integration CI"
   }
 }
