@@ -24,7 +24,11 @@ async function fixture(
   const sourceDir = join(supabase, "migrations");
   await mkdir(sourceDir, { recursive: true });
   const configPath = join(supabase, "config.jsonc");
-  await writeFile(configPath, '{"project_id":"fixture"}\n', "utf8");
+  await writeFile(
+    configPath,
+    '{"project_id":"fixture","db":{"seed":{"enabled":true,"sql_paths":["./seed.sql"]}}}\n',
+    "utf8",
+  );
   for (const name of [...included, ...excluded]) {
     await writeFile(join(sourceDir, name), `-- ${name}\n`, "utf8");
   }
@@ -83,8 +87,35 @@ test("copies only the explicit versioned allowlist and preserves original bytes"
   assert.equal(generated.copied.includes(M08), false);
   assert.equal(
     await readFile(join(options.outputDir, "supabase", "config.jsonc"), "utf8"),
-    '{"project_id":"fixture"}\n',
+    '{"project_id":"fixture","db":{"seed":{"enabled":true,"sql_paths":["./seed.sql"]}}}\n',
   );
+});
+
+test("writes only an empty comment seed while preserving schema-only preflight", async (t) => {
+  const options = await fixture(t);
+  const repositorySeed = join(options.sourceDir, "..", "seed.sql");
+  await writeFile(
+    repositorySeed,
+    "insert into public.synthetic_fixture values ('must-not-copy');\n",
+    "utf8",
+  );
+
+  await runBundle(options);
+  const bundledSeed = await readFile(
+    join(options.outputDir, "supabase", "seed.sql"),
+    "utf8",
+  );
+  const generatedReadme = await readFile(
+    join(options.outputDir, "README.md"),
+    "utf8",
+  );
+
+  assert.equal(
+    bundledSeed,
+    "-- Schema-only preflight bundle: intentionally empty; no repository seed data included.\n",
+  );
+  assert.doesNotMatch(bundledSeed, /must-not-copy|insert\s+into/i);
+  assert.match(generatedReadme, /schema-only/i);
 });
 
 test("rejects missing allowlisted migration files before creating output", async (t) => {

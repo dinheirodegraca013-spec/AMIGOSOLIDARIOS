@@ -610,7 +610,10 @@
     "active_tasks": 0,
     "peak_simultaneous_agents": null,
     "second_wave_30": "not_started",
-    "unavailable": ["pico simultâneo exato", "tempos individuais"],
+    "unavailable": [
+      "pico simultâneo exato",
+      "tempos individuais"
+    ],
     "tasks": [
       {
         "id": "ci_startup_diagnosis",
@@ -1594,5 +1597,18 @@
       "M21-M25 regression review"
     ],
     "notes": "Peak counts active subagents, not delegated task count. Usage limits unavailable."
+  },
+  "latest_wave_2026_12_17_0846": {
+    "observed_at": "2026-12-17T08:46:06Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "generated Supabase preflight seed isolation",
+      "local-only CI verification for the exact M01-M07 migration bundle"
+    ],
+    "notes": "Both agents used isolated worktrees; commits reviewed and integrated locally. CI job not yet run. Usage balances unavailable."
   }
 }

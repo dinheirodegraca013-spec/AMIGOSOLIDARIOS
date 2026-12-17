@@ -10,7 +10,7 @@ From the repository root, select a new output directory outside the source tree:
 node scripts/supabase-dev-release/prepare-bundle.mjs --output C:\temp\sigs-dev-preflight
 ```
 
-The script copies the allowlisted migrations with their original 14-digit versions and copies `supabase/config.jsonc`. It refuses to overwrite an existing destination. It makes no database connection and executes no Supabase command.
+The script copies the allowlisted migrations with their original 14-digit versions and copies `supabase/config.jsonc`. Because that config points to `seed.sql`, the bundle writes a new comment-only seed file; it never copies the repository seed or its data. The bundle remains schema-only. It refuses to overwrite an existing destination and makes no database connection or Supabase CLI call.
 
 ## Preview after separate authorization
 

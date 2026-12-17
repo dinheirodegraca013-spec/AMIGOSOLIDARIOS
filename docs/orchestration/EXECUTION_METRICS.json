@@ -727,7 +727,9 @@
     "ci_state": "SUCCESS",
     "pr": 4,
     "pr_state": "open_draft",
-    "modules_touched": ["M05"],
+    "modules_touched": [
+      "M05"
+    ],
     "verification": {
       "M05_pgtap": "28 assertions passed in CI #186, including 4 authorization-denial trigger cases",
       "M05_static_plan": "28/28 assertion calls match pgTAP plan",
@@ -856,7 +858,9 @@
       "sanitized": {
         "exitCode": 1,
         "dockerDaemon": "available",
-        "categories": ["unclassified"],
+        "categories": [
+          "unclassified"
+        ],
         "containerSnapshot": "captured; 0 recognized containers"
       },
       "databaseTests": "skipped",
@@ -1150,5 +1154,35 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "manual_deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0846": {
+    "observed_at": "2026-12-17T08:46:06Z",
+    "base_head": "90bada6a987e1284d0de7650b74074c283d80216",
+    "local_commits": [
+      "4c00c62",
+      "1f7db71"
+    ],
+    "changes": [
+      "comment-only seed in generated schema-only preflight bundle",
+      "isolated local Supabase CI validation of 56 M01-M07 migrations; M08 excluded"
+    ],
+    "validation": {
+      "bundle_tests": "8/8",
+      "biome": "PASS",
+      "yaml_parse": "PASS",
+      "diff_check": "PASS",
+      "ci_execution": "PENDING"
+    },
+    "subagents": {
+      "started": 2,
+      "completed": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_including_orchestrator": 3,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
   }
 }

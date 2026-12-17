@@ -136,6 +136,11 @@ export async function prepareBundle({
   const destinationMigrations = join(supabaseDir, "migrations");
   await mkdir(destinationMigrations, { recursive: true });
   await copyFile(configFile, join(supabaseDir, "config.jsonc"));
+  await writeFile(
+    join(supabaseDir, "seed.sql"),
+    "-- Schema-only preflight bundle: intentionally empty; no repository seed data included.\n",
+    "utf8",
+  );
   for (const name of manifest.included)
     await copyFile(join(source, name), join(destinationMigrations, name));
 
@@ -164,7 +169,9 @@ export async function prepareBundle({
       "",
       "Only the reviewed, version-preserving allowlist in `manifest.json` is included. M08 is institutionally gated and excluded.",
       "",
-      "The generator copies files only; it does not connect to a database or run a Supabase command.",
+      "The configured seed path is replaced with an empty comment-only `supabase/seed.sql`, so no repository seed data is included. This remains schema-only.",
+      "",
+      "The generator does not connect to a database or run a Supabase command.",
       "",
       "After confirming the DEV target and receiving approval for hosted migrations, preview the plan:",
       "",

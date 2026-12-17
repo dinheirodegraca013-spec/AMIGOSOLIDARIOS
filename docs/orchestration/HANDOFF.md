@@ -282,3 +282,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M21–M25 revisados sem achado novo: testes focados 20/20, Biome, TypeScript e diff-check PASS.
 - O checkpoint de execução registra 6 agentes distintos, pico de 4 subagentes simultâneos (5 incluindo orquestrador), nenhum ativo ao fechar a onda. Orçamento 5h/semanal indisponível; sizing conservador.
 - A fila tem 67 tarefas e nenhuma READY; 11 BLOCKED por gates ou decisões pendentes. Supabase hospedado, grants/RLS, dados reais e Production inalterados.
+
+## Preflight local de migrations SIGS — 2026-12-17T08:46Z
+
+- Corrigido o bundle M01–M07: como `config.jsonc` referencia `seed.sql`, o gerador agora cria um arquivo exclusivamente com comentário e nunca copia o seed do repositório. Regressão com conteúdo sentinela: 8/8 testes passaram.
+- Adicionado job CI isolado com Supabase CLI 3.5.0: confere as 56 migrations incluídas, confirma M08 excluída e executa `db reset` somente no stack local gerado; encerramento do stack é `always()`. YAML, Biome e diff-check passaram; job ainda pendente de CI.
+- Alterações integradas localmente em `4c00c62` e `1f7db71`, sobre o head `90bada6`. Ainda não publicadas; PR/CI deverão ser atualizados após consolidação.
+- Onda: 2 subagentes, pico 2 simultâneos (3 incluindo orquestrador), zero ativos ao concluir. Telemetria 5h/semanal indisponível.
+- Sem escrita hosted, Production, dados reais, permissões ou deployment. A fila operacional e persistência hospedada permanecem inalteradas.

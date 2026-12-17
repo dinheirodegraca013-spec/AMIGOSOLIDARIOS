@@ -384,3 +384,101 @@ jobs:
       - name: Stop local Supabase stack
         if: always()
         run: supabase stop
+
+  dev-preflight-bundle:
+    name: Verify M01-M07 DEV bundle migrations locally
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.x
+
+      - name: Set up Supabase CLI 3.5.0
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
+        with:
+          version: 3.5.0
+
+      - name: Generate and verify the versioned local bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
+          node scripts/supabase-dev-release/prepare-bundle.mjs --output "$bundle_dir"
+          node --input-type=commonjs - "$bundle_dir" <<'NODE'
+          const assert = require("node:assert/strict");
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          const bundleDir = process.argv[2];
+          const manifest = JSON.parse(
+            fs.readFileSync(path.join(bundleDir, "manifest.json"), "utf8"),
+          );
+          const migrationDir = path.join(bundleDir, "supabase", "migrations");
+          const copied = fs.readdirSync(migrationDir).filter((name) => name.endsWith(".sql")).sort();
+          assert.equal(manifest.included.length, 56);
+          assert.equal(manifest.copied.length, 56);
+          assert.equal(copied.length, 56);
+          assert.deepEqual(copied, [...manifest.included].sort());
+          assert.ok(
+            manifest.excluded.some((entry) => entry.filename === "20261214120000_m08_referrals_candidate.sql"),
+          );
+          assert.ok(!copied.includes("20261214120000_m08_referrals_candidate.sql"));
+          assert.equal(manifest.database_operation_performed, false);
+          assert.ok(fs.existsSync(path.join(bundleDir, "supabase", "seed.sql")));
+          console.log("Verified 56 versioned migrations; M08 excluded; no seed data.");
+          NODE
+
+      - name: Start isolated local Supabase bundle stack
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
+          start_log="$RUNNER_TEMP/sigs-dev-preflight-start.log"
+          if ! docker info --format '{{.ServerVersion}}' >/dev/null 2>&1; then
+            : > "$start_log"
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" 125 unavailable
+            rm -f "$start_log"
+            echo "::error::Docker daemon is unavailable; local bundle validation was skipped."
+            exit 1
+          fi
+
+          if supabase --workdir "$bundle_dir" --debug start --runtime docker --preparation on-demand --frozen >"$start_log" 2>&1; then
+            rm -f "$start_log"
+          else
+            start_status=$?
+            node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" "$start_status" available
+            if container_snapshot="$(docker ps --all --filter 'name=^supabase_' --format '{{.Names}}|{{.State}}|{{.Status}}' 2>/dev/null)"; then
+              if ! printf '%s\n' "$container_snapshot" | node scripts/ci/summarize-supabase-containers.mjs; then
+                printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+              fi
+            else
+              printf '%s\n' '{"schemaVersion":1,"snapshotStatus":"unavailable","services":[],"omittedLines":null}'
+            fi
+            unset container_snapshot
+            rm -f "$start_log"
+            echo "::error::Isolated Supabase bundle startup failed; CLI output was withheld from public logs."
+            exit "$start_status"
+          fi
+
+      - name: Apply exactly the local bundle migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
+          supabase --workdir "$bundle_dir" db reset
+
+      - name: Stop isolated local bundle stack
+        if: always()
+        shell: bash
+        run: |
+          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
+          if [[ -d "$bundle_dir/supabase" ]]; then
+            supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
+          fi
