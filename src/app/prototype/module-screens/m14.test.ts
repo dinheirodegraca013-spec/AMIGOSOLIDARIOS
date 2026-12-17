@@ -88,4 +88,19 @@ describe("protótipo M14 — agenda demonstrativa", () => {
       "Este cartão existe apenas para demonstrar a interface.",
     );
   });
+
+  it("não reabre detalhes ao retornar para a agenda após trocar de seção", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+    expect(container.textContent).toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+
+    clickButton("Campos candidatos");
+    clickButton("Agenda fictícia");
+
+    expect(container.textContent).not.toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+  });
 });

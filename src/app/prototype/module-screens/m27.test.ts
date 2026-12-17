@@ -99,4 +99,52 @@ describe("protótipo M27 — busca local de patrimônio", () => {
       "0 de 2 exemplos visíveis",
     );
   });
+
+  it("does not restore a ficha selected before filtering it out", () => {
+    const open = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Ver ficha demonstrativa"),
+    );
+    if (!open) throw new Error("Ação de ficha demonstrativa não encontrada");
+    act(() => open.click());
+    expect(open.getAttribute("aria-expanded")).toBe("true");
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m27-asset-filter");
+    if (!search) throw new Error("Campo de busca demonstrativo não encontrado");
+    const setSearch = (value: string) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      if (!setter) throw new Error("Setter do campo de busca não encontrado");
+      act(() => {
+        setter.call(search, value);
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+        search.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+
+    setSearch("visual A");
+    const selectedCardButton = [
+      ...container.querySelectorAll("li button"),
+    ].find((button) =>
+      button.textContent?.includes("Fechar ficha demonstrativa"),
+    );
+    expect(selectedCardButton?.getAttribute("aria-expanded")).toBe("true");
+
+    setSearch("visual B");
+    expect(container.textContent).not.toContain("Exemplo visual A");
+    expect(container.textContent).not.toContain(
+      "Ficha visual de exemplo. Nenhuma alteração ou movimentação é registrada.",
+    );
+
+    setSearch("");
+    const firstCardButton = [...container.querySelectorAll("li button")].find(
+      (button) => button.textContent?.includes("Ver ficha demonstrativa"),
+    );
+    expect(firstCardButton?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.textContent).not.toContain(
+      "Ficha visual de exemplo. Nenhuma alteração ou movimentação é registrada.",
+    );
+  });
 });

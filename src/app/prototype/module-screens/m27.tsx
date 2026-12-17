@@ -3,18 +3,25 @@
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
+function filterAssets(
+  records: PrototypeModule["records"],
+  query: string,
+): PrototypeModule["records"] {
+  const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+  if (!normalizedQuery) return records;
+  return records.filter((record) =>
+    Object.values(record.values).some((value) =>
+      value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+    ),
+  );
+}
+
 export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
   const [showFieldCatalog, setShowFieldCatalog] = useState(false);
   const filteredAssets = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    if (!normalizedQuery) return module.records;
-    return module.records.filter((record) =>
-      Object.values(record.values).some((value) =>
-        value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
-      ),
-    );
+    return filterAssets(module.records, query);
   }, [module.records, query]);
 
   return (
@@ -119,7 +126,18 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
               id="m27-asset-filter"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                const nextQuery = event.target.value;
+                setQuery(nextQuery);
+                if (
+                  selectedAssetId &&
+                  !filterAssets(module.records, nextQuery).some(
+                    (asset) => asset.id === selectedAssetId,
+                  )
+                ) {
+                  setSelectedAssetId(null);
+                }
+              }}
               aria-describedby="m27-filter-help m27-filter-results"
               placeholder="Descrição, classe ou condição"
             />

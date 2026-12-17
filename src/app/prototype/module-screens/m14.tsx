@@ -101,7 +101,10 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-pressed={view === item.id}
             className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
             key={item.id}
-            onClick={() => setView(item.id)}
+            onClick={() => {
+              setView(item.id);
+              setExpandedAgendaExampleId(null);
+            }}
             type="button"
           >
             {item.label}
