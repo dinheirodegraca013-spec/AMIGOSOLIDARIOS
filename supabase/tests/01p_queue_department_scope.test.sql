@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(52);
+SELECT plan(53);
 
 SELECT has_table('public','queue_cases','M06 cases exist');
 SELECT has_table('public','queue_passages','M06 passages exist');
@@ -129,6 +129,17 @@ INSERT INTO public.user_roles(auth_user_id,role_code,scope_type,unit_id,unit_ass
   JOIN public.units unit ON unit.id=assignment.unit_id
   WHERE assignment.auth_user_id='faca1d00-0000-4000-8000-000000000071'
     AND unit.name='M06 department scope unit';
+
+SELECT throws_ok($$SELECT public.sigs_queue_create(
+  (SELECT id FROM public.units WHERE name='M06 department scope unit'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M06 synthetic beneficiary'),
+  (SELECT id FROM public.departments WHERE name='M06 department scope A'),
+  (SELECT id FROM public.services WHERE name='M06 queue service A'))$$,
+  '42501',NULL,'an unapproved role cannot create queue entries');
+UPDATE public.user_roles SET is_approved=true,approved_at=transaction_timestamp(),
+  approved_by='faca1d00-0000-4000-8000-000000000071'
+WHERE auth_user_id='faca1d00-0000-4000-8000-000000000071' AND role_code='M06_TEST_OPERATOR'
+  AND unit_id=(SELECT id FROM public.units WHERE name='M06 department scope unit');
 
 SELECT set_config('request.jwt.claims','{"sub":"faca1d00-0000-4000-8000-000000000071","aal":"aal1"}',true);
 SELECT throws_ok($$SELECT public.sigs_queue_create(
