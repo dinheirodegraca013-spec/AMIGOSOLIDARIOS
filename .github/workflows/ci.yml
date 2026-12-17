@@ -341,6 +341,46 @@ jobs:
           SIGS_LOCAL_DB_PASSWORD="$database_password" bash scripts/e2e/03-m03-profile-update-race.sh
           unset database_password
 
+      - name: Run M07 two-session request-event race
+        shell: bash
+        env:
+          SIGS_LOCAL_DB_PORT: "54322"
+        run: |
+          set -euo pipefail
+          if ! status="$(supabase status --env --output-format text 2>/dev/null)"; then
+            echo "::error::Supabase status failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          database_url="$(printf '%s\n' "$status" | sed -n "s/^DB_URL='\\(.*\\)'$/\\1/p")"
+          unset status
+          if [[ -z "$database_url" ]]; then
+            echo "::error::Supabase status did not provide the local database URL."
+            exit 1
+          fi
+          authority="${database_url#*@}"
+          database_host="${authority%%:*}"
+          database_port="${authority#*:}"
+          database_port="${database_port%%/*}"
+          if [[ "$database_host" != "127.0.0.1" || "$database_port" != "$SIGS_LOCAL_DB_PORT" ]]; then
+            unset database_url
+            echo "::error::Refusing a database target outside the approved local Supabase loopback ports."
+            exit 1
+          fi
+          if ! database_password="$(node -e 'const fs = require("node:fs"); process.stdout.write(decodeURIComponent(new URL(fs.readFileSync(0, "utf8").trim()).password));' 2>/dev/null <<<"$database_url")"; then
+            unset database_url
+            echo "::error::Supabase local database URL was invalid."
+            exit 1
+          fi
+          unset database_url
+          if [[ -z "$database_password" ]]; then
+            echo "::error::Supabase status did not provide the local database password."
+            exit 1
+          fi
+          printf '::add-mask::%s\n' "$database_password"
+          bash -n scripts/e2e/04-m07-request-event-race.sh
+          SIGS_LOCAL_DB_PASSWORD="$database_password" bash scripts/e2e/04-m07-request-event-race.sh
+          unset database_password
+
       - name: Stop local Supabase stack
         if: always()
         run: supabase stop
