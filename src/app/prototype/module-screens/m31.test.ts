@@ -48,7 +48,7 @@ describe("M31 — demonstração de ouvidoria", () => {
     expect(container.textContent).toContain("após filtros locais");
   });
 
-  it("mostra estado vazio e permite limpar filtros", () => {
+  it("permite limpar filtros e mostra estado vazio sem registros", () => {
     const category = container.querySelector<HTMLSelectElement>(
       "#m31-category-filter",
     );
@@ -57,12 +57,10 @@ describe("M31 — demonstração de ouvidoria", () => {
     if (!category || !period) throw new Error("Filtros M31 não encontrados");
 
     act(() => {
-      category.value = "Categoria inexistente";
+      category.value = "Reclamações (fictício)";
       category.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    expect(container.textContent).toContain(
-      "Nenhuma categoria demonstrativa corresponde aos filtros.",
-    );
+    expect(container.textContent).toContain("total demonstrativo de 5");
 
     act(() => {
       category.value = "all";
@@ -79,5 +77,40 @@ describe("M31 — demonstração de ouvidoria", () => {
 
     expect(container.textContent).toContain("4 categorias visíveis");
     expect(container.textContent).toContain("total demonstrativo de 12");
+
+    act(() => {
+      root.render(
+        createElement(M31PrototypeScreen, {
+          module: { ...m31, records: [] },
+        }),
+      );
+    });
+    expect(container.textContent).toContain(
+      "Nenhuma categoria demonstrativa corresponde aos filtros.",
+    );
+  });
+
+  it("remove filtro cuja categoria deixa de existir após atualizar os registros", () => {
+    const category = container.querySelector<HTMLSelectElement>(
+      "#m31-category-filter",
+    );
+    if (!category) throw new Error("Filtro de categoria não encontrado");
+
+    act(() => {
+      category.value = "Reclamações (fictício)";
+      category.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.textContent).toContain("total demonstrativo de 5");
+
+    const updatedModule = { ...m31, records: m31.records.slice(1) };
+    act(() => {
+      root.render(createElement(M31PrototypeScreen, { module: updatedModule }));
+    });
+
+    expect(
+      container.querySelector<HTMLSelectElement>("#m31-category-filter")?.value,
+    ).toBe("all");
+    expect(container.textContent).toContain("3 categorias visíveis");
+    expect(container.textContent).toContain("total demonstrativo de 7");
   });
 });

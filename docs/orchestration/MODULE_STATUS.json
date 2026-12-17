@@ -598,8 +598,8 @@
       "id": "M31",
       "name": "Ouvidoria e satisfação",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_filters_reconcile_after_source_change",
+      "evidence": "M31 focused tests 4/4 PASS; combined M10/M16/M21/M26/M29/M31/M34 29/29 PASS. UI demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m31",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:17:47Z",
+    "observed_at": "2026-12-17T03:21:34Z",
     "ci_state": "SUCCESS; CI #177 was cancelled when superseded",
-    "local_head": "db151e4",
+    "local_head": "df5a2c6",
     "pr": 4,
     "remote_head": "13784e4140db82bf95019364d317589315beb4ce",
     "production_changed": false,
-    "tree_match": "Remote M29/M34 checkpoint tree matched CI #179 SUCCESS; local M16 fix pending publication.",
-    "ci_run": 179
+    "tree_match": "Remote M16 tree matched CI #180 SUCCESS; local M31 fix pending publication.",
+    "ci_run": 180
   }
 }
