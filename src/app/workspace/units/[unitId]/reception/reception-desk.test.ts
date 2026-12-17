@@ -17,6 +17,7 @@ let container: HTMLDivElement;
 let fetchMock: Mock<typeof fetch>;
 let failVisitRefresh = false;
 let denyBeneficiaryDeepLink = false;
+let nextVisitsPage: number | null = null;
 let currentVisits = [
   {
     id: visitId,
@@ -45,6 +46,7 @@ beforeEach(() => {
   ];
   failVisitRefresh = false;
   denyBeneficiaryDeepLink = false;
+  nextVisitsPage = null;
   fetchMock = vi
     .spyOn(globalThis, "fetch")
     .mockImplementation(async (input, init) => {
@@ -52,10 +54,11 @@ beforeEach(() => {
       if (
         url.includes(`/api/units/${unitId}/reception`) &&
         (!init?.method || init.method === "GET")
-      )
+      ) {
         if (url.includes("view=history"))
           return Response.json({
             ok: true,
+            nextPage: null,
             visits: [
               {
                 ...currentVisits[0],
@@ -63,10 +66,26 @@ beforeEach(() => {
               },
             ],
           });
-        else
-          return failVisitRefresh
-            ? Response.json({ ok: false }, { status: 503 })
-            : Response.json({ ok: true, visits: currentVisits });
+        if (url.includes("page=2"))
+          return Response.json({
+            ok: true,
+            nextPage: null,
+            visits: [
+              {
+                ...currentVisits[0],
+                id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+                beneficiaryName: "Segundo nome sintético",
+              },
+            ],
+          });
+        return failVisitRefresh
+          ? Response.json({ ok: false }, { status: 503 })
+          : Response.json({
+              ok: true,
+              visits: currentVisits,
+              nextPage: nextVisitsPage,
+            });
+      }
       if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
         return denyBeneficiaryDeepLink
           ? Response.json({ ok: false }, { status: 403 })
@@ -193,6 +212,27 @@ it("shows closed visits in a separate history view without check-out controls", 
   expect(
     fetchMock.mock.calls.some(([url]) => String(url).includes("view=history")),
   ).toBe(true);
+});
+
+it("loads the next visit page and appends it to the current list", async () => {
+  nextVisitsPage = 2;
+  await render();
+  const loadMore = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Carregar mais visitas",
+  );
+  await act(async () => loadMore?.click());
+  await settle();
+
+  expect(container.textContent).toContain("Nome sintético");
+  expect(container.textContent).toContain("Segundo nome sintético");
+  expect(
+    fetchMock.mock.calls.some(([url]) => String(url).includes("page=2")),
+  ).toBe(true);
+  expect(
+    [...container.querySelectorAll("button")].some(
+      (item) => item.textContent === "Carregar mais visitas",
+    ),
+  ).toBe(false);
 });
 
 it("searches an existing beneficiary and posts only the selected id for check-in", async () => {

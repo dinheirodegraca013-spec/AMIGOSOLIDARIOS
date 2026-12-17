@@ -55,7 +55,7 @@ function request(path: string, method = "GET", body?: unknown) {
 }
 function query(data: unknown) {
   const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in", "is", "not", "order", "limit"])
+  for (const method of ["select", "eq", "in", "is", "not", "order", "range"])
     q[method] = vi.fn(() => q);
   q.maybeSingle = vi.fn().mockResolvedValue({ data, error: null });
   // biome-ignore lint/suspicious/noThenProperty: Supabase query builders are thenable.
@@ -118,6 +118,7 @@ describe("M05 reception API candidate", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       ok: true,
+      nextPage: null,
       visits: [
         {
           id: visitId,
@@ -135,6 +136,8 @@ describe("M05 reception API candidate", () => {
     >;
     expect(q.eq).toHaveBeenCalledWith("unit_id", unitId);
     expect(q.is).toHaveBeenCalledWith("checked_out_at", null);
+    expect(q.range).toHaveBeenCalledWith(0, 50);
+    expect(q.order).toHaveBeenNthCalledWith(2, "id", { ascending: true });
   });
 
   it("lists only closed visits in history view", async () => {
@@ -157,6 +160,7 @@ describe("M05 reception API candidate", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
       ok: true,
+      nextPage: null,
       visits: [{ id: visitId, checkedOutAt: visit.checked_out_at }],
     });
     const q = mocks.from.mock.results[0].value as Record<
@@ -165,6 +169,44 @@ describe("M05 reception API candidate", () => {
     >;
     expect(q.not).toHaveBeenCalledWith("checked_out_at", "is", null);
     expect(q.order).toHaveBeenCalledWith("checked_in_at", { ascending: false });
+    expect(q.order).toHaveBeenNthCalledWith(2, "id", { ascending: false });
+  });
+
+  it("returns the next page only when an extra visit exists", async () => {
+    const visits = Array.from({ length: 51 }, (_, index) => ({
+      id: `${index.toString(16).padStart(8, "0")}-aaaa-4aaa-8aaa-aaaaaaaaaaaa`,
+      beneficiary_id: beneficiaryId,
+      checked_in_at: "2026-12-14T12:00:00Z",
+      checked_out_at: null,
+      version: 1,
+    }));
+    mocks.from.mockImplementation((table: string) =>
+      table === "reception_visits"
+        ? query(visits)
+        : query([{ id: beneficiaryId, full_name: "Nome", social_name: null }]),
+    );
+    const response = await GET(
+      request(`/api/units/${unitId}/reception?page=2`),
+      { params: Promise.resolve({ unitId }) },
+    );
+    expect(response.status).toBe(200);
+    const payload = await response.json();
+    expect(payload.nextPage).toBe(3);
+    expect(payload.visits).toHaveLength(50);
+    const q = mocks.from.mock.results[0].value as Record<
+      string,
+      ReturnType<typeof vi.fn>
+    >;
+    expect(q.range).toHaveBeenCalledWith(50, 100);
+  });
+
+  it("rejects malformed pagination before creating an authenticated client", async () => {
+    const response = await GET(
+      request(`/api/units/${unitId}/reception?page=0`),
+      { params: Promise.resolve({ unitId }) },
+    );
+    expect(response.status).toBe(400);
+    expect(mocks.createClient).not.toHaveBeenCalled();
   });
 
   it("creates a check-in only for the active unit and same-unit beneficiary", async () => {

@@ -18,6 +18,7 @@ type Visit = {
   version: number;
 };
 type VisitView = "open" | "history";
+type VisitPage = { visits: Visit[]; nextPage: number | null };
 const formDescriptions: Partial<Record<ReceptionFormId, string>> = {
   F01: "atendimento institucional",
   F02: "atendimento com Márcia",
@@ -64,8 +65,14 @@ function parseBeneficiary(
     return null;
   return value.beneficiary as Beneficiary;
 }
-function parseVisits(value: unknown): Visit[] | null {
-  if (!object(value) || value.ok !== true || !Array.isArray(value.visits))
+function parseVisits(value: unknown): VisitPage | null {
+  if (
+    !object(value) ||
+    value.ok !== true ||
+    !Array.isArray(value.visits) ||
+    (value.nextPage !== null &&
+      (!Number.isSafeInteger(value.nextPage) || (value.nextPage as number) < 2))
+  )
     return null;
   return value.visits.every(
     (item) =>
@@ -79,7 +86,10 @@ function parseVisits(value: unknown): Visit[] | null {
       (item.checkedOutAt === null || typeof item.checkedOutAt === "string") &&
       Number.isSafeInteger(item.version),
   )
-    ? (value.visits as Visit[])
+    ? {
+        visits: value.visits as Visit[],
+        nextPage: value.nextPage as number | null,
+      }
     : null;
 }
 
@@ -99,6 +109,7 @@ export function ReceptionDesk({
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formStatus, setFormStatus] = useState("");
   const [visits, setVisits] = useState<Visit[]>([]);
+  const [nextVisitsPage, setNextVisitsPage] = useState<number | null>(null);
   const [visitView, setVisitView] = useState<VisitView>("open");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -118,12 +129,13 @@ export function ReceptionDesk({
   );
 
   const refreshVisits = useCallback(
-    async (view: VisitView = "open") => {
+    async (view: VisitView = "open", page = 1) => {
       const url = new URL(
         `/api/units/${unitId}/reception`,
         window.location.origin,
       );
       if (view === "history") url.searchParams.set("view", "history");
+      if (page > 1) url.searchParams.set("page", String(page));
       const response = await fetch(url.toString(), {
         cache: "no-store",
       });
@@ -138,9 +150,14 @@ export function ReceptionDesk({
 
   useEffect(() => {
     let active = true;
+    setVisits([]);
+    setNextVisitsPage(null);
     void refreshVisits(visitView)
       .then((parsed) => {
-        if (active) setVisits(parsed);
+        if (active) {
+          setVisits(parsed.visits);
+          setNextVisitsPage(parsed.nextPage);
+        }
       })
       .catch(() => {
         if (active)
@@ -252,8 +269,13 @@ export function ReceptionDesk({
       setFormValues({});
       setFormStatus("");
       try {
-        setVisitView("open");
-        setVisits(await refreshVisits("open"));
+        if (visitView === "open") {
+          const firstPage = await refreshVisits("open");
+          setVisits(firstPage.visits);
+          setNextVisitsPage(firstPage.nextPage);
+        } else {
+          setVisitView("open");
+        }
       } catch {
         setError(
           "Check-in registrado, mas não foi possível atualizar a lista de visitas.",
@@ -287,9 +309,27 @@ export function ReceptionDesk({
       );
       if (!response.ok)
         throw new Error("Check-out não autorizado ou indisponível.");
-      setVisits(await refreshVisits());
+      const firstPage = await refreshVisits();
+      setVisits(firstPage.visits);
+      setNextVisitsPage(firstPage.nextPage);
     } catch {
       setError("Check-out não autorizado ou indisponível.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadMoreVisits() {
+    if (nextVisitsPage === null || busy) return;
+    const view = visitView;
+    setBusy(true);
+    setError("");
+    try {
+      const page = await refreshVisits(view, nextVisitsPage);
+      setVisits((current) => [...current, ...page.visits]);
+      setNextVisitsPage(page.nextPage);
+    } catch {
+      setError("Não foi possível carregar mais visitas autorizadas.");
     } finally {
       setBusy(false);
     }
@@ -554,7 +594,7 @@ export function ReceptionDesk({
             className="rounded border border-slate-400 px-3 py-2 disabled:opacity-60"
             type="button"
             aria-pressed={visitView === "open"}
-            disabled={visitView === "open"}
+            disabled={busy || visitView === "open"}
             onClick={() => setVisitView("open")}
           >
             Em andamento
@@ -563,7 +603,7 @@ export function ReceptionDesk({
             className="rounded border border-slate-400 px-3 py-2 disabled:opacity-60"
             type="button"
             aria-pressed={visitView === "history"}
-            disabled={visitView === "history"}
+            disabled={busy || visitView === "history"}
             onClick={() => setVisitView("history")}
           >
             Encerradas
@@ -603,6 +643,16 @@ export function ReceptionDesk({
             ))}
           </ul>
         )}
+        {nextVisitsPage !== null ? (
+          <button
+            className="mt-3 rounded border border-slate-400 px-3 py-2 disabled:opacity-50"
+            type="button"
+            disabled={busy}
+            onClick={() => void loadMoreVisits()}
+          >
+            {busy ? "Carregando…" : "Carregar mais visitas"}
+          </button>
+        ) : null}
       </section>
       <p className="text-sm text-slate-600">
         Exceções de saída esquecida, desistência, visita interrompida, saída sem

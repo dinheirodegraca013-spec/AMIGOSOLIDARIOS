@@ -10,19 +10,31 @@ import {
 } from "./shared";
 
 type Row = Record<string, unknown>;
+const visitPageSize = 50;
+const visitFetchSize = visitPageSize + 1;
+const maximumVisitPage = 10_000;
+
 function isRow(value: unknown): value is Row {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export async function GET(request: NextRequest, context: RouteContext) {
   const rawUnitId = (await context.params).unitId;
-  const requestedView = request.nextUrl.searchParams.get("view");
+  const params = request.nextUrl.searchParams;
+  const viewValues = params.getAll("view");
+  const pageValues = params.getAll("page");
+  const requestedView = viewValues[0] ?? null;
+  const pageValue = pageValues[0];
+  const page = pageValue === undefined ? 1 : Number(pageValue);
   if (
     !validUuid(rawUnitId) ||
-    request.nextUrl.searchParams.size > 1 ||
-    (request.nextUrl.searchParams.size === 1 &&
-      !request.nextUrl.searchParams.has("view")) ||
-    (requestedView !== null && requestedView !== "history")
+    [...params.keys()].some((key) => key !== "view" && key !== "page") ||
+    viewValues.length > 1 ||
+    pageValues.length > 1 ||
+    (requestedView !== null && requestedView !== "history") ||
+    (pageValue !== undefined && !/^[1-9]\d*$/.test(pageValue)) ||
+    !Number.isSafeInteger(page) ||
+    page > maximumVisitPage
   )
     return authResponse(400, { ok: false });
   const unitId = rawUnitId.toLowerCase();
@@ -39,10 +51,20 @@ export async function GET(request: NextRequest, context: RouteContext) {
         : visitsQuery.is("checked_out_at", null);
     const { data, error } = await visitsQuery
       .order("checked_in_at", { ascending: requestedView !== "history" })
-      .limit(100);
-    if (error || !Array.isArray(data) || !data.every(isRow))
+      .order("id", { ascending: requestedView !== "history" })
+      .range(
+        (page - 1) * visitPageSize,
+        (page - 1) * visitPageSize + visitPageSize,
+      );
+    if (
+      error ||
+      !Array.isArray(data) ||
+      data.length > visitFetchSize ||
+      !data.every(isRow)
+    )
       return authResponse(503, { ok: false }, checked.response);
-    const visits = data.map((row) => ({
+    const hasMore = data.length > visitPageSize;
+    const visits = data.slice(0, visitPageSize).map((row) => ({
       id: row.id,
       beneficiaryId: row.beneficiary_id,
       checkedInAt: row.checked_in_at,
@@ -97,7 +119,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
       return authResponse(503, { ok: false }, checked.response);
     return authResponse(
       200,
-      { ok: true, visits: namedVisits },
+      {
+        ok: true,
+        visits: namedVisits,
+        nextPage: hasMore && page < maximumVisitPage ? page + 1 : null,
+      },
       checked.response,
     );
   } catch {
