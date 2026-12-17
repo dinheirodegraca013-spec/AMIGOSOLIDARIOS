@@ -207,3 +207,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M11 agora limpa a seleção e o anúncio `aria-live` de detalhes obsoletos quando filtros mudam ou a semana demonstrativa é reiniciada.
 - Testes focados combinados: 30/30; Biome nos quatro arquivos e `git diff --check` passaram. CI #201 ainda pendente para o checkpoint com essas mudanças.
 - M04 foi revisado sem falha reproduzível (1 teste e Biome passaram; sem edição). Três subagentes atuaram em paralelo no pico (quatro agentes incluindo o principal). Nenhuma rota, migration, permissão ou ambiente hosted foi alterado por estas correções de UI.
+
+## Validação UI M01/M11 — CI #201 — 2026-12-17 05:37Z
+
+- CI #201 / run 49984800952 passou nos três jobs: aplicação (incluindo build), migrations/seed + pgTAP + Auth/MFA/recovery + corridas M01/M03, e Gitleaks.
+- Os testes focados de M01/M11 passaram 30/30; Biome e diff-check passaram. A fila tem 65 tarefas; não há tarefa READY e 10 permanecem bloqueadas por gates documentados.
+- O PR #4 continua Draft. Persistência hospedada continua 0/37; sem migration hosted, grants, policies, dados reais, Production ou deployment.

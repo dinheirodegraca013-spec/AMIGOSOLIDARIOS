@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:32:58Z",
+  "updated_at": "2026-12-17T05:37:57Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1340,7 +1340,7 @@
         "src/app/workspace/units/units-list.test.ts"
       ],
       "acceptance": "One status region announces successful creation; authorization failure still clears/does not announce success; no database or access behavior changes",
-      "evidence": "Regression fixed: removed the duplicate live region. Focused units-list tests 26/26 and Biome passed locally; CI #201 pending. UI interaction only, no operational persistence.",
+      "evidence": "Regression fixed: removed the duplicate live region. Focused units-list tests 26/26 and Biome passed locally; CI #201 passed application, isolated migrations/seed, pgTAP, Auth/MFA/recovery, races and Gitleaks. UI interaction only, no operational persistence.",
       "tests": "Vitest units-list 26/26; Biome PASS."
     },
     {
@@ -1356,7 +1356,7 @@
         "src/app/prototype/module-screens/m11.test.ts"
       ],
       "acceptance": "Changing service/unit/professional filter and resetting demo week clears selection and stale aria-live detail message; no booking or persistence is added",
-      "evidence": "Regression fixed in synthetic schedule. Focused M11 test 4/4; combined M01/M11 tests 30/30; Biome and diff-check passed locally. CI #201 pending.",
+      "evidence": "Regression fixed in synthetic schedule. Focused M11 test 4/4; combined M01/M11 tests 30/30; Biome and diff-check passed locally. CI #201 passed application, isolated migrations/seed, pgTAP, Auth/MFA/recovery, races and Gitleaks.",
       "tests": "Vitest M11 4/4 (combined run 30/30); Biome PASS."
     }
   ]
