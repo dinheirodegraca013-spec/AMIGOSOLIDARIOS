@@ -169,7 +169,11 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                     <td className="px-4 py-4" key={column.id}>
                       {column.id === "record" ? (
                         <button
-                          aria-controls="m37-selected-record"
+                          aria-controls={
+                            selectedRecordId === record.id
+                              ? "m37-selected-record"
+                              : undefined
+                          }
                           aria-expanded={selectedRecordId === record.id}
                           className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           onClick={() =>

@@ -32,6 +32,29 @@ function selectExample(record: string) {
 }
 
 describe("protótipo M37 — consulta de itens fictícios", () => {
+  it("mantém cada aria-controls apontando para um detalhe existente", () => {
+    const controlledButtons = () =>
+      [...container.querySelectorAll<HTMLButtonElement>("tbody button")].filter(
+        (button) => button.hasAttribute("aria-controls"),
+      );
+
+    expect(controlledButtons()).toHaveLength(0);
+
+    selectExample("F08 de exemplo");
+
+    const controls = controlledButtons();
+    expect(controls).toHaveLength(1);
+    expect(controls[0]?.getAttribute("aria-controls")).toBe(
+      "m37-selected-record",
+    );
+    expect(
+      container.querySelector(`#${controls[0]?.getAttribute("aria-controls")}`),
+    ).not.toBeNull();
+
+    selectExample("F08 de exemplo");
+    expect(controlledButtons()).toHaveLength(0);
+  });
+
   it("abre e fecha detalhes sem executar movimentação", () => {
     selectExample("F08 de exemplo");
 
