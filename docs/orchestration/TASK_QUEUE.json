@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:37:57Z",
+  "updated_at": "2026-12-17T06:51:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -155,10 +155,10 @@
         "supabase/tests/03_m07_request_create_scope_candidate.test.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "PR #4: candidato M07 tem formulário explícito, API com AAL2/RBAC/escopo, RPC atômico fechado e triggers de request/event que repetem permissões aprovadas sob FOR SHARE, mantêm provenance e bloqueiam mutações não homologadas; link M06→M07 usa só UUID validado, sem submissão automática. CI #194 aprovou aplicação, migrations/seed, pgTAP (20 M07 assertions), Auth/MFA/recovery, corridas e Gitleaks. Hosted/Production e grants permanecem inalterados; aceite institucional pendente.",
-      "commit": "27afaca55397626574e33bd335b7a6161f96aa45",
+      "evidence": "Closed candidate remains fail-closed. CI #205 passed migrations/seed and pgTAP with 21 planned assertions; CI #206 passed application, migrations/seed, pgTAP, Auth MFA/recovery, M01/M03 races, the M07 two-session initial-event race, and Gitleaks. Race invariant: one initial event committed, concurrent duplicate rejected. No hosted grants, policies, migration, data, or Production changes.",
+      "commit": "20fe310873d23575675b3ca1940dd0088fe91f2c",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "CI #192 e #194 SUCCESS em aplicação, migrations/seed, pgTAP (20 assertions em 03_m07_request_create_scope_candidate), Auth/MFA/recovery, corridas e Gitleaks; testes exigem o lock FOR SHARE e planos conferidos."
+      "tests": "CI #205 run 49993755494 SUCCESS; CI #206 run 49994943227 SUCCESS in all three jobs, including the M07 event-race script."
     },
     {
       "id": "M08-001",

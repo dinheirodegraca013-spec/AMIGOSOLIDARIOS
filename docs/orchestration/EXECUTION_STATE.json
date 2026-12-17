@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:20:42Z",
+  "updated_at": "2026-12-17T06:51:00Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -431,44 +431,45 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-17T06:20:42Z",
-    "branch": "codex/sigs-pr4-ui-followup-2026-12-17 (worktree based on PR head e838cde)",
-    "working_code_base": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "observed_at": "2026-12-17T06:51:00Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_base": "b856c6889e0ea53431dde3e0b638e6f4e465c164",
+    "local_candidate": "c004119834d80bd22fe7ca39a4a6dd3a25afaed3",
     "remote_pr": 4,
-    "remote_head": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
-    "remote_pr_state": "open_draft; 159 changed files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
-    "status": "M08/M17 local UI fixes and clean-install dependency correction validated; based on exact PR head e838cde; this candidate awaits publication/CI; 0 READY and 10 BLOCKED",
+    "remote_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+    "tree": "2cf2d4e8f0eedf8926b83051414f04a22e6eb143",
+    "remote_pr_state": "open_draft; 161 changed files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
+    "status": "M07 initial request-event row lock and synthetic two-session race are covered; CI #205/#206 pass. API remains fail-closed; hosted operational persistence not approved or verified.",
     "latest_local_tests": {
-      "full_vitest": "1337/1337 across 133 files (npm/package-lock clean install)",
-      "M08_M17": "10/10 focused tests",
-      "typecheck": "PASS from npm lockfile install",
-      "biome": "PASS on 5 changed source/config files",
-      "diff_check": "PASS"
+      "bash_syntax": "PASS",
+      "pgtap_plan": "21/21, CI #205 PASS",
+      "m07_race": "PASS in CI #206, one event; duplicate rejected",
+      "app_tests": "CI #206 SUCCESS",
+      "typecheck_lint_build": "CI #206 SUCCESS"
     },
     "hosted_dev": {
       "changed_this_wave": false,
-      "status": "ACTIVE_HEALTHY",
-      "public_tables": 0,
+      "status": "ACTIVE_HEALTHY; last read-only inventory showed zero public tables",
       "hosted_persistence_verified": "0/37"
     },
     "production_changed": false,
     "deployment_created": false,
     "active_subagents": 0,
-    "distinct_subagents": 3,
-    "peak_simultaneous_subagents_this_turn": 3,
-    "peak_including_orchestrator": 4,
-    "budget_telemetry": "five-hour and weekly usage unavailable; no synthetic estimates",
+    "distinct_subagents": 2,
+    "peak_simultaneous_subagents_this_turn": 1,
+    "peak_including_orchestrator": 2,
+    "budget_telemetry": "five-hour and weekly usage unavailable; no estimates",
     "queue": {
       "task_count": 65,
       "ready": 0,
       "blocked": 10
     },
-    "prior_remote_ci": {
-      "run": 203,
-      "run_id": 49986788717,
+    "ci": {
+      "run": 206,
+      "run_id": 49994943227,
       "state": "SUCCESS",
-      "commit": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
-      "scope": "prior PR checkpoint only; does not include current uncommitted candidate"
-    }
+      "commit": "20fe310873d23575675b3ca1940dd0088fe91f2c"
+    },
+    "next": "Continue the next safe, independent core task; retain DEV migration scope and institutional access gates."
   }
 }

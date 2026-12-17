@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:20:42Z",
+  "updated_at": "2026-12-17T06:51:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,12 +7,12 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "head_sha": "20fe310873d23575675b3ca1940dd0088fe91f2c",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
-      "changed_files": 56,
-      "observed_at": "2026-12-15T05:33:19Z",
-      "note": "PR #4 aberto em Draft, head 90dfe599. A branch contém as 37 demos M01–M37; main/Production não alteradas."
+      "changed_files": 161,
+      "observed_at": "2026-12-17T06:51:00Z",
+      "note": "PR #4 permanece em Draft; tree do head publicado confere com o candidato local; nenhum merge, deployment manual, hosted DB ou Production alterado."
     },
     "ci": {
       "current": {
@@ -438,6 +438,19 @@
         "previous_ready_preview": "7297cdb",
         "live_spot_check": "M01 and M05 titles correct, HTTP 200"
       }
+    },
+    "ci_current": {
+      "run": 206,
+      "run_id": 49994943227,
+      "state": "SUCCESS",
+      "commit": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49994943227",
+      "jobs": {
+        "application": "SUCCESS",
+        "isolated_database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      },
+      "scope": "M07 initial request-event serialization and two-session race; one immutable event persisted; duplicate rejected."
     }
   },
   "unavailable": [
@@ -922,46 +935,69 @@
     "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
   },
   "current_execution_wave": {
-    "observed_at": "2026-12-17T06:20:42Z",
-    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
-    "local_worktree": "sigs-pr4-ui-followup",
+    "observed_at": "2026-12-17T06:51:00Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "sigs-pr4-m07-race (detached verified tree)",
+    "local_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
     "remote_pr": 4,
-    "remote_head": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
-    "pr_state": "open_draft; 159 files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
+    "remote_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+    "tree": "2cf2d4e8f0eedf8926b83051414f04a22e6eb143",
+    "pr_state": "open_draft; 161 changed files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
     "active_subagents": 0,
-    "distinct_subagents": 3,
-    "peak_simultaneous_subagents": 3,
-    "peak_including_orchestrator": 4,
+    "distinct_subagents": 2,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
     "max_subagents": 100,
     "verified_deliveries": [
-      "M08 accessible detail focus/return",
-      "M17 empty-state clear-filters action",
-      "direct devDependency @supabase/auth-js 2.120.1 recorded in package.json/package-lock.json"
+      "M07 initial-event race serialized by request-row FOR UPDATE",
+      "pgTAP assertion plan 21/21",
+      "two-session local Supabase CI race: exactly one event; duplicate rejected"
     ],
     "verification": {
-      "vitest": "1337/1337, 133 files, npm dependencies",
-      "typecheck": "PASS",
-      "biome": "PASS, 5 files",
-      "diff_check": "PASS"
+      "bash_syntax": "PASS",
+      "pgtap_plan": "21/21; CI #205 PASS",
+      "m07_two_session_race": "PASS in CI #206",
+      "application_and_security": "PASS in CI #206"
     },
-    "ci": "pending for this candidate; CI #203 validates prior checkpoint only",
-    "task_queue": {
-      "count": 65,
-      "ready": 0,
-      "blocked": 10
+    "ci": {
+      "run": 206,
+      "run_id": 49994943227,
+      "state": "SUCCESS"
     },
     "usage": {
       "five_hour_remaining_percent": null,
       "weekly_remaining_percent": null,
       "observed_consumption_rate": "unavailable",
       "reserve_percent": "not measurable",
-      "observed_at": "2026-12-17T06:20:42Z",
-      "advice": "Do not infer quota balances; use small validated waves."
+      "observed_at": "2026-12-17T06:51:00Z",
+      "advice": "Telemetria não disponível; manter ondas pequenas e conservadoras."
+    },
+    "task_queue": {
+      "count": 65,
+      "ready": 0,
+      "blocked": 10
     },
     "hosted_dev_changed": false,
-    "hosted_dev_readonly": "ACTIVE_HEALTHY; 0 public tables",
+    "hosted_dev_readonly": "ACTIVE_HEALTHY; 0 public tables (last verified read-only check)",
     "production_changed": false,
     "hosted_persistence_verified": "0/37",
-    "next": "Publish isolated fast-forward candidate to Draft PR, then inspect its CI; continue DEV integration only with approved migration scope."
+    "next": "Proceed to the next independent M01–M11 candidate that preserves closed access; hosted migration and institutional RBAC gates remain pending."
+  },
+  "previous_ui_followup_2026_12_17": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
+    "remote_head_at_observation": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "verified_deliveries": [
+      "M08 accessible detail focus/return",
+      "M17 empty-state clear-filters action",
+      "direct devDependency @supabase/auth-js 2.120.1 in package.json/package-lock.json"
+    ],
+    "verification": {
+      "vitest": "1337/1337 in 133 files",
+      "typecheck": "PASS",
+      "biome": "PASS on five files",
+      "diff_check": "PASS"
+    },
+    "ci_at_observation": "pending; subsequent CI #204 passed for that candidate"
   }
 }

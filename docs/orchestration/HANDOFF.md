@@ -228,3 +228,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Dev Supabase consultado read-only: `ACTIVE_HEALTHY`, 0 tabelas públicas; hosted persistence 0/37. Nenhuma migration/grant hospedada, Production ou deploy alterado.
 - Três subagentes somente leitura concluídos; pico três simultâneos. Limites de 5h/semanal não expostos pelo runtime.
 - O candidato local ainda aguarda commit, push fast-forward e CI. CI #203 valida somente o checkpoint anterior `e838cde`; não atribuir esse resultado ao código atual.
+
+
+## Handoff M07 concorrência — CI #206 — 2026-12-17T06:51:00Z
+
+- M07 serializa o primeiro evento com `FOR UPDATE`; CI #205 passou migrations/seed e pgTAP com plano 21/21.
+- O teste novo de duas sessões passou no CI #206: a primeira inserção confirmou; a duplicata concorrente foi rejeitada pelo guard; exatamente um evento persistiu no Supabase local descartável. Aplicação, Auth/MFA, corridas M01/M03 e Gitleaks também passaram.
+- PR #4 Draft head `20fe310873d23575675b3ca1940dd0088fe91f2c`; tree `2cf2d4e8f0eedf8926b83051414f04a22e6eb143` validado. Persistência hosted permanece 0/37; nenhum hosted/Production, grant, policy ou deployment manual alterado.
+- Próxima tarefa: seguir para outro incremento autorizado do núcleo. Aplicação hosted de migrations continua bloqueada pela decisão de escopo e pelo drift; não habilitar grants/RLS.

@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T06:20:42Z",
+  "updated_at": "2026-12-17T06:51:00Z",
   "agents": [
     {
       "id": "root",
@@ -1529,19 +1529,18 @@
     "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
   },
   "current_wave": {
-    "observed_at": "2026-12-17T06:20:42Z",
-    "started": 3,
-    "completed": 3,
+    "observed_at": "2026-12-17T06:51:00Z",
+    "started": 2,
+    "completed": 2,
     "active": 0,
-    "peak_simultaneous": 3,
-    "peak_including_orchestrator": 4,
+    "peak_simultaneous": 1,
+    "peak_including_orchestrator": 2,
     "max_subagents": 100,
     "per_agent_cost": "unavailable",
     "task_scope": [
-      "read-only DEV migration authority review",
-      "read-only PR branch reconciliation",
-      "read-only orchestration diff/history audit"
+      "read-only M07 event serialization review",
+      "implement and integrate M07 two-session CI race"
     ],
-    "note": "Three distinct subagents completed; peak three concurrent. No hosted writes or Production access."
+    "note": "Two distinct subagents completed sequentially; observed peak one concurrent subagent. No hosted writes, grants, policies or Production access."
   }
 }

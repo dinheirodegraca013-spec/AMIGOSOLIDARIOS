@@ -2,7 +2,7 @@
   "current_operational_scorecard": {
     "scope": "M01-M11 core; evidence counts only",
     "prototype_ui_routes": "11/11 core routes, 37/37 project routes present; demonstrations only",
-    "hosted_dev_persistence": "0/11 core modules verified with operational hosted tables/data; synthetic DB work validated only in isolated CI.",
+    "hosted_dev_persistence": "0/11 core modules verified with operational hosted tables/data; M07 candidate was validated only in isolated CI.",
     "accepted_operational_journeys": "0/1 hosted; M03-M07 candidate journey remains fail-closed.",
     "module_states": [
       {
@@ -31,7 +31,7 @@
       },
       {
         "id": "M07",
-        "state": "Request/event triggers recheck AAL2, active unit assignment, approved manager + identity permissions, lock authorization rows with FOR SHARE, and preserve actor provenance; request mutation remains blocked. CI #194 full isolated validation passed; hosted persistence remains unverified."
+        "state": "Closed M07 candidate now serializes initial request events with FOR UPDATE; pgTAP plan 21/21 and CI #205 passed. CI #206 also passed a real two-session race (one event persists; duplicate rejected), application, Auth/MFA, M01/M03 races, and Gitleaks. No hosted persistence; institutional approval and access grants remain closed."
       },
       {
         "id": "M08",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T06:20:42Z",
+  "updated_at": "2026-12-17T06:51:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -221,8 +221,8 @@
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "scoped_request_submission_candidate_manual_handoff_m06_m07_ci_159_success",
-      "evidence": "Request draft remounts on unit change, discarding prior unit state; 9 focused tests. RPC/access remain gated, no hosted persistence.",
+      "code_state": "closed_request_candidate_event_serialization_two_session_race_ci_206",
+      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
@@ -231,6 +231,14 @@
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "latest_verified_candidate": {
+        "frontend": "M07 route/form and validated manual M06 handoff exist; candidate UI remains fail-closed",
+        "backend": "request RPC and write guards tested in isolated database",
+        "integration": "local migration + pgTAP + two-session PostgreSQL race passed CI #206",
+        "security": "AAL2/RBAC/unit checks and append-only event guard retained; API grants closed",
+        "operational_maturity": "candidate only; hosted persistence and institutional homologation not achieved",
+        "test_evidence": "CI #205 run 49993755494: all three jobs SUCCESS; CI #206 run 49994943227: application, isolated database/auth/concurrency and Gitleaks SUCCESS"
       }
     },
     {
@@ -791,23 +799,26 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T04:06:20Z",
+    "observed_at": "2026-12-17T06:51:00Z",
     "ci_state": "SUCCESS",
-    "local_head": "23766a1",
+    "local_head": "c004119834d80bd22fe7ca39a4a6dd3a25afaed3",
     "pr": 4,
-    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
+    "remote_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
     "production_changed": false,
-    "tree_match": "M05 trigger RBAC candidate tree matches local and remote; CI #186 passed application, isolated migrations/pgTAP/Auth-MFA/races and Gitleaks.",
-    "ci_run": 186,
+    "tree_match": "local tree 2cf2d4e8f0eedf8926b83051414f04a22e6eb143 equals published PR tree; CI #206 full success including M07 two-session event race.",
+    "ci_run": 206,
+    "ci_run_id": 49994943227,
     "hosted_persistence_verified": "0/37",
     "deployment_created": false
   },
   "latest_local_validation": {
-    "observed_at": "2026-12-17T06:20:42Z",
-    "full_vitest": "1337/1337 across 133 files, npm install",
-    "M08_M17": "10/10 focused",
-    "typecheck": "PASS",
-    "biome": "PASS on five touched files",
-    "ci": "pending for current candidate"
+    "observed_at": "2026-12-17T06:51:00Z",
+    "vitest": "CI #206 SUCCESS (test count not reported here); local npm test could not start because vitest is absent in this worktree",
+    "typecheck": "PASS in CI #206",
+    "biome": "PASS in CI #206",
+    "diff_check": "PASS",
+    "m07_pgtap": "plan 21/21; CI #205 database suite SUCCESS",
+    "m07_concurrency": "two-session PostgreSQL test PASS in CI #206: duplicate rejected; exactly one event persisted",
+    "ci": "SUCCESS #206 across application, database/Auth/concurrency and Gitleaks"
   }
 }
