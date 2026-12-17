@@ -1,11 +1,13 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(20);
+SELECT plan(21);
 SELECT ok(current_user = 'postgres', 'candidate assertions run as migration owner');
 SELECT ok(position('sigs_assert_request_manager' IN pg_get_functiondef('private.sigs_validate_request_unit_scope()'::regprocedure)) > 0
   AND position('sigs_assert_request_manager' IN pg_get_functiondef('private.sigs_guard_request_event_write()'::regprocedure)) > 0
   AND position('FOR SHARE OF user_role, role_assignment, role_permission' IN pg_get_functiondef('private.sigs_assert_request_manager(uuid,uuid)'::regprocedure)) > 0,
   'request and event triggers repeat approved actor scope checks and lock authorization rows');
+SELECT ok(position('FOR UPDATE' IN pg_get_functiondef('private.sigs_guard_request_event_write()'::regprocedure)) > 0,
+  'initial created events serialize on their request row');
 
 -- Owner-run synthetic fixture. API-role grants and policies remain closed.
 INSERT INTO auth.users(id)

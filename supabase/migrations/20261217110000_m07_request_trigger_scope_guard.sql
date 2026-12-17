@@ -101,6 +101,11 @@ BEGIN
     RAISE EXCEPTION 'Request event history is append-only.' USING ERRCODE = '42501';
   END IF;
   PERFORM private.sigs_assert_request_manager(actor, NEW.unit_id);
+  -- Serialize first-event creation per request before inspecting its history.
+  PERFORM 1 FROM public.requests AS request
+  WHERE request.id = NEW.request_id AND request.unit_id = NEW.unit_id
+    AND request.created_by = actor AND request.status = 'open'
+  FOR UPDATE;
   IF NEW.event_type IS DISTINCT FROM 'created' OR NEW.previous_status IS NOT NULL
      OR NEW.next_status IS DISTINCT FROM 'open' OR NOT EXISTS (
        SELECT 1 FROM public.requests AS request
