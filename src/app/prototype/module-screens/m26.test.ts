@@ -105,4 +105,30 @@ describe("protótipo M26 — quadro demonstrativo", () => {
       ),
     ).toBe(false);
   });
+
+  it("does not reopen a detail if its record disappears and later returns", () => {
+    const viewButton =
+      container.querySelector<HTMLButtonElement>("tbody button");
+    if (!viewButton) throw new Error("Ação de detalhe não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes demonstrativos");
+
+    const selectedId = m26.records[0]?.id;
+    if (!selectedId) throw new Error("Registro sintético não encontrado");
+    const withoutSelected = {
+      ...m26,
+      records: m26.records.filter(({ id }) => id !== selectedId),
+    };
+    act(() =>
+      root.render(
+        createElement(M26PrototypeScreen, { module: withoutSelected }),
+      ),
+    );
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+
+    act(() => root.render(createElement(M26PrototypeScreen, { module: m26 })));
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+  });
 });

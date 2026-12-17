@@ -518,8 +518,8 @@
       "id": "M26",
       "name": "Tarefas e processos internos",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M26 focused tests 3/3 PASS; combined M10/M21/M26 tests 12/12 PASS. Demo only; API/persistence remain absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m26",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:04:17Z",
-    "ci_state": "SUCCESS",
-    "local_head": "44299a3",
+    "observed_at": "2026-12-17T03:07:11Z",
+    "ci_state": "IN_PROGRESS",
+    "local_head": "0ff74f2",
     "pr": 4,
     "remote_head": "0413bc4a8b6837e82f16e3846c26803a6e207d6b",
     "production_changed": false,
-    "tree_match": "Remote M10 checkpoint tree matched local; CI #176 passed. M21 fix and refreshed metrics are pending publication.",
-    "ci_run": 176
+    "tree_match": "M21 checkpoint published; CI #177 running. Local M26 fix and metrics pending publication.",
+    "ci_run": 177
   }
 }

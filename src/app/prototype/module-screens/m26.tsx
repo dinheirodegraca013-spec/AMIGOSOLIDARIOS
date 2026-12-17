@@ -26,6 +26,9 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [module.records, query, statusFilter]);
   const selectedRecord = module.records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
 
   return (
     <main className="space-y-6" aria-labelledby="m26-title">
