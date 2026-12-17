@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "snapshot": "Supabase DEV migration history inspected read-only on 2026-12-17",
+  "included": [
+    "20261127014040_revoke_public_execute_rls_auto_enable.sql",
+    "20261209002056_sigs_recovery_grants.sql",
+    "20261209071345_sigs_auth_recovery_grant_limits.sql",
+    "20261209084738_optimize_sigs_auth_recovery_rls_initplan.sql",
+    "20261211211621_harden_public_default_privileges.sql"
+  ]
+}

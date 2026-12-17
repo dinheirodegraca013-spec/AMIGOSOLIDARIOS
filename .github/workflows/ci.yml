@@ -386,7 +386,7 @@ jobs:
         run: supabase stop
 
   dev-preflight-bundle:
-    name: Verify M01-M07 DEV bundle migrations locally
+    name: Verify M01-M07 against hosted DEV migration history locally
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -411,6 +411,7 @@ jobs:
           set -euo pipefail
           bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
           node scripts/supabase-dev-release/prepare-bundle.mjs --output "$bundle_dir"
+          node scripts/supabase-dev-release/prepare-mixed-history.mjs --source "$bundle_dir" --output "$RUNNER_TEMP/sigs-dev-mixed-history"
           node --input-type=commonjs - "$bundle_dir" <<'NODE'
           const assert = require("node:assert/strict");
           const fs = require("node:fs");
@@ -435,12 +436,15 @@ jobs:
           console.log("Verified 56 versioned migrations; M08 excluded; no seed data.");
           NODE
 
-      - name: Start isolated local Supabase bundle stack
+      - name: Verify mixed-history fixture builder
+        run: node --test scripts/supabase-dev-release/prepare-mixed-history.test.mjs
+
+      - name: Start isolated local baseline-history stack
         shell: bash
         run: |
           set -euo pipefail
-          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
-          start_log="$RUNNER_TEMP/sigs-dev-preflight-start.log"
+          bundle_dir="$RUNNER_TEMP/sigs-dev-mixed-history"
+          start_log="$RUNNER_TEMP/sigs-dev-mixed-history-start.log"
           if ! docker info --format '{{.ServerVersion}}' >/dev/null 2>&1; then
             : > "$start_log"
             node scripts/ci/summarize-supabase-start-failure.mjs "$start_log" 125 unavailable
@@ -463,22 +467,71 @@ jobs:
             fi
             unset container_snapshot
             rm -f "$start_log"
-            echo "::error::Isolated Supabase bundle startup failed; CLI output was withheld from public logs."
+            echo "::error::Isolated Supabase baseline startup failed; CLI output was withheld from public logs."
             exit "$start_status"
           fi
 
-      - name: Apply exactly the local bundle migrations
+      - name: Create the five-version baseline history
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture_dir="$RUNNER_TEMP/sigs-dev-mixed-history"
+          supabase --workdir "$fixture_dir" db reset
+
+      - name: Add the full allowlist and reconcile missing versions locally
         shell: bash
         run: |
           set -euo pipefail
           bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
-          supabase --workdir "$bundle_dir" db reset
+          fixture_dir="$RUNNER_TEMP/sigs-dev-mixed-history"
+          cp "$bundle_dir"/supabase/migrations/*.sql "$fixture_dir/supabase/migrations/"
+
+          dry_run_log="$RUNNER_TEMP/sigs-dev-mixed-dry-run.log"
+          if ! supabase --workdir "$fixture_dir" db push --local --include-all --dry-run >"$dry_run_log" 2>&1; then
+            echo "::error::Local mixed-history dry run failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+          if ! grep --quiet '20261214120000_m08_referrals_candidate.sql' "$bundle_dir/manifest.json"; then
+            echo "::error::The allowlist manifest did not record the M08 exclusion."
+            exit 1
+          fi
+          if grep --quiet '20261214120000_m08_referrals_candidate.sql' "$dry_run_log"; then
+            echo "::error::The local migration plan unexpectedly includes gated M08."
+            exit 1
+          fi
+          rm -f "$dry_run_log"
+
+          if ! supabase --workdir "$fixture_dir" db push --local --include-all --yes >/dev/null 2>&1; then
+            echo "::error::Local mixed-history migration apply failed; CLI output was withheld from public logs."
+            exit 1
+          fi
+
+          history_log="$RUNNER_TEMP/sigs-dev-mixed-history-list.log"
+          if ! supabase --workdir "$fixture_dir" migration list --local >"$history_log" 2>&1; then
+            echo "::error::Local migration history could not be read; CLI output was withheld from public logs."
+            exit 1
+          fi
+          awk -F '|' '
+            /^[[:space:]]*[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {
+              local_version = $1
+              remote_version = $2
+              gsub(/[[:space:]]/, "", local_version)
+              gsub(/[[:space:]]/, "", remote_version)
+              if (local_version != remote_version) mismatch = 1
+              count++
+            }
+            END {
+              if (count != 56 || mismatch) exit 1
+              printf "Verified %d matching local migration history entries.\n", count
+            }
+          ' "$history_log"
+          rm -f "$history_log"
 
       - name: Stop isolated local bundle stack
         if: always()
         shell: bash
         run: |
-          bundle_dir="$RUNNER_TEMP/sigs-dev-preflight"
+          bundle_dir="$RUNNER_TEMP/sigs-dev-mixed-history"
           if [[ -d "$bundle_dir/supabase" ]]; then
             supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
           fi
