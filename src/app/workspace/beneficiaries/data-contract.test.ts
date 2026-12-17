@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   buildBeneficiaryListPath,
   buildReceptionRegistrationPath,
-  buildRequestCreationPath,
   parseAuthorizedUnits,
   parseBeneficiaryList,
 } from "./data-contract";
@@ -17,14 +16,6 @@ describe("beneficiaries UI response contracts", () => {
     );
     expect(buildReceptionRegistrationPath("invalid", personId)).toBeNull();
     expect(buildReceptionRegistrationPath(unitId, "invalid")).toBeNull();
-  });
-
-  it("builds the request link with only unit and beneficiary UUIDs", () => {
-    expect(buildRequestCreationPath(unitId, personId)).toBe(
-      `/workspace/units/${unitId}/requests?beneficiaryId=${personId}`,
-    );
-    expect(buildRequestCreationPath("invalid", personId)).toBeNull();
-    expect(buildRequestCreationPath(unitId, "invalid")).toBeNull();
   });
 
   it("builds an encoded search path and preserves q across pages", () => {

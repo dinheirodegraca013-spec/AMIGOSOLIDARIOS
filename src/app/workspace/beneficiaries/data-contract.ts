@@ -27,18 +27,6 @@ export function buildReceptionRegistrationPath(
   return `/workspace/units/${encodeURIComponent(unitId.toLowerCase())}/reception?${params.toString()}`;
 }
 
-export function buildRequestCreationPath(
-  unitId: string,
-  beneficiaryId: string,
-): string | null {
-  if (!UUID_PATTERN.test(unitId) || !UUID_PATTERN.test(beneficiaryId))
-    return null;
-  const params = new URLSearchParams({
-    beneficiaryId: beneficiaryId.toLowerCase(),
-  });
-  return `/workspace/units/${encodeURIComponent(unitId.toLowerCase())}/requests?${params.toString()}`;
-}
-
 export function buildBeneficiaryListPath(
   unitId: string,
   page: number,
