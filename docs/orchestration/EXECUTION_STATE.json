@@ -1,50 +1,54 @@
 {
-  "current_operational_checkpoint":   {
-    "observed_at": "2026-12-17T04:06:20Z",
+  "current_operational_checkpoint": {
+    "observed_at": "2026-12-17T05:42:30Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "working_code_head": "23766a1",
+    "working_code_head": "c22933966f791657e3c75927af39ded0875a2c63",
     "remote_pr": 4,
-    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
-    "status": "M05 trigger RBAC hardening; CI #186 success; hosted persistence and institutional gates unchanged",
+    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
+    "status": "M01 fail-closed RPC candidate CI #199 green; M01/M11 UI fixes CI #201 green; documentation checkpoint CI #202 green; 0 READY and 10 BLOCKED",
     "latest_local_tests": {
-      "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
-      "M02": "14/14 focused; Biome/diff-check PASS",
-      "M01": "CI #151 Auth/MFA/recovery E2E + assignment race PASS",
-      "M07": "52/52 focused across five files; TypeScript, Biome and diff-check PASS; CI #159 application and database suites SUCCESS",
-      "M08": "4/4 focal; typecheck and Biome PASS",
-      "M05_M07": "CI #159 candidate journey pgTAP PASS; M06→M07 handoff manual; hosted persistence and grants remain closed",
-      "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
+      "M01_create_route": "26/26",
+      "M01_unit_list": "26/26; duplicate live success announcement removed",
+      "M11": "4/4; filters/reset clear stale detail announcement",
+      "M01_M11_combined": "30/30",
+      "M04": "1/1 review test; no edit",
+      "biome": "PASS on touched UI/backend files",
+      "typecheck": "PASS",
+      "diff_check": "PASS for M01/M11 touched files"
     },
-    "database_ci": {
-      "latest_observed_run": 186,
-      "state": "SUCCESS isolated Supabase stack, migrations/seed, pgTAP, Auth/MFA/recovery and concurrency checks",
+    "latest_code_ci": {
+      "run": 201,
+      "run_id": 49984800952,
+      "state": "SUCCESS",
       "application": "SUCCESS",
+      "migrations_pgtap_auth_mfa_races": "SUCCESS",
       "gitleaks": "SUCCESS",
-      "database_tests": "SUCCESS",
-      "scope_note": "CI local isolated only; hosted DEV operations remain disabled/unverified."
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
     },
-    "dev": {
-      "project": "ephujmowttoqckmlizpm",
-      "state": "ACTIVE_HEALTHY",
-      "hosted_migrations": 5,
-      "public_tables": 0,
-      "public_signup": "enabled",
+    "latest_checkpoint_ci": {
+      "run": 202,
+      "run_id": 49985377790,
+      "state": "SUCCESS",
+      "all_jobs": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
+    },
+    "hosted_dev": {
       "changed_this_wave": false,
-      "inventory_observed_at": "2026-12-15T10:13:51Z",
-      "security_advisor": "leaked-password protection disabled; read-only observation"
+      "latest_known_readonly_inventory": "2026-12-15: 5 migrations, 0 public tables; not re-read this cycle",
+      "hosted_persistence_verified": "0/37"
     },
     "production_changed": false,
-    "ci_run": 186,
-    "ci_run_id": 49972362070,
-    "ci_state": "SUCCESS",
-    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49972362070",
-    "tree_sha": "f3dc375a211fb78dcb9660def0f8f681d27924df",
-    "local_remote_tree_match": true,
+    "deployment_created": false,
     "active_subagents": 0,
-    "peak_simultaneous_subagents_this_turn": 1,
-    "budget_telemetry": "unavailable for five-hour and weekly windows"
+    "peak_simultaneous_subagents_this_turn": 3,
+    "budget_telemetry": "fresh five-hour and weekly readings unavailable; conservative wave used",
+    "queue": {
+      "task_count": 65,
+      "ready": 0,
+      "blocked": 10
+    }
   },
-  "updated_at": "2026-12-17T04:06:20Z",
+  "updated_at": "2026-12-17T05:42:30Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -161,19 +165,19 @@
   },
   "agents": {
     "active_subagents_observed": 0,
-    "root_active": true,
-    "peak_concurrent_subagents_this_wave": 7,
+    "root_active": false,
+    "peak_concurrent_subagents_this_wave": 3,
     "total_slots": 101,
     "max_subagents": 100,
-    "timing_and_cost": "indisponíveis",
-    "note": "0 subagentes ativos no snapshot; 12 tarefas distintas delegadas nesta rodada, pico simultâneo observado de 7. Máximo 100 não foi usado.",
+    "timing_and_cost": "unavailable",
+    "note": "Four distinct subagents completed this cycle (M01 security, M01 UI, M04 UI review, M11 UI); peak simultaneous 3 subagents (4 including orchestrator).",
     "snapshot": {
       "active_subagents": 0,
-      "root_active": true,
-      "observed_at": "2026-12-15T08:10:00Z",
+      "root_active": false,
+      "observed_at": "2026-12-17T05:42:30Z",
       "total_slots": 101,
       "max_subagents": 100,
-      "note": "0 subagentes ativos ao fechar o lote; pico observado nesta rodada: 7 simultâneos."
+      "note": "Wave finished; four distinct subagents, peak 3 concurrent."
     },
     "wave_2026_12_14_acceleration_09": {
       "dispatched_tasks": 16,
@@ -218,18 +222,13 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 151,
-    "run_id": 49516132244,
+    "run": 201,
+    "run_id": 49984800952,
     "state": "SUCCESS",
-    "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
-    "observed_at": "2026-12-15T10:13:12Z",
-    "jobs": {
-      "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
-      "gitleaks": "SUCCESS"
-    },
-    "summary": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram."
+    "application": "SUCCESS",
+    "migrations_pgtap_auth_mfa_races": "SUCCESS",
+    "gitleaks": "SUCCESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
   },
   "latest_local_verification": {
     "observed_at": "2026-12-15T08:10:00Z",
@@ -245,30 +244,19 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "active_work": [
-    "M05 CPF/telefone search options hidden until D00 approval; internal-ID and name search retained.",
-    "M03-M07 hosted persistence remains gated by formal schema/RBAC approval."
+    "M01 API remains fail-closed: RBAC read path/privileges and RPC EXECUTE require approved institutional path; authority and field allowlist pending.",
+    "No READY tasks; ten BLOCKED tasks remain in task queue."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 151,
-    "run_id": 49516132244,
+    "run": 202,
+    "run_id": 49985377790,
     "state": "SUCCESS",
-    "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
-    "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
-    "observed_at": "2026-12-15T10:13:12Z",
-    "jobs": {
-      "application": "SUCCESS",
-      "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
-      "gitleaks": "SUCCESS"
-    },
-    "summary": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram."
+    "all_jobs": "SUCCESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
   },
-  "latest_ci_result": "Stack Supabase isolado, REST schemas, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03 passaram.",
-  "pending_ci": {
-    "commit": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
-    "state": "not published yet",
-    "next": "publish to authorized PR branch, then verify CI"
-  },
+  "latest_ci_result": "CI #202 SUCCESS; CI #201 passed M01/M11 code and isolated DB suites.",
+  "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
     "current_ci": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
@@ -382,5 +370,50 @@
     "routes_200": "37/37",
     "synthetic_warning": "37/37",
     "note": "Teste HTTP, não interação completa de navegador."
+  },
+  "previous_checkpoint_20261217_0406": {
+    "observed_at": "2026-12-17T04:06:20Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_head": "23766a1",
+    "remote_pr": 4,
+    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
+    "status": "M05 trigger RBAC hardening; CI #186 success; hosted persistence and institutional gates unchanged",
+    "latest_local_tests": {
+      "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
+      "M02": "14/14 focused; Biome/diff-check PASS",
+      "M01": "CI #151 Auth/MFA/recovery E2E + assignment race PASS",
+      "M07": "52/52 focused across five files; TypeScript, Biome and diff-check PASS; CI #159 application and database suites SUCCESS",
+      "M08": "4/4 focal; typecheck and Biome PASS",
+      "M05_M07": "CI #159 candidate journey pgTAP PASS; M06→M07 handoff manual; hosted persistence and grants remain closed",
+      "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
+    },
+    "database_ci": {
+      "latest_observed_run": 186,
+      "state": "SUCCESS isolated Supabase stack, migrations/seed, pgTAP, Auth/MFA/recovery and concurrency checks",
+      "application": "SUCCESS",
+      "gitleaks": "SUCCESS",
+      "database_tests": "SUCCESS",
+      "scope_note": "CI local isolated only; hosted DEV operations remain disabled/unverified."
+    },
+    "dev": {
+      "project": "ephujmowttoqckmlizpm",
+      "state": "ACTIVE_HEALTHY",
+      "hosted_migrations": 5,
+      "public_tables": 0,
+      "public_signup": "enabled",
+      "changed_this_wave": false,
+      "inventory_observed_at": "2026-12-15T10:13:51Z",
+      "security_advisor": "leaked-password protection disabled; read-only observation"
+    },
+    "production_changed": false,
+    "ci_run": 186,
+    "ci_run_id": 49972362070,
+    "ci_state": "SUCCESS",
+    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49972362070",
+    "tree_sha": "f3dc375a211fb78dcb9660def0f8f681d27924df",
+    "local_remote_tree_match": true,
+    "active_subagents": 0,
+    "peak_simultaneous_subagents_this_turn": 1,
+    "budget_telemetry": "unavailable for five-hour and weekly windows"
   }
 }

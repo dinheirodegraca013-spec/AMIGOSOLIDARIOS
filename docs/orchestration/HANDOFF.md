@@ -213,3 +213,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #201 / run 49984800952 passou nos três jobs: aplicação (incluindo build), migrations/seed + pgTAP + Auth/MFA/recovery + corridas M01/M03, e Gitleaks.
 - Os testes focados de M01/M11 passaram 30/30; Biome e diff-check passaram. A fila tem 65 tarefas; não há tarefa READY e 10 permanecem bloqueadas por gates documentados.
 - O PR #4 continua Draft. Persistência hospedada continua 0/37; sem migration hosted, grants, policies, dados reais, Production ou deployment.
+
+## Estado consolidado — CI #202 — 2026-12-17 05:42Z
+
+- Último código validado: M01/M11 em CI #201; registro documental mais recente CI #202. PR #4 Draft no head `cc3c259e459e0a1193d73b675ec8c5b792ae6f59`.
+- Fila: 65 tarefas; 0 READY; 10 BLOCKED. O próximo avanço operacional depende de decisão institucional para o caminho RBAC e a autoridade/allowlist de M01; consulta DEV mais recente continua sendo somente leitura de 15/12 e não foi repetida nesta rodada.
+- Agentes neste ciclo: 4 subagentes distintos concluídos, pico simultâneo 3 (4 incluindo o orquestrador); telemetria atual de cotas de 5h/semanal indisponível.

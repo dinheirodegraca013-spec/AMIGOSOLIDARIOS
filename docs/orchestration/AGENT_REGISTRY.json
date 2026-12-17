@@ -6,12 +6,21 @@
     "max_subagents": 100
   },
   "current_wave": {
-    "observed_at": "2026-12-17T04:06:20Z",
-    "started": 2,
-    "completed": 2,
+    "observed_at": "2026-12-17T05:42:30Z",
+    "started": 4,
+    "completed": 4,
     "active": 0,
-    "peak_simultaneous": 1,
-    "per_agent_cost": "unavailable"
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01 unit-create security review",
+      "M01 units-list status announcement",
+      "M04 no-change interaction review",
+      "M11 stale detail announcement"
+    ],
+    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
   },
   "unavailable": [
     "tempo individual",
@@ -391,13 +400,13 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T04:06:20Z",
+  "updated_at": "2026-12-17T05:42:30Z",
   "agents": [
     {
       "id": "root",
-      "status": "IN_PROGRESS",
-      "task": "corrigir integridade dos registros remotos, acompanhar CI #115 e avançar M01–M08",
-      "branch": "Draft PR #2; head 91eade023d05ed8c59bc56f551d1e0f55d380729",
+      "status": "COMPLETED",
+      "task": "published fail-closed M01 RPC candidate, M01/M11 UI interaction fixes, validated CI #201/#202; no READY tasks remain",
+      "branch": "PR #4 Draft; head cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
@@ -541,6 +550,38 @@
       "started_at": "unavailable",
       "specialty": "CI diagnosis",
       "observed_at": "2026-12-15T04:29:22Z"
+    },
+    {
+      "id": "m01_security_review",
+      "status": "COMPLETED",
+      "task": "Read-only review of M01 SECURITY DEFINER/RBAC candidate",
+      "branch": "PR #4 candidate",
+      "specialty": "M01 security",
+      "result": "No bypass found; route remains fail-closed because RBAC reads and RPC EXECUTE are closed."
+    },
+    {
+      "id": "m01_units_ui",
+      "status": "COMPLETED",
+      "task": "Remove duplicate unit-create success live announcement",
+      "branch": "PR #4 Draft",
+      "specialty": "M01 frontend",
+      "result": "Focused tests 26/26; Biome PASS."
+    },
+    {
+      "id": "m04_interaction",
+      "status": "COMPLETED",
+      "task": "Review M04 candidate interactions",
+      "branch": "PR #4 Draft",
+      "specialty": "M04 frontend",
+      "result": "No concrete defect; focused test 1/1 and Biome PASS; no edits."
+    },
+    {
+      "id": "m11_interaction",
+      "status": "COMPLETED",
+      "task": "Clear stale schedule detail announcement on filters/reset",
+      "branch": "PR #4 Draft",
+      "specialty": "M11 frontend",
+      "result": "Focused tests 4/4; Biome PASS."
     }
   ],
   "snapshot": {
@@ -1463,13 +1504,28 @@
     "summary": "24 modules changed; 18 screen components changed; 6 test-only; 13 reviewed with no code change"
   },
   "latest_observed_wave": {
-    "observed_at": "2026-12-15T23:00:01Z",
-    "task_scope": "M07 PR integration, next-ready-task inspection, CI #158 diagnosis",
-    "subagents_started": 3,
-    "subagents_completed": 3,
-    "active_subagents": 0,
-    "peak_simultaneous_subagents": 2,
-    "peak_simultaneous_including_orchestrator": 3,
+    "observed_at": "2026-12-17T05:42:30Z",
+    "started": 4,
+    "completed": 4,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01 unit-create security review",
+      "M01 units-list status announcement",
+      "M04 no-change interaction review",
+      "M11 stale detail announcement"
+    ],
+    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
+  },
+  "previous_wave_checkpoint_20261217": {
+    "observed_at": "2026-12-17T04:06:20Z",
+    "started": 2,
+    "completed": 2,
+    "active": 0,
+    "peak_simultaneous": 1,
     "per_agent_cost": "unavailable"
   }
 }

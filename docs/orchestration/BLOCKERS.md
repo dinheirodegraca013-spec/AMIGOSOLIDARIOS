@@ -153,3 +153,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aplicação, Gitleaks, Supabase isolado, verificação REST, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03: SUCCESS em [CI #151](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244).
 - A jornada candidata M03–M07 e concorrência M03 estão tecnicamente verificadas no CI local. Isso não demonstra persistência hosted: inventário DEV read-only segue com 5 migrations e 0 tabelas operacionais públicas; Production inalterada.
 - Causa da falha de startup anterior segue desconhecida, embora #148–#151 tenham iniciado o stack; só reabrir diagnóstico se houver nova falha. Configuração de proteção de senha vazada permanece pendente; nenhum ajuste hosted foi feito.
+
+## Estado verificado — checkpoint M01/M11 — 2026-12-17 05:42Z
+
+- CI #201 passou aplicação, Supabase isolado (migrations/seed, pgTAP, Auth/MFA/recovery e corridas) e Gitleaks; CI #202 passou o checkpoint documental.
+- M01 permanece candidato: o resolver da rota depende de leitura RBAC que segue sem grants/policies, e a RPC mantém EXECUTE revogado. Ativação também depende de decisão institucional sobre autoridade e allowlist de campos. Nenhum acesso hosted foi aberto.
+- Última consulta read-only ao DEV registrada em 15/12: cinco migrations e zero tabelas públicas; não revalidada nesta rodada. Nenhuma escrita hosted/Production nesta rodada.
+- A fila tem 65 tarefas, zero READY e dez BLOCKED por gates/dependências registrados. Não inventar permissões nem tratar CI local como persistência hosted.
