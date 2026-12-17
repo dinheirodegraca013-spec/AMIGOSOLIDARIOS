@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:51:00Z",
+  "updated_at": "2026-12-17T07:06:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -326,10 +326,12 @@
         "src/app/api/ready/route.ts"
       ],
       "acceptance": "/api/ready returns 200 only after hosted DEV config has signup disabled and other checks pass",
-      "evidence": "Leitura somente: Supabase DEV ativo, 5 migrations e 0 tabelas públicas; signup público continua habilitado. Security advisor aponta leaked-password protection desabilitada (plano Free sem suporte). Connector não oferece atualização Auth; requer admin DEV via fluxo aprovado. Nenhuma alteração hospedada.",
+      "evidence": "Leitura somente: Supabase DEV ativo, 5 migrations e 0 tabelas públicas; signup público continua habilitado. Security advisor aponta leaked-password protection desabilitada (plano Free sem suporte). Connector não oferece atualização Auth; requer admin DEV via fluxo aprovado. Nenhuma alteração hospedada. Rechecagem 2026-12-17: DEV ACTIVE_HEALTHY; 0 tabelas public; advisory de segurança warning `auth_leaked_password_protection` (proteção contra senhas vazadas desligada); nenhuma configuração Auth modificada.",
       "commit": null,
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Consulta Supabase somente leitura 2026-12-15; CI #141 Supabase startup falhou antes das migrations."
+      "tests": "Consulta Supabase somente leitura 2026-12-15; CI #141 Supabase startup falhou antes das migrations.",
+      "blocker": "A conexão disponível não oferece operação de configuração Auth; controle deve permanecer sem alteração até ferramenta/autoridade apropriada.",
+      "next_step": "Manter o achado documentado e revalidar após mudança administrativa autorizada; não alterar configuração por UI sem confirmação específica."
     },
     {
       "id": "CI-003",
@@ -1048,7 +1050,7 @@
       "requirement": "obter causa classificada para falha de inicialização do Supabase local sem expor logs/segredos",
       "priority": "P0",
       "owner": "orquestrador",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -1056,12 +1058,12 @@
         "scripts/ci/summarize-supabase-start-failure.test.mjs"
       ],
       "acceptance": "diagnóstico sanitizado identifica etapa/causa permitida; só então migrations, pgTAP, Auth/MFA e corridas voltam a executar; não publicar saída bruta",
-      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada.",
+      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada. Current PR CIs #205/#206/#207 (runs 49993755494, 49994943227, 49996079106) all completed successfully, including Supabase stack startup and migrations. No new failure signature exists to classify; historical root cause remains unknown.",
       "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
-      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
-      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
+      "tests": "CI #205, #206 e #207: stack/migrations/database SUCCESS; não demonstram a causa das falhas históricas.",
+      "blocker": "Falha histórica não reproduzida nos últimos três CIs verdes; a saída bruta antiga não foi retida, portanto não há evidência para identificar sua causa exata.",
+      "next_step": "Reabrir somente se um novo CI falhar no startup; classificar apenas a etapa/categoria sanitizada, sem expor logs brutos."
     },
     {
       "id": "FE-PROTOTYPE-SWEEP-20261215",
@@ -1210,10 +1212,10 @@
         "SIGS-INSTITUTIONAL-GATES"
       ],
       "acceptance": "Login ao histórico funcional com persistência DEV, regras e autorizações validadas.",
-      "evidence": "CI #151 comprovou somente a jornada candidata em stack local isolado. Inventário hosted read-only: projeto DEV ACTIVE_HEALTHY, cinco migrations, zero tabelas operacionais públicas; sem escrita hosted. Production inalterada. Verificação #155 e revisão independente confirmaram que `01z_m03_m05_m06_m07_candidate_journey.test.sql` é owner-run com claims sintéticos e confirma grants/RPCs fechados para os papéis API; Auth/MFA ocorre separadamente. E2E browser autenticado não pode persistir sem decisão sobre grants/caminho de acesso. A rota M03 foi preparada para RPC com verificações DB, mas EXECUTE permanece revogado. Supabase CLI/Docker não disponíveis localmente; CI #155 é a validação de stack mais recente.",
+      "evidence": "CI #151 comprovou somente a jornada candidata em stack local isolado. Inventário hosted read-only: projeto DEV ACTIVE_HEALTHY, cinco migrations, zero tabelas operacionais públicas; sem escrita hosted. Production inalterada. Verificação #155 e revisão independente confirmaram que `01z_m03_m05_m06_m07_candidate_journey.test.sql` é owner-run com claims sintéticos e confirma grants/RPCs fechados para os papéis API; Auth/MFA ocorre separadamente. E2E browser autenticado não pode persistir sem decisão sobre grants/caminho de acesso. A rota M03 foi preparada para RPC com verificações DB, mas EXECUTE permanece revogado. Supabase CLI/Docker não disponíveis localmente; CI #155 é a validação de stack mais recente. Rechecagem read-only 2026-12-17: projeto DEV ACTIVE_HEALTHY, cinco migrations (até 20261211211621), zero tabelas public e uma tabela private; a jornada persistida hosted continua não comprovada. A CI #206 valida somente Supabase local descartável.",
       "tests": "CI #151 cobre stack local, não DEV hosted: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; #155 SUCCESS apenas no harness isolado de owner; sem E2E browser autenticado",
-      "blocker": "Schema operacional DEV e autorização/homologação institucional indisponíveis; não há persistência hosted comprovável.",
-      "next_step": "Aguardar gate institucional para acesso operacional hosted; validar a migration/RPC candidata no próximo CI e manter API/RLS fechados."
+      "blocker": "A política do repositório exige aprovação específica antes de aplicar migrations hospedadas; schema operacional ausente e caminho RBAC/EXECUTE permanece fechado. Sem grants/policies ou produção.",
+      "next_step": "Continuar preparação local/CI fail-closed; aplicar schema hosted apenas após aprovação específica do lote e reconciliação versionada do histórico."
     },
     {
       "id": "M05-M06-CHECKIN-QUEUE-LINK",

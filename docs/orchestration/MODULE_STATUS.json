@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T06:51:00Z",
+  "updated_at": "2026-12-17T07:06:00Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -820,5 +820,22 @@
     "m07_pgtap": "plan 21/21; CI #205 database suite SUCCESS",
     "m07_concurrency": "two-session PostgreSQL test PASS in CI #206: duplicate rejected; exactly one event persisted",
     "ci": "SUCCESS #206 across application, database/Auth/concurrency and Gitleaks"
+  },
+  "latest_environment_reconciliation": {
+    "observed_at": "2026-12-17T07:06:00Z",
+    "supabase_dev": "ACTIVE_HEALTHY",
+    "hosted_migrations": 5,
+    "last_migration": "20261211211621",
+    "public_tables": 0,
+    "private_tables": 1,
+    "critical_advisories": 0,
+    "security_warnings": [
+      "auth_leaked_password_protection disabled"
+    ],
+    "hosted_changes": false,
+    "production_changes": false,
+    "hosted_operational_persistence": "0/37",
+    "local_ci": "#205/#206/#207 SUCCESS; isolated Supabase only",
+    "worktree_recovery": "M01 route/test and M08/M11/M17/unit-list pending file changes match PR blobs; older M07 request candidate is less complete and was not ported."
   }
 }

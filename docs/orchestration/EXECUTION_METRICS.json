@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:51:00Z",
+  "updated_at": "2026-12-17T07:06:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -935,53 +935,41 @@
     "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
   },
   "current_execution_wave": {
-    "observed_at": "2026-12-17T06:51:00Z",
+    "observed_at": "2026-12-17T07:06:00Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "local_worktree": "sigs-pr4-m07-race (detached verified tree)",
-    "local_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+    "local_worktree": "sigs-pr4-m07-race (detached, clean)",
     "remote_pr": 4,
-    "remote_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
-    "tree": "2cf2d4e8f0eedf8926b83051414f04a22e6eb143",
-    "pr_state": "open_draft; 161 changed files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
+    "remote_head": "2e67658d76a9e3e0b73f5f09331ef896a0cb1e38",
+    "pr_state": "open_draft; CI #207 SUCCESS",
     "active_subagents": 0,
-    "distinct_subagents": 2,
-    "peak_simultaneous_subagents": 1,
-    "peak_including_orchestrator": 2,
+    "distinct_subagents": 3,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
     "max_subagents": 100,
     "verified_deliveries": [
-      "M07 initial-event race serialized by request-row FOR UPDATE",
-      "pgTAP assertion plan 21/21",
-      "two-session local Supabase CI race: exactly one event; duplicate rejected"
+      "M01 pending route/test blobs already match PR",
+      "M08/M11/M17 and units-list worktree blobs already match PR",
+      "older M07 worktree variant is less complete; preserved and not ported",
+      "DEV inventory and security advisories read-only rechecked"
     ],
     "verification": {
-      "bash_syntax": "PASS",
-      "pgtap_plan": "21/21; CI #205 PASS",
-      "m07_two_session_race": "PASS in CI #206",
-      "application_and_security": "PASS in CI #206"
-    },
-    "ci": {
-      "run": 206,
-      "run_id": 49994943227,
-      "state": "SUCCESS"
+      "ci_205_206_207": "all SUCCESS",
+      "supabase_dev": "ACTIVE_HEALTHY; 5 migrations; 0 public tables; 1 private table",
+      "critical_advisories": "0",
+      "auth_warning": "leaked password protection disabled",
+      "local_worktrees": "old dirty worktrees preserved"
     },
     "usage": {
       "five_hour_remaining_percent": null,
       "weekly_remaining_percent": null,
       "observed_consumption_rate": "unavailable",
-      "reserve_percent": "not measurable",
-      "observed_at": "2026-12-17T06:51:00Z",
-      "advice": "Telemetria não disponível; manter ondas pequenas e conservadoras."
-    },
-    "task_queue": {
-      "count": 65,
-      "ready": 0,
-      "blocked": 10
+      "observed_at": "2026-12-17T07:06:00Z",
+      "advice": "conservar recursos; cotas não reportadas"
     },
     "hosted_dev_changed": false,
-    "hosted_dev_readonly": "ACTIVE_HEALTHY; 0 public tables (last verified read-only check)",
     "production_changed": false,
     "hosted_persistence_verified": "0/37",
-    "next": "Proceed to the next independent M01–M11 candidate that preserves closed access; hosted migration and institutional RBAC gates remain pending."
+    "next": "Continue local candidate development; hosted migrations require specific approval and version-preserving plan; no Auth UI change without specific confirmation."
   },
   "previous_ui_followup_2026_12_17": {
     "observed_at": "2026-12-17T06:20:42Z",

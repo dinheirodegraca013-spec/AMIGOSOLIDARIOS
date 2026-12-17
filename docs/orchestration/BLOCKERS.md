@@ -165,3 +165,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - PR #4 está aberto em Draft no head `e838cde`; o candidato de M08/M17 foi isolado em worktree baseada nesse head. CI do candidato ainda pendente.
 - DEV hospedado responde `ACTIVE_HEALTHY`, mas não há tabelas públicas; não existe persistência operacional comprovada. A autorização DEV não define lote/versionamento de migrations nem abre RBAC/grants; não aplicar lote cego.
 - Gates institucionais permanecem: caminho RBAC aprovado, autoridade/allowlist de campos e aprovação específica de migrations hospedadas. Production continua sem alteração.
+
+
+## Revalidação de bloqueios e worktrees — 2026-12-17T07:06:00Z
+
+- CI #205/#206/#207 SUCCESS; Supabase local inicializa, aplica migrations e passa pgTAP/Auth/MFA/corridas. A causa exata das falhas antigas de startup continua desconhecida e sem reprodução; tarefa movida para BLOCKED até nova falha, sem diagnóstico especulativo.
+- DEV hospedado consultado somente leitura: `ACTIVE_HEALTHY`; 5 migrations até `20261211211621`; 0 tabelas em `public`, 1 em `private`. Advisory crítico: nenhum; aviso `auth_leaked_password_protection` permanece. Nenhuma alteração de configuração Auth.
+- Aprovação para migrations hospedadas segue exigida por `DECISIONS.md`; o objetivo de persistência DEV não especifica lote/versionamento e não abre RBAC, grants ou RLS. SIGS-CORE-DEV-E2E segue bloqueado; Production inalterada.
+- Recuperação das worktrees: M01 route/test e M08/M11/M17/unit-list examinados possuem blobs já iguais aos do PR. A variante M07 de `op-sigs-integration` diverge e é menos completa; nenhuma foi portada. Todas as worktrees antigas, inclusive sujas, foram preservadas.
+- Agentes nesta onda: 3 tarefas de subagentes concluídas; pico observado 2 simultâneos (3 contando o orquestrador); ativos 0. Uso de 5h/semanal indisponível.

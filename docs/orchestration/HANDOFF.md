@@ -236,3 +236,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - O teste novo de duas sessões passou no CI #206: a primeira inserção confirmou; a duplicata concorrente foi rejeitada pelo guard; exatamente um evento persistiu no Supabase local descartável. Aplicação, Auth/MFA, corridas M01/M03 e Gitleaks também passaram.
 - PR #4 Draft head `20fe310873d23575675b3ca1940dd0088fe91f2c`; tree `2cf2d4e8f0eedf8926b83051414f04a22e6eb143` validado. Persistência hosted permanece 0/37; nenhum hosted/Production, grant, policy ou deployment manual alterado.
 - Próxima tarefa: seguir para outro incremento autorizado do núcleo. Aplicação hosted de migrations continua bloqueada pela decisão de escopo e pelo drift; não habilitar grants/RLS.
+
+
+## Handoff — reconciliação de worktrees e DEV — 2026-12-17T07:06:00Z
+
+- PR #4 Draft head `2e67658d76a9e3e0b73f5f09331ef896a0cb1e38`; CI #207 SUCCESS. M01/M08/M11/M17 alterados em worktrees antigas já estão no PR por igualdade de blobs; M07 alternativa antiga é menos completa e foi preservada sem port.
+- Supabase DEV read-only: ACTIVE_HEALTHY, 5 migrations, 0 public tables e 1 private table; sem advisory crítico e com warning de leaked-password protection desligada. Nenhum write ou ajuste Auth.
+- CI startup antigo não reproduziu nos #205–#207; tarefa marcada BLOCKED para evitar busca especulativa e reabrir somente diante de falha nova. SIGS-CORE-DEV-E2E segue bloqueado pela exigência específica de aprovação de migrations hospedadas e caminho RBAC fechado.
+- Próximo: continuar incremento local seguro do M01–M11 ou resolver gate institucional quando houver autorização específica. Preservar todos os worktrees e nenhum acesso Production.
