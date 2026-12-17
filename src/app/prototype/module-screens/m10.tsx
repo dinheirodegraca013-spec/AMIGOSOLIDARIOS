@@ -41,6 +41,9 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = module.records.find(
     (record) => record.id === selectedId,
   );
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
   const flow = module.flow;
   const hasActiveFilters = query.trim().length > 0 || statusFilter !== "all";
 

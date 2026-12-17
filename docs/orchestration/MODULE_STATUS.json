@@ -43,7 +43,7 @@
       },
       {
         "id": "M10",
-        "state": "session-only follow-up demo; SLA/data ownership pending"
+        "state": "Session-only follow-up demo; selection clears when the selected record disappears from refreshed data (5 focused tests reported PASS). SLA/data ownership and persistence remain pending."
       },
       {
         "id": "M11",
@@ -262,8 +262,8 @@
       "id": "M10",
       "name": "Acompanhamentos e SLA",
       "status": "PLANNED",
-      "code_state": "candidate_followup_contract_not_integrated",
-      "evidence": "parâmetros e homologação pendentes 12/12 testes; sem API, cálculo de SLA, estados ou pausas homologados.",
+      "code_state": "synthetic_selection_clears_when_record_removed",
+      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m10",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T02:52:49Z",
+    "observed_at": "2026-12-17T02:59:16Z",
     "ci_state": "SUCCESS",
-    "local_head": "5667b37",
+    "local_head": "b454779",
     "pr": 4,
-    "remote_head": "8d8c18dbc863d8ad85b8519d696568fa27c3265f",
+    "remote_head": "0413bc4a8b6837e82f16e3846c26803a6e207d6b",
     "production_changed": false,
-    "tree_match": "M04/M17 checkpoint is remote; M08 local fix is pending publication.",
-    "ci_run": 174
+    "tree_match": "Remote CI #175 passed; local M10 demo fix and refreshed metrics are pending publication.",
+    "ci_run": 175
   }
 }

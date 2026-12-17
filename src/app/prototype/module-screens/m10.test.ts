@@ -52,6 +52,29 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
   });
 
+  it("não restaura seleção antiga quando o registro sai e volta aos dados", () => {
+    openFirstRecord();
+    expect(container.textContent).toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records: m10.records.slice(1) },
+        }),
+      ),
+    );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+
+    act(() => root.render(createElement(M10PrototypeScreen, { module: m10 })));
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+  });
+
   it("fecha detalhes selecionados ao filtrar por situação", () => {
     openFirstRecord();
     const filter =
