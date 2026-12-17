@@ -200,4 +200,16 @@ describe("M05 reception API candidate", () => {
     expect(response.status).toBe(400);
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
+
+  it("rejects oversized checkout bodies before authorization or database access", async () => {
+    const response = await PATCH(
+      request(`/api/units/${unitId}/reception/${visitId}`, "PATCH", {
+        padding: "x".repeat(4 * 1024),
+      }),
+      { params: Promise.resolve({ unitId, visitId }) },
+    );
+    expect(response.status).toBe(413);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+  });
 });
+
