@@ -103,6 +103,8 @@ export function RequestsCandidate({
   );
   const referralTooLong = !isWithinRequestTextLimit(referral);
   const equipmentTooLong = !isWithinRequestTextLimit(equipmentRequested);
+  const beneficiaryIdInvalid =
+    beneficiaryId.trim().length > 0 && !isValidUuid(beneficiaryId.trim());
 
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -188,6 +190,12 @@ export function RequestsCandidate({
           <label className="block space-y-1" htmlFor="request-beneficiary-id">
             <span>ID interno do beneficiário</span>
             <input
+              aria-describedby={
+                beneficiaryIdInvalid
+                  ? "request-beneficiary-id-error"
+                  : undefined
+              }
+              aria-invalid={beneficiaryIdInvalid || undefined}
               autoComplete="off"
               className="block w-full rounded border p-2"
               id="request-beneficiary-id"
@@ -196,19 +204,35 @@ export function RequestsCandidate({
               value={beneficiaryId}
             />
           </label>
+          {beneficiaryIdInvalid && (
+            <p
+              className="text-sm text-red-700"
+              id="request-beneficiary-id-error"
+              role="alert"
+            >
+              Informe um ID interno de beneficiário válido.
+            </p>
+          )}
           <label className="block space-y-1" htmlFor="request-referral">
             <span>Referência (opcional)</span>
             <input
               className="block w-full rounded border p-2"
               id="request-referral"
               maxLength={MAX_REQUEST_TEXT_CHARACTERS * 2}
+              aria-describedby={
+                referralTooLong ? "request-referral-error" : undefined
+              }
               aria-invalid={referralTooLong}
               onChange={(event) => setReferral(event.target.value)}
               value={referral}
             />
           </label>
           {referralTooLong && (
-            <p className="text-sm text-red-700" role="alert">
+            <p
+              className="text-sm text-red-700"
+              id="request-referral-error"
+              role="alert"
+            >
               Use até {MAX_REQUEST_TEXT_CHARACTERS} caracteres.
             </p>
           )}
@@ -219,6 +243,9 @@ export function RequestsCandidate({
                 className="block w-full rounded border p-2"
                 id="request-equipment"
                 maxLength={MAX_REQUEST_TEXT_CHARACTERS * 2}
+                aria-describedby={
+                  equipmentTooLong ? "request-equipment-error" : undefined
+                }
                 aria-invalid={equipmentTooLong}
                 onChange={(event) => setEquipmentRequested(event.target.value)}
                 required
@@ -227,7 +254,11 @@ export function RequestsCandidate({
             </label>
           )}
           {selectedFormId === "F08" && equipmentTooLong && (
-            <p className="text-sm text-red-700" role="alert">
+            <p
+              className="text-sm text-red-700"
+              id="request-equipment-error"
+              role="alert"
+            >
               Use até {MAX_REQUEST_TEXT_CHARACTERS} caracteres.
             </p>
           )}

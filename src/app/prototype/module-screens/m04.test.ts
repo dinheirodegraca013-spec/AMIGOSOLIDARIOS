@@ -67,6 +67,12 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
   });
 
   it("simula origem, indicação, serviço e canal como dimensões independentes", () => {
+    const liveRegion = container.querySelector<HTMLElement>(
+      "#m04-simulated-entry-live",
+    );
+    expect(liveRegion).toBeTruthy();
+    expect(liveRegion?.textContent).toBe("");
+
     const openButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Nova simulação",
     );
@@ -89,8 +95,14 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
       ),
     );
 
+    expect(container.querySelector("#m04-simulated-entry-live")).toBe(
+      liveRegion,
+    );
+    expect(liveRegion?.textContent).toContain(
+      "Exemplo criado somente nesta tela",
+    );
     const result =
-      container.querySelector('[role="status"]')?.textContent ?? "";
+      container.querySelector("#m04-simulated-entry")?.textContent ?? "";
     expect(result).toContain("Cadastro central: BEN-DEMO-002");
     expect(result).toContain("Origem inicial: Evento comunitário");
     expect(result).toContain("Indicação: Sem indicação");
@@ -135,7 +147,7 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     );
 
     const result =
-      container.querySelector('[role="status"]')?.textContent ?? "";
+      container.querySelector("#m04-simulated-entry")?.textContent ?? "";
     expect(result).toContain("Instituição de origem: INSTITUIÇÃO-DEMO-02");
     expect(result).toContain("Referência: REF-DEMO-001");
     expect(result).toContain("somente nesta tela");
@@ -167,7 +179,11 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     act(() =>
       resetButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(
+      container.querySelector<HTMLElement>("#m04-simulated-entry-live")
+        ?.textContent,
+    ).toBe("");
+    expect(container.querySelector("#m04-simulated-entry")).toBeNull();
 
     const reopenedButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Nova simulação",
@@ -201,7 +217,9 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
         new Event("submit", { bubbles: true, cancelable: true }),
       ),
     );
-    expect(container.querySelector('[role="status"]')).toBeTruthy();
+    expect(
+      container.querySelector("#m04-simulated-entry-live")?.textContent,
+    ).toContain("Exemplo criado somente nesta tela");
 
     const beginAgainButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Nova simulação",
@@ -213,7 +231,11 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
       ),
     );
 
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(
+      container.querySelector<HTMLElement>("#m04-simulated-entry-live")
+        ?.textContent,
+    ).toBe("");
+    expect(container.querySelector("#m04-simulated-entry")).toBeNull();
     expect(container.querySelector("form")).toBeTruthy();
   });
 });

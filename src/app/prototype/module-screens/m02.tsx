@@ -159,7 +159,18 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     const resource = String(formData.get("resource") ?? "");
     const label = String(formData.get("label") ?? "").trim();
     const scope = String(formData.get("scope") ?? "").trim();
-    if (!resource || !label) return;
+    const labelField = event.currentTarget.elements.namedItem("label");
+    if (!(labelField instanceof HTMLInputElement)) return;
+    if (!label) {
+      labelField.setCustomValidity(
+        "Informe um nome com pelo menos um caractere além de espaços.",
+      );
+      labelField.focus();
+      labelField.reportValidity();
+      return;
+    }
+    labelField.setCustomValidity("");
+    if (!resource) return;
 
     const nextVersion = records.length + 1;
     setRecords((current) => [
@@ -560,9 +571,15 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   id="m02-label"
                   maxLength={80}
                   name="label"
+                  aria-describedby="m02-label-hint"
+                  onInput={(event) => event.currentTarget.setCustomValidity("")}
                   placeholder="ITEM-DEMONSTRATIVO-01"
                   required
                 />
+                <p className="mt-1 text-xs text-slate-600" id="m02-label-hint">
+                  O nome precisa conter ao menos um caractere que não seja
+                  espaço.
+                </p>
               </div>
               <div>
                 <label

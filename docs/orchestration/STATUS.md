@@ -293,3 +293,9 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Commit `8849052a046f897189e8b606f0edb67cb96c70ce` no PR #4; aplicação, Supabase local/migrations/pgTAP/Auth/MFA/corridas, Gitleaks e bundle M01–M07 passaram.
 - M02: foco confinado e restaurado no diálogo; M05: lista/cursor são limpos após 401/403. Testes focais 39/39; TypeScript, Biome e diff-check PASS.
 - Validação em stack isolado, sem provar persistência hospedada. PR Draft; Production e hosted DEV inalterados.
+
+## Acessibilidade dos fluxos M02–M04/M07 — 2026-12-17
+
+- M02 valida nomes só com espaços; M03/M04 anunciam status por regiões persistentes; M07 anuncia UUID inválido e associa mensagens aos campos.
+- Verificação focal combinada: 25/25; TypeScript, Biome e `git diff --check` passaram. Instalação local usou `npm ci --ignore-scripts`; nenhuma migration ou segredo foi alterado.
+- Candidato ainda local; sem alteração no Supabase hosted, Production, grants/RLS ou deployment. PR #4 permanece Draft.

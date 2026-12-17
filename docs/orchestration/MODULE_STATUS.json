@@ -11,15 +11,15 @@
       },
       {
         "id": "M02",
-        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified."
+        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified. Whitespace-only draft labels now receive a field-level validation message and focus (included in combined 25/25 focused suite)."
       },
       {
         "id": "M03",
-        "state": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence."
+        "state": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence. Persistent polite action region and explicit result-count selector added; focused announcement test passes."
       },
       {
         "id": "M04",
-        "state": "Demonstrative/fail-closed; latest local demo fix clears stale simulation result (5 tests reported PASS); referral model pending institutional decision. Hosted persistence unverified."
+        "state": "Demonstrative/fail-closed; latest local demo fix clears stale simulation result (5 tests reported PASS); referral model pending institutional decision. Hosted persistence unverified. Persistent live region announces creation separately from the synthetic detail; focused test passes."
       },
       {
         "id": "M05",
@@ -31,7 +31,7 @@
       },
       {
         "id": "M07",
-        "state": "Closed M07 candidate now serializes initial request events with FOR UPDATE; pgTAP plan 21/21 and CI #205 passed. CI #206 also passed a real two-session race (one event persists; duplicate rejected), application, Auth/MFA, M01/M03 races, and Gitleaks. No hosted persistence; institutional approval and access grants remain closed."
+        "state": "Closed M07 candidate now serializes initial request events with FOR UPDATE; pgTAP plan 21/21 and CI #205 passed. CI #206 also passed a real two-session race (one event persists; duplicate rejected), application, Auth/MFA, M01/M03 races, and Gitleaks. No hosted persistence; institutional approval and access grants remain closed. Invalid beneficiary UUID is announced; referral/equipment errors are linked to inputs through aria-describedby; focused suite passes."
       },
       {
         "id": "M08",

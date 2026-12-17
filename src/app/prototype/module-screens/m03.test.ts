@@ -32,7 +32,7 @@ function clickButton(label: string) {
 
 describe("protótipo M03 — identidade central reutilizada", () => {
   it("anuncia a contagem de resultados quando a busca muda", () => {
-    const resultCount = container.querySelector('[role="status"]');
+    const resultCount = container.querySelector("#m03-result-count");
     const search =
       container.querySelector<HTMLInputElement>("#m03-demo-search");
     if (!resultCount || !search)
@@ -64,6 +64,10 @@ describe("protótipo M03 — identidade central reutilizada", () => {
   });
 
   it("vincula outro serviço à ficha selecionada sem criar novo cadastro", () => {
+    const status = container.querySelector<HTMLElement>("#m03-action-status");
+    expect(status).toBeTruthy();
+    expect(status?.textContent).toBe("");
+
     clickButton("Selecionar cadastro");
     expect(container.querySelector("tbody tr")?.className).toContain(
       "bg-emerald-50/70",
@@ -86,6 +90,8 @@ describe("protótipo M03 — identidade central reutilizada", () => {
       "Psicologia · Currículo · Fisioterapia",
     );
     expect(container.textContent).toContain("sem duplicar o cadastro central");
+    expect(container.querySelector("#m03-action-status")).toBe(status);
+    expect(status?.textContent).toContain("foi vinculado à ficha");
   });
 
   it("não duplica um serviço já associado à mesma ficha", () => {

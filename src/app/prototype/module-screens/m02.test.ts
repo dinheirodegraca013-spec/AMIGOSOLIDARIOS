@@ -124,6 +124,37 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     expect(container.textContent).toContain("Nada foi enviado ou salvo.");
   });
 
+  it("explica e foca nome composto somente por espaços, limpando o erro ao editar", () => {
+    clickButton("Criar rascunho demonstrativo");
+    const resource =
+      container.querySelector<HTMLSelectElement>("#m02-resource");
+    const label = container.querySelector<HTMLInputElement>("#m02-label");
+    const form = container.querySelector<HTMLFormElement>("form");
+    if (!resource || !label || !form)
+      throw new Error("Campos do rascunho demonstrativo não encontrados");
+
+    act(() => {
+      resource.value = "Categorias";
+      resource.dispatchEvent(new Event("change", { bubbles: true }));
+      label.value = "   ";
+      form.requestSubmit();
+    });
+
+    expect(label.validationMessage).toBe(
+      "Informe um nome com pelo menos um caractere além de espaços.",
+    );
+    expect(document.activeElement).toBe(label);
+    expect(container.textContent).not.toContain(
+      "Rascunho demonstrativo adicionado",
+    );
+
+    act(() => {
+      label.value = "Categoria sintética";
+      label.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(label.validationMessage).toBe("");
+  });
+
   it("fecha o formulário demonstrativo ao pressionar Escape", () => {
     clickButton("Criar rascunho demonstrativo");
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();

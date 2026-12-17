@@ -86,6 +86,46 @@ describe("M07 candidate screen", () => {
     expect(labels).not.toContain("Cartão SUS");
   });
 
+  it("announces an invalid beneficiary ID and associates the message with its field", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(() =>
+      Promise.resolve(Response.json({ ok: false }, { status: 403 })),
+    );
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const beneficiary = container.querySelector<HTMLInputElement>(
+      "#request-beneficiary-id",
+    );
+    const submit = container.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (!beneficiary || !submit) throw new Error("Request form fields missing");
+
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(beneficiary, "not-a-uuid");
+      beneficiary.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(beneficiary.getAttribute("aria-invalid")).toBe("true");
+    expect(beneficiary.getAttribute("aria-describedby")).toBe(
+      "request-beneficiary-id-error",
+    );
+    expect(container.textContent).toContain(
+      "Informe um ID interno de beneficiário válido.",
+    );
+    expect(submit.disabled).toBe(true);
+  });
+
   it("shows equipment only for F08 and keeps sending disabled until required inputs exist", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
@@ -149,6 +189,23 @@ describe("M07 candidate screen", () => {
       equipment.dispatchEvent(new Event("input", { bubbles: true }));
     });
     expect(submit?.disabled).toBe(false);
+
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(equipment, "E".repeat(201));
+      equipment.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(equipment.getAttribute("aria-invalid")).toBe("true");
+    expect(equipment.getAttribute("aria-describedby")).toBe(
+      "request-equipment-error",
+    );
+    expect(
+      container.querySelector("#request-equipment-error")?.textContent,
+    ).toContain("Use até 200 caracteres");
+    expect(submit?.disabled).toBe(true);
   });
 
   it("prefills the handoff UUID without automatically submitting", async () => {
@@ -393,6 +450,12 @@ describe("M07 candidate screen", () => {
     });
 
     expect(referral.getAttribute("aria-invalid")).toBe("true");
+    expect(referral.getAttribute("aria-describedby")).toBe(
+      "request-referral-error",
+    );
+    expect(
+      container.querySelector("#request-referral-error")?.textContent,
+    ).toContain("Use até 200 caracteres");
     expect(submit.disabled).toBe(true);
     expect(container.textContent).toContain("Use até 200 caracteres");
     expect(fetchMock).toHaveBeenCalledTimes(1);

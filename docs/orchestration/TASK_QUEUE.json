@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:28:25Z",
+  "updated_at": "2026-12-17T09:47:25Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1192,13 +1192,13 @@
       "requirement": "Reproduzir e corrigir causa do startup Supabase sem enfraquecer segurança.",
       "priority": "P0",
       "owner": "infrastructure",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "depends_on": [],
       "acceptance": "Migrations e pgTAP executam e passam no CI.",
-      "evidence": "CI #141 no commit corretivo 411adbd falhou novamente no start: CLI 3.5.0, Docker disponível, 4.271 bytes, UTF-8 válido, categoria unclassified e zero containers. A hipótese CLI/config como causa suficiente foi rejeitada; assinatura exata indisponível porque o log bruto permanece oculto. Próximo diagnóstico requer classificação lexical allowlisted, sem publicar trechos. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada.",
+      "evidence": "CI #220 and #221 passed Supabase startup, migrations, pgTAP, Auth/MFA and race jobs in isolated CI. The historical intermittent startup cause remains unknown and has not reproduced; no additional speculative fix is justified.",
       "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
-      "blocker": "Causa da falha intermitente ainda desconhecida; não bloqueia a validação que passou em #151.",
-      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
+      "blocker": "No active startup failure. Root cause of historical intermittent CI startup failures is unknown; task only resumes if a new failure appears.",
+      "next_step": "If a future CI startup fails, inspect its sanitized step-level evidence once and classify the new failure; do not repeat successful startup or speculate."
     },
     {
       "id": "SIGS-CORE-DEV-E2E-001",
@@ -1433,6 +1433,62 @@
       "acceptance": "401/403 limpa visitas e cursor; resposta de negação não mantém registros/ações previamente exibidos.",
       "evidence": "Publicado no PR #4, commit 8849052a046f897189e8b606f0edb67cb96c70ce; CI #220 SUCCESS.",
       "tests": "Vitest combinado M02+M05 39/39; TypeScript, Biome e diff-check PASS; CI #220 SUCCESS."
+    },
+    {
+      "id": "M02-NONEMPTY-LABEL-ACCESSIBLE-001",
+      "module": "M02 service catalog",
+      "requirement": "rejeitar nome de rascunho formado somente por espaços com erro acessível e foco no campo",
+      "priority": "P2",
+      "owner": "m02_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; validação de protótipo local sintético"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "validação informa regra, foca o campo, limpa erro ao editar e não salva rascunho inválido",
+      "evidence": "Implementação local candidata; sem persistência ou chamada de API.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
+    },
+    {
+      "id": "M03-M04-PERSISTENT-STATUS-ANNOUNCEMENTS-001",
+      "module": "M03/M04 prototype accessibility",
+      "requirement": "manter regiões de status disponíveis para leitores de tela e separar anúncio dos detalhes da demonstração",
+      "priority": "P2",
+      "owner": "m03_m04_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; interface demonstrativa"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m03.tsx",
+        "src/app/prototype/module-screens/m03.test.ts",
+        "src/app/prototype/module-screens/m04.tsx",
+        "src/app/prototype/module-screens/m04.test.ts"
+      ],
+      "acceptance": "anúncios persistentes, contagem de resultados identificável e detalhes da simulação fora da região live",
+      "evidence": "Implementação local candidata; M03/M04 continuam demonstrações sem persistência operacional.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
+    },
+    {
+      "id": "M07-REQUEST-FORM-ACCESSIBLE-ERRORS-001",
+      "module": "M07 requests",
+      "requirement": "anunciar ID de beneficiário inválido e associar erros de encaminhamento/equipamento aos campos",
+      "priority": "P2",
+      "owner": "m05_m07_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "gates institucionais e acesso M07 permanecem fechados"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
+      ],
+      "acceptance": "erros têm aria-invalid/aria-describedby e indicação acessível; envio inválido não contorna validação nem gate",
+      "evidence": "Implementação local candidata no formulário interno M07; nenhum acesso, grant ou persistência habilitado.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {

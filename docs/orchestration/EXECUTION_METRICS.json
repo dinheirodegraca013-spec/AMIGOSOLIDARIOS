@@ -1268,8 +1268,33 @@
     "commit": "8849052a046f897189e8b606f0edb67cb96c70ce",
     "run_id": 50020131359,
     "state": "SUCCESS",
-    "jobs": ["application", "local M01-M07 bundle", "database migrations/pgTAP/Auth/MFA/races", "Gitleaks"],
+    "jobs": [
+      "application",
+      "local M01-M07 bundle",
+      "database migrations/pgTAP/Auth/MFA/races",
+      "Gitleaks"
+    ],
     "hosted_dev_changed": false,
     "production_changed": false
+  },
+  "latest_local_verification_2026_12_17": {
+    "observed_at": "2026-12-17T09:47:25Z",
+    "focused_vitest": "25/25",
+    "full_vitest": "1356/1356 in 134 files",
+    "node_tests": "39/39",
+    "typecheck": "PASS",
+    "biome": "PASS; 337 files",
+    "diff_check": "PASS",
+    "agents_active_at_peak": 1,
+    "agents_including_orchestrator_at_peak": 2,
+    "usage_api": {
+      "five_hour_used_percent": 47,
+      "weekly_used_percent": 47
+    },
+    "budget_calculator": {
+      "five_hour": "UNAVAILABLE",
+      "weekly": "UNAVAILABLE"
+    },
+    "scope": "local isolated worktree only; no hosted or Production writes"
   }
 }

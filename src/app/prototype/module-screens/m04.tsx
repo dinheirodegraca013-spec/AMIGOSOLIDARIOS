@@ -450,11 +450,21 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
           </form>
         )}
 
+        <p
+          id="m04-simulated-entry-live"
+          aria-atomic="true"
+          aria-live="polite"
+          className="sr-only"
+          role="status"
+        >
+          {simulatedEntry.length > 0
+            ? "Exemplo criado somente nesta tela."
+            : ""}
+        </p>
         {simulatedEntry.length > 0 && (
           <div
-            aria-live="polite"
+            id="m04-simulated-entry"
             className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950"
-            role="status"
           >
             <p className="font-semibold">Exemplo criado somente nesta tela</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
