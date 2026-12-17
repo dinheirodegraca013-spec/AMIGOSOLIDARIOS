@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:49:51Z",
+  "updated_at": "2026-12-17T11:38:11Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -1360,5 +1360,48 @@
     },
     "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
     "next": "verify candidate preview on CI; continue only unblocked scope"
+  },
+  "latest_goal_wave_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "tasks": [
+      "M07 selected-form field preview and integrity repair",
+      "M10 stale status-filter reconciliation",
+      "M37 aria-controls accessibility correction",
+      "M11 review without new reproducible gap"
+    ],
+    "agents": {
+      "peak_including_orchestrator": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 2,
+      "started": 2,
+      "completed": 2,
+      "configured_maximum": 100
+    },
+    "usage_api": {
+      "weekly_used_percent": 50,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "five_hour_used_percent": 12,
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "five_hour_hours_to_reset": 3.954,
+      "five_hour_sustainable_pp_h": 19.221042,
+      "weekly_hours_to_reset": 108.96,
+      "advice": "telemetry rate unavailable; conservative wave; weekly window constrains pace",
+      "reserve_pp": 12,
+      "weekly_sustainable_pp_h": 0.348752,
+      "five_hour_usable_pp": 76,
+      "weekly_usable_pp": 38
+    },
+    "verification": {
+      "M10": "6/6; Biome; TypeScript; diff-check; CI #236 SUCCESS",
+      "M07": "11/11; Biome; TypeScript; diff-check; CI #235 SUCCESS",
+      "M11": "reviewed; no new reproducible issue",
+      "M37": "5/5; Biome; TypeScript; diff-check; CI #237 SUCCESS"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
+    "next": "continue with the next independently authorized functional slice; preserve institutional gates"
   }
 }

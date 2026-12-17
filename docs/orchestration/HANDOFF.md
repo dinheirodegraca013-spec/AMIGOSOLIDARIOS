@@ -320,3 +320,13 @@ Atualizado: 2026-12-14T13:46:14Z.
 - A tela interna agora mostra a lista de campos não restritos para o formulário selecionado; sinaliza a data gerada pelo servidor e omite RG, CPF e Cartão SUS. O preview usa as definições existentes, não copia dados do beneficiário e não muda o contrato de envio.
 - O teste DOM do F04 confirma Psicologia, Profissional designado, data server-generated, ausência de campos restritos e ausência de POST; envio segue desabilitado sem ID válido. M07 focal 11/11; Biome, TypeScript e diff-check PASS.
 - CI pendente do checkpoint consolidado. Nenhuma permissão, migration, Supabase hosted ou Production foi alterada.
+
+## M07/M10/M37 incrementos funcionais — CI #235–#237 — 2026-12-17
+
+- Head de código: 8bf80ac4ce8d3793f7f65b129a4552834bf7bc14; tree 3cb76d816ba6bcd9a53f47529ab107b57d1929e8; PR #4 permanece aberto em Draft.
+- M07: a tela real mostra prévia dos campos permitidos do formulário e identifica a data gerada no servidor; focal 11/11. Sem prefill de beneficiário ou mudança do contrato de envio. CI #235 passou nos quatro jobs.
+- M10: filtro sintético retorna a “Todas” quando a opção selecionada some após atualização dos registros; regressão reproduzida antes da correção; 6/6. CI #236 passou nos quatro jobs.
+- M37: remove aria-controls obsoleto e relaciona apenas a linha selecionada ao painel existente; 5/5. A proposta funcional de M37 continua não aprovada. CI #237 passou nos quatro jobs.
+- M11 revisado sem defeito novo reproduzível. Onda: 2 subagentes distintos, pico 2 simultâneos (3 incluindo orquestrador), ativos 0.
+- Uso 11:35:57Z: cinco horas 12% consumido, semana 50%, créditos 0. Calculadora com reserva de 12 pp: limites lineares 19,221 pp/h (5h) e 0,349 pp/h (semana); taxa observada indisponível, recomendação conservadora, janela semanal mais restritiva.
+- Preflight local da cadeia M01–M07 passou no CI #235–#237; nenhuma migration hosted, grant/RLS, dado real, Production ou deployment manual alterados. Persistência operacional hospedada segue 0/37 e jornada hospedada 0/1.

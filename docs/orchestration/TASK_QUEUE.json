@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:18:31Z",
+  "updated_at": "2026-12-17T11:38:11Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1552,7 +1552,7 @@
       "requirement": "show a safe, accurate preview of the selected request form fields",
       "priority": "P1",
       "owner": "root",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "existing F01–F08 form definitions",
         "existing fail-closed request API"
@@ -1562,8 +1562,44 @@
         "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
       ],
       "acceptance": "the real M07 screen updates a descriptive preview on form selection, marks server-generated values, omits restricted fields, and does not prefill or copy beneficiary data; API gates remain unchanged",
-      "evidence": "The existing field-filter helper was not rendered by the page. Added a dynamic F01–F08 preview using that helper; F04 regression confirms allowed labels, server-generated date, omission of RG/CPF/Cartão SUS, disabled submission without a valid ID, and no POST. Focal suite 11/11; Biome, TypeScript, diff-check PASS; CI pending.",
-      "tests": "requests-candidate.test.ts 11/11; Biome 2 files; tsc --noEmit; git diff --check."
+      "evidence": "The actual M07 page renders dynamic F01–F08 descriptive fields, marks the server-generated date, omits RG/CPF/Cartão SUS, and never prefills beneficiary data. Focused 11/11; Biome, TypeScript and diff-check PASS; CI #235 / run 50041333863 SUCCESS on the repaired tree. PR head 4102263659d665d1e7a2c29c208bee921ed874fa; institutional operational approval remains separate.",
+      "tests": "requests-candidate.test.ts 11/11; Biome 2 files; tsc --noEmit; git diff --check; CI #235 all four jobs SUCCESS."
+    },
+    {
+      "id": "SIGS-M10-STALE-FILTER-RECONCILIATION-001",
+      "module": "M10 follow-up",
+      "requirement": "reconcile a selected status filter when refreshed synthetic data removes that status",
+      "priority": "P2",
+      "owner": "m10_ui_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M10 records"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m10.tsx",
+        "src/app/prototype/module-screens/m10.test.ts"
+      ],
+      "acceptance": "when the selected status disappears, both control and filter logic return to All and current records remain visible",
+      "evidence": "Regression reproduced 0-of-1 rows with the control showing All; after correction M10 focused suite 6/6, Biome, TypeScript, diff-check PASS. Commit ee8018bcc025b72229a8dfe2c271174282095aa3; CI #236 / run 50042619351 SUCCESS, all four jobs. Synthetic-only; no SLA rules or persistence.",
+      "tests": "m10.test.ts 6/6; Biome 2 files; tsc --noEmit; git diff --check; CI #236 all four jobs SUCCESS."
+    },
+    {
+      "id": "SIGS-M37-ARIA-CONTROLS-001",
+      "module": "M37 assistive-equipment candidate",
+      "requirement": "only expose aria-controls when the matching selected-record panel exists",
+      "priority": "P2",
+      "owner": "m11_ui_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M37 detail panel"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m37.tsx",
+        "src/app/prototype/module-screens/m37.test.ts"
+      ],
+      "acceptance": "unselected rows do not reference absent or another row detail; selected row points to the existing panel",
+      "evidence": "Regression failed before correction with three stale references; M37 focused suite 5/5, Biome, TypeScript, diff-check PASS; CI #237 / run 50043384316 SUCCESS, all four jobs. Commit 8bf80ac4ce8d3793f7f65b129a4552834bf7bc14. M37 proposal remains unapproved; accessibility-only candidate.",
+      "tests": "m37.test.ts 5/5; Biome 2 files; tsc --noEmit; git diff --check; CI #237 all four jobs SUCCESS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1577,5 +1613,22 @@
     "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
     "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
     "ci_209": "SUCCESS"
+  },
+  "latest_functional_increment_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "state": "DONE; code checkpoint published and CI-verified",
+    "task_ids": [
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+      "SIGS-M10-STALE-FILTER-RECONCILIATION-001",
+      "SIGS-M37-ARIA-CONTROLS-001"
+    ],
+    "commit": "8bf80ac4ce8d3793f7f65b129a4552834bf7bc14",
+    "tree": "3cb76d816ba6bcd9a53f47529ab107b57d1929e8",
+    "ci": {
+      "M07": 235,
+      "M10": 236,
+      "M37": 237
+    },
+    "hosted_or_production_changes": false
   }
 }
