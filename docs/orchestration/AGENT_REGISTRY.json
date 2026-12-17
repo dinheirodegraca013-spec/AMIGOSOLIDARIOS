@@ -610,10 +610,7 @@
     "active_tasks": 0,
     "peak_simultaneous_agents": null,
     "second_wave_30": "not_started",
-    "unavailable": [
-      "pico simultâneo exato",
-      "tempos individuais"
-    ],
+    "unavailable": ["pico simultâneo exato", "tempos individuais"],
     "tasks": [
       {
         "id": "ci_startup_diagnosis",
@@ -1580,5 +1577,22 @@
       "M07 detail fail-closed route test"
     ],
     "next": "reuse capacity only for a concrete independent task after integrating this checkpoint"
+  },
+  "latest_wave_2026_12_17_0824": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "agents_started": 6,
+    "agents_completed": 6,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 4,
+    "peak_including_orchestrator": 5,
+    "task_groups": [
+      "M03 beneficiary UI race correction",
+      "M05 reception search error correction",
+      "M06 stale department history response correction",
+      "M01-M07 local DEV migration preflight bundle",
+      "M12 keyboard focus regression",
+      "M21-M25 regression review"
+    ],
+    "notes": "Peak counts active subagents, not delegated task count. Usage limits unavailable."
   }
 }

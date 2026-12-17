@@ -727,9 +727,7 @@
     "ci_state": "SUCCESS",
     "pr": 4,
     "pr_state": "open_draft",
-    "modules_touched": [
-      "M05"
-    ],
+    "modules_touched": ["M05"],
     "verification": {
       "M05_pgtap": "28 assertions passed in CI #186, including 4 authorization-denial trigger cases",
       "M05_static_plan": "28/28 assertion calls match pgTAP plan",
@@ -858,9 +856,7 @@
       "sanitized": {
         "exitCode": 1,
         "dockerDaemon": "available",
-        "categories": [
-          "unclassified"
-        ],
+        "categories": ["unclassified"],
         "containerSnapshot": "captured; 0 recognized containers"
       },
       "databaseTests": "skipped",
@@ -1118,5 +1114,41 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0824": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "published_base_head": "c6736de4c4638d0a0e4e8f0cc6c0a8b88924e45c",
+    "remote_ci_215": {
+      "run_id": 50008702434,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "local_m12_commit": "cb1ea295ecce33083ae7cdf5aeb865e95c70d5fa",
+    "local_m12_validation": {
+      "focused_vitest": "4/4",
+      "biome": "PASS",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "local_m21_m25_review": {
+      "focused_tests": "20/20",
+      "biome_typecheck_diff_check": "PASS",
+      "new_issue": false
+    },
+    "subagents": {
+      "started_this_wave": 6,
+      "completed": 6,
+      "active": 0,
+      "peak_simultaneous_subagents": 4,
+      "peak_including_orchestrator": 5,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "manual_deployment_created": false
   }
 }

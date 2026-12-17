@@ -272,3 +272,13 @@ Atualizado: 2026-12-14T13:46:14Z.
 
 - CI #211 foi cancelado automaticamente quando o checkpoint documental mais novo substituiu o commit de código. O CI #212 no head `b5bb5317973bece268470f9b08757182dd0dbb5e` concluiu SUCCESS em aplicação, Supabase local isolado (startup, migrations/seed, pgTAP, Auth/MFA/recovery e corridas M01/M03/M07) e Gitleaks.
 - Árvore publicada conferida: `0f702f50a097a7cb456765115b014e329567983e`. PR #4 segue aberto em Draft. Nenhum hosted DEV, Production, grant/RLS ou deployment foi alterado.
+
+
+## Preflight DEV e correção de foco M12 — 2026-12-17
+
+- CI #214 no commit f0e2d4d passou em aplicação/builds, Supabase local isolado (migrations/seed, pgTAP, Auth/MFA/recovery e corridas M01/M03/M07) e Gitleaks.
+- O preflight scripts/supabase-dev-release/ foi publicado no PR #4 em fast-forward no commit c6736de. Ele produz um bundle com 56 migrations M01–M07, preserva as versões e exclui M08; faz cópia de arquivos apenas, sem conexão ou escrita no banco. 7/7 testes, Biome e diff-check passaram. CI #215/run 50008702434 passou nos três jobs.
+- M12: o atalho para a área clínica agora transfere o foco à aba ativada. A regressão falhava antes e passou depois; M12 4/4, Biome, TypeScript e diff-check PASS. Continua protótipo sintético, sem persistência.
+- M21–M25 revisados sem achado novo: testes focados 20/20, Biome, TypeScript e diff-check PASS.
+- O checkpoint de execução registra 6 agentes distintos, pico de 4 subagentes simultâneos (5 incluindo orquestrador), nenhum ativo ao fechar a onda. Orçamento 5h/semanal indisponível; sizing conservador.
+- A fila tem 67 tarefas e nenhuma READY; 11 BLOCKED por gates ou decisões pendentes. Supabase hospedado, grants/RLS, dados reais e Production inalterados.

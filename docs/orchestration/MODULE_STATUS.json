@@ -344,9 +344,14 @@
         "route": "/prototype/m12",
         "source": "src/app/prototype/module-screens/m12.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_review": "FOCUSED_KEYBOARD_FOCUS_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T08:24:24Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T08:24:24Z",
+          "change": "Atalho para a area clinica transfere o foco para a aba ativada, que substitui o botao de origem.",
+          "verification": "M12 focused Vitest 4/4; Biome, TypeScript e diff-check PASS; prototipo sintetico, sem API/persistencia."
+        }
       }
     },
     {
@@ -875,9 +880,7 @@
     "public_tables": 0,
     "private_tables": 1,
     "critical_advisories": 0,
-    "security_warnings": [
-      "auth_leaked_password_protection disabled"
-    ],
+    "security_warnings": ["auth_leaked_password_protection disabled"],
     "hosted_changes": false,
     "production_changes": false,
     "hosted_operational_persistence": "0/37",
@@ -948,5 +951,15 @@
     },
     "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
     "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
+  },
+  "latest_frontend_regression_checkpoint_2026_12_17": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "scope": "M03, M05, M06, M12",
+    "M12": "Atalho clinico transfere foco para a aba aberta; validacao focal 4/4.",
+    "M21_M25": "Revisao sem falha nova; testes focados 20/20.",
+    "remote_ci_215": "SUCCESS no head anterior com preflight DEV; nao cobre a correcao M12 local.",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "operational_maturity_changed": false
   }
 }

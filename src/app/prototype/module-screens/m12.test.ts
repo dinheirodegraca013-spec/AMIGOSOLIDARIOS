@@ -50,6 +50,15 @@ describe("protótipo M12 — bloqueio clínico", () => {
     expect(container.querySelectorAll("input, textarea")).toHaveLength(0);
   });
 
+  it("move o foco para a aba aberta ao seguir o atalho de área clínica", () => {
+    clickButton("Ver gate de medicina");
+
+    const medicineTab =
+      container.querySelector<HTMLButtonElement>("#m12-tab-medicine");
+    expect(medicineTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(medicineTab);
+  });
+
   it("permite revisar o checklist sem liberar acesso", () => {
     clickButton("Homologação");
     clickButton("Revisar checklist");

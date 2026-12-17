@@ -34,6 +34,12 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [notice, setNotice] = useState("");
   const activeArea = clinicalAreas.find((area) => area.id === view);
 
+  function showClinicalArea(areaId: (typeof clinicalAreas)[number]["id"]) {
+    setView(areaId);
+    setNotice("");
+    document.getElementById(`m12-tab-${areaId}`)?.focus();
+  }
+
   return (
     <section aria-labelledby="m12-title">
       <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -258,7 +264,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </div>
                 <button
                   className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100"
-                  onClick={() => setView(area.id)}
+                  onClick={() => showClinicalArea(area.id)}
                   type="button"
                 >
                   Ver gate de {area.label.toLowerCase()}
