@@ -5,23 +5,6 @@
     "root_included": true,
     "max_subagents": 100
   },
-  "current_wave": {
-    "observed_at": "2026-12-17T05:42:30Z",
-    "started": 4,
-    "completed": 4,
-    "active": 0,
-    "peak_simultaneous": 3,
-    "peak_including_orchestrator": 4,
-    "max_subagents": 100,
-    "per_agent_cost": "unavailable",
-    "task_scope": [
-      "M01 unit-create security review",
-      "M01 units-list status announcement",
-      "M04 no-change interaction review",
-      "M11 stale detail announcement"
-    ],
-    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
-  },
   "unavailable": [
     "tempo individual",
     "créditos e limites",
@@ -400,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T05:42:30Z",
+  "updated_at": "2026-12-17T06:20:42Z",
   "agents": [
     {
       "id": "root",
@@ -1527,5 +1510,38 @@
     "active": 0,
     "peak_simultaneous": 1,
     "per_agent_cost": "unavailable"
+  },
+  "previous_wave_checkpoint_20261217_0542": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "started": 4,
+    "completed": 4,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01 unit-create security review",
+      "M01 units-list status announcement",
+      "M04 no-change interaction review",
+      "M11 stale detail announcement"
+    ],
+    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
+  },
+  "current_wave": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "started": 3,
+    "completed": 3,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "read-only DEV migration authority review",
+      "read-only PR branch reconciliation",
+      "read-only orchestration diff/history audit"
+    ],
+    "note": "Three distinct subagents completed; peak three concurrent. No hosted writes or Production access."
   }
 }

@@ -329,7 +329,21 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                       className="px-5 py-8 text-center text-slate-500"
                       colSpan={columns.length + 1}
                     >
-                      Nenhum exemplo corresponde aos filtros.
+                      <span className="block">
+                        Nenhum exemplo corresponde aos filtros.
+                      </span>
+                      <button
+                        className="mt-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                        onClick={() => {
+                          setSearch("");
+                          setStatusFilter("todos");
+                          setSelectedRecordId(null);
+                          setMessage("Filtros da demonstração limpos.");
+                        }}
+                        type="button"
+                      >
+                        Limpar filtros
+                      </button>
                     </td>
                   </tr>
                 )}

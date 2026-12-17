@@ -1,54 +1,5 @@
 {
-  "current_operational_checkpoint": {
-    "observed_at": "2026-12-17T05:42:30Z",
-    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "working_code_head": "c22933966f791657e3c75927af39ded0875a2c63",
-    "remote_pr": 4,
-    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
-    "status": "M01 fail-closed RPC candidate CI #199 green; M01/M11 UI fixes CI #201 green; documentation checkpoint CI #202 green; 0 READY and 10 BLOCKED",
-    "latest_local_tests": {
-      "M01_create_route": "26/26",
-      "M01_unit_list": "26/26; duplicate live success announcement removed",
-      "M11": "4/4; filters/reset clear stale detail announcement",
-      "M01_M11_combined": "30/30",
-      "M04": "1/1 review test; no edit",
-      "biome": "PASS on touched UI/backend files",
-      "typecheck": "PASS",
-      "diff_check": "PASS for M01/M11 touched files"
-    },
-    "latest_code_ci": {
-      "run": 201,
-      "run_id": 49984800952,
-      "state": "SUCCESS",
-      "application": "SUCCESS",
-      "migrations_pgtap_auth_mfa_races": "SUCCESS",
-      "gitleaks": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
-    },
-    "latest_checkpoint_ci": {
-      "run": 202,
-      "run_id": 49985377790,
-      "state": "SUCCESS",
-      "all_jobs": "SUCCESS",
-      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
-    },
-    "hosted_dev": {
-      "changed_this_wave": false,
-      "latest_known_readonly_inventory": "2026-12-15: 5 migrations, 0 public tables; not re-read this cycle",
-      "hosted_persistence_verified": "0/37"
-    },
-    "production_changed": false,
-    "deployment_created": false,
-    "active_subagents": 0,
-    "peak_simultaneous_subagents_this_turn": 3,
-    "budget_telemetry": "fresh five-hour and weekly readings unavailable; conservative wave used",
-    "queue": {
-      "task_count": 65,
-      "ready": 0,
-      "blocked": 10
-    }
-  },
-  "updated_at": "2026-12-17T05:42:30Z",
+  "updated_at": "2026-12-17T06:20:42Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -231,17 +182,17 @@
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-15T08:10:00Z",
-    "frontend_screens": "37/37 rotas de demonstração construídas e integradas localmente; M05 tem fluxo dedicado; nenhuma tela usa backend ou persistência.",
-    "full_vitest": "1247/1247 em 131 arquivos",
-    "focused_vitest": "M01 10/10",
-    "node_tests": "39/39",
-    "biome": "PASS em 332 arquivos",
-    "typecheck": "PASS",
-    "webpack_build": "PASS; Next gerou 69 rotas, incluindo /prototype/m01 a /prototype/m37",
-    "database": "sem Supabase CLI local; pgTAP/Auth/MFA não verificados nesta rodada",
-    "publication": "Commit M01 local destinado ao Draft PR #4, mas Git push recebeu 403 e update_ref pelo conector retornou erro genérico; remoto permanece em faf975a.",
-    "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
+    "observed_at": "2026-12-17T06:20:42Z",
+    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
+    "base_commit": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "full_vitest": "1337/1337 (133 files), npm install from package-lock.json",
+    "focused_vitest": "M08/M17 10/10",
+    "node_tests": "not rerun in this wave",
+    "typecheck": "PASS using npm installation from package-lock.json",
+    "biome": "PASS on 5 touched files",
+    "diff_check": "PASS",
+    "database": "pgTAP not rerun; Supabase local CLI/psql/Docker unavailable; hosted DEV read-only ACTIVE_HEALTHY with 0 public tables",
+    "publication": "Isolated candidate branch based on PR head e838cde; not yet pushed; PR #4 remains Draft."
   },
   "active_work": [
     "M01 API remains fail-closed: RBAC read path/privileges and RPC EXECUTE require approved institutional path; authority and field allowlist pending.",
@@ -249,13 +200,14 @@
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "run": 202,
-    "run_id": 49985377790,
+    "run": 203,
+    "run_id": 49986788717,
     "state": "SUCCESS",
     "all_jobs": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49986788717",
+    "note": "Checkpoint documental publicado no head e838cde antes das alterações locais desta wave."
   },
-  "latest_ci_result": "CI #202 SUCCESS; CI #201 passed M01/M11 code and isolated DB suites.",
+  "latest_ci_result": "CI #203 passed as the prior remote checkpoint on e838cde; this current candidate has no CI yet.",
   "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
@@ -415,5 +367,108 @@
     "active_subagents": 0,
     "peak_simultaneous_subagents_this_turn": 1,
     "budget_telemetry": "unavailable for five-hour and weekly windows"
+  },
+  "previous_checkpoint_20261217_0542": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "working_code_head": "c22933966f791657e3c75927af39ded0875a2c63",
+    "remote_pr": 4,
+    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
+    "status": "M01 fail-closed RPC candidate CI #199 green; M01/M11 UI fixes CI #201 green; documentation checkpoint CI #202 green; 0 READY and 10 BLOCKED",
+    "latest_local_tests": {
+      "M01_create_route": "26/26",
+      "M01_unit_list": "26/26; duplicate live success announcement removed",
+      "M11": "4/4; filters/reset clear stale detail announcement",
+      "M01_M11_combined": "30/30",
+      "M04": "1/1 review test; no edit",
+      "biome": "PASS on touched UI/backend files",
+      "typecheck": "PASS",
+      "diff_check": "PASS for M01/M11 touched files"
+    },
+    "latest_code_ci": {
+      "run": 201,
+      "run_id": 49984800952,
+      "state": "SUCCESS",
+      "application": "SUCCESS",
+      "migrations_pgtap_auth_mfa_races": "SUCCESS",
+      "gitleaks": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
+    },
+    "latest_checkpoint_ci": {
+      "run": 202,
+      "run_id": 49985377790,
+      "state": "SUCCESS",
+      "all_jobs": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
+    },
+    "hosted_dev": {
+      "changed_this_wave": false,
+      "latest_known_readonly_inventory": "2026-12-15: 5 migrations, 0 public tables; not re-read this cycle",
+      "hosted_persistence_verified": "0/37"
+    },
+    "production_changed": false,
+    "deployment_created": false,
+    "active_subagents": 0,
+    "peak_simultaneous_subagents_this_turn": 3,
+    "budget_telemetry": "fresh five-hour and weekly readings unavailable; conservative wave used",
+    "queue": {
+      "task_count": 65,
+      "ready": 0,
+      "blocked": 10
+    }
+  },
+  "previous_local_verification_20261215": {
+    "observed_at": "2026-12-15T08:10:00Z",
+    "frontend_screens": "37/37 rotas de demonstração construídas e integradas localmente; M05 tem fluxo dedicado; nenhuma tela usa backend ou persistência.",
+    "full_vitest": "1247/1247 em 131 arquivos",
+    "focused_vitest": "M01 10/10",
+    "node_tests": "39/39",
+    "biome": "PASS em 332 arquivos",
+    "typecheck": "PASS",
+    "webpack_build": "PASS; Next gerou 69 rotas, incluindo /prototype/m01 a /prototype/m37",
+    "database": "sem Supabase CLI local; pgTAP/Auth/MFA não verificados nesta rodada",
+    "publication": "Commit M01 local destinado ao Draft PR #4, mas Git push recebeu 403 e update_ref pelo conector retornou erro genérico; remoto permanece em faf975a.",
+    "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
+  },
+  "current_operational_checkpoint": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "branch": "codex/sigs-pr4-ui-followup-2026-12-17 (worktree based on PR head e838cde)",
+    "working_code_base": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "remote_pr": 4,
+    "remote_head": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "remote_pr_state": "open_draft; 159 changed files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
+    "status": "M08/M17 local UI fixes and clean-install dependency correction validated; based on exact PR head e838cde; this candidate awaits publication/CI; 0 READY and 10 BLOCKED",
+    "latest_local_tests": {
+      "full_vitest": "1337/1337 across 133 files (npm/package-lock clean install)",
+      "M08_M17": "10/10 focused tests",
+      "typecheck": "PASS from npm lockfile install",
+      "biome": "PASS on 5 changed source/config files",
+      "diff_check": "PASS"
+    },
+    "hosted_dev": {
+      "changed_this_wave": false,
+      "status": "ACTIVE_HEALTHY",
+      "public_tables": 0,
+      "hosted_persistence_verified": "0/37"
+    },
+    "production_changed": false,
+    "deployment_created": false,
+    "active_subagents": 0,
+    "distinct_subagents": 3,
+    "peak_simultaneous_subagents_this_turn": 3,
+    "peak_including_orchestrator": 4,
+    "budget_telemetry": "five-hour and weekly usage unavailable; no synthetic estimates",
+    "queue": {
+      "task_count": 65,
+      "ready": 0,
+      "blocked": 10
+    },
+    "prior_remote_ci": {
+      "run": 203,
+      "run_id": 49986788717,
+      "state": "SUCCESS",
+      "commit": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+      "scope": "prior PR checkpoint only; does not include current uncommitted candidate"
+    }
   }
 }

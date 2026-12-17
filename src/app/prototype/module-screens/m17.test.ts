@@ -39,6 +39,21 @@ function setStatusFilter(value: string) {
   });
 }
 
+function setSearch(value: string) {
+  const input = container.querySelector<HTMLInputElement>(
+    "input[type='search']",
+  );
+  if (!input) throw new Error("Search input not found");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
 describe("M17 local demonstration", () => {
   it("opens and closes synthetic trip details without creating an operation", () => {
     clickButton("Deslocamentos");
@@ -76,5 +91,18 @@ describe("M17 local demonstration", () => {
     setStatusFilter("com-exemplo");
     expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
     expect(container.textContent).not.toContain("ATIVIDADE-DEMO-02");
+  });
+
+  it("clears search and status filters from the empty state", () => {
+    clickButton("Deslocamentos");
+    setSearch("sem-correspondencia");
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+
+    clickButton("Limpar filtros");
+
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
+    expect(container.textContent).toContain("Filtros da demonstração limpos.");
   });
 });

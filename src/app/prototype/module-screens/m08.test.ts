@@ -31,6 +31,23 @@ function clickAccessibleButton(label: string) {
 }
 
 describe("protótipo M08 — filtro e detalhe", () => {
+  it("move o foco para o modal e o devolve ao acionador ao fechar", () => {
+    const trigger = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Abrir detalhes de ENC-DEMO-001"]',
+    );
+    if (!trigger) throw new Error("Acionador de detalhes não encontrado");
+    act(() => trigger.focus());
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
+
+    const close = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Fechar detalhes"]',
+    );
+    expect(document.activeElement).toBe(close);
+
+    act(() => close?.click());
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it("fecha o detalhe sintético com Escape sem alterar o exemplo", () => {
     clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();

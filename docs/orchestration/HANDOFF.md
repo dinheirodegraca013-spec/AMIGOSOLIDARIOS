@@ -219,3 +219,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Último código validado: M01/M11 em CI #201; registro documental mais recente CI #202. PR #4 Draft no head `cc3c259e459e0a1193d73b675ec8c5b792ae6f59`.
 - Fila: 65 tarefas; 0 READY; 10 BLOCKED. O próximo avanço operacional depende de decisão institucional para o caminho RBAC e a autoridade/allowlist de M01; consulta DEV mais recente continua sendo somente leitura de 15/12 e não foi repetida nesta rodada.
 - Agentes neste ciclo: 4 subagentes distintos concluídos, pico simultâneo 3 (4 incluindo o orquestrador); telemetria atual de cotas de 5h/semanal indisponível.
+
+## Checkpoint — UI acessível e instalação limpa — 2026-12-17 06:20Z
+
+- PR #4 confirmado aberto em Draft no head `e838cde`, base `2ae3660`; a ref local estava stale e divergiu do histórico remoto. O candidato foi recriado em worktree separada diretamente sobre `e838cde`; a árvore divergente antiga foi preservada.
+- M08 agora move o foco ao abrir detalhes e devolve ao acionador ao fechar; M17 permite limpar busca e filtro no estado vazio. Somente demonstrações sintéticas, sem API ou persistência. Dependência direta de teste `@supabase/auth-js@2.119.2` registrada em `package.json` e `package-lock.json`, alinhada à versão já usada pelo SDK.
+- npm install, `npm run typecheck`, Biome (5 arquivos), `git diff --check` e Vitest completo: **1337/1337 em 133 arquivos**. O typecheck da worktree limpa revelou a dependência implícita e passou após declarar a dependência direta.
+- Dev Supabase consultado read-only: `ACTIVE_HEALTHY`, 0 tabelas públicas; hosted persistence 0/37. Nenhuma migration/grant hospedada, Production ou deploy alterado.
+- Três subagentes somente leitura concluídos; pico três simultâneos. Limites de 5h/semanal não expostos pelo runtime.
+- O candidato local ainda aguarda commit, push fast-forward e CI. CI #203 valida somente o checkpoint anterior `e838cde`; não atribuir esse resultado ao código atual.

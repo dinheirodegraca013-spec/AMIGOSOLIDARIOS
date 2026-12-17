@@ -160,3 +160,8 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M01 permanece candidato: o resolver da rota depende de leitura RBAC que segue sem grants/policies, e a RPC mantém EXECUTE revogado. Ativação também depende de decisão institucional sobre autoridade e allowlist de campos. Nenhum acesso hosted foi aberto.
 - Última consulta read-only ao DEV registrada em 15/12: cinco migrations e zero tabelas públicas; não revalidada nesta rodada. Nenhuma escrita hosted/Production nesta rodada.
 - A fila tem 65 tarefas, zero READY e dez BLOCKED por gates/dependências registrados. Não inventar permissões nem tratar CI local como persistência hosted.
+
+## Checkpoint 2026-12-17 06:20Z
+- PR #4 está aberto em Draft no head `e838cde`; o candidato de M08/M17 foi isolado em worktree baseada nesse head. CI do candidato ainda pendente.
+- DEV hospedado responde `ACTIVE_HEALTHY`, mas não há tabelas públicas; não existe persistência operacional comprovada. A autorização DEV não define lote/versionamento de migrations nem abre RBAC/grants; não aplicar lote cego.
+- Gates institucionais permanecem: caminho RBAC aprovado, autoridade/allowlist de campos e aprovação específica de migrations hospedadas. Production continua sem alteração.

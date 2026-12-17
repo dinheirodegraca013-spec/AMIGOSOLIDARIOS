@@ -35,7 +35,7 @@
       },
       {
         "id": "M08",
-        "state": "Fail-closed; synthetic detail reflects current record after same-ID updates (5 tests reported PASS). Handoff rules, API activation and persistence remain pending institutional decision."
+        "state": "Fail-closed module; local UI now moves focus into synthetic detail and returns it to the trigger; 6 focused tests pass. Operational routing remains institutionally gated."
       },
       {
         "id": "M09",
@@ -61,9 +61,16 @@
         "id": "M27",
         "state": "Synthetic asset detail persists while item matches filter and clears when hidden; 4 focused tests. Operational asset management remains planned."
       }
-    ]
+    ],
+    "latest_local_frontend_validation": {
+      "observed_at": "2026-12-17T06:15:53Z",
+      "vitest": "1337/1337 in 133 files",
+      "typecheck": "PASS",
+      "biome": "PASS on five files",
+      "scope": "local synthetic UI only; no API or persistence enabled"
+    }
   },
-  "updated_at": "2026-12-17T05:37:57Z",
+  "updated_at": "2026-12-17T06:20:42Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -230,16 +237,16 @@
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
-      "code_state": "fail_closed_candidate_api_pending_institutional_approval",
-      "evidence": "Endpoint permanece 403 fail-closed; RBAC, estados e homologação pendentes. Protótipo sintético: Escape fecha o detalhe sem alterar o exemplo nem desbloquear envio. Nenhuma API/persistência operacional. Testes focados 4/4.",
+      "code_state": "fail_closed_candidate_api_pending_institutional_approval_plus_accessible_detail_focus",
+      "evidence": "Local synthetic detail opens with focus on Close and restores focus to its trigger; 6 focused tests. No API, submission, or persistence; module operational gate remains blocked.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m08",
         "source": "src/app/prototype/module-screens/m08.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T09:07:00Z",
-        "interaction_scope": "detalhe sintético fecha com Escape; permanece em memória, sem API, envio ou persistência"
+        "interaction_verified_at": "2026-12-17T06:15:53Z",
+        "interaction_scope": "detalhe sintético com foco controlado e retorno ao acionador; sem API/envio/persistência"
       }
     },
     {
@@ -374,16 +381,16 @@
       "id": "M17",
       "name": "Motoristas",
       "status": "PLANNED",
-      "code_state": "synthetic_filters_validate_time_odometer_and_status",
-      "evidence": "M17 focused tests 3/3 reported PASS; Biome/typecheck/diff-check reported PASS. UI demonstration only; no API/persistence, operational approval or real data.",
+      "code_state": "synthetic_filters_plus_empty_state_reset",
+      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Demo only; no API/persistence or operational approval.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
         "source": "src/app/prototype/module-screens/m17.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-17T06:15:53Z",
+        "interaction_scope": "demonstração sintética; filtros controlados em memória e ação de limpeza; não operacional"
       }
     },
     {
@@ -794,5 +801,13 @@
     "ci_run": 186,
     "hosted_persistence_verified": "0/37",
     "deployment_created": false
+  },
+  "latest_local_validation": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "full_vitest": "1337/1337 across 133 files, npm install",
+    "M08_M17": "10/10 focused",
+    "typecheck": "PASS",
+    "biome": "PASS on five touched files",
+    "ci": "pending for current candidate"
   }
 }

@@ -1,44 +1,5 @@
 {
-  "current_execution_wave": {
-    "observed_at": "2026-12-17T05:42:30Z",
-    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "local_worktree": "sigs-migration-version",
-    "remote_pr": 4,
-    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
-    "active_subagents": 0,
-    "distinct_subagents": 4,
-    "peak_simultaneous_subagents": 3,
-    "peak_including_orchestrator": 4,
-    "max_subagents": 100,
-    "verified_deliveries": [
-      "M01 create RPC candidate: CI #199 SUCCESS, pgTAP 14/14",
-      "M01 UI status announcement: 26/26 focused tests",
-      "M11 stale detail notice: 4/4 focused tests",
-      "M04 review: no edit, 1/1 test"
-    ],
-    "ci_201": "SUCCESS code, migration/pgTAP/Auth/MFA/races, Gitleaks",
-    "ci_202": "SUCCESS documentation checkpoint",
-    "task_queue": {
-      "count": 65,
-      "ready": 0,
-      "blocked": 10
-    },
-    "usage": {
-      "five_hour_used_percent": null,
-      "five_hour_remaining_percent": null,
-      "weekly_used_percent": null,
-      "weekly_remaining_percent": null,
-      "observed_consumption_rate": "unavailable",
-      "reserve_percent": "not measurable",
-      "observed_at": "2026-12-17T05:42:30Z",
-      "advice": "Conservative wave; do not infer usage or spend limits."
-    },
-    "hosted_dev_changed": false,
-    "production_changed": false,
-    "hosted_persistence_verified": "0/37",
-    "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
-  },
-  "updated_at": "2026-12-17T05:42:30Z",
+  "updated_at": "2026-12-17T06:20:42Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -920,5 +881,87 @@
       "completed": 33,
       "active": 0
     }
+  },
+  "previous_execution_wave_20261217_0542": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "sigs-migration-version",
+    "remote_pr": 4,
+    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
+    "active_subagents": 0,
+    "distinct_subagents": 4,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M01 create RPC candidate: CI #199 SUCCESS, pgTAP 14/14",
+      "M01 UI status announcement: 26/26 focused tests",
+      "M11 stale detail notice: 4/4 focused tests",
+      "M04 review: no edit, 1/1 test"
+    ],
+    "ci_201": "SUCCESS code, migration/pgTAP/Auth/MFA/races, Gitleaks",
+    "ci_202": "SUCCESS documentation checkpoint",
+    "task_queue": {
+      "count": 65,
+      "ready": 0,
+      "blocked": 10
+    },
+    "usage": {
+      "five_hour_used_percent": null,
+      "five_hour_remaining_percent": null,
+      "weekly_used_percent": null,
+      "weekly_remaining_percent": null,
+      "observed_consumption_rate": "unavailable",
+      "reserve_percent": "not measurable",
+      "observed_at": "2026-12-17T05:42:30Z",
+      "advice": "Conservative wave; do not infer usage or spend limits."
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
+  },
+  "current_execution_wave": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
+    "local_worktree": "sigs-pr4-ui-followup",
+    "remote_pr": 4,
+    "remote_head": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "pr_state": "open_draft; 159 files; base 2ae3660430b44a80a462fc9ed145330e8a9882e3",
+    "active_subagents": 0,
+    "distinct_subagents": 3,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M08 accessible detail focus/return",
+      "M17 empty-state clear-filters action",
+      "direct devDependency @supabase/auth-js 2.120.1 recorded in package.json/package-lock.json"
+    ],
+    "verification": {
+      "vitest": "1337/1337, 133 files, npm dependencies",
+      "typecheck": "PASS",
+      "biome": "PASS, 5 files",
+      "diff_check": "PASS"
+    },
+    "ci": "pending for this candidate; CI #203 validates prior checkpoint only",
+    "task_queue": {
+      "count": 65,
+      "ready": 0,
+      "blocked": 10
+    },
+    "usage": {
+      "five_hour_remaining_percent": null,
+      "weekly_remaining_percent": null,
+      "observed_consumption_rate": "unavailable",
+      "reserve_percent": "not measurable",
+      "observed_at": "2026-12-17T06:20:42Z",
+      "advice": "Do not infer quota balances; use small validated waves."
+    },
+    "hosted_dev_changed": false,
+    "hosted_dev_readonly": "ACTIVE_HEALTHY; 0 public tables",
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "next": "Publish isolated fast-forward candidate to Draft PR, then inspect its CI; continue DEV integration only with approved migration scope."
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -8,6 +8,8 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [destinationFilter, setDestinationFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração local: os encaminhamentos e retornos são fictícios; nada é enviado ou persistido.",
   );
@@ -59,7 +61,19 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selected]);
 
-  function openDetails(record: PrototypeRecord) {
+  useEffect(() => {
+    if (selected) {
+      closeButtonRef.current?.focus();
+      return;
+    }
+
+    if (!selectedId && triggerRef.current?.isConnected) {
+      triggerRef.current.focus();
+    }
+  }, [selected, selectedId]);
+
+  function openDetails(record: PrototypeRecord, trigger: HTMLButtonElement) {
+    triggerRef.current = trigger;
     setSelectedId(record.id);
     setNotice(
       "Detalhe aberto somente para consulta dos exemplos sintéticos. Nenhum encaminhamento foi realizado.",
@@ -212,7 +226,9 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <button
                     aria-label={`Abrir detalhes de ${record.values.protocol ?? record.id}`}
                     className="rounded-lg border border-emerald-800 px-3 py-2 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-                    onClick={() => openDetails(record)}
+                    onClick={(event) =>
+                      openDetails(record, event.currentTarget)
+                    }
                     type="button"
                   >
                     Abrir detalhes
@@ -270,6 +286,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                 aria-label="Fechar detalhes"
                 className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
                 onClick={() => setSelectedId(null)}
+                ref={closeButtonRef}
                 type="button"
               >
                 ×
