@@ -19,21 +19,21 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
   const [query, setQuery] = useState("");
   const [period, setPeriod] = useState("Período demonstrativo");
-  const [selected, setSelected] = useState<PrototypeRecord | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração: indicadores sem valores calculados e sem conexão com dados institucionais.",
   );
 
   useEffect(() => {
-    if (!selected) return;
+    if (!selectedId) return;
 
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") setSelectedId(null);
     }
 
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [selected]);
+  }, [selectedId]);
 
   const visibleIndicators = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -44,6 +44,10 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
         .includes(normalizedQuery),
     );
   }, [module.records, query]);
+  const selectedIndicator = module.records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedIndicator) {
+    setSelectedId(null);
+  }
   const restrictedScreen = activeScreen
     .toLocaleLowerCase("pt-BR")
     .includes("bloqueado");
@@ -56,7 +60,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   }
 
   function openIndicator(record: PrototypeRecord) {
-    setSelected(record);
+    setSelectedId(record.id);
     setNotice(
       "Detalhes do catálogo abertos localmente. Fonte, fórmula e escopo ainda não foram homologados.",
     );
@@ -111,7 +115,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
             id="m34-search"
             onChange={(event) => {
               setQuery(event.target.value);
-              setSelected(null);
+              setSelectedId(null);
             }}
             placeholder="Nome ou fonte do indicador"
             type="search"
@@ -148,7 +152,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
             key={screen}
             onClick={() => {
               setActiveScreen(screen);
-              setSelected(null);
+              setSelectedId(null);
               setNotice(
                 `${screen}: visualização local do catálogo. Nenhum resultado foi consultado ou calculado.`,
               );
@@ -318,7 +322,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
             </div>
           </section>
 
-          {selected && (
+          {selectedIndicator && (
             <div
               aria-labelledby="m34-detail-title"
               aria-modal="true"
@@ -338,7 +342,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <button
                     aria-label="Fechar detalhes"
                     className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
-                    onClick={() => setSelected(null)}
+                    onClick={() => setSelectedId(null)}
                     type="button"
                   >
                     ×
@@ -354,7 +358,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {column.label}
                       </dt>
                       <dd className="mt-1 text-sm text-slate-900">
-                        {selected.values[column.id] ?? "—"}
+                        {selectedIndicator.values[column.id] ?? "—"}
                       </dd>
                     </div>
                   ))}

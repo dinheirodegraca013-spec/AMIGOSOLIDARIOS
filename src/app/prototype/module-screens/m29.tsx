@@ -47,7 +47,11 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
       }),
     [documentType, module.records, query, status],
   );
-  const selectedRecord = records.find(({ id }) => id === selectedId);
+  const selectedRecord = module.records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+    setNotice("");
+  }
 
   return (
     <section aria-labelledby="m29-title" className="space-y-6">

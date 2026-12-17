@@ -85,4 +85,48 @@ describe("M34 — recortes gerenciais bloqueados", () => {
 
     expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it("mostra o indicador atual e fecha se ele sair dos registros", () => {
+    const record = m34.records[0];
+    if (!record) throw new Error("Nenhum indicador candidato foi encontrado");
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum botão de revisão foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain(
+      record.values.indicator,
+    );
+
+    const updatedRecord = {
+      ...record,
+      values: { ...record.values, indicator: "Indicador atualizado" },
+    };
+    const updatedModule = {
+      ...m34,
+      records: [updatedRecord, ...m34.records.slice(1)],
+    };
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: updatedModule })),
+    );
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain(
+      "Indicador atualizado",
+    );
+
+    const withoutRecord = {
+      ...updatedModule,
+      records: updatedModule.records.slice(1),
+    };
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: withoutRecord })),
+    );
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: updatedModule })),
+    );
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
 });

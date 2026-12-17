@@ -87,6 +87,47 @@ describe("protótipo M29 — metadados documentais", () => {
     );
   });
 
+  it("does not reopen stale metadata after the selected record is removed and restored", () => {
+    const button = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.trim() === "Ver metadados",
+    );
+    const selected = m29.records[0];
+    if (!button || !selected)
+      throw new Error("Exemplo documental não encontrado");
+
+    act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(
+      container.querySelector(
+        '[aria-label="Metadados do exemplo selecionado"]',
+      ),
+    ).not.toBeNull();
+
+    const withoutSelected = {
+      ...m29,
+      records: m29.records.filter(({ id }) => id !== selected.id),
+    };
+    act(() =>
+      root.render(
+        createElement(M29PrototypeScreen, { module: withoutSelected }),
+      ),
+    );
+    expect(
+      container.querySelector(
+        '[aria-label="Metadados do exemplo selecionado"]',
+      ),
+    ).toBeNull();
+    expect(container.textContent).not.toContain(
+      "metadados fictícios foram selecionados",
+    );
+
+    act(() => root.render(createElement(M29PrototypeScreen, { module: m29 })));
+    expect(
+      container.querySelector(
+        '[aria-label="Metadados do exemplo selecionado"]',
+      ),
+    ).toBeNull();
+  });
+
   it("busca somente metadados demonstrativos e permite limpar a busca", () => {
     const search = container.querySelector<HTMLInputElement>(
       'input[aria-label="Buscar metadados fictícios"]',

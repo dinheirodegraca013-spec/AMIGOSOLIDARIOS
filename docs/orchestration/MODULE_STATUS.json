@@ -566,8 +566,8 @@
       "id": "M29",
       "name": "Documentos",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M29 focused tests 5/5 reported PASS. Demo only; API/persistence remain absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m29",
@@ -646,8 +646,8 @@
       "id": "M34",
       "name": "Business Intelligence",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "selected_indicator_detail_uses_current_props",
+      "evidence": "M34 focused tests 4/4 reported PASS. Demo only; API/persistence remain absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m34",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:07:11Z",
-    "ci_state": "IN_PROGRESS",
-    "local_head": "0ff74f2",
+    "observed_at": "2026-12-17T03:12:21Z",
+    "ci_state": "SUCCESS; CI #177 was cancelled when superseded",
+    "local_head": "c4b6962",
     "pr": 4,
-    "remote_head": "0413bc4a8b6837e82f16e3846c26803a6e207d6b",
+    "remote_head": "13784e4140db82bf95019364d317589315beb4ce",
     "production_changed": false,
-    "tree_match": "M21 checkpoint published; CI #177 running. Local M26 fix and metrics pending publication.",
-    "ci_run": 177
+    "tree_match": "Remote M26 tree matched CI #178 SUCCESS; local M29/M34 fixes pending publication.",
+    "ci_run": 178
   }
 }
