@@ -173,3 +173,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - pgTAP: quatro novas negativas para ator sem assignment e assignment sem permissão; `plan(28)` conferido com 28 assertions. CI #186 passou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks.
 - Revisão independente sem achados; `git diff --check` PASS. A mudança candidata está no PR #4; não houve escrita hospedada, produção ou deployment.
 - Persistência hosted continua 0/37; aprovação institucional segue pendente.
+
+## M06 trigger authorization hardening — CI #190 — 2026-12-17 04:27Z
+
+- Case, passage, and event SECURITY DEFINER triggers now repeat AAL2, active unit/department assignments, current approved role assignment, and approved `queue.entries.manage` + `beneficiary.identity.read` permissions. New passages also require an active exact service-department association; existing transitions retain their prior behavior.
+- pgTAP adds checks for trigger-boundary guards and rejection of an unapproved role; plans match 18/18 and 53/53. An independent reviewer found and prompted the missing service association check; CI exposed and drove correction of the fixture's unapproved role and immutable-error ordering.
+- CI #190 / run 49975645365 passed application, isolated Supabase migration/seed, all pgTAP, Auth/MFA/recovery, two-session races, and Gitleaks. `git diff --check` passed. CI #188 and #189 failed during this correction cycle; CI #190 is the final passing head.
+- PR #4 remains Draft. RLS FORCE, zero policies, grants and RPC execution remain closed. No hosted DEV, Production, real-data, or deployment changes. Hosted operational persistence remains 0/37.
+- One subagent reviewer was active (peak 1 simultaneous; 2 with the orchestrator); telemetry for 5h/weekly budgets is unavailable.

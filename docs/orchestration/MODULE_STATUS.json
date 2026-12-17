@@ -27,7 +27,7 @@
       },
       {
         "id": "M06",
-        "state": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed."
+        "state": "Queue trigger hardening now rechecks AAL2, approved role, active unit/department assignment, queue.manage + beneficiary.identity.read, and active service-department link for new passages; CI #190 isolated migrations/pgTAP/Auth/MFA/races passed. Hosted grants remain closed."
       },
       {
         "id": "M07",
