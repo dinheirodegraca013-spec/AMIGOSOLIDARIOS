@@ -59,4 +59,3 @@ $function$;
 REVOKE ALL PRIVILEGES ON FUNCTION private.sigs_assert_unit_metadata_create(),
   private.sigs_unit_metadata_create(text, text),
   public.sigs_unit_metadata_create(text, text) FROM PUBLIC, anon, authenticated, service_role;
-

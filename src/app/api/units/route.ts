@@ -203,4 +203,3 @@ export async function POST(request: NextRequest) {
       : authResponse(503, { ok: false });
   }
 }
-

@@ -70,4 +70,3 @@ SELECT throws_ok($$SELECT public.sigs_unit_metadata_create('   ','M01-BAD')$$,
   '23514',NULL,'database rejects blank metadata');
 SELECT * FROM finish();
 ROLLBACK;
-
