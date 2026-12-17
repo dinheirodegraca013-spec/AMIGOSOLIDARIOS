@@ -438,8 +438,8 @@
       "id": "M21",
       "name": "Estoque e almoxarifado",
       "status": "PLANNED",
-      "code_state": "candidate_inventory_ledger_projection_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint 10/10 testes; não define conversão, reserva, saldo negativo ou autorização.",
+      "code_state": "synthetic_preview_clears_when_movement_inputs_change",
+      "evidence": "M21 focused tests 4/4 PASS; cross-module M10/M21 tests 9/9 PASS. Preview only; no conversion, reservation, negative balance, persistence, or authorization is enabled.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m21",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T02:59:16Z",
+    "observed_at": "2026-12-17T03:04:17Z",
     "ci_state": "SUCCESS",
-    "local_head": "b454779",
+    "local_head": "44299a3",
     "pr": 4,
     "remote_head": "0413bc4a8b6837e82f16e3846c26803a6e207d6b",
     "production_changed": false,
-    "tree_match": "Remote CI #175 passed; local M10 demo fix and refreshed metrics are pending publication.",
-    "ci_run": 175
+    "tree_match": "Remote M10 checkpoint tree matched local; CI #176 passed. M21 fix and refreshed metrics are pending publication.",
+    "ci_run": 176
   }
 }

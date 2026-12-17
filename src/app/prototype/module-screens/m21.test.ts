@@ -69,6 +69,56 @@ describe("protótipo M21 — contagem física local", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("remove uma prévia quando um dos campos usados nela muda", () => {
+    const tab = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Prévia de movimentação"),
+    );
+    if (!tab) throw new Error("Aba de movimentação não encontrada");
+    act(() => tab.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const item = container.querySelector<HTMLSelectElement>("#m21-item-select");
+    const type =
+      container.querySelector<HTMLSelectElement>("#m21-movement-type");
+    const quantity = container.querySelector<HTMLInputElement>("#m21-quantity");
+    if (!item || !type || !quantity) {
+      throw new Error("Campos de prévia de movimentação não encontrados");
+    }
+
+    act(() => {
+      const setSelectValue = Object.getOwnPropertyDescriptor(
+        HTMLSelectElement.prototype,
+        "value",
+      )?.set;
+      setSelectValue?.call(item, "DEMO-EST-001");
+      item.dispatchEvent(new Event("change", { bubbles: true }));
+      setSelectValue?.call(type, "Entrada — exemplo");
+      type.dispatchEvent(new Event("change", { bubbles: true }));
+      const setInputValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setInputValue?.call(quantity, "2");
+      quantity.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário de prévia não encontrado");
+    act(() => form.dispatchEvent(new Event("submit", { bubbles: true })));
+    expect(container.textContent).toContain("de 2 unidade(s)");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(quantity, "3");
+      quantity.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).not.toContain("Prévia local:");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("mostra divergência demonstrativa sem alterar o saldo ou chamar API", () => {
     const tab = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Contagem física"),

@@ -372,12 +372,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m21-item-select"
-                onChange={(event) =>
+                onChange={(event) => {
                   setSelectedItem(
                     demoStock.find((item) => item.id === event.target.value) ??
                       null,
-                  )
-                }
+                  );
+                  setMovementPreview("");
+                }}
                 value={selectedItem?.id ?? ""}
               >
                 <option disabled value="">
@@ -400,7 +401,10 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m21-movement-type"
-                onChange={(event) => setMovementType(event.target.value)}
+                onChange={(event) => {
+                  setMovementType(event.target.value);
+                  setMovementPreview("");
+                }}
                 value={movementType}
               >
                 <option disabled value="">
@@ -425,7 +429,10 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 id="m21-quantity"
                 inputMode="numeric"
                 min="1"
-                onChange={(event) => setQuantity(event.target.value)}
+                onChange={(event) => {
+                  setQuantity(event.target.value);
+                  setMovementPreview("");
+                }}
                 type="number"
                 value={quantity}
               />
