@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:06:00Z",
+  "updated_at": "2026-12-17T07:33:51Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1367,15 +1367,17 @@
       "requirement": "operar abas do protótipo por teclado com foco e seleção coerentes",
       "priority": "P1",
       "owner": "ui_next_gap",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m02.tsx",
         "src/app/prototype/module-screens/m02.test.ts"
       ],
       "acceptance": "ArrowLeft/ArrowRight movem foco e aba com retorno circular; aria-selected/tabIndex seguem a aba ativa e avisos obsoletos são limpos; sem persistência.",
-      "evidence": "Implementado localmente; CI #208 do head anterior SUCCESS.",
-      "tests": "Vitest 5/5; Biome 2 arquivos; typecheck e git diff --check PASS. Aguardando checkpoint e CI do novo head."
+      "evidence": "Implementado localmente; CI #208 do head anterior SUCCESS. Published in PR #4 by fast-forward; tree 9970c8071aebe9ce52973bc513514be2ba08961a; CI #209 SUCCESS.",
+      "tests": "Vitest 5/5; Biome 2 arquivos; typecheck e git diff --check PASS. Aguardando checkpoint e CI do novo head. CI #209 run 50001113311: application, migrations/pgTAP and Gitleaks SUCCESS.",
+      "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4"
     },
     {
       "id": "M07-DETAIL-FAIL-CLOSED-TEST-001",
@@ -1383,7 +1385,7 @@
       "requirement": "fixar por teste o contrato fechado de leitura do detalhe da solicitação",
       "priority": "P1",
       "owner": "api_next_gap",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [
         "homologação institucional de RBAC permanece pendente"
       ],
@@ -1391,17 +1393,22 @@
         "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
       ],
       "acceptance": "UUID/query inválidos retornam 400 antes da autorização; caso válido sem permissão retorna 403, sem consultar banco nem expor detalhe; rota e grants não mudam.",
-      "evidence": "Teste local novo; nenhum acesso operacional foi habilitado.",
-      "tests": "Vitest 4/4; Biome, typecheck e diff-check PASS. Aguardando checkpoint e CI do novo head."
+      "evidence": "Teste local novo; nenhum acesso operacional foi habilitado. Published in PR #4 by fast-forward; tree 9970c8071aebe9ce52973bc513514be2ba08961a; CI #209 SUCCESS.",
+      "tests": "Vitest 4/4; Biome, typecheck e diff-check PASS. Aguardando checkpoint e CI do novo head. CI #209 run 50001113311: application, migrations/pgTAP and Gitleaks SUCCESS.",
+      "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4"
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
-    "observed_at": "2026-12-17T07:20:00Z",
-    "state": "local tests PASS; integration checkpoint pending",
+    "observed_at": "2026-12-17T07:33:51Z",
+    "state": "DONE; published and CI-verified",
     "task_ids": [
       "M02-KEYBOARD-TABS-001",
       "M07-DETAIL-FAIL-CLOSED-TEST-001"
     ],
-    "no_hosted_or_production_changes": true
+    "no_hosted_or_production_changes": true,
+    "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "ci_209": "SUCCESS"
   }
 }

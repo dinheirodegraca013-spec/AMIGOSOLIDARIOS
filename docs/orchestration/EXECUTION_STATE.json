@@ -431,23 +431,30 @@
     "ci_after_publish": "CI #138 no head anterior: aplicação/Gitleaks SUCCESS; Supabase startup FAILURE. CI pós-patch pendente."
   },
   "current_operational_checkpoint": {
-    "observed_at": "2026-12-17T07:20:00Z",
+    "observed_at": "2026-12-17T07:33:51Z",
     "remote_pr": 4,
-    "remote_head": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "remote_head": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "remote_tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
     "state": "open_draft",
-    "ci_208": "SUCCESS",
+    "ci_209": {
+      "run_id": 50001113311,
+      "state": "SUCCESS",
+      "application": "SUCCESS",
+      "migrations_pgtap": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    },
     "local_increment": [
       "M02 accessible keyboard tabs",
       "M07 detail route fail-closed tests"
     ],
-    "verification": {
+    "local_verification": {
       "vitest": "9/9 focused",
       "typecheck": "PASS",
       "biome": "PASS",
-      "diff_check": "PASS"
+      "diff_check": "PASS",
+      "orchestration_json": "PASS"
     },
-    "local_changes_published": false,
-    "next": "integrate local tree by fast-forward-safe preflight and validate resulting CI",
+    "published_fast_forward": true,
     "supabase_hosted_changed": false,
     "production_changed": false,
     "hosted_persistence_verified": "0/37",
@@ -457,7 +464,8 @@
       "peak_simultaneous_subagents": 3,
       "peak_including_orchestrator": 4
     },
-    "budget_telemetry": "5-hour and weekly balances/reset times unavailable; conservative small wave"
+    "budget_telemetry": "5-hour and weekly balances/reset times unavailable; conservative wave",
+    "next": "continue only independent safe tasks; hosted migration and institutional RBAC gates remain"
   },
   "previous_operational_checkpoint_2026_12_17_0706": {
     "observed_at": "2026-12-17T07:06:00Z",
@@ -492,5 +500,34 @@
       "Auth setting control unavailable through connected tool"
     ],
     "next": "Develop safe local candidates; do not alter hosted schema/Auth or Production while the recorded gates are unresolved."
+  },
+  "previous_operational_checkpoint_2026_12_17_0720": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "remote_pr": 4,
+    "remote_head": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "state": "open_draft",
+    "ci_208": "SUCCESS",
+    "local_increment": [
+      "M02 accessible keyboard tabs",
+      "M07 detail route fail-closed tests"
+    ],
+    "verification": {
+      "vitest": "9/9 focused",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "diff_check": "PASS"
+    },
+    "local_changes_published": false,
+    "next": "integrate local tree by fast-forward-safe preflight and validate resulting CI",
+    "supabase_hosted_changed": false,
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "agents": {
+      "completed_this_wave": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 3,
+      "peak_including_orchestrator": 4
+    },
+    "budget_telemetry": "5-hour and weekly balances/reset times unavailable; conservative small wave"
   }
 }

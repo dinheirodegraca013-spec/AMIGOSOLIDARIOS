@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:20:00Z",
+  "updated_at": "2026-12-17T07:33:51Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -935,34 +935,42 @@
     "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
   },
   "current_execution_wave": {
-    "observed_at": "2026-12-17T07:20:00Z",
-    "local_worktree": "sigs-pr4-m07-race (detached)",
+    "observed_at": "2026-12-17T07:33:51Z",
+    "branch": "codex/sigs-pr4-ci209-docs-2026-12-17",
     "remote_pr": 4,
-    "remote_head_at_start": "a10c28731c59a77d9164136befda899f426d6a1d",
-    "ci_208": "SUCCESS",
+    "remote_head": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "pr_state": "open_draft",
+    "ci_209": {
+      "run_id": 50001113311,
+      "state": "SUCCESS",
+      "application": "SUCCESS",
+      "database_migrations_pgtap": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    },
+    "verified_deliveries": [
+      "M02 keyboard tabs; 5 tests",
+      "M07 detail fail-closed contract test; 4 tests"
+    ],
+    "local_verification": {
+      "vitest": "9/9",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "git_diff_check": "PASS"
+    },
     "active_subagents": 0,
     "completed_subagents": 3,
     "peak_simultaneous_subagents": 3,
     "peak_including_orchestrator": 4,
     "max_subagents": 100,
-    "verified_deliveries": [
-      "M02 keyboard tabs accessible; 5 focused tests",
-      "M07 detail route fail-closed contract covered; 4 focused tests"
-    ],
-    "local_verification": {
-      "Vitest": "9/9",
-      "typecheck": "PASS",
-      "Biome": "PASS",
-      "git_diff_check": "PASS"
-    },
     "budget": {
       "five_hour": "unavailable",
       "weekly": "unavailable",
-      "strategy": "conservative wave; no inferred balance"
+      "strategy": "conservative"
     },
     "hosted_dev_changed": false,
     "production_changed": false,
-    "publication": "pending fast-forward-safe integration and CI"
+    "next": "publish CI #209 outcome and preserve next checkpoint"
   },
   "previous_ui_followup_2026_12_17": {
     "observed_at": "2026-12-17T06:20:42Z",
@@ -1017,5 +1025,35 @@
     "production_changed": false,
     "hosted_persistence_verified": "0/37",
     "next": "Continue local candidate development; hosted migrations require specific approval and version-preserving plan; no Auth UI change without specific confirmation."
+  },
+  "previous_execution_wave_2026_12_17_0720": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "local_worktree": "sigs-pr4-m07-race (detached)",
+    "remote_pr": 4,
+    "remote_head_at_start": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "ci_208": "SUCCESS",
+    "active_subagents": 0,
+    "completed_subagents": 3,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M02 keyboard tabs accessible; 5 focused tests",
+      "M07 detail route fail-closed contract covered; 4 focused tests"
+    ],
+    "local_verification": {
+      "Vitest": "9/9",
+      "typecheck": "PASS",
+      "Biome": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "budget": {
+      "five_hour": "unavailable",
+      "weekly": "unavailable",
+      "strategy": "conservative wave; no inferred balance"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "publication": "pending fast-forward-safe integration and CI"
   }
 }

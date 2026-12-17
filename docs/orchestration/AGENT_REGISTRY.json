@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T07:20:00Z",
+  "updated_at": "2026-12-17T07:33:51Z",
   "agents": [
     {
       "id": "root",
@@ -1529,7 +1529,7 @@
     "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
   },
   "current_wave": {
-    "observed_at": "2026-12-17T07:20:00Z",
+    "observed_at": "2026-12-17T07:33:51Z",
     "started": 3,
     "completed": 3,
     "active": 0,
@@ -1538,11 +1538,11 @@
     "max_subagents": 100,
     "per_agent_cost": "unavailable",
     "task_scope": [
-      "CI #208 check",
-      "M02 keyboard tabs implementation/test",
-      "M07 detail fail-closed route test"
+      "CI #208 status read",
+      "M02 keyboard accessibility",
+      "M07 fail-closed detail route coverage"
     ],
-    "next": "reuse capacity only for a concrete independent task after integrating this checkpoint"
+    "result": "3 tasks completed; CI #209 SUCCESS; no hosted or Production changes"
   },
   "previous_wave_2026_12_17_0706": {
     "observed_at": "2026-12-17T07:06:00Z",
@@ -1559,5 +1559,21 @@
       "verify older M07 form diff against PR"
     ],
     "note": "Blob comparison showed M01/M08/M11/M17 changes already integrated; older M07 variant was not ported because current PR is more complete. Three agents completed; peak two concurrent. No hosted writes."
+  },
+  "previous_wave_2026_12_17_0733": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "started": 3,
+    "completed": 3,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "CI #208 check",
+      "M02 keyboard tabs implementation/test",
+      "M07 detail fail-closed route test"
+    ],
+    "next": "reuse capacity only for a concrete independent task after integrating this checkpoint"
   }
 }

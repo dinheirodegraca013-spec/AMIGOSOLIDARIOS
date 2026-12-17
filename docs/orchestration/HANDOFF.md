@@ -251,3 +251,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M07 ganhou teste para UUID/query inválidos (400 antes da autorização) e detalhe válido sem permissão (403, sem leitura no banco nem exposição do registro). A rota e as permissões permaneceram inalteradas; teste 4/4.
 - Vitest combinado 9/9, typecheck, Biome nos arquivos alterados e `git diff --check` PASS. CI #208 passou no checkpoint anterior; CI do novo checkpoint ainda pendente.
 - Registros de módulo, fila, estado, métricas, agentes e handoff atualizados preservando os snapshots anteriores. Nenhuma escrita Supabase hosted, migration, grant/RLS, Auth, Production ou deployment manual.
+
+## CI #209 — teclado M02 e contrato fechado M07 — 2026-12-17T07:33:51Z
+
+- O checkpoint local foi aplicado sobre a árvore remota exata de `a10c287`; os nove blobs conferiram e o tree publicado corresponde ao local (`9970c8071aebe9ce52973bc513514be2ba08961a`). PR #4 avançou por fast-forward para `a73ae43fd0c7256c8c1a33ad402b687d239cf768`; permanece Draft.
+- CI #209 / run `50001113311` passou nos três jobs: aplicação, Supabase local com migrations/pgTAP e Gitleaks. O resultado cobre o candidato local; não comprova persistência hosted.
+- M02 teclado: 5/5; M07 detalhe fail-closed: 4/4; combinado 9/9, typecheck, Biome e diff-check PASS. Tarefas `M02-KEYBOARD-TABS-001` e `M07-DETAIL-FAIL-CLOSED-TEST-001` concluídas no escopo técnico definido.
+- Nenhuma alteração Supabase hosted, migration, grant/RLS, Auth, dado real, Production ou deployment manual. Persistência hosted continua 0/37. Telemetria 5h/semanal indisponível; três subagentes concluíram, pico observado 3 simultâneos (4 incluindo o orquestrador).

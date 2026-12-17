@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T07:20:00Z",
+  "updated_at": "2026-12-17T07:33:51Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -864,6 +864,10 @@
       "src/app/prototype/module-screens/m02.test.ts",
       "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
     ],
-    "publication": "pending fast-forward preflight and integration CI"
+    "publication": "published fast-forward on PR #4; GitHub tree matches local; CI #209 SUCCESS",
+    "observed_at": "2026-12-17T07:33:51Z",
+    "remote_commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "local_commit": "27d1c0bb4c3e67b12bedaf4492fc88c10c9c87ff"
   }
 }
