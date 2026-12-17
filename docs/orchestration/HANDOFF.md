@@ -156,3 +156,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Orquestração: 3 subagentes concluídos, 0 ativos, pico observado 2 simultâneos (3 agentes contando o orquestrador). Limites de cinco horas/semanal não foram expostos nesta etapa; última medição ficou stale e não foi projetada.
 - Próxima prioridade executável: atualizar checkpoint/descrição do PR, depois selecionar próxima fatia vertical liberada; manter M08 e escritas hosted fechadas até decisão institucional.
 - O checkpoint de orquestração `47708c1` também passou no CI #160: aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks SUCCESS. PR #4 permanece Draft.
+
+
+## CI #182 e continuação — 2026-12-17 03:39Z
+
+- Head PR #4 `67cac26227ffc11cad30ef6bb6313b57c24f421e`, tree `52473a5e0b9e8764c9c2012e628a647ac2ffe073`: CI #182 SUCCESS nos três jobs — aplicação, Supabase local isolado (migrations/seed, pgTAP, Auth/MFA/recovery e corridas) e Gitleaks.
+- O kit de autonomia já estava instalado: `AGENTS.md` preserva a seção Next.js e contém o bloco SIGS; `OPERATING_PLAYBOOK.md` e `sigs_budget.py` coincidem byte a byte com os arquivos fornecidos. Os cinco JSONs de orquestração validam.
+- Revisões focadas M05 e M06 não reproduziram bugs; M05 já descarta respostas obsoletas ao trocar a visão, e o M06 focal passou 19/19. Nenhuma mudança de código foi necessária nesta checagem.
+- PR atualizado, ainda Draft. Persistência hosted permanece 0/37; nenhuma escrita em DEV hospedado, Production, permissões ou deployment. Telemetria 5h/semanal indisponível; onda conservadora (2 subagentes simultâneos, 3 incluindo o orquestrador).
+- Próximo passo: continuar somente em tarefa READY independente; escrita operacional hospedada segue condicionada aos gates institucionais registrados.

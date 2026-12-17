@@ -63,7 +63,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-17T02:37:31Z",
+  "updated_at": "2026-12-17T03:39:19Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -784,13 +784,15 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:29:35Z",
+    "observed_at": "2026-12-17T03:39:19Z",
     "ci_state": "SUCCESS",
-    "local_head": "e322c1d",
+    "local_head": "94fab98",
     "pr": 4,
-    "remote_head": "7f18ffb50350537891ed8323547e6c4df3f4244f",
+    "remote_head": "67cac26227ffc11cad30ef6bb6313b57c24f421e",
     "production_changed": false,
-    "tree_match": "Remote M31 tree matched CI #181 SUCCESS; local M22/M28 fixes pending publication.",
-    "ci_run": 181
+    "tree_match": "M22/M28 tested tree matches local and remote checkpoint; CI #182 passed application, isolated database suite and Gitleaks.",
+    "ci_run": 182,
+    "hosted_persistence_verified": "0/37",
+    "deployment_created": false
   }
 }
