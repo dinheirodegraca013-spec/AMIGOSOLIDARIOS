@@ -188,3 +188,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - pgTAP adds checks for both trigger guards, direct request write denial without management permission, direct event denial without identity permission, and mutation denial; `plan(20)` matches 20 assertions.
 - Independent review found no blocking issues. CI #192 / run 49977506173 passed application, isolated Supabase migrations/seed, all pgTAP, Auth/MFA/recovery, both PostgreSQL races, and Gitleaks.
 - PR #4 remains Draft; no hosted DEV/Production changes or grants. Persistence remains 0/37. The M07 workflow remains a technical candidate pending institutional approval.
+## M06/M07 authorization-row locking — CI #194 — 2026-12-17
+
+- Replaced aggregate permission-count checks with separate exact permission probes that lock the approved role, matching active unit assignment, and permission row using `FOR SHARE`; concurrent revocation waits until the protected write finishes.
+- pgTAP asserts each M06/M07 helper contains the locking clause. Plans remain 18/18, 53/53, and 20/20.
+- Independent review confirmed non-STRICT `SELECT INTO` null behavior fails closed and each valid probe locks the authorizing rows.
+- CI #194 / run 49979051480 passed application, isolated Supabase migrations/seed, pgTAP, Auth/MFA/recovery, both PostgreSQL races, and Gitleaks. PR #4 remains Draft with all API grants/RLS policies closed.

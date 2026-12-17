@@ -27,11 +27,11 @@
       },
       {
         "id": "M06",
-        "state": "Queue trigger hardening now rechecks AAL2, approved role, active unit/department assignment, queue.manage + beneficiary.identity.read, and active service-department link for new passages; CI #190 isolated migrations/pgTAP/Auth/MFA/races passed. Hosted grants remain closed."
+        "state": "Queue triggers recheck AAL2, approved role, active unit/department assignment, queue.manage + beneficiary.identity.read, and active service-department link for new passages; helper locks authorization rows with FOR SHARE; CI #194 full isolated validation passed; hosted RPC grants remain closed."
       },
       {
         "id": "M07",
-        "state": "Request/event triggers now recheck AAL2, active unit assignment, approved manager + identity permissions and actor provenance; request updates/deletes and event mutation remain blocked. CI #192 all database/security jobs passed; hosted persistence remains unverified."
+        "state": "Request/event triggers recheck AAL2, active unit assignment, approved manager + identity permissions, lock authorization rows with FOR SHARE, and preserve actor provenance; request mutation remains blocked. CI #194 full isolated validation passed; hosted persistence remains unverified."
       },
       {
         "id": "M08",
