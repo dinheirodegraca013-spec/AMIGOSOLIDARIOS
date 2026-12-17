@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T07:33:51Z",
+  "updated_at": "2026-12-17T07:49:51Z",
   "agents": [
     {
       "id": "root",
@@ -1487,21 +1487,23 @@
     "summary": "24 modules changed; 18 screen components changed; 6 test-only; 13 reviewed with no code change"
   },
   "latest_observed_wave": {
-    "observed_at": "2026-12-17T05:42:30Z",
-    "started": 4,
-    "completed": 4,
+    "observed_at": "2026-12-17T07:49:51Z",
+    "started": 7,
+    "completed": 7,
     "active": 0,
-    "peak_simultaneous": 3,
-    "peak_including_orchestrator": 4,
+    "peak_simultaneous": 4,
+    "peak_including_orchestrator": 5,
     "max_subagents": 100,
     "per_agent_cost": "unavailable",
     "task_scope": [
-      "M01 unit-create security review",
-      "M01 units-list status announcement",
-      "M04 no-change interaction review",
-      "M11 stale detail announcement"
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
     ],
-    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
+    "result": "26/26 focused tests, typecheck/Biome/diff-check PASS; code commit published; CI #211 in progress; no hosted/Production changes"
   },
   "previous_wave_checkpoint_20261217": {
     "observed_at": "2026-12-17T04:06:20Z",
@@ -1529,20 +1531,23 @@
     "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
   },
   "current_wave": {
-    "observed_at": "2026-12-17T07:33:51Z",
-    "started": 3,
-    "completed": 3,
+    "observed_at": "2026-12-17T07:49:51Z",
+    "started": 7,
+    "completed": 7,
     "active": 0,
-    "peak_simultaneous": 3,
-    "peak_including_orchestrator": 4,
+    "peak_simultaneous": 4,
+    "peak_including_orchestrator": 5,
     "max_subagents": 100,
     "per_agent_cost": "unavailable",
     "task_scope": [
-      "CI #208 status read",
-      "M02 keyboard accessibility",
-      "M07 fail-closed detail route coverage"
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
     ],
-    "result": "3 tasks completed; CI #209 SUCCESS; no hosted or Production changes"
+    "result": "26/26 focused tests, typecheck/Biome/diff-check PASS; code commit published; CI #211 in progress; no hosted/Production changes"
   },
   "previous_wave_2026_12_17_0706": {
     "observed_at": "2026-12-17T07:06:00Z",

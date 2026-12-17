@@ -258,3 +258,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #209 / run `50001113311` passou nos três jobs: aplicação, Supabase local com migrations/pgTAP e Gitleaks. O resultado cobre o candidato local; não comprova persistência hosted.
 - M02 teclado: 5/5; M07 detalhe fail-closed: 4/4; combinado 9/9, typecheck, Biome e diff-check PASS. Tarefas `M02-KEYBOARD-TABS-001` e `M07-DETAIL-FAIL-CLOSED-TEST-001` concluídas no escopo técnico definido.
 - Nenhuma alteração Supabase hosted, migration, grant/RLS, Auth, dado real, Production ou deployment manual. Persistência hosted continua 0/37. Telemetria 5h/semanal indisponível; três subagentes concluíram, pico observado 3 simultâneos (4 incluindo o orquestrador).
+
+
+## Acessibilidade de teclado/ARIA — checkpoint `e4010eed` — 2026-12-17
+
+- M01/M03/M08/M18/M19/M34 receberam correções focadas de acessibilidade e regressões. Vitest focal 26/26; TypeScript, Biome (12 arquivos) e diff-check passaram.
+- Publicado em fast-forward no PR #4; tree `67fcc48babfab5386851ad3bcf514098105540e9` conferida. CI #211 (run `50004078263`) está em andamento.
+- Sete subagentes concluíram; pico observado 4 simultâneos (5 com o orquestrador). Saldo das janelas 5h/semanal indisponível; orçamento conservador.
+- Alteração somente em protótipos sintéticos; Supabase hosted e Production, grants/RLS e deployments inalterados.

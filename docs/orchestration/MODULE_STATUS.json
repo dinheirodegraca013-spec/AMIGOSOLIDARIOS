@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T07:33:51Z",
+  "updated_at": "2026-12-17T07:49:51Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -109,16 +109,22 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
-      "evidence": "GET /api/units rejects unsupported/duplicate query params before auth/database work; 27 focused tests. CI #172 app pass; hosted roles/login remain unverified.",
+      "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
         "source": "src/app/prototype/module-screens/m01.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes a dangling aria-controls reference. Demo only; no operational capability added."
+        }
+      ]
     },
     {
       "id": "M02",
@@ -146,15 +152,15 @@
       "name": "CRM Social",
       "status": "IN_PROGRESS",
       "code_state": "beneficiary_create_rpc_candidate_fail_closed",
-      "evidence": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence.",
+      "evidence": "Search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
         "source": "src/app/prototype/module-screens/m03.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only."
       },
       "workspace_ui": {
         "state": "TECHNICAL_CANDIDATE",
@@ -164,7 +170,13 @@
         "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
         "pr": 4,
         "limits": "CPF/telefone continuam bloqueados; backend não alterado; integração autenticada real e homologação pendentes"
-      }
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "M03 search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only; no operational capability added."
+        }
+      ]
     },
     {
       "id": "M04",
@@ -256,16 +268,22 @@
       "name": "Encaminhamentos",
       "status": "BLOCKED",
       "code_state": "fail_closed_candidate_api_pending_institutional_approval_plus_accessible_detail_focus",
-      "evidence": "Local synthetic detail opens with focus on Close and restores focus to its trigger; 6 focused tests. No API, submission, or persistence; module operational gate remains blocked.",
+      "evidence": "Dialog traps Tab/Shift+Tab; Escape and focus return retained. Accessibility tests in 26/26 wave; no API or persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m08",
         "source": "src/app/prototype/module-screens/m08.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-17T06:15:53Z",
-        "interaction_scope": "detalhe sintético com foco controlado e retorno ao acionador; sem API/envio/persistência"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Dialog traps Tab/Shift+Tab; Escape and focus return retained. Accessibility tests in 26/26 wave; no API or persistence."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Dialog traps Tab/Shift+Tab; existing Escape and focus-return behavior retained. Accessibility tests included in 26/26 wave; no API, submission, or persistence."
+        }
+      ]
     },
     {
       "id": "M09",
@@ -416,32 +434,44 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "Parser de identidade de veículo candidato e não integrado. Corrigido para rejeitar caracteres de controle inclusive nas extremidades; testes 10/10, Biome e diff-check PASS. Regras operacionais e homologação pendentes.",
+      "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M19",
       "name": "Assistência e núcleos familiares",
       "status": "PLANNED",
       "code_state": "explicit_grant_scope_test_only",
-      "evidence": "sem aceite verificado neste checkpoint 2/2 testes no resolvedor geral; famílias e autorização M19 por finalidade/caso não implementadas.",
+      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m19",
         "source": "src/app/prototype/module-screens/m19.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Details button references its panel only while expanded; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M20",
@@ -672,16 +702,22 @@
       "name": "Business Intelligence",
       "status": "PLANNED",
       "code_state": "selected_indicator_detail_uses_current_props",
-      "evidence": "M34 focused tests 4/4 reported PASS. Demo only; API/persistence remain absent.",
+      "evidence": "Details dialog focuses close control and returns focus to opener; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m34",
         "source": "src/app/prototype/module-screens/m34.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Details dialog focuses close control and returns focus to opener; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Details dialog moves focus to close control and restores focus to opener; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M35",
@@ -869,5 +905,41 @@
     "remote_commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
     "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
     "local_commit": "27d1c0bb4c3e67b12bedaf4492fc88c10c9c87ff"
+  },
+  "latest_accessibility_wave_2026_12_17": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr": 4,
+    "head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "state": "open_draft",
+    "scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "verified": {
+      "focused_vitest": "26/26 across 6 files",
+      "typecheck": "PASS",
+      "biome": "PASS on 12 files",
+      "diff_check": "PASS"
+    },
+    "subagents": {
+      "started": 7,
+      "completed": 7,
+      "active": 0,
+      "peak_simultaneous": 4,
+      "peak_including_orchestrator": 5,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "ci": {
+      "run": 211,
+      "run_id": 50004078263,
+      "state": "IN_PROGRESS"
+    },
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes"
   }
 }

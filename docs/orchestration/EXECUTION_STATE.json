@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:06:00Z",
+  "updated_at": "2026-12-17T07:49:51Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -182,17 +182,16 @@
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-17T06:20:42Z",
-    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
-    "base_commit": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
-    "full_vitest": "1337/1337 (133 files), npm install from package-lock.json",
-    "focused_vitest": "M08/M17 10/10",
-    "node_tests": "not rerun in this wave",
-    "typecheck": "PASS using npm installation from package-lock.json",
-    "biome": "PASS on 5 touched files",
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr_head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "focused_vitest": "26/26 across 6 files",
+    "typecheck": "PASS",
+    "biome": "PASS on 12 files",
     "diff_check": "PASS",
-    "database": "pgTAP not rerun; Supabase local CLI/psql/Docker unavailable; hosted DEV read-only ACTIVE_HEALTHY with 0 public tables",
-    "publication": "Isolated candidate branch based on PR head e838cde; not yet pushed; PR #4 remains Draft."
+    "ci": "#211 in progress",
+    "hosted_dev": "no writes in this wave",
+    "production_changed": false
   },
   "active_work": [
     "M01 API remains fail-closed: RBAC read path/privileges and RPC EXECUTE require approved institutional path; authority and field allowlist pending.",
@@ -529,5 +528,53 @@
       "peak_including_orchestrator": 4
     },
     "budget_telemetry": "5-hour and weekly balances/reset times unavailable; conservative small wave"
+  },
+  "previous_local_verification_2026_12_17_0620": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr_head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "focused_vitest": "26/26 across 6 files",
+    "typecheck": "PASS",
+    "biome": "PASS on 12 files",
+    "diff_check": "PASS",
+    "ci": "#211 in progress",
+    "hosted_dev": "read-only; no writes in this wave",
+    "production_changed": false
+  },
+  "latest_accessibility_wave_2026_12_17": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr": 4,
+    "head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "state": "open_draft",
+    "scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "verified": {
+      "focused_vitest": "26/26 across 6 files",
+      "typecheck": "PASS",
+      "biome": "PASS on 12 files",
+      "diff_check": "PASS"
+    },
+    "subagents": {
+      "started": 7,
+      "completed": 7,
+      "active": 0,
+      "peak_simultaneous": 4,
+      "peak_including_orchestrator": 5,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "ci": {
+      "run": 211,
+      "run_id": 50004078263,
+      "state": "IN_PROGRESS"
+    },
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes"
   }
 }
