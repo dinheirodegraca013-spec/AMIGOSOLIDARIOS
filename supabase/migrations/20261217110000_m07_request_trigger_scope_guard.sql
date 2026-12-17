@@ -2,7 +2,7 @@
 -- API table privileges and RPC execution remain revoked pending homologation.
 CREATE FUNCTION private.sigs_assert_request_manager(p_actor_id uuid, p_unit_id uuid)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
-DECLARE scope_valid boolean;
+DECLARE scope_valid boolean; permission_valid boolean;
 BEGIN
   IF p_actor_id IS NULL OR (SELECT auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN
     RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501';
@@ -18,27 +18,50 @@ BEGIN
   IF scope_valid IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'An active unit and assignment are required.' USING ERRCODE = '42501';
   END IF;
-  IF (
-    SELECT count(DISTINCT role_permission.permission_code)
-    FROM public.user_roles AS user_role
-    JOIN public.user_unit_assignments AS role_assignment
-      ON role_assignment.assignment_id = user_role.unit_assignment_id
-     AND role_assignment.auth_user_id = user_role.auth_user_id
-     AND role_assignment.unit_id = user_role.unit_id
-     AND role_assignment.assigned_at <= statement_timestamp()
-     AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
-    JOIN public.role_permissions AS role_permission
-      ON role_permission.role_code = user_role.role_code
-     AND role_permission.scope_type = 'unit' AND role_permission.unit_id = p_unit_id
-     AND role_permission.is_approved AND role_permission.approved_at <= statement_timestamp()
-     AND role_permission.approved_by IS NOT NULL
-     AND role_permission.permission_code IN ('requests.records.manage', 'beneficiary.identity.read')
-    WHERE user_role.auth_user_id = p_actor_id AND user_role.scope_type = 'unit'
-      AND user_role.unit_id = p_unit_id AND user_role.is_approved
-      AND user_role.approved_at <= statement_timestamp() AND user_role.approved_by IS NOT NULL
-      AND user_role.valid_from <= statement_timestamp()
-      AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
-  ) <> 2 THEN
+  SELECT true INTO permission_valid
+  FROM public.user_roles AS user_role
+  JOIN public.user_unit_assignments AS role_assignment
+    ON role_assignment.assignment_id = user_role.unit_assignment_id
+   AND role_assignment.auth_user_id = user_role.auth_user_id AND role_assignment.unit_id = user_role.unit_id
+   AND role_assignment.assigned_at <= statement_timestamp()
+   AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
+  JOIN public.role_permissions AS role_permission
+    ON role_permission.role_code = user_role.role_code
+   AND role_permission.scope_type = 'unit' AND role_permission.unit_id = p_unit_id
+   AND role_permission.permission_code = 'requests.records.manage'
+   AND role_permission.is_approved AND role_permission.approved_at <= statement_timestamp()
+   AND role_permission.approved_by IS NOT NULL
+  WHERE user_role.auth_user_id = p_actor_id AND user_role.scope_type = 'unit'
+    AND user_role.unit_id = p_unit_id AND user_role.is_approved
+    AND user_role.approved_at <= statement_timestamp() AND user_role.approved_by IS NOT NULL
+    AND user_role.valid_from <= statement_timestamp()
+    AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
+  FOR SHARE OF user_role, role_assignment, role_permission;
+  IF permission_valid IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'Approved unit-scoped request management and beneficiary identity permissions are required.'
+      USING ERRCODE = '42501';
+  END IF;
+  permission_valid := false;
+  SELECT true INTO permission_valid
+  FROM public.user_roles AS user_role
+  JOIN public.user_unit_assignments AS role_assignment
+    ON role_assignment.assignment_id = user_role.unit_assignment_id
+   AND role_assignment.auth_user_id = user_role.auth_user_id AND role_assignment.unit_id = user_role.unit_id
+   AND role_assignment.assigned_at <= statement_timestamp()
+   AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
+  JOIN public.role_permissions AS role_permission
+    ON role_permission.role_code = user_role.role_code
+   AND role_permission.scope_type = 'unit' AND role_permission.unit_id = p_unit_id
+   AND role_permission.permission_code = 'beneficiary.identity.read'
+   AND role_permission.is_approved AND role_permission.approved_at <= statement_timestamp()
+   AND role_permission.approved_by IS NOT NULL
+  WHERE user_role.auth_user_id = p_actor_id AND user_role.scope_type = 'unit'
+    AND user_role.unit_id = p_unit_id AND user_role.is_approved
+    AND user_role.approved_at <= statement_timestamp() AND user_role.approved_by IS NOT NULL
+    AND user_role.valid_from <= statement_timestamp()
+    AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
+  FOR SHARE OF user_role, role_assignment, role_permission;
+  IF permission_valid IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'Approved unit-scoped request management and beneficiary identity permissions are required.'
       USING ERRCODE = '42501';
   END IF;
