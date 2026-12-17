@@ -16,18 +16,29 @@ function isRow(value: unknown): value is Row {
 
 export async function GET(request: NextRequest, context: RouteContext) {
   const rawUnitId = (await context.params).unitId;
-  if (!validUuid(rawUnitId) || request.nextUrl.searchParams.size !== 0)
+  const requestedView = request.nextUrl.searchParams.get("view");
+  if (
+    !validUuid(rawUnitId) ||
+    request.nextUrl.searchParams.size > 1 ||
+    (request.nextUrl.searchParams.size === 1 &&
+      !request.nextUrl.searchParams.has("view")) ||
+    (requestedView !== null && requestedView !== "history")
+  )
     return authResponse(400, { ok: false });
   const unitId = rawUnitId.toLowerCase();
   const checked = await authorizeReception(request, unitId, "read");
   if ("denied" in checked) return checked.denied;
   try {
-    const { data, error } = await checked.client
+    let visitsQuery = checked.client
       .from("reception_visits")
       .select("id,beneficiary_id,checked_in_at,checked_out_at,version")
-      .eq("unit_id", unitId)
-      .is("checked_out_at", null)
-      .order("checked_in_at", { ascending: true })
+      .eq("unit_id", unitId);
+    visitsQuery =
+      requestedView === "history"
+        ? visitsQuery.not("checked_out_at", "is", null)
+        : visitsQuery.is("checked_out_at", null);
+    const { data, error } = await visitsQuery
+      .order("checked_in_at", { ascending: requestedView !== "history" })
       .limit(100);
     if (error || !Array.isArray(data) || !data.every(isRow))
       return authResponse(503, { ok: false }, checked.response);
@@ -35,6 +46,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       id: row.id,
       beneficiaryId: row.beneficiary_id,
       checkedInAt: row.checked_in_at,
+      checkedOutAt: row.checked_out_at,
       version: row.version,
     }));
     if (
@@ -43,6 +55,8 @@ export async function GET(request: NextRequest, context: RouteContext) {
           !validUuid(visit.id) ||
           !validUuid(visit.beneficiaryId) ||
           typeof visit.checkedInAt !== "string" ||
+          (visit.checkedOutAt !== null &&
+            typeof visit.checkedOutAt !== "string") ||
           !Number.isSafeInteger(visit.version),
       )
     )

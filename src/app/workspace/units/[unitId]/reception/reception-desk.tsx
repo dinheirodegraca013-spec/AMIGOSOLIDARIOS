@@ -14,8 +14,10 @@ type Visit = {
   beneficiaryId: string;
   beneficiaryName: string;
   checkedInAt: string;
+  checkedOutAt: string | null;
   version: number;
 };
+type VisitView = "open" | "history";
 const formDescriptions: Partial<Record<ReceptionFormId, string>> = {
   F01: "atendimento institucional",
   F02: "atendimento com Márcia",
@@ -74,6 +76,7 @@ function parseVisits(value: unknown): Visit[] | null {
       uuidPattern.test(item.beneficiaryId) &&
       typeof item.beneficiaryName === "string" &&
       typeof item.checkedInAt === "string" &&
+      (item.checkedOutAt === null || typeof item.checkedOutAt === "string") &&
       Number.isSafeInteger(item.version),
   )
     ? (value.visits as Visit[])
@@ -96,6 +99,7 @@ export function ReceptionDesk({
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formStatus, setFormStatus] = useState("");
   const [visits, setVisits] = useState<Visit[]>([]);
+  const [visitView, setVisitView] = useState<VisitView>("open");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const selectedForm = formId ? getReceptionFormDefinition(formId) : null;
@@ -113,22 +117,39 @@ export function ReceptionDesk({
       !restrictedFieldAccessApproved,
   );
 
-  const refreshVisits = useCallback(async () => {
-    const response = await fetch(`/api/units/${unitId}/reception`, {
-      cache: "no-store",
-    });
-    const payload: unknown = await response.json().catch(() => null);
-    const parsed = response.ok ? parseVisits(payload) : null;
-    if (!parsed)
-      throw new Error("Não foi possível carregar as visitas autorizadas.");
-    setVisits(parsed);
-  }, [unitId]);
+  const refreshVisits = useCallback(
+    async (view: VisitView = "open") => {
+      const url = new URL(
+        `/api/units/${unitId}/reception`,
+        window.location.origin,
+      );
+      if (view === "history") url.searchParams.set("view", "history");
+      const response = await fetch(url.toString(), {
+        cache: "no-store",
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      const parsed = response.ok ? parseVisits(payload) : null;
+      if (!parsed)
+        throw new Error("Não foi possível carregar as visitas autorizadas.");
+      return parsed;
+    },
+    [unitId],
+  );
 
   useEffect(() => {
-    void refreshVisits().catch(() =>
-      setError("Não foi possível carregar as visitas autorizadas."),
-    );
-  }, [refreshVisits]);
+    let active = true;
+    void refreshVisits(visitView)
+      .then((parsed) => {
+        if (active) setVisits(parsed);
+      })
+      .catch(() => {
+        if (active)
+          setError("Não foi possível carregar as visitas autorizadas.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [refreshVisits, visitView]);
   useEffect(() => {
     if (!initialBeneficiaryId || !uuidPattern.test(initialBeneficiaryId))
       return;
@@ -231,7 +252,8 @@ export function ReceptionDesk({
       setFormValues({});
       setFormStatus("");
       try {
-        await refreshVisits();
+        setVisitView("open");
+        setVisits(await refreshVisits("open"));
       } catch {
         setError(
           "Check-in registrado, mas não foi possível atualizar a lista de visitas.",
@@ -265,7 +287,7 @@ export function ReceptionDesk({
       );
       if (!response.ok)
         throw new Error("Check-out não autorizado ou indisponível.");
-      await refreshVisits();
+      setVisits(await refreshVisits());
     } catch {
       setError("Check-out não autorizado ou indisponível.");
     } finally {
@@ -522,11 +544,36 @@ export function ReceptionDesk({
         className="rounded-lg border border-slate-200 p-4"
       >
         <h2 id="open-visits-heading" className="text-lg font-medium">
-          Visitas sem check-out
+          {visitView === "open"
+            ? "Visitas sem check-out"
+            : "Histórico de visitas"}
         </h2>
+        <fieldset className="mt-3 flex gap-2">
+          <legend className="sr-only">Exibição das visitas</legend>
+          <button
+            className="rounded border border-slate-400 px-3 py-2 disabled:opacity-60"
+            type="button"
+            aria-pressed={visitView === "open"}
+            disabled={visitView === "open"}
+            onClick={() => setVisitView("open")}
+          >
+            Em andamento
+          </button>
+          <button
+            className="rounded border border-slate-400 px-3 py-2 disabled:opacity-60"
+            type="button"
+            aria-pressed={visitView === "history"}
+            disabled={visitView === "history"}
+            onClick={() => setVisitView("history")}
+          >
+            Encerradas
+          </button>
+        </fieldset>
         {visits.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">
-            Nenhuma visita aberta visível nesta unidade.
+            {visitView === "open"
+              ? "Nenhuma visita aberta visível nesta unidade."
+              : "Nenhuma visita encerrada visível nesta unidade."}
           </p>
         ) : (
           <ul className="mt-3 divide-y divide-slate-200">
@@ -538,15 +585,20 @@ export function ReceptionDesk({
                 <span>
                   {visit.beneficiaryName} · Entrada:{" "}
                   {new Date(visit.checkedInAt).toLocaleString()}
+                  {visitView === "history" && visit.checkedOutAt
+                    ? ` · Saída: ${new Date(visit.checkedOutAt).toLocaleString()}`
+                    : null}
                 </span>
-                <button
-                  className="rounded border border-slate-400 px-3 py-2 disabled:opacity-50"
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void checkOut(visit.id)}
-                >
-                  Registrar check-out
-                </button>
+                {visitView === "open" ? (
+                  <button
+                    className="rounded border border-slate-400 px-3 py-2 disabled:opacity-50"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void checkOut(visit.id)}
+                  >
+                    Registrar check-out
+                  </button>
+                ) : null}
               </li>
             ))}
           </ul>

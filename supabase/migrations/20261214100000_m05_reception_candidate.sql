@@ -74,11 +74,48 @@ CREATE FUNCTION private.sigs_block_reception_visit_event_mutation()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
 BEGIN RAISE EXCEPTION 'Visit history is append-only.' USING ERRCODE = '42501'; END $function$;
 
+CREATE FUNCTION private.sigs_assert_reception_visit_manager(p_unit_id uuid)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
+DECLARE actor uuid := auth.uid();
+BEGIN
+  IF actor IS NULL OR (auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN
+    RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501';
+  END IF;
+  PERFORM 1 FROM public.units AS unit
+  JOIN public.user_unit_assignments AS assignment
+    ON assignment.unit_id = unit.id AND assignment.auth_user_id = actor
+   AND assignment.assigned_at <= statement_timestamp()
+   AND (assignment.ended_at IS NULL OR assignment.ended_at > statement_timestamp())
+  WHERE unit.id = p_unit_id AND unit.status = 'active'
+  FOR SHARE OF unit, assignment;
+  IF NOT FOUND THEN RAISE EXCEPTION 'An active unit assignment is required.' USING ERRCODE = '42501'; END IF;
+
+  PERFORM 1 FROM public.user_roles AS user_role
+  JOIN public.user_unit_assignments AS role_assignment
+    ON role_assignment.assignment_id = user_role.unit_assignment_id
+   AND role_assignment.auth_user_id = actor AND role_assignment.unit_id = p_unit_id
+   AND role_assignment.assigned_at <= statement_timestamp()
+   AND (role_assignment.ended_at IS NULL OR role_assignment.ended_at > statement_timestamp())
+  JOIN public.role_permissions AS permission
+    ON permission.role_code = user_role.role_code
+   AND permission.scope_type = 'unit' AND permission.unit_id = p_unit_id
+   AND permission.permission_code = 'reception.visits.manage'
+   AND permission.is_approved AND permission.approved_at IS NOT NULL
+   AND permission.approved_at <= statement_timestamp() AND permission.approved_by IS NOT NULL
+  WHERE user_role.auth_user_id = actor AND user_role.scope_type = 'unit'
+    AND user_role.unit_id = p_unit_id AND user_role.is_approved
+    AND user_role.approved_at IS NOT NULL AND user_role.approved_at <= statement_timestamp()
+    AND user_role.approved_by IS NOT NULL AND user_role.valid_from <= statement_timestamp()
+    AND (user_role.valid_until IS NULL OR user_role.valid_until > statement_timestamp())
+  LIMIT 1 FOR SHARE OF user_role, role_assignment, permission;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Approved unit-scoped reception visit permission is required.' USING ERRCODE = '42501'; END IF;
+END $function$;
+
 CREATE FUNCTION private.sigs_reception_visit_create(p_unit_id uuid, p_beneficiary_id uuid)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
 DECLARE visit_id uuid; actor uuid := auth.uid();
 BEGIN
-  IF actor IS NULL OR (SELECT auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501'; END IF;
+  PERFORM private.sigs_assert_reception_visit_manager(p_unit_id);
   INSERT INTO public.reception_visits(unit_id, beneficiary_id, created_by, updated_by)
     VALUES (p_unit_id, p_beneficiary_id, actor, actor) RETURNING id INTO visit_id;
   INSERT INTO public.reception_visit_events(visit_id, unit_id, event_type, actor_id)
@@ -90,7 +127,7 @@ CREATE FUNCTION private.sigs_reception_visit_checkout(p_visit_id uuid, p_unit_id
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
 DECLARE visit_row public.reception_visits%ROWTYPE; actor uuid := auth.uid();
 BEGIN
-  IF actor IS NULL OR (SELECT auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501'; END IF;
+  PERFORM private.sigs_assert_reception_visit_manager(p_unit_id);
   SELECT * INTO visit_row FROM public.reception_visits WHERE id = p_visit_id AND unit_id = p_unit_id FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Visit not found.' USING ERRCODE = 'P0002'; END IF;
   IF visit_row.checked_out_at IS NOT NULL THEN RAISE EXCEPTION 'Visit already checked out.' USING ERRCODE = '23514'; END IF;
@@ -113,7 +150,7 @@ ALTER TABLE public.reception_visit_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.reception_visit_events FORCE ROW LEVEL SECURITY;
 REVOKE ALL PRIVILEGES ON TABLE public.reception_visits, public.reception_visit_events FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL PRIVILEGES ON SEQUENCE public.reception_visit_events_id_seq FROM PUBLIC, anon, authenticated, service_role;
-REVOKE ALL PRIVILEGES ON FUNCTION private.sigs_guard_reception_visit_write(), private.sigs_guard_reception_visit_event(), private.sigs_block_reception_visit_event_mutation() FROM PUBLIC, anon, authenticated, service_role;
+REVOKE ALL PRIVILEGES ON FUNCTION private.sigs_guard_reception_visit_write(), private.sigs_guard_reception_visit_event(), private.sigs_block_reception_visit_event_mutation(), private.sigs_assert_reception_visit_manager(uuid) FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL PRIVILEGES ON FUNCTION private.sigs_reception_visit_create(uuid,uuid), private.sigs_reception_visit_checkout(uuid,uuid) FROM PUBLIC, anon, authenticated, service_role;
 COMMENT ON TABLE public.reception_visits IS 'Local-only M05 check-in/out candidate; unit scoped and inaccessible to API roles pending approval.';
 COMMENT ON TABLE public.reception_visit_events IS 'Append-only local M05 check-in/out history; unapproved exception and correction types are intentionally absent.';

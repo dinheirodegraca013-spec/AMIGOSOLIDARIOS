@@ -55,7 +55,7 @@ function request(path: string, method = "GET", body?: unknown) {
 }
 function query(data: unknown) {
   const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in", "is", "order", "limit"])
+  for (const method of ["select", "eq", "in", "is", "not", "order", "limit"])
     q[method] = vi.fn(() => q);
   q.maybeSingle = vi.fn().mockResolvedValue({ data, error: null });
   // biome-ignore lint/suspicious/noThenProperty: Supabase query builders are thenable.
@@ -104,6 +104,7 @@ describe("M05 reception API candidate", () => {
       id: visitId,
       beneficiary_id: beneficiaryId,
       checked_in_at: "2026-12-14T12:00:00Z",
+      checked_out_at: null,
       version: 1,
     };
     mocks.from.mockImplementation((table: string) =>
@@ -124,6 +125,7 @@ describe("M05 reception API candidate", () => {
           checkedInAt: visit.checked_in_at,
           version: 1,
           beneficiaryName: "Nome",
+          checkedOutAt: null,
         },
       ],
     });
@@ -133,6 +135,36 @@ describe("M05 reception API candidate", () => {
     >;
     expect(q.eq).toHaveBeenCalledWith("unit_id", unitId);
     expect(q.is).toHaveBeenCalledWith("checked_out_at", null);
+  });
+
+  it("lists only closed visits in history view", async () => {
+    const visit = {
+      id: visitId,
+      beneficiary_id: beneficiaryId,
+      checked_in_at: "2026-12-14T12:00:00Z",
+      checked_out_at: "2026-12-14T13:00:00Z",
+      version: 2,
+    };
+    mocks.from.mockImplementation((table: string) =>
+      table === "reception_visits"
+        ? query([visit])
+        : query([{ id: beneficiaryId, full_name: "Nome", social_name: null }]),
+    );
+    const response = await GET(
+      request(`/api/units/${unitId}/reception?view=history`),
+      { params: Promise.resolve({ unitId }) },
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      ok: true,
+      visits: [{ id: visitId, checkedOutAt: visit.checked_out_at }],
+    });
+    const q = mocks.from.mock.results[0].value as Record<
+      string,
+      ReturnType<typeof vi.fn>
+    >;
+    expect(q.not).toHaveBeenCalledWith("checked_out_at", "is", null);
+    expect(q.order).toHaveBeenCalledWith("checked_in_at", { ascending: false });
   });
 
   it("creates a check-in only for the active unit and same-unit beneficiary", async () => {

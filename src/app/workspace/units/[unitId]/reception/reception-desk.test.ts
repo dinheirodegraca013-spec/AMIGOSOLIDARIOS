@@ -23,6 +23,7 @@ let currentVisits = [
     beneficiaryId,
     beneficiaryName: "Nome sintético",
     checkedInAt: "2026-12-14T12:00:00Z",
+    checkedOutAt: null,
     version: 1,
   },
 ];
@@ -38,6 +39,7 @@ beforeEach(() => {
       beneficiaryId,
       beneficiaryName: "Nome sintético",
       checkedInAt: "2026-12-14T12:00:00Z",
+      checkedOutAt: null,
       version: 1,
     },
   ];
@@ -48,12 +50,23 @@ beforeEach(() => {
     .mockImplementation(async (input, init) => {
       const url = String(input);
       if (
-        url.endsWith("/reception") &&
+        url.includes(`/api/units/${unitId}/reception`) &&
         (!init?.method || init.method === "GET")
       )
-        return failVisitRefresh
-          ? Response.json({ ok: false }, { status: 503 })
-          : Response.json({ ok: true, visits: currentVisits });
+        if (url.includes("view=history"))
+          return Response.json({
+            ok: true,
+            visits: [
+              {
+                ...currentVisits[0],
+                checkedOutAt: "2026-12-14T13:00:00Z",
+              },
+            ],
+          });
+        else
+          return failVisitRefresh
+            ? Response.json({ ok: false }, { status: 503 })
+            : Response.json({ ok: true, visits: currentVisits });
       if (url.endsWith(`/beneficiaries/${beneficiaryId}`))
         return denyBeneficiaryDeepLink
           ? Response.json({ ok: false }, { status: 403 })
@@ -160,6 +173,26 @@ it("shows open check-ins with unit-local check-out and records no estimated exit
     `/api/units/${unitId}/reception/${visitId}`,
     expect.objectContaining({ method: "PATCH", body: "{}" }),
   );
+});
+
+it("shows closed visits in a separate history view without check-out controls", async () => {
+  await render();
+  const history = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Encerradas",
+  );
+  await act(async () => history?.click());
+  await settle();
+
+  expect(container.textContent).toContain("Histórico de visitas");
+  expect(container.textContent).toContain("Saída:");
+  expect(
+    [...container.querySelectorAll("button")].some(
+      (item) => item.textContent === "Registrar check-out",
+    ),
+  ).toBe(false);
+  expect(
+    fetchMock.mock.calls.some(([url]) => String(url).includes("view=history")),
+  ).toBe(true);
 });
 
 it("searches an existing beneficiary and posts only the selected id for check-in", async () => {
