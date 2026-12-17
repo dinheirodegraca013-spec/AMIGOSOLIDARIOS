@@ -1,7 +1,10 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(15);
+SELECT plan(20);
 SELECT ok(current_user = 'postgres', 'candidate assertions run as migration owner');
+SELECT ok(position('sigs_assert_request_manager' IN pg_get_functiondef('private.sigs_validate_request_unit_scope()'::regprocedure)) > 0
+  AND position('sigs_assert_request_manager' IN pg_get_functiondef('private.sigs_guard_request_event_write()'::regprocedure)) > 0,
+  'request and event triggers repeat approved actor scope checks');
 
 -- Owner-run synthetic fixture. API-role grants and policies remain closed.
 INSERT INTO auth.users(id)
@@ -83,6 +86,10 @@ UPDATE public.role_permissions
 SET is_approved=false,approved_at=NULL,approved_by=NULL
 WHERE permission_code='requests.records.manage'
   AND unit_id=(SELECT unit_id FROM m07_create_rpc_scope);
+SELECT throws_ok($$INSERT INTO public.requests(
+  unit_id,beneficiary_id,form_id,form_version,status,created_by
+) SELECT unit_id,beneficiary_id,'F01',1,'open',auth.uid() FROM m07_create_rpc_scope$$,
+  '42501',NULL,'request trigger rejects a direct write without approved management permission');
 SELECT throws_ok($$SELECT private.sigs_request_create(
   (SELECT unit_id FROM m07_create_rpc_scope),
   (SELECT beneficiary_id FROM m07_create_rpc_scope),'F01',1,NULL,NULL)$$,
@@ -96,6 +103,13 @@ UPDATE public.role_permissions
 SET is_approved=false,approved_at=NULL,approved_by=NULL
 WHERE permission_code='beneficiary.identity.read'
   AND unit_id=(SELECT unit_id FROM m07_create_rpc_scope);
+SELECT throws_ok($$INSERT INTO public.request_events(
+  request_id,unit_id,event_type,previous_status,next_status,actor_id
+) SELECT (SELECT request.id FROM public.requests AS request
+    JOIN m07_create_rpc_scope AS scope ON scope.unit_id=request.unit_id
+    WHERE request.beneficiary_id=scope.beneficiary_id),unit_id,'created',NULL,'open',auth.uid()
+  FROM m07_create_rpc_scope$$,
+  '42501',NULL,'event trigger rejects a direct write without approved identity permission');
 SELECT throws_ok($$SELECT private.sigs_request_create(
   (SELECT unit_id FROM m07_create_rpc_scope),
   (SELECT beneficiary_id FROM m07_create_rpc_scope),'F01',1,NULL,NULL)$$,
@@ -129,6 +143,12 @@ SELECT throws_ok($$SELECT private.sigs_request_create(
 UPDATE public.user_unit_assignments
 SET ended_at=transaction_timestamp()
 WHERE assignment_id=(SELECT assignment_id FROM m07_create_rpc_scope);
+SELECT throws_ok($$UPDATE public.requests SET status='cancelled'
+  WHERE beneficiary_id=(SELECT beneficiary_id FROM m07_create_rpc_scope)$$,
+  '42501',NULL,'request updates remain blocked until a workflow is approved');
+SELECT throws_ok($$UPDATE public.request_events SET event_type='commented'
+  WHERE request_id=(SELECT request_id FROM public.request_events LIMIT 1)$$,
+  '42501',NULL,'request event history is append-only');
 SELECT throws_ok($$SELECT private.sigs_request_create(
   (SELECT unit_id FROM m07_create_rpc_scope),
   (SELECT beneficiary_id FROM m07_create_rpc_scope),'F01',1,NULL,NULL)$$,
