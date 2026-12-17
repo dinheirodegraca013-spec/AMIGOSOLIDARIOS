@@ -194,3 +194,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - pgTAP asserts each M06/M07 helper contains the locking clause. Plans remain 18/18, 53/53, and 20/20.
 - Independent review confirmed non-STRICT `SELECT INTO` null behavior fails closed and each valid probe locks the authorizing rows.
 - CI #194 / run 49979051480 passed application, isolated Supabase migrations/seed, pgTAP, Auth/MFA/recovery, both PostgreSQL races, and Gitleaks. PR #4 remains Draft with all API grants/RLS policies closed.
+## M01 unit metadata RPC candidate — CI #199 — 2026-12-17 05:25Z
+
+- `POST /api/units` delegates creation to a database RPC with AAL2 and application authorization; the database independently checks an approved institution-scoped role and exact permission under `FOR SHARE`, then inserts only unit name/code beneath the singleton organization. Existing audit trigger records actor and unit ID.
+- Execution remains revoked for PUBLIC, `anon`, `authenticated`, and `service_role`; no role mapping, policy, table grant, or hosted schema change was made. The route cannot yet operate through the user client because RBAC table read privileges/policies remain closed; formal authority and field allowlist are also pending.
+- API tests 26/26, Biome and TypeScript passed. CI #199 / run 49983068031 passed application, migrations/seed, all pgTAP (M01 14/14), Auth/MFA/recovery, concurrency checks, and Gitleaks. Independent security review found no authorization bypass. The pgTAP description now accurately says RLS enabled (not FORCE RLS) on `units`.
+- PR #4 remains Draft. Hosted operational persistence remains 0/37; Production unchanged. An independent reviewer was used (peak one subagent, two agents including the orchestrator). Five-hour and weekly usage telemetry was unavailable in this turn.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T04:06:20Z",
+  "updated_at": "2026-12-17T05:25:25Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1304,6 +1304,28 @@
       "tests": "Rota 54/54; TypeScript, Biome, diff-check PASS; CI #156 SUCCESS em aplicação, migrations/pgTAP, Auth/MFA/corridas e Gitleaks: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230",
       "blocker": "Acesso operacional permanece fechado; qualquer grant EXECUTE depende de aprovação institucional.",
       "next_step": "Manter EXECUTE revogado até homologação; só então avaliar o fluxo autorizado de ativação em DEV."
+    },
+    {
+      "id": "M01-UNIT-METADATA-CREATE-RPC-CANDIDATE",
+      "module": "M01 organization units",
+      "requirement": "Prepare the narrowly scoped unit metadata create path as a fail-closed candidate",
+      "priority": "P1",
+      "owner": "m01_backend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "CI #199 full isolated validation",
+        "institutional approval of authority and field allowlist before activation"
+      ],
+      "files": [
+        "src/app/api/units/route.ts",
+        "supabase/migrations/20261217120000_m01_unit_metadata_create_rpc_candidate.sql",
+        "supabase/tests/05_m01_unit_metadata_create_rpc_candidate.test.sql"
+      ],
+      "acceptance": "POST delegates only name/code to the candidate RPC; database repeats AAL2 and exact approved institution RBAC checks under FOR SHARE; RPC/table grants and policies remain closed",
+      "evidence": "PR #4 candidate commit 4077e3e. API unit tests 26/26. CI #199 passed application, isolated migrations/seed, pgTAP (14/14), Auth/MFA/recovery, races, and Gitleaks. Security review found no bypass; the route remains non-operational until an approved RBAC read path/grants and institutional authority/field allowlist exist. No hosted DEV or Production writes.",
+      "commit": "4077e3e77ac4b98878f5b3c546cd0d6eec20be4e",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest 26/26; Biome and TypeScript PASS; CI #199 SUCCESS; pgTAP assertions 14/14."
     }
   ]
 }

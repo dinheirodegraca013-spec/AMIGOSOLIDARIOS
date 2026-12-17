@@ -7,7 +7,7 @@
     "module_states": [
       {
         "id": "M01",
-        "state": "GET /api/units rejects unsupported/duplicate query params before auth/database work; 27 focused tests. CI #172 app pass; hosted roles/login remain unverified."
+        "state": "POST /api/units delegates to fail-closed sigs_unit_metadata_create; RPC rechecks AAL2 and approved institution RBAC under FOR SHARE and writes only name/code under the singleton root with audit. API tests 26/26; CI #199 passed migrations/seed, pgTAP 14/14, Auth/MFA/recovery, races, application, and Gitleaks. No grants, policies, role mappings, hosted writes, or operational persistence. Activation remains gated: RBAC resolver needs an approved read path; authority and field allowlist remain pending."
       },
       {
         "id": "M02",
@@ -63,7 +63,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-17T04:06:20Z",
+  "updated_at": "2026-12-17T05:25:25Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -76,25 +76,25 @@
   ],
   "checkpoint": {
     "pr": 4,
-    "code_sha": "faf975a94d339ba7cf365c68a1abba039834cf87",
-    "ci_run": 137,
-    "ci_state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
+    "code_sha": "4077e3e77ac4b98878f5b3c546cd0d6eec20be4e",
+    "ci_run": 199,
+    "ci_state": "SUCCESS",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49983068031",
     "verified_at": "2026-12-17T02:37:31Z",
     "preview_state": "Último Preview READY observado: commit 7297cdb; M01 e M05 respondem 200 com título correto. Deployment do head 90dfe599 está rate-limited pela cota diária.",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49471096225,
-    "latest_remote_note": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados.",
+    "ci_run_id": 49983068031,
+    "latest_remote_note": "M01 unit metadata create candidate remains fail-closed. Code and tests validated in CI #199; no hosted DEV or Production writes, grants, or policies. UI/API path is not operational until the authorized RBAC read path and institutional authority/field allowlist are approved.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
     "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
     "publication": "published_via_connected_github_account",
     "observed_at": "2026-12-15T10:22:19Z",
     "remote_pr": 4,
-    "latest_ci": 172,
-    "latest_ci_result": "SUCCESS: application, isolated Supabase stack, migrations/seed, pgTAP, Auth MFA/recovery, M01/M03 races, Gitleaks."
+    "latest_ci": 199,
+    "latest_ci_result": "SUCCESS: application; isolated Supabase migrations/seed; pgTAP 14/14 including M01; Auth/MFA/recovery; M01/M03 races; Gitleaks."
   },
   "modules": [
     {

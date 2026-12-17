@@ -30,7 +30,7 @@ SELECT ok(NOT has_table_privilege('anon','public.units','SELECT,INSERT,UPDATE,DE
 SELECT ok((SELECT relrowsecurity
   FROM pg_class WHERE oid='public.units'::regclass)
   AND NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='units'),
-  'units remains force-RLS with no access policy');
+  'units remains RLS-enabled with no access policy');
 
 INSERT INTO auth.users(id) VALUES ('faca1d00-0000-4000-8000-000000000081'); -- gitleaks:allow: synthetic pgTAP actor
 SELECT set_config('request.jwt.claim.sub','faca1d00-0000-4000-8000-000000000081',true);
