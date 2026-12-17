@@ -1295,6 +1295,19 @@
       "five_hour": "UNAVAILABLE",
       "weekly": "UNAVAILABLE"
     },
-    "scope": "local isolated worktree only; no hosted or Production writes"
+    "scope": "local isolated worktree only; no hosted or Production writes",
+    "ci_222": {
+      "commit": "7a8b4d131c84f760704e3a7ada644126582aab4d",
+      "run_id": 50025152477,
+      "state": "SUCCESS",
+      "jobs": [
+        "application",
+        "M01-M07 bundle",
+        "database migrations/pgTAP/Auth/MFA/races",
+        "Gitleaks"
+      ],
+      "hosted_dev_changed": false,
+      "production_changed": false
+    }
   }
 }

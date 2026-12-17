@@ -1449,8 +1449,8 @@
         "src/app/prototype/module-screens/m02.test.ts"
       ],
       "acceptance": "validação informa regra, foca o campo, limpa erro ao editar e não salva rascunho inválido",
-      "evidence": "Implementação local candidata; sem persistência ou chamada de API.",
-      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
+      "evidence": "Implementação local candidata; sem persistência ou chamada de API. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
     },
     {
       "id": "M03-M04-PERSISTENT-STATUS-ANNOUNCEMENTS-001",
@@ -1469,8 +1469,8 @@
         "src/app/prototype/module-screens/m04.test.ts"
       ],
       "acceptance": "anúncios persistentes, contagem de resultados identificável e detalhes da simulação fora da região live",
-      "evidence": "Implementação local candidata; M03/M04 continuam demonstrações sem persistência operacional.",
-      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
+      "evidence": "Implementação local candidata; M03/M04 continuam demonstrações sem persistência operacional. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
     },
     {
       "id": "M07-REQUEST-FORM-ACCESSIBLE-ERRORS-001",
@@ -1487,8 +1487,8 @@
         "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
       ],
       "acceptance": "erros têm aria-invalid/aria-describedby e indicação acessível; envio inválido não contorna validação nem gate",
-      "evidence": "Implementação local candidata no formulário interno M07; nenhum acesso, grant ou persistência habilitado.",
-      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS."
+      "evidence": "Implementação local candidata no formulário interno M07; nenhum acesso, grant ou persistência habilitado. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {

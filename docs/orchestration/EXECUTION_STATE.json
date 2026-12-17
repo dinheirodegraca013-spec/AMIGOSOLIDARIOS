@@ -617,6 +617,12 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "deployment_created": false,
-    "github_checkpoint": "pending publication"
+    "github_checkpoint": "CI #222 verified; documentation checkpoint pending",
+    "ci_222": {
+      "commit": "7a8b4d131c84f760704e3a7ada644126582aab4d",
+      "run_id": 50025152477,
+      "state": "SUCCESS",
+      "scope": "isolated CI only"
+    }
   }
 }

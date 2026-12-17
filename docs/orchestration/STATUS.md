@@ -299,3 +299,9 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - M02 valida nomes só com espaços; M03/M04 anunciam status por regiões persistentes; M07 anuncia UUID inválido e associa mensagens aos campos.
 - Verificação focal combinada: 25/25; TypeScript, Biome e `git diff --check` passaram. Instalação local usou `npm ci --ignore-scripts`; nenhuma migration ou segredo foi alterado.
 - Candidato ainda local; sem alteração no Supabase hosted, Production, grants/RLS ou deployment. PR #4 permanece Draft.
+
+## CI #222 — acessibilidade M02–M04/M07 — 2026-12-17
+
+- CI #222 (run 50025152477) concluiu SUCCESS nos quatro jobs: aplicação; bundle M01–M07; migrations/pgTAP/Auth/MFA/corridas; Gitleaks. [Execução #222](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50025152477).
+- O checkpoint `7a8b4d1` valida as correções M02/M03/M04/M07 e a sincronização dos registros de execução. Validação local completa: Vitest 1.356/1.356, Node 39/39, TypeScript, Biome (337 arquivos) e diff-check PASS.
+- CI isolado; sem escrita hosted, mudança em Production, grants/RLS/Auth ou deployment manual. PR #4 continua Draft; o Preview da Vercel está limitado por quota.
