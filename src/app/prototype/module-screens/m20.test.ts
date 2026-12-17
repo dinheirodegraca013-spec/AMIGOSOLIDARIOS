@@ -24,6 +24,31 @@ afterEach(() => {
 });
 
 describe("protótipo M20 — detalhe local da solicitação", () => {
+  it("mantém aria-controls válido ao mostrar e ocultar as etapas", () => {
+    const toggle = [...container.querySelectorAll("button")].find(
+      (button) =>
+        button.textContent?.trim() === "Ocultar etapas" ||
+        button.textContent?.trim() === "Mostrar etapas",
+    );
+    if (!toggle) throw new Error("Controle de etapas M20 não encontrado");
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(toggle.getAttribute("aria-controls")).toBe("m20-candidate-flow");
+    expect(document.getElementById("m20-candidate-flow")).not.toBeNull();
+
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-controls")).toBeNull();
+    expect(document.getElementById("m20-candidate-flow")).toBeNull();
+
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(toggle.getAttribute("aria-controls")).toBe("m20-candidate-flow");
+    expect(document.getElementById("m20-candidate-flow")).not.toBeNull();
+  });
+
   it("abre e fecha os detalhes do exemplo selecionado sem alterar concessões", () => {
     const button = [...container.querySelectorAll("tbody button")].find(
       (candidate) => candidate.textContent?.trim() === "DEMO-20-001",

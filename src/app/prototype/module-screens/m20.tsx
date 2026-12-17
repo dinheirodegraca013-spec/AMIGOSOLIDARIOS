@@ -268,7 +268,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             </p>
           </div>
           <button
-            aria-controls="m20-candidate-flow"
+            aria-controls={showFlow ? "m20-candidate-flow" : undefined}
             aria-expanded={showFlow}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             onClick={() => setShowFlow((visible) => !visible)}
