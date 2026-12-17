@@ -50,6 +50,23 @@ describe("protótipo M09 — registro local de atendimento", () => {
       "Nenhum exemplo corresponde à pesquisa e ao filtro.",
     );
     expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("2 exemplo(s) visível(is)");
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+    expect(
+      container
+        .querySelector<HTMLButtonElement>("tbody button")
+        ?.getAttribute("aria-pressed"),
+    ).toBe("false");
   });
 
   it("filtra a fila pela situação e fecha detalhes que saem do resultado", () => {

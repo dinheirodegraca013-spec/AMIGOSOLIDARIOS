@@ -204,7 +204,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
             <input
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               id="m09-demo-search"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSelectedId(null);
+              }}
               placeholder="Serviço, unidade ou situação"
               type="search"
               value={query}
@@ -217,7 +220,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal"
                 id="m09-demo-status-filter"
-                onChange={(event) => setStatusFilter(event.target.value)}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value);
+                  setSelectedId(null);
+                }}
                 value={statusFilter}
               >
                 <option value="">Todas as situações</option>
