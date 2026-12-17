@@ -319,6 +319,95 @@ it("preserves a manual beneficiary selection when the deep-link lookup is late",
   ).toBe(false);
 });
 
+it("clears old beneficiary search results while the next query is loading", async () => {
+  const nextBeneficiaryId = "abababab-abab-4bab-8bab-abababababab";
+  let finishNextSearch: ((response: Response) => void) | undefined;
+  fetchMock.mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.includes("/beneficiaries?") && url.includes("q=Mar"))
+      return Response.json({
+        ok: true,
+        beneficiaries: [
+          {
+            id: beneficiaryId,
+            full_name: "Maria Silva",
+            social_name: null,
+          },
+        ],
+      });
+    if (url.includes("/beneficiaries?") && url.includes("q=Ana"))
+      return await new Promise<Response>((resolve) => {
+        finishNextSearch = resolve;
+      });
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?") && url.includes("departmentId="))
+      return queue();
+    if (url.includes("/services?"))
+      return Response.json({
+        ok: true,
+        canRead: true,
+        canManage: true,
+        services: [
+          { id: serviceId, name: "Acolhimento", status: "active", version: 1 },
+        ],
+      });
+    return Response.json({ ok: true });
+  });
+  await render();
+  await selectDepartment();
+  const search = container.querySelector("input") as HTMLInputElement;
+  setInputValue(search, "Mar");
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+
+  let beneficiary = container.querySelector(
+    "form select",
+  ) as HTMLSelectElement | null;
+  expect(beneficiary?.options[1]?.value).toBe(beneficiaryId);
+
+  setInputValue(search, "Ana");
+  beneficiary = container.querySelector("form select");
+  expect(beneficiary?.value).toBe("");
+  expect(
+    [...(beneficiary?.options ?? [])].some(
+      (option) => option.value === beneficiaryId,
+    ),
+  ).toBe(false);
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+  expect(finishNextSearch).toBeTypeOf("function");
+  expect(
+    [
+      ...(container.querySelector("form select") as HTMLSelectElement).options,
+    ].some((option) => option.value === beneficiaryId),
+  ).toBe(false);
+
+  await act(async () => {
+    finishNextSearch?.(
+      Response.json({
+        ok: true,
+        beneficiaries: [
+          {
+            id: nextBeneficiaryId,
+            full_name: "Ana Souza",
+            social_name: null,
+          },
+        ],
+      }),
+    );
+  });
+  await settle();
+  beneficiary = container.querySelector("form select");
+  expect(beneficiary?.options[1]?.value).toBe(nextBeneficiaryId);
+  expect(
+    fetchMock.mock.calls.some(
+      ([, init]) => (init as RequestInit | undefined)?.method === "POST",
+    ),
+  ).toBe(false);
+});
+
 it("does not preselect or create an entry when beneficiary lookup is denied", async () => {
   fetchMock.mockImplementation(async (input) => {
     const url = String(input);

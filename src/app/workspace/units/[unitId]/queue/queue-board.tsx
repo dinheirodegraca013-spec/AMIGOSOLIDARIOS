@@ -877,6 +877,7 @@ export function QueueBoard({
                       onChange={(event) => {
                         beneficiarySelectionTouched.current = true;
                         setQuery(event.target.value);
+                        setBeneficiaries([]);
                         setSelectedBeneficiary("");
                       }}
                       disabled={busy}

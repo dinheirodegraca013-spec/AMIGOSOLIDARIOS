@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:45:00Z",
+  "updated_at": "2026-12-17T10:49:15Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1509,6 +1509,24 @@
       "acceptance": "fixture copia exatamente as cinco versões registradas no snapshot, seed permanece vazio, CLI local aplica as 56 versões da allowlist com --include-all, M08 permanece excluída e histórico final local coincide",
       "evidence": "CI #229 / run 50032750764: fixture mixed-history gerada; stack local resetada com cinco versões; db push local --include-all aplicado sem M08; migration list confirmou 56/56 versões locais e aplicadas coincidentes. Aplicação, banco, pgTAP/Auth/MFA/corridas e Gitleaks passaram.",
       "tests": "node --test dos dois geradores: 14/14; CI #229 SUCCESS em todos os quatro jobs; Biome em arquivos de código/workflow e git diff --check PASS. Somente stack local descartável; nenhuma operação hosted."
+    },
+    {
+      "id": "SIGS-M06-SEARCH-FRESHNESS-001",
+      "module": "M06 queue",
+      "requirement": "clear stale beneficiary choices while a new query loads",
+      "priority": "P1",
+      "owner": "root",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "M06 unit-scoped authorized beneficiary search"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/queue/queue-board.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.test.ts"
+      ],
+      "acceptance": "changing the search immediately removes prior results and selection; only current-query results can be selected; no submission occurs without explicit action",
+      "evidence": "Fix clears beneficiary options in the input change handler; focused queue suite passed 21/21, Biome, TypeScript and git diff --check passed. CI pending.",
+      "tests": "npx vitest run src/app/workspace/units/[unitId]/queue/queue-board.test.ts: 21/21; Biome 2 files; tsc --noEmit; git diff --check."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
