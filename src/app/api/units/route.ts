@@ -181,28 +181,10 @@ export async function POST(request: NextRequest) {
     });
     if (!principal) return authResponse(403, { ok: false }, response);
 
-    const { data: organization, error: organizationError } = await client
-      .from("organizations")
-      .select("id")
-      .eq("singleton_key", true)
-      .maybeSingle();
-    if (
-      organizationError ||
-      !organization ||
-      !uuidPattern.test(organization.id)
-    ) {
-      return authResponse(503, { ok: false }, response);
-    }
-
-    const { data, error } = await client
-      .from("units")
-      .insert({
-        organization_id: organization.id,
-        name: input.name,
-        code: input.code,
-      })
-      .select("id")
-      .single();
+    const { data, error } = await client.rpc("sigs_unit_metadata_create", {
+      p_name: input.name,
+      p_code: input.code,
+    });
     if (error) {
       return authResponse(
         error.code === "23505" ? 409 : 503,
@@ -210,14 +192,15 @@ export async function POST(request: NextRequest) {
         response,
       );
     }
-    if (!uuidPattern.test(data?.id ?? "")) {
+    if (typeof data !== "string" || !uuidPattern.test(data)) {
       return authResponse(503, { ok: false }, response);
     }
 
-    return authResponse(201, { ok: true, unitId: data.id }, response);
+    return authResponse(201, { ok: true, unitId: data }, response);
   } catch {
     return response
       ? authResponse(503, { ok: false }, response)
       : authResponse(503, { ok: false });
   }
 }
+
