@@ -396,6 +396,68 @@ it("searches an existing beneficiary and posts only the selected id for check-in
   ).toBe(false);
 });
 
+it("clears the previous reception choice while a new beneficiary search loads", async () => {
+  const nextBeneficiaryId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const defaultFetch = fetchMock.getMockImplementation();
+  let finishNextSearch: ((response: Response) => void) | undefined;
+  fetchMock.mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.includes("/beneficiaries?") && url.includes("q=Ana"))
+      return await new Promise<Response>((resolve) => {
+        finishNextSearch = resolve;
+      });
+    return defaultFetch?.(input, init) ?? Response.json({ ok: false });
+  });
+
+  await render();
+  await selectBeneficiary();
+  const search = container.querySelector(
+    "#beneficiary-search",
+  ) as HTMLInputElement;
+  setValue(search, "Ana");
+
+  const choice = container.querySelector(
+    "#beneficiary-choice",
+  ) as HTMLSelectElement;
+  const checkIn = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent === "Registrar check-in",
+  );
+  expect(choice.value).toBe("");
+  expect(
+    [...choice.options].some((option) => option.value === beneficiaryId),
+  ).toBe(false);
+  expect(checkIn?.disabled).toBe(true);
+
+  await settle(300);
+  expect(finishNextSearch).toBeTypeOf("function");
+  const form = container.querySelector("form") as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+
+  await act(async () => {
+    finishNextSearch?.(
+      Response.json({
+        ok: true,
+        beneficiaries: [
+          { id: nextBeneficiaryId, fullName: "Ana Souza", socialName: null },
+        ],
+      }),
+    );
+  });
+  await settle();
+  const updatedChoice = container.querySelector(
+    "#beneficiary-choice",
+  ) as HTMLSelectElement;
+  expect(updatedChoice.options[1]?.value).toBe(nextBeneficiaryId);
+  expect(updatedChoice.value).toBe("");
+});
+
 it("clears an obsolete beneficiary-search error when the query becomes too short", async () => {
   failBeneficiarySearch = true;
   await render();

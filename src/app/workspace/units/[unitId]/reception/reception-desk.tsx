@@ -424,7 +424,14 @@ export function ReceptionDesk({
             className="w-full rounded border border-slate-300 p-2"
             autoComplete="off"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setBeneficiaries([]);
+              setSelectedId("");
+              setFormId("");
+              setFormValues({});
+              setFormStatus("");
+            }}
             placeholder={
               searchMode === "name"
                 ? "Digite pelo menos três caracteres"
