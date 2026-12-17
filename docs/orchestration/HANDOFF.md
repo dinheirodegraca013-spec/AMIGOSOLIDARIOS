@@ -340,3 +340,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Bundle local temporário em C:\Users\User\AppData\Local\Temp\sigs-dev-preflight-pr4-20261217: 56 migrations versionadas, baseline 5/5 incluído, nenhuma ausente, M08 excluído, config/lock byte a byte e nenhum acesso ao banco pelo gerador. Regerar com scripts/supabase-dev-release/prepare-bundle.mjs. O bundle não autoriza aplicação hosted.
 - Uso 11:53:04Z: 5h 14% usado (renova 15:33:12Z), semana 51% (renova 22/12 00:33:27Z), créditos 0. Reserva 12 pp; calculadora: 20,470 pp/h para a janela de 5h e 0,341 pp/h semanal; sem taxa observada, manter onda conservadora.
 - Um subagente reutilizado; pico 1 simultâneo (2 com orquestrador), ativos 0. Nenhuma migration hosted, grant/RLS, dado real, Production ou deployment manual alterados. Persistência operacional hospedada permanece 0/37.
+
+
+## M14/M20 synthetic accessibility checkpoints — CI #241–#242 — 2026-12-17T12:18:07Z
+
+- M14 fix `fb0b5cf98daa6ca83b4e4614ef8eb162d50b2ed6` passed CI #241 / run `50048876168`, all four jobs.
+- M20 fix `34e2a528c1782a1e614966eca5c3789e24715dae`, tree `cf1fb2fb6fcd2d02daa558f4d2421ef4c433230e`: the flow toggle emits `aria-controls` only while its list is mounted. Regression covered initial open, close, and reopen; Vitest 4/4, Biome, TypeScript, diff-check and independent review passed. CI #242 / run `50050006554` passed all four jobs, including isolated database/Auth/MFA and races.
+- PR #4 remains Draft. No hosted Supabase migration, grant/RLS, Auth change, real data, Production or manual deployment. Preexisting local `docs/00-governanca/BACKLOG.md` remains untouched by this wave.
+- Codex usage snapshot: 17% used in five-hour window (reset 15:33:12Z), 51% weekly (reset 22 Dec 00:33:26Z), credits 0. With reserve 12 pp and no observed burn rate, calculator recommends conservative waves; weekly window is the limiter.
+- Agents: two distinct subagents completed sequentially; peak one simultaneous subagent (two agents including orchestrator), zero active at close.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:56:19Z",
+  "updated_at": "2026-12-17T12:18:07Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,52 +12,54 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "PR #4 candidate worktree",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "1a14a5caed35ce8313b90c87a376698d7b4b224d",
+    "checkpoint_head": "34e2a528c1782a1e614966eca5c3789e24715dae",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
     "code_files": 13,
-    "working_head": "1a14a5caed35ce8313b90c87a376698d7b4b224d (source tree matches remote)",
-    "remote_head_observed_at": "2026-12-17T11:56:19Z",
-    "note": "M09 stale synthetic detail fix and CI #239 passed. M07/M10/M37 increments remain verified by CI #235–#237; local M01–M07 DEV bundle matches five-entry read-only baseline. PR #4 remains Draft.",
+    "working_head": "34e2a528c1782a1e614966eca5c3789e24715dae (source tree matches remote)",
+    "remote_head_observed_at": "2026-12-17T12:18:07Z",
+    "note": "M20 synthetic aria-controls fix is published and CI #242 passed all four jobs; M14 fix is validated by CI #241. PR #4 remains Draft. Local DEV migration bundle was prepared but not applied. No hosted database, Auth/RBAC/RLS, Production or manual deployment changed.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
       "docs/00-governanca/BACKLOG.md"
     ],
     "remote_head_note": "PR #4 head 47708c1; CI #160 all three jobs SUCCESS, including migrations/pgTAP, Auth/MFA/races and Gitleaks.",
-    "checkpoint_tree": "05379957c4bca87fd0433d3cf786e3add9aad1d9"
+    "checkpoint_tree": "cf1fb2fb6fcd2d02daa558f4d2421ef4c433230e"
   },
   "ci": {
     "latest_green": {
-      "run": 73,
-      "run_id": 49328920523,
+      "run": 242,
+      "run_id": 50050006554,
       "state": "SUCCESS",
-      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523",
-      "observed_at": "2026-12-14T16:05:41Z",
+      "commit": "34e2a528c1782a1e614966eca5c3789e24715dae",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50050006554",
+      "observed_at": "2026-12-17T12:18:07Z",
       "jobs": {
         "application": "SUCCESS",
         "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "local_dev_migration_history_preflight": "SUCCESS",
         "gitleaks": "SUCCESS"
       },
-      "summary": "Aplicação, testes, lint, typecheck, builds, migrations/pgTAP e Gitleaks passaram."
+      "summary": "M20 synthetic ARIA fix validated with application checks, isolated Supabase migrations/pgTAP/Auth/MFA/race suite, local DEV history preflight and Gitleaks."
     },
     "pending": null,
     "latest_completed": {
-      "run": 109,
-      "run_id": 49435075055,
-      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
-      "observed_at": "2026-12-15T01:10:00Z",
+      "run": 242,
+      "run_id": 50050006554,
+      "state": "SUCCESS",
+      "commit": "34e2a528c1782a1e614966eca5c3789e24715dae",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50050006554",
+      "observed_at": "2026-12-17T12:18:07Z",
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "local_dev_migration_history_preflight": "SUCCESS",
         "gitleaks": "SUCCESS"
       },
-      "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
+      "summary": "M20 synthetic ARIA fix validated with application checks, isolated Supabase migrations/pgTAP/Auth/MFA/race suite, local DEV history preflight and Gitleaks."
     },
     "duplicate_push_run": {
       "run": 60,
@@ -87,18 +89,19 @@
       }
     ],
     "current": {
-      "run": 109,
-      "run_id": 49435075055,
-      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49435075055",
-      "observed_at": "2026-12-15T01:10:00Z",
+      "run": 242,
+      "run_id": 50050006554,
+      "state": "SUCCESS",
+      "commit": "34e2a528c1782a1e614966eca5c3789e24715dae",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50050006554",
+      "observed_at": "2026-12-17T12:18:07Z",
       "jobs": {
         "application": "SUCCESS",
-        "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+        "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+        "local_dev_migration_history_preflight": "SUCCESS",
         "gitleaks": "SUCCESS"
       },
-      "summary": "Aplicação (testes, lint, typecheck, auditoria de dependências, builds e cabeçalhos) e Gitleaks passaram. Supabase local falhou ao iniciar, Docker disponível, diagnóstico sanitizado unclassified; migrations, pgTAP, Auth/MFA e corridas foram ignoradas."
+      "summary": "M20 synthetic ARIA fix validated with application checks, isolated Supabase migrations/pgTAP/Auth/MFA/race suite, local DEV history preflight and Gitleaks."
     }
   },
   "preview": {
@@ -727,5 +730,22 @@
     "manual_deployment": false,
     "hosted_persistence": "0/37",
     "next": "await specific institutional approval before hosted schema apply; continue other authorized work"
+  },
+  "latest_usage_snapshot": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "five_hour_used_percent": 17,
+    "five_hour_resets_at": "2026-12-17T15:33:12Z",
+    "weekly_used_percent": 51,
+    "weekly_resets_at": "2026-12-22T00:33:26Z",
+    "credits_balance": "0",
+    "budget_calculator": {
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 71,
+      "five_hour_sustainable_pp_h": 21.384353,
+      "weekly_usable_pp": 37,
+      "weekly_sustainable_pp_h": 0.341568,
+      "observed_rate_available": false,
+      "advice": "conservative waves; weekly limit is more restrictive"
+    }
   }
 }

@@ -1446,5 +1446,43 @@
     },
     "external_state": "no hosted database, Auth, grants/RLS, Production or manual deployment changes",
     "next": "preserve institution approval gate and continue remaining authorized work"
+  },
+  "latest_goal_wave_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "tasks": [
+      "M14 CI #241 verification",
+      "M20 aria-controls regression fix",
+      "M20 CI #242 verification"
+    ],
+    "agents": {
+      "configured_maximum": 100,
+      "active": 0,
+      "completed": 2,
+      "started": 2,
+      "peak_simultaneous_subagents": 1,
+      "peak_including_orchestrator": 2
+    },
+    "usage_api": {
+      "five_hour_used_percent": 17,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 51,
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 71,
+      "five_hour_sustainable_pp_h": 21.384353,
+      "weekly_usable_pp": 37,
+      "weekly_sustainable_pp_h": 0.341568,
+      "advice": "conservative waves; weekly limit is more restrictive"
+    },
+    "verification": {
+      "M14": "CI #241 / run 50048876168 SUCCESS, all four jobs",
+      "M20": "Vitest 4/4; Biome; TypeScript; diff-check; independent review; CI #242 / run 50050006554 SUCCESS, all four jobs"
+    },
+    "external_state": "No hosted Supabase/Auth/RBAC/RLS, institutional permissions, real data, Production or manual deployment changes.",
+    "next": "continue safe synthetic UI work; preserve institutional gates"
   }
 }

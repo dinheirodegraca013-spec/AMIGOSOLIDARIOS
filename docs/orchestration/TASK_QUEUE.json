@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:56:19Z",
+  "updated_at": "2026-12-17T12:18:07Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1638,6 +1638,24 @@
       "acceptance": "bundle contains the 56 allowlisted versioned M01-M07 migrations, includes all 5 hosted baseline migrations, excludes gated M08, and performs no DB operation",
       "evidence": "Read-only DEV inventory on 2026-12-17: exactly five migration versions and zero public tables. Local bundle prepared under OS temp path, 56/56 migrations, 0 baseline missing, M08 excluded, config/lock hashes match, database_operation_performed=false. CI #239 local baseline-history preflight SUCCESS. Does not authorize/apply hosted migrations.",
       "tests": "prepare-bundle.mjs exit 0; manifest/file count and baseline cross-check; M08 exclusion; config/lock SHA match; CI #239 preflight SUCCESS; no DB connection by generator."
+    },
+    {
+      "id": "SIGS-M20-ARIA-CONTROLS-001",
+      "module": "M20 benefits demo",
+      "requirement": "keep aria-controls synchronized with the presence of the synthetic flow list",
+      "priority": "P2",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M20 flow toggle"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m20.tsx",
+        "src/app/prototype/module-screens/m20.test.ts"
+      ],
+      "acceptance": "expanded state points to the mounted list; collapsed state removes the reference; reopening restores a valid target; no operational action or persistence is introduced",
+      "evidence": "Regression reproduced before correction. Vitest 4/4, Biome, TypeScript and diff-check passed. Independent review confirmed only the ARIA relationship changed. Published as 34e2a528c1782a1e614966eca5c3789e24715dae; CI #242 / run 50050006554 SUCCESS in all four jobs.",
+      "tests": "m20.test.ts 4/4; Biome 2 files; tsc --noEmit; git diff --check; independent source review; CI #242 all four jobs SUCCESS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1686,6 +1704,20 @@
       "M37": 237,
       "M07": 235,
       "M09": 239
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_functional_increment_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "state": "DONE; M20 synthetic accessibility fix published and CI-verified; M14 CI verification completed",
+    "task_ids": [
+      "SIGS-M20-ARIA-CONTROLS-001"
+    ],
+    "commit": "34e2a528c1782a1e614966eca5c3789e24715dae",
+    "tree": "cf1fb2fb6fcd2d02daa558f4d2421ef4c433230e",
+    "ci": {
+      "M14": 241,
+      "M20": 242
     },
     "hosted_or_production_changes": false
   }

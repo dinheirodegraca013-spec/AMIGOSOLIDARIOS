@@ -1679,5 +1679,18 @@
       "M09 stale detail selection interaction and regression test"
     ],
     "notes": "Reused one implementer in an isolated worktree based on current checkpoint. Change reviewed and fast-forwarded; no API, SQL, business rule or hosted write."
+  },
+  "latest_wave_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
+    "task_groups": [
+      "read-only M20 aria-controls scan",
+      "independent review of M20 accessibility fix"
+    ],
+    "notes": "Two distinct read-only subagents were used sequentially; peak was one active subagent, not two. M20 implementation and integration were performed by the orchestrator. No hosted or Production access."
   }
 }

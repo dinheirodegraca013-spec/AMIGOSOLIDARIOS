@@ -51,11 +51,11 @@
       },
       {
         "id": "M14",
-        "state": "Synthetic agenda detail closes on section switch; 4 focused tests. Clinical operation remains institutionally gated."
+        "state": "Synthetic agenda detail closes on section switch; M14 aria-controls now exists only while the expanded detail panel exists. Focused 5/5, Biome, TypeScript, diff-check and CI #241 all passed. Clinical operation remains institutionally gated."
       },
       {
         "id": "M20",
-        "state": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned."
+        "state": "Synthetic detail clears when filtered out; flow toggle now exposes aria-controls only while its list is mounted. Expanded/closed/reopened regression passed (4/4), Biome, TypeScript, diff-check and CI #242 all passed. Synthetic candidate only; no operational benefits or persistence."
       },
       {
         "id": "M27",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T11:56:19Z",
+  "updated_at": "2026-12-17T12:18:07Z",
   "count": 37,
   "status_values": [
     "PLANNED",
