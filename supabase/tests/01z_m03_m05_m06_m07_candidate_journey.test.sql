@@ -55,7 +55,7 @@ INSERT INTO public.role_permissions(
 SELECT 'MANAGER',permission.code,'unit',scope.unit_id,true,transaction_timestamp(),auth.uid()
 FROM journey_scope scope
 CROSS JOIN (VALUES
-  ('queue.entries.read'),('queue.entries.manage'),('beneficiary.identity.read'),
+  ('queue.entries.read'),('queue.entries.manage'),('beneficiary.identity.read'),('reception.visits.manage'),
   ('requests.records.manage')
 ) AS permission(code);
 INSERT INTO public.user_department_assignments(

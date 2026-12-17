@@ -59,7 +59,7 @@ SELECT ok((SELECT visit.created_by='a50eab11-0000-4000-8000-000000000051'::uuid
   WHERE visit.id=current_setting('test.m05_visit_id')::uuid),'check-in uses the authenticated actor and transaction time');
 SELECT throws_ok($$SELECT private.sigs_reception_visit_checkout(
   current_setting('test.m05_visit_id')::uuid,'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid)$$,
-  'P0002',NULL,'checkout cannot escape its unit scope');
+  '42501',NULL,'checkout authorization fails closed outside the assigned unit');
 SELECT is(private.sigs_reception_visit_checkout(
   current_setting('test.m05_visit_id')::uuid,(SELECT id FROM public.units WHERE name='M05 synthetic unit')),
   current_setting('test.m05_visit_id')::uuid,'check-out closes only the scoped visit');
