@@ -597,5 +597,12 @@
     "migrations_pgtap_auth_mfa_races": "SUCCESS",
     "gitleaks": "SUCCESS",
     "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
+  },
+  "ci_220": {
+    "observed_at": "2026-12-17T09:28:25Z",
+    "commit": "8849052a046f897189e8b606f0edb67cb96c70ce",
+    "run_id": 50020131359,
+    "state": "SUCCESS",
+    "scope": "isolated CI only; hosted DEV and Production unchanged"
   }
 }

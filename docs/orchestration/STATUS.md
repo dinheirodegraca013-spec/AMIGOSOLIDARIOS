@@ -287,3 +287,9 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - M05: 401/403 na leitura ou check-out limpa visitas e paginação já carregadas.
 - Vitest focal combinado 39/39; TypeScript, Biome (4 arquivos) e diff-check PASS.
 - Registrado na fila e scorecard; ainda candidato local sem publicação. Sem alterações Supabase hosted, Production ou deployment.
+
+## CI #220 — checkpoint M02/M05 — 2026-12-17T09:28:25Z
+
+- Commit `8849052a046f897189e8b606f0edb67cb96c70ce` no PR #4; aplicação, Supabase local/migrations/pgTAP/Auth/MFA/corridas, Gitleaks e bundle M01–M07 passaram.
+- M02: foco confinado e restaurado no diálogo; M05: lista/cursor são limpos após 401/403. Testes focais 39/39; TypeScript, Biome e diff-check PASS.
+- Validação em stack isolado, sem provar persistência hospedada. PR Draft; Production e hosted DEV inalterados.

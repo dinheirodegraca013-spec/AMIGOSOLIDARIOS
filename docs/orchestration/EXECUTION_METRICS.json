@@ -1262,5 +1262,14 @@
     },
     "external_state": "no hosted Supabase/Auth/RBAC/RLS changes, no Production changes, no manual deployment",
     "checkpoint": "local candidate only; not yet committed or published"
+  },
+  "latest_ci220_checkpoint": {
+    "observed_at": "2026-12-17T09:28:25Z",
+    "commit": "8849052a046f897189e8b606f0edb67cb96c70ce",
+    "run_id": 50020131359,
+    "state": "SUCCESS",
+    "jobs": ["application", "local M01-M07 bundle", "database migrations/pgTAP/Auth/MFA/races", "Gitleaks"],
+    "hosted_dev_changed": false,
+    "production_changed": false
   }
 }

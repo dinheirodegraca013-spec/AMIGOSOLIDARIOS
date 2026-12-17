@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:17:41Z",
+  "updated_at": "2026-12-17T09:28:25Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1413,8 +1413,8 @@
         "src/app/prototype/module-screens/m02.test.ts"
       ],
       "acceptance": "foco inicial no diálogo, Tab/Shift+Tab confinados, Escape fecha e restaura foco; sem persistência ou chamada de API.",
-      "evidence": "Implementado localmente no checkpoint de trabalho; candidato não publicado.",
-      "tests": "Vitest 6/6; Biome nos dois arquivos e git diff --check PASS; typecheck global PASS."
+      "evidence": "Publicado no PR #4, commit 8849052a046f897189e8b606f0edb67cb96c70ce; CI #220 SUCCESS.",
+      "tests": "Vitest combinado M02+M05 39/39; TypeScript, Biome e diff-check PASS; CI #220 SUCCESS."
     },
     {
       "id": "M05-CHECKOUT-DENIAL-CLEAR-001",
@@ -1431,8 +1431,8 @@
         "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
       ],
       "acceptance": "401/403 limpa visitas e cursor; resposta de negação não mantém registros/ações previamente exibidos.",
-      "evidence": "Implementado localmente no checkpoint de trabalho; candidato não publicado.",
-      "tests": "Vitest M02+M05 combinado 39/39; Biome nos quatro arquivos e git diff --check PASS; typecheck global PASS."
+      "evidence": "Publicado no PR #4, commit 8849052a046f897189e8b606f0edb67cb96c70ce; CI #220 SUCCESS.",
+      "tests": "Vitest combinado M02+M05 39/39; TypeScript, Biome e diff-check PASS; CI #220 SUCCESS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
