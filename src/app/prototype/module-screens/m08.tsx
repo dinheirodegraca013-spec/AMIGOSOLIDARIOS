@@ -7,7 +7,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [destinationFilter, setDestinationFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [selected, setSelected] = useState<PrototypeRecord | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração local: os encaminhamentos e retornos são fictícios; nada é enviado ou persistido.",
   );
@@ -36,23 +36,23 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [destinationFilter, module.records, query, statusFilter]);
 
+  const selected =
+    visibleRecords.find((record) => record.id === selectedId) ?? null;
+
   useEffect(() => {
-    if (
-      selected &&
-      !visibleRecords.some((record) => record.id === selected.id)
-    ) {
-      setSelected(null);
+    if (selectedId && !selected) {
+      setSelectedId(null);
       setNotice(
         "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
       );
     }
-  }, [selected, visibleRecords]);
+  }, [selected, selectedId]);
 
   useEffect(() => {
     if (!selected) return;
 
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") setSelectedId(null);
     }
 
     window.addEventListener("keydown", closeOnEscape);
@@ -60,7 +60,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [selected]);
 
   function openDetails(record: PrototypeRecord) {
-    setSelected(record);
+    setSelectedId(record.id);
     setNotice(
       "Detalhe aberto somente para consulta dos exemplos sintéticos. Nenhum encaminhamento foi realizado.",
     );
@@ -163,7 +163,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
             setQuery("");
             setDestinationFilter("all");
             setStatusFilter("all");
-            setSelected(null);
+            setSelectedId(null);
             setNotice("Filtros da demonstração removidos.");
           }}
           type="button"
@@ -269,7 +269,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
               <button
                 aria-label="Fechar detalhes"
                 className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
-                onClick={() => setSelected(null)}
+                onClick={() => setSelectedId(null)}
                 type="button"
               >
                 ×

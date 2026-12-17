@@ -797,14 +797,16 @@
     "external_scope": "No hosted DEV or Production writes, no grants/policies/RLS changes, no real data; persistence remains disabled pending institutional approval."
   },
   "latest_autonomous_checkpoint": {
-    "observed_at": "2026-12-17T02:37:31Z",
-    "local_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14",
-    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
-    "ci_run": 172,
-    "ci_state": "SUCCESS",
+    "observed_at": "2026-12-17T02:52:49Z",
+    "local_head": "5667b37",
+    "remote_head": "8d8c18dbc863d8ad85b8519d696568fa27c3265f",
+    "ci_run": 174,
+    "ci_run_id": 49962766788,
+    "ci_state": "IN_PROGRESS",
     "pr": 4,
     "pr_state": "open_draft",
-    "modules_touched": ["M01", "M02", "M03", "M05", "M06", "M07", "M14", "M20", "M27"],
+    "modules_touched": ["M04", "M08", "M17"],
+    "verification": {"M04_focused_tests": "5 reported PASS", "M08_focused_tests": "5 reported PASS", "M17_focused_tests": "3 reported PASS", "biome_typecheck_diff_check": "PASS, agent-reported"},
     "peak_simultaneous_subagents": 2,
     "effective_peak_including_orchestrator": 3,
     "hosted_persistence_verified": "0/37",

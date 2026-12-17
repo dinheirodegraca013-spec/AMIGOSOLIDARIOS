@@ -19,7 +19,7 @@
       },
       {
         "id": "M04",
-        "state": "demonstrative/fail-closed; referral model pending institutional decision"
+        "state": "Demonstrative/fail-closed; latest local demo fix clears stale simulation result (5 tests reported PASS); referral model pending institutional decision. Hosted persistence unverified."
       },
       {
         "id": "M05",
@@ -35,7 +35,7 @@
       },
       {
         "id": "M08",
-        "state": "fail-closed; handoff rules pending institutional decision"
+        "state": "Fail-closed; synthetic detail reflects current record after same-ID updates (5 tests reported PASS). Handoff rules, API activation and persistence remain pending institutional decision."
       },
       {
         "id": "M09",
@@ -374,8 +374,8 @@
       "id": "M17",
       "name": "Motoristas",
       "status": "PLANNED",
-      "code_state": "candidate_trip_assignment_dto_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint 4/4 testes; somente UUIDs opacos; alçadas e fluxo operacional não homologados.",
+      "code_state": "synthetic_filters_validate_time_odometer_and_status",
+      "evidence": "M17 focused tests 3/3 reported PASS; Biome/typecheck/diff-check reported PASS. UI demonstration only; no API/persistence, operational approval or real data.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T02:37:31Z",
+    "observed_at": "2026-12-17T02:52:49Z",
     "ci_state": "SUCCESS",
-    "local_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14",
+    "local_head": "5667b37",
     "pr": 4,
-    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "remote_head": "8d8c18dbc863d8ad85b8519d696568fa27c3265f",
     "production_changed": false,
-    "tree_match": "local tree 52d0d369583293c769070678105a7bd7bb2973ad equals GitHub tree",
-    "ci_run": 172
+    "tree_match": "M04/M17 checkpoint is remote; M08 local fix is pending publication.",
+    "ci_run": 174
   }
 }

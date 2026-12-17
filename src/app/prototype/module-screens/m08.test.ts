@@ -87,6 +87,33 @@ describe("protótipo M08 — filtro e detalhe", () => {
     expect(container.textContent).toContain("ENC-DEMO-002");
   });
 
+  it("mostra a versão atual do registro quando os dados são atualizados", () => {
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
+    expect(container.textContent).toContain("Setor fictício A");
+
+    const updatedModule = {
+      ...m08,
+      records: m08.records.map((record) =>
+        record.id === "M08-demo-internal"
+          ? {
+              ...record,
+              values: {
+                ...record.values,
+                internalDestination: "Setor fictício atualizado",
+              },
+            }
+          : record,
+      ),
+    };
+    act(() =>
+      root.render(createElement(M08PrototypeScreen, { module: updatedModule })),
+    );
+
+    const dialog = container.querySelector('[role="dialog"]');
+    expect(dialog?.textContent).toContain("Setor fictício atualizado");
+    expect(dialog?.textContent).not.toContain("Setor fictício A");
+  });
+
   it("limpa os filtros e restaura a lista de exemplos", () => {
     const search = container.querySelector<HTMLInputElement>("#m08-search");
     if (!search) throw new Error("Campo de pesquisa não encontrado");
