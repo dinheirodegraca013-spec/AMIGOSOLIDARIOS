@@ -16,6 +16,7 @@ let root: Root;
 let container: HTMLDivElement;
 let fetchMock: Mock<typeof fetch>;
 let failVisitRefresh = false;
+let denyVisitMutation = false;
 let failBeneficiarySearch = false;
 let denyBeneficiaryDeepLink = false;
 let nextVisitsPage: number | null = null;
@@ -46,6 +47,7 @@ beforeEach(() => {
     },
   ];
   failVisitRefresh = false;
+  denyVisitMutation = false;
   failBeneficiarySearch = false;
   denyBeneficiaryDeepLink = false;
   nextVisitsPage = null;
@@ -122,6 +124,8 @@ beforeEach(() => {
       if (init?.method === "POST")
         return Response.json({ ok: true, id: visitId }, { status: 201 });
       if (init?.method === "PATCH") {
+        if (denyVisitMutation)
+          return Response.json({ ok: false }, { status: 403 });
         currentVisits = [];
         return Response.json({ ok: true, id: visitId });
       }
@@ -195,6 +199,23 @@ it("shows open check-ins with unit-local check-out and records no estimated exit
   expect(fetchMock).toHaveBeenCalledWith(
     `/api/units/${unitId}/reception/${visitId}`,
     expect.objectContaining({ method: "PATCH", body: "{}" }),
+  );
+});
+
+it("clears previously loaded visits when check-out permission is denied", async () => {
+  await render();
+  expect(container.textContent).toContain("Nome sintético");
+  denyVisitMutation = true;
+
+  const checkout = [...container.querySelectorAll("button")].find(
+    (item) => item.textContent === "Registrar check-out",
+  );
+  await act(async () => checkout?.click());
+  await settle();
+
+  expect(container.textContent).not.toContain("Nome sintético");
+  expect(container.textContent).toContain(
+    "Nenhuma visita aberta visível nesta unidade.",
   );
 });
 

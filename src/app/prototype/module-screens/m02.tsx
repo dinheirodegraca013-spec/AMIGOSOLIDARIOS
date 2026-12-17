@@ -69,6 +69,8 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
       ?.options ?? [];
   const [activeTab, setActiveTab] = useState<CatalogTab>("Catálogos");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const draftTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const draftDialogRef = useRef<HTMLElement | null>(null);
   const [selectedParameter, setSelectedParameter] = useState(
     parameterOptions[0] ?? "",
   );
@@ -112,12 +114,43 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
   useEffect(() => {
     if (!formOpen) return;
 
+    const dialog = draftDialogRef.current;
+    const focusable = () =>
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.getAttribute("aria-hidden") !== "true");
+
+    focusable()[0]?.focus();
+
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setFormOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setFormOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const elements = focusable();
+      const first = elements[0];
+      const last = elements.at(-1);
+      if (!first || !last) {
+        event.preventDefault();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      if (draftTriggerRef.current?.isConnected) draftTriggerRef.current.focus();
+    };
   }, [formOpen]);
 
   function addLocalDraft(event: FormEvent<HTMLFormElement>) {
@@ -206,6 +239,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             setFormOpen(true);
             setNotice("");
           }}
+          ref={draftTriggerRef}
           type="button"
         >
           Criar rascunho demonstrativo
@@ -471,6 +505,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-modal="true"
             className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl"
             role="dialog"
+            ref={draftDialogRef}
           >
             <div className="flex items-start justify-between gap-4">
               <div>

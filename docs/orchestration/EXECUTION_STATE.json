@@ -184,20 +184,23 @@
     }
   },
   "latest_local_verification": {
-    "observed_at": "2026-12-17T07:49:51Z",
-    "pr_head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
-    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
-    "focused_vitest": "26/26 across 6 files",
+    "observed_at": "2026-12-17T09:17:41Z",
+    "base_local_commit": "f55075b34ce3ba39da20af0ac89c0488655b8922",
+    "remote_pr_head": "bcf2829e4789604524efa6d7d970e6ef5b64a695",
+    "base_and_remote_tree_identical": true,
+    "candidate_published": false,
+    "vitest": "39/39 combined focal",
     "typecheck": "PASS",
-    "biome": "PASS on 12 files",
+    "biome": "PASS on 4 changed files",
     "diff_check": "PASS",
-    "ci": "#212 SUCCESS; application, DB/pgTAP/Auth/MFA/races, Gitleaks",
-    "hosted_dev": "no writes in this wave",
+    "hosted_dev_changed": false,
     "production_changed": false
   },
   "active_work": [
     "M01 API remains fail-closed: RBAC read path/privileges and RPC EXECUTE require approved institutional path; authority and field allowlist pending.",
-    "No READY tasks; ten BLOCKED tasks remain in task queue."
+    "No READY tasks; eleven BLOCKED tasks remain in task queue.",
+    "M02/M05 local candidate changes require checkpoint publication and CI verification.",
+    "Hosted DEV operational persistence remains blocked by migration history drift and specific institutional approval; Production remains untouched."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:33:51Z",
+  "updated_at": "2026-12-17T09:17:41Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1397,6 +1397,42 @@
       "tests": "Vitest 4/4; Biome, typecheck e diff-check PASS. Aguardando checkpoint e CI do novo head. CI #209 run 50001113311: application, migrations/pgTAP and Gitleaks SUCCESS.",
       "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4"
+    },
+    {
+      "id": "M02-DRAFT-DIALOG-FOCUS-001",
+      "module": "M02 service catalog",
+      "requirement": "manter o foco no diálogo de rascunho local e devolvê-lo ao acionador ao fechar",
+      "priority": "P2",
+      "owner": "m01_m02_delivery",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; apenas protótipo local sintético"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "foco inicial no diálogo, Tab/Shift+Tab confinados, Escape fecha e restaura foco; sem persistência ou chamada de API.",
+      "evidence": "Implementado localmente no checkpoint de trabalho; candidato não publicado.",
+      "tests": "Vitest 6/6; Biome nos dois arquivos e git diff --check PASS; typecheck global PASS."
+    },
+    {
+      "id": "M05-CHECKOUT-DENIAL-CLEAR-001",
+      "module": "M05 reception",
+      "requirement": "remover lista/paginação previamente autorizada após 401/403 em leitura ou check-out",
+      "priority": "P1",
+      "owner": "m05_m07_delivery",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "permissão hosted permanece fechada; candidato local apenas"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
+        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
+      ],
+      "acceptance": "401/403 limpa visitas e cursor; resposta de negação não mantém registros/ações previamente exibidos.",
+      "evidence": "Implementado localmente no checkpoint de trabalho; candidato não publicado.",
+      "tests": "Vitest M02+M05 combinado 39/39; Biome nos quatro arquivos e git diff --check PASS; typecheck global PASS."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {

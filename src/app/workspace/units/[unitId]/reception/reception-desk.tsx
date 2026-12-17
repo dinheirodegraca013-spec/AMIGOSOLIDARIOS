@@ -141,6 +141,11 @@ export function ReceptionDesk({
       const response = await fetch(url.toString(), {
         cache: "no-store",
       });
+      if (response.status === 401 || response.status === 403) {
+        setVisits([]);
+        setNextVisitsPage(null);
+        throw new Error("Acesso às visitas não autorizado.");
+      }
       const payload: unknown = await response.json().catch(() => null);
       const parsed = response.ok ? parseVisits(payload) : null;
       if (!parsed)
@@ -314,6 +319,11 @@ export function ReceptionDesk({
           body: "{}",
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        setVisits([]);
+        setNextVisitsPage(null);
+        throw new Error("Acesso às visitas não autorizado.");
+      }
       if (!response.ok)
         throw new Error("Check-out não autorizado ou indisponível.");
       const firstPage = await refreshVisits();

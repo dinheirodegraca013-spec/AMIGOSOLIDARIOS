@@ -11,7 +11,7 @@
       },
       {
         "id": "M02",
-        "state": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified."
+        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified."
       },
       {
         "id": "M03",
@@ -23,7 +23,7 @@
       },
       {
         "id": "M05",
-        "state": "M05 visit/event write triggers now enforce AAL2, active unit assignment and approved reception.manage permission; 28 pgTAP assertions passed in CI #186. RLS/grants remain closed; hosted persistence unverified."
+        "state": "Visit/event write triggers enforce AAL2, active unit assignment and approved reception.manage permission (pgTAP 28/28 in CI #186); UI now clears cached visits/cursor after 401/403. RLS/grants remain closed; hosted persistence unverified."
       },
       {
         "id": "M06",

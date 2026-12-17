@@ -134,4 +134,46 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
 
     expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it("mantém o foco dentro da janela e o devolve ao acionador ao fechar", () => {
+    const trigger = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Criar rascunho demonstrativo",
+    );
+    if (!trigger) throw new Error("Acionador do formulário não encontrado");
+
+    clickButton("Criar rascunho demonstrativo");
+    const dialog = container.querySelector('[role="dialog"]');
+    const first = dialog?.querySelector<HTMLButtonElement>("button");
+    const last = [...(dialog?.querySelectorAll("button") ?? [])].find(
+      (button) => button.textContent?.trim() === "Adicionar exemplo",
+    );
+    if (!first || !last)
+      throw new Error("Controles do diálogo não encontrados");
+
+    expect(document.activeElement).toBe(first);
+    act(() => {
+      last.focus();
+      last.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+      );
+    });
+    expect(document.activeElement).toBe(first);
+
+    act(() => {
+      first.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          shiftKey: true,
+          bubbles: true,
+        }),
+      );
+    });
+    expect(document.activeElement).toBe(last);
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
 });

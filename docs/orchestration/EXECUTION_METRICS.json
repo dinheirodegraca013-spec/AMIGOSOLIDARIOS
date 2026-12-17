@@ -1238,5 +1238,29 @@
     "production_changed": false,
     "grants_or_rls_changed": false,
     "manual_deployment_created": false
+  },
+  "latest_local_functional_wave_2026_12_17_0917": {
+    "observed_at": "2026-12-17T09:17:41Z",
+    "scope": [
+      "M02 draft dialog focus",
+      "M05 denied visit read/check-out stale data clearing"
+    ],
+    "subagents": {
+      "started": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 3,
+      "peak_including_orchestrator": 4,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "verified": {
+      "vitest": "39/39 combined focal",
+      "typecheck": "PASS",
+      "biome": "PASS on 4 changed files",
+      "diff_check": "PASS"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS changes, no Production changes, no manual deployment",
+    "checkpoint": "local candidate only; not yet committed or published"
   }
 }

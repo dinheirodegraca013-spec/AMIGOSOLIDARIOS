@@ -280,3 +280,10 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 
 ## Hipótese CI — 2026-12-15
 - Restabelecida localmente a combinação Supabase CLI 3.5.0 + experimental.stack=true do último CI verde (#73). Logs atuais permanecem protegidos; validação aguarda a execução do checkpoint consolidado.
+
+## Incrementos locais M02/M05 — 2026-12-17T09:17:41Z
+
+- M02: diálogo candidato agora recebe foco, confina Tab/Shift+Tab, fecha com Escape e devolve foco ao acionador.
+- M05: 401/403 na leitura ou check-out limpa visitas e paginação já carregadas.
+- Vitest focal combinado 39/39; TypeScript, Biome (4 arquivos) e diff-check PASS.
+- Registrado na fila e scorecard; ainda candidato local sem publicação. Sem alterações Supabase hosted, Production ou deployment.
