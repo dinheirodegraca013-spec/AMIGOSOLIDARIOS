@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T11:38:11Z",
+  "updated_at": "2026-12-17T11:56:19Z",
   "agents": [
     {
       "id": "root",
@@ -1667,5 +1667,17 @@
       "M37 aria-controls accessibility correction"
     ],
     "notes": "M10 and M37 used isolated worktrees; completed changes reviewed and integrated by fast-forward. No schema, business rules, API, hosted data or Production changes."
+  },
+  "latest_wave_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "agents_started": 1,
+    "agents_completed": 1,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
+    "task_groups": [
+      "M09 stale detail selection interaction and regression test"
+    ],
+    "notes": "Reused one implementer in an isolated worktree based on current checkpoint. Change reviewed and fast-forwarded; no API, SQL, business rule or hosted write."
   }
 }

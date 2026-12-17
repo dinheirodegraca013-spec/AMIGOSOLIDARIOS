@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:38:11Z",
+  "updated_at": "2026-12-17T11:56:19Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -12,22 +12,22 @@
     "name": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "local_branch": "PR #4 candidate worktree",
     "checkpoint_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "checkpoint_head": "8bf80ac4ce8d3793f7f65b129a4552834bf7bc14",
+    "checkpoint_head": "1a14a5caed35ce8313b90c87a376698d7b4b224d",
     "checkpoint_files": 91,
     "pull_request": 4,
     "pull_request_state": "open_draft",
     "main_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
     "main_modified": false,
     "code_files": 13,
-    "working_head": "8bf80ac4ce8d3793f7f65b129a4552834bf7bc14 (source tree matches remote)",
-    "remote_head_observed_at": "2026-12-17T11:38:11Z",
-    "note": "M07 safe field preview, M10 status-filter reconciliation, and M37 accessibility relation fix published in fast-forward; CI #235–#237 passed. PR #4 remains Draft.",
+    "working_head": "1a14a5caed35ce8313b90c87a376698d7b4b224d (source tree matches remote)",
+    "remote_head_observed_at": "2026-12-17T11:56:19Z",
+    "note": "M09 stale synthetic detail fix and CI #239 passed. M07/M10/M37 increments remain verified by CI #235–#237; local M01–M07 DEV bundle matches five-entry read-only baseline. PR #4 remains Draft.",
     "published_frontend_commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
     "working_tree_modified": [
       "docs/00-governanca/BACKLOG.md"
     ],
     "remote_head_note": "PR #4 head 47708c1; CI #160 all three jobs SUCCESS, including migrations/pgTAP, Auth/MFA/races and Gitleaks.",
-    "checkpoint_tree": "3cb76d816ba6bcd9a53f47529ab107b57d1929e8"
+    "checkpoint_tree": "05379957c4bca87fd0433d3cf786e3add9aad1d9"
   },
   "ci": {
     "latest_green": {
@@ -176,16 +176,16 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run_id": 50043384316,
+    "run_id": 50046278422,
+    "number": 239,
     "jobs": {
+      "application": "SUCCESS",
       "local_m01_m07_migration_history_preflight": "SUCCESS",
-      "gitleaks": "SUCCESS",
       "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
-      "application": "SUCCESS"
+      "gitleaks": "SUCCESS"
     },
-    "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50043384316",
-    "number": 237
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50046278422",
+    "state": "SUCCESS"
   },
   "latest_local_verification": {
     "observed_at": "2026-12-17T09:17:41Z",
@@ -201,21 +201,21 @@
     "production_changed": false
   },
   "active_work": [
-    "M07/M10/M37 UI increments published and verified by CI #235–#237; M11 review found no new reproducible issue.",
-    "No READY tasks; 11 module/core items remain institutionally or technically BLOCKED in the queue.",
-    "Hosted DEV persistence and access grants remain gated; local migration-history preflight passed but did not write hosted DEV.",
-    "Production untouched; no manual Vercel deployment."
+    "M09 synthetic stale-detail selection fix published and CI #239 verified.",
+    "Read-only DEV inventory remains five migrations and zero public tables; exact-version local M01–M07 bundle prepared, 56 migrations, M08 excluded.",
+    "Hosted migration apply and operational grants remain institutionally gated; no READY tasks after accepted local increments.",
+    "Production untouched; no manual deployment."
   ],
   "fix_review": "F01–F08 submit fail-closed; 01j audit assertions unchanged. CI #69 SUCCESS.",
   "current_ci": {
-    "state": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50043384316",
+    "note": "M09 interaction and current docs checkpoint; all four jobs passed.",
+    "run_id": 50046278422,
     "all_jobs": "SUCCESS",
-    "run": 237,
-    "note": "Checkpoint M37 accessibility fix on PR head 8bf80ac; full application, isolated DB and local migration-history preflight, Gitleaks passed.",
-    "run_id": 50043384316
+    "run": 239,
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50046278422",
+    "state": "SUCCESS"
   },
-  "latest_ci_result": "CI #237 passed all four jobs on 8bf80ac4ce8d3793f7f65b129a4552834bf7bc14: application, isolated migrations/pgTAP/Auth/MFA/races, local M01–M07 migration-history preflight, and Gitleaks.",
+  "latest_ci_result": "CI #239 SUCCESS on 1a14a5caed35ce8313b90c87a376698d7b4b224d: application, isolated migrations/pgTAP/Auth/MFA/races, local M01–M07 migration-history preflight and Gitleaks. CI #238 was cancelled after the branch advanced and is superseded.",
   "pending_ci": null,
   "execution_split": {
     "historical_ci": "CI #73 SUCCESS em 070f307, histórico; CI #67 SUCCESS em 4c9ce8b, somente aquele checkpoint.",
@@ -671,5 +671,61 @@
     "manual_deployment": false,
     "hosted_persistence": "0/37",
     "next": "select next independently authorized functional task while keeping institutional gates closed"
+  },
+  "latest_goal_checkpoint_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "commit": "1a14a5caed35ce8313b90c87a376698d7b4b224d",
+    "tree": "05379957c4bca87fd0433d3cf786e3add9aad1d9",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "ci": {
+      "CI235": "SUCCESS",
+      "CI236": "SUCCESS",
+      "CI237": "SUCCESS",
+      "CI238": "CANCELLED_SUPERSEDED",
+      "CI239": "SUCCESS"
+    },
+    "agents": {
+      "peak_simultaneous_subagents": 1,
+      "active": 0,
+      "distinct_started": 1,
+      "peak_including_orchestrator": 2,
+      "completed": 1
+    },
+    "usage": {
+      "weekly_usable_pp": 37,
+      "advice": "conservative wave; weekly window most restrictive",
+      "five_hour_sustainable_pp_h": 20.470263,
+      "five_hour_usable_pp": 74,
+      "weekly_resets_at": "2026-12-22T00:33:27Z",
+      "weekly_sustainable_pp_h": 0.34064,
+      "observed_at": "2026-12-17T11:53:04Z",
+      "reserve_pp": 12,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 51,
+      "observed_rate": null,
+      "five_hour_used_percent": 14,
+      "credits": "0"
+    },
+    "dev_inventory": {
+      "read_only": true,
+      "migration_count": 5,
+      "public_tables": 0
+    },
+    "local_bundle": {
+      "path": "C:\\Users\\User\\AppData\\Local\\Temp\\sigs-dev-preflight-pr4-20261217",
+      "migrations": 56,
+      "baseline_included": 5,
+      "m08_excluded": true,
+      "missing_baseline": 0,
+      "config_lock_byte_match": true,
+      "database_operation": false
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "manual_deployment": false,
+    "hosted_persistence": "0/37",
+    "next": "await specific institutional approval before hosted schema apply; continue other authorized work"
   }
 }

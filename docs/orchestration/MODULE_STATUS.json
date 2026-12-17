@@ -39,7 +39,7 @@
       },
       {
         "id": "M09",
-        "state": "clinical/social separation candidate; schema and roles pending"
+        "state": "Clinical/social separation candidate; schema and roles pending; synthetic detail selection clears on search/status change (M09 4/4, CI #239 SUCCESS); no operational API or persistence."
       },
       {
         "id": "M10",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T11:38:11Z",
+  "updated_at": "2026-12-17T11:56:19Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -297,8 +297,8 @@
       "id": "M09",
       "name": "Atendimentos e resultados",
       "status": "PLANNED",
-      "code_state": "candidate_create_dto_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint Contrato local estrito; 12/12 testes, sem API/persistência/permissão.",
+      "code_state": "candidate_create_dto_not_integrated; synthetic_detail_selection_clears_on_filter_change",
+      "evidence": "Administrative create candidate contract is strict (12/12 contract tests) and remains unwired from API/persistence pending approved M09 model and transitions. Recent synthetic UI fix clears detail selection when search/status changes; focused 4/4, Biome, TypeScript, diff-check and CI #239 SUCCESS. No business state or clinical data changed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m09",
@@ -306,7 +306,13 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T11:56:19Z",
+          "change": "clear selectedId when synthetic search or status filter changes",
+          "verification": "M09 4/4; Biome; TypeScript; diff-check; CI #239 SUCCESS",
+          "scope": "synthetic interaction only; no attendance state or business rule changed"
+        }
       }
     },
     {
@@ -1027,6 +1033,31 @@
     "M10": "stale status filter correction verified CI #236",
     "M37": "aria-controls accessibility correction verified CI #237",
     "M11": "review found no new reproducible issue",
+    "hosted_operational_persistence": "0/11",
+    "accepted_hosted_journeys": "0/1",
+    "external_changes": false
+  },
+  "latest_dev_migration_preflight_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "environment": "DEV",
+    "project_id": "ephujmowttoqckmlizpm",
+    "hosted_migration_count": 5,
+    "hosted_public_table_count": 0,
+    "local_bundle_migration_count": 56,
+    "hosted_baseline_included": 5,
+    "missing_baseline": 0,
+    "gated_m08_excluded": true,
+    "config_hash_matches": true,
+    "lock_hash_matches": true,
+    "database_operation_performed": false,
+    "bundle_path": "C:\\Users\\User\\AppData\\Local\\Temp\\sigs-dev-preflight-pr4-20261217",
+    "ci239_preflight": "SUCCESS",
+    "hosted_apply_authorized": false
+  },
+  "latest_goal_ui_increment_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "M09": "stale synthetic detail selection correction verified CI #239",
+    "DEV_migration_preflight": "56-version schema-only local bundle; five-entry baseline matched; no hosted operation",
     "hosted_operational_persistence": "0/11",
     "accepted_hosted_journeys": "0/1",
     "external_changes": false

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:38:11Z",
+  "updated_at": "2026-12-17T11:56:19Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -1403,5 +1403,48 @@
     },
     "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
     "next": "continue with the next independently authorized functional slice; preserve institutional gates"
+  },
+  "latest_goal_wave_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "tasks": [
+      "M09 stale synthetic detail selection correction",
+      "read-only Supabase DEV migration/table inventory",
+      "prepare and verify exact-version local M01-M07 bundle",
+      "verify CI #239"
+    ],
+    "agents": {
+      "configured_maximum": 100,
+      "active": 0,
+      "completed": 1,
+      "started": 1,
+      "peak_simultaneous_subagents": 1,
+      "peak_including_orchestrator": 2
+    },
+    "usage_api": {
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "five_hour_used_percent": 14,
+      "weekly_used_percent": 51,
+      "weekly_resets_at": "2026-12-22T00:33:27Z",
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "weekly_sustainable_pp_h": 0.34064,
+      "weekly_usable_pp": 37,
+      "weekly_hours_to_reset": 108.619,
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 74,
+      "five_hour_hours_to_reset": 3.615,
+      "advice": "telemetry rate unavailable; conservative wave; weekly window constrains pace",
+      "five_hour_sustainable_pp_h": 20.470263
+    },
+    "verification": {
+      "bundle": "56 versioned local migrations; five baseline included; M08 excluded; config and lock SHA match; no database operation",
+      "CI238": "CANCELLED after branch advanced; superseded by #239",
+      "M09": "4/4; Biome; TypeScript; diff-check; CI #239 SUCCESS",
+      "DEV": "read-only: five migrations, zero public tables"
+    },
+    "external_state": "no hosted database, Auth, grants/RLS, Production or manual deployment changes",
+    "next": "preserve institution approval gate and continue remaining authorized work"
   }
 }

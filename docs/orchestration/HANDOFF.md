@@ -330,3 +330,13 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M11 revisado sem defeito novo reproduzível. Onda: 2 subagentes distintos, pico 2 simultâneos (3 incluindo orquestrador), ativos 0.
 - Uso 11:35:57Z: cinco horas 12% consumido, semana 50%, créditos 0. Calculadora com reserva de 12 pp: limites lineares 19,221 pp/h (5h) e 0,349 pp/h (semana); taxa observada indisponível, recomendação conservadora, janela semanal mais restritiva.
 - Preflight local da cadeia M01–M07 passou no CI #235–#237; nenhuma migration hosted, grant/RLS, dado real, Production ou deployment manual alterados. Persistência operacional hospedada segue 0/37 e jornada hospedada 0/1.
+
+## M09 interaction and DEV migration preflight — CI #239 — 2026-12-17
+
+- Head de código: 1a14a5caed35ce8313b90c87a376698d7b4b224d; tree 05379957c4bca87fd0433d3cf786e3add9aad1d9; PR #4 aberto em Draft.
+- M09: ao alterar busca ou situação, a seleção do detalhe sintético é limpa. Regressão reproduzida antes da correção; Vitest focal 4/4, Biome, TypeScript e diff-check PASS. Nenhum DTO/API/migration/persistência ou regra de atendimento foi alterada.
+- CI #239 (run 50046278422) SUCCESS nos quatro jobs: aplicação, banco local/migrations/pgTAP/Auth/MFA/corridas, preflight local de histórico M01–M07 e Gitleaks. CI #238 foi cancelado ao avançar o head; não é falha.
+- Consulta Supabase DEV somente leitura: as cinco versões registradas no hosted-baseline continuam presentes; schema public tem zero tabelas.
+- Bundle local temporário em C:\Users\User\AppData\Local\Temp\sigs-dev-preflight-pr4-20261217: 56 migrations versionadas, baseline 5/5 incluído, nenhuma ausente, M08 excluído, config/lock byte a byte e nenhum acesso ao banco pelo gerador. Regerar com scripts/supabase-dev-release/prepare-bundle.mjs. O bundle não autoriza aplicação hosted.
+- Uso 11:53:04Z: 5h 14% usado (renova 15:33:12Z), semana 51% (renova 22/12 00:33:27Z), créditos 0. Reserva 12 pp; calculadora: 20,470 pp/h para a janela de 5h e 0,341 pp/h semanal; sem taxa observada, manter onda conservadora.
+- Um subagente reutilizado; pico 1 simultâneo (2 com orquestrador), ativos 0. Nenhuma migration hosted, grant/RLS, dado real, Production ou deployment manual alterados. Persistência operacional hospedada permanece 0/37.
