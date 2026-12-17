@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:39:00Z",
+  "updated_at": "2026-12-17T10:45:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1496,7 +1496,7 @@
       "requirement": "validar em stack local descartável a aplicação do bundle M01-M07 após as cinco versões presentes no histórico hospedado de DEV, preservando versões e exclusão M08",
       "priority": "P1",
       "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
+      "status": "DONE",
       "depends_on": [
         "CI do PR #4 comprovar o fluxo no stack local; nenhuma migration hosted autorizada nesta tarefa"
       ],
@@ -1507,8 +1507,8 @@
         ".github/workflows/ci.yml"
       ],
       "acceptance": "fixture copia exatamente as cinco versões registradas no snapshot, seed permanece vazio, CLI local aplica as 56 versões da allowlist com --include-all, M08 permanece excluída e histórico final local coincide",
-      "evidence": "CI #228 / run 50032153341: fixture mixed-history gerada; stack local resetada com cinco versões; db push local --include-all aplicado sem M08; migration list confirmou 56/56 versões locais e aplicadas coincidentes.",
-      "tests": "node --test dos dois geradores: 14/14; CI #228 preflight SUCCESS; Biome em arquivos de código/workflow e git diff --check PASS. Aplicação e Gitleaks também SUCCESS; suíte geral de banco ainda estava em execução no momento do registro. Nenhuma operação hosted."
+      "evidence": "CI #229 / run 50032750764: fixture mixed-history gerada; stack local resetada com cinco versões; db push local --include-all aplicado sem M08; migration list confirmou 56/56 versões locais e aplicadas coincidentes. Aplicação, banco, pgTAP/Auth/MFA/corridas e Gitleaks passaram.",
+      "tests": "node --test dos dois geradores: 14/14; CI #229 SUCCESS em todos os quatro jobs; Biome em arquivos de código/workflow e git diff --check PASS. Somente stack local descartável; nenhuma operação hosted."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
