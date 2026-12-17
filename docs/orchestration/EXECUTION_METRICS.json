@@ -795,8 +795,9 @@
       "observed_rate": "unavailable"
     },
     "external_scope": "No hosted DEV or Production writes, no grants/policies/RLS changes, no real data; persistence remains disabled pending institutional approval."
-  },
-  "latest_autonomous_checkpoint": {
+  }
+,
+  "latest_autonomous_checkpoint":   {
     "observed_at": "2026-12-17T03:39:19Z",
     "local_head": "94fab98",
     "remote_head": "67cac26227ffc11cad30ef6bb6313b57c24f421e",
@@ -850,7 +851,7 @@
       "gitleaks": "SUCCESS"
     },
     "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49968349734",
-    "tree_match": "The tested code tree 52473a5 matches local HEAD tree and remote PR head; CI #182 SUCCESS.",
+    "tree_match": "Tested code tree 52473a5 matches local and remote M22/M28 checkpoint; CI #182 SUCCESS.",
     "active_subagents": 0,
     "agents_spawned_this_turn": 2,
     "agents_completed_this_turn": 2,
