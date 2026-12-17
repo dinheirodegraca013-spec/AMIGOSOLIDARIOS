@@ -75,13 +75,13 @@ BEGIN
   IF actor IS NULL OR (SELECT auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN
     RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501';
   END IF;
-  PERFORM private.sigs_assert_queue_actor_department_scope(actor, NEW.unit_id, NEW.department_id);
   IF TG_OP = 'UPDATE' AND (NEW.department_id IS DISTINCT FROM OLD.department_id
       OR NEW.unit_id IS DISTINCT FROM OLD.unit_id OR NEW.case_id IS DISTINCT FROM OLD.case_id
       OR NEW.service_id IS DISTINCT FROM OLD.service_id OR NEW.predecessor_id IS DISTINCT FROM OLD.predecessor_id
       OR NEW.arrived_at IS DISTINCT FROM OLD.arrived_at OR NEW.created_by IS DISTINCT FROM OLD.created_by) THEN
     RAISE EXCEPTION 'Passage identity, department scope and creation provenance are immutable.' USING ERRCODE = '40001';
   END IF;
+  PERFORM private.sigs_assert_queue_actor_department_scope(actor, NEW.unit_id, NEW.department_id);
   SELECT unit.status = 'active', service.status = 'active' INTO unit_active, service_active
   FROM public.units AS unit JOIN public.services AS service ON service.unit_id = unit.id
   WHERE unit.id = NEW.unit_id AND service.id = NEW.service_id FOR SHARE OF unit, service;
