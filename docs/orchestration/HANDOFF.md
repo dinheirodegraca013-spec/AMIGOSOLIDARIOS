@@ -298,3 +298,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Ajustes integrados localmente nos commits `ca8688b` e `bc63de0` sobre o checkpoint publicado `1d18cc3`. O novo CI ainda será disparado pela consolidação; a árvore atual não foi publicada neste registro.
 - Onda: 3 agentes distintos concluídos, pico 2 simultâneos (3 incluindo o orquestrador), zero ativos. Telemetria 5h/semanal indisponível.
 - Sem alteração hosted/Production, permissões, dados reais ou deploy manual. O check Vercel `amigosolidariosofc` informou limite de build diário, sem deployment manual criado.
+
+## CI #218 — preflight local M01–M07 — 2026-12-17T08:58Z
+
+- CI #218/run `50014860668` passou nos quatro jobs: aplicação, banco principal (migrations/seed/pgTAP/Auth/MFA/corridas), Gitleaks e preflight do bundle M01–M07.
+- O novo preflight iniciou o Supabase local do runner, aplicou exatamente as 56 migrations do allowlist em suas versões originais e encerrou o stack; M08 foi excluída. O seed do bundle é somente comentário e não leva dados do repositório.
+- O head validado do PR #4 é `f2ee205a0148d490fc8a0d4d8e0ed0fc131b9777`, tree `46bfba82d28441a9c7774524c079a82d677ad06f`; PR continua aberto em Draft.
+- Checks Vercel Preview falharam pelo limite diário de builds, sem deployment manual. Sem alterações hosted/Production, permissões ou dados reais.

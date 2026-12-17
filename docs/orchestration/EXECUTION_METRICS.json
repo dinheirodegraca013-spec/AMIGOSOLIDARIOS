@@ -1217,5 +1217,26 @@
     "hosted_dev_changed": false,
     "production_changed": false,
     "deployment_created": false
+  },
+  "latest_ci_validation_2026_12_17_0858": {
+    "observed_at": "2026-12-17T08:58:12Z",
+    "pr": 4,
+    "head": "f2ee205a0148d490fc8a0d4d8e0ed0fc131b9777",
+    "tree": "46bfba82d28441a9c7774524c079a82d677ad06f",
+    "ci_218": {
+      "run_id": 50014860668,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "local_database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "dev_preflight_bundle_56_migrations_m01_m07_m08_excluded": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "vercel_preview_checks": "BLOCKED by daily build rate limit; no manual deployment created",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "grants_or_rls_changed": false,
+    "manual_deployment_created": false
   }
 }
