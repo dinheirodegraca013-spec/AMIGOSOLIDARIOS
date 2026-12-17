@@ -94,6 +94,10 @@ describe("BeneficiariesClient", () => {
       'a[href="/workspace/units/6ba7b810-9dad-41d1-80b4-00c04fd430c8/reception?beneficiaryId=6ba7b811-9dad-41d1-80b4-00c04fd430c8"]',
     );
     expect(registrationLink?.textContent).toBe("Registrar entrada");
+    const requestLink = container.querySelector<HTMLAnchorElement>(
+      'a[href="/workspace/units/6ba7b810-9dad-41d1-80b4-00c04fd430c8/requests?beneficiaryId=6ba7b811-9dad-41d1-80b4-00c04fd430c8"]',
+    );
+    expect(requestLink?.textContent).toBe("Criar solicitação");
     expect(
       container.querySelector<HTMLButtonElement>('button[type="submit"]')
         ?.disabled,

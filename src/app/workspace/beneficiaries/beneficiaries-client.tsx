@@ -8,6 +8,7 @@ import {
   type BeneficiarySearchMode,
   buildBeneficiaryListPath,
   buildReceptionRegistrationPath,
+  buildRequestCreationPath,
   parseAuthorizedUnits,
   parseBeneficiaryList,
 } from "./data-contract";
@@ -398,6 +399,9 @@ export function BeneficiariesClient() {
   const createdReceptionPath = createdBeneficiaryId
     ? buildReceptionRegistrationPath(unitId, createdBeneficiaryId)
     : null;
+  const createdRequestPath = createdBeneficiaryId
+    ? buildRequestCreationPath(unitId, createdBeneficiaryId)
+    : null;
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -497,6 +501,15 @@ export function BeneficiariesClient() {
                   prefetch={false}
                 >
                   Prosseguir para recepção
+                </Link>
+              ) : null}
+              {createdRequestPath ? (
+                <Link
+                  className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-emerald-800 px-4 py-2 font-medium text-emerald-900 hover:bg-emerald-50"
+                  href={createdRequestPath}
+                  prefetch={false}
+                >
+                  Criar solicitação para este beneficiário
                 </Link>
               ) : null}
             </form>
@@ -721,6 +734,15 @@ export function BeneficiariesClient() {
                           }
                         >
                           Registrar entrada
+                        </Link>
+                        <Link
+                          className="mt-3 ml-2 inline-flex min-h-10 items-center rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                          href={
+                            buildRequestCreationPath(unitId, person.id) ??
+                            "/workspace/units"
+                          }
+                        >
+                          Criar solicitação
                         </Link>
                       </>
                     )}
