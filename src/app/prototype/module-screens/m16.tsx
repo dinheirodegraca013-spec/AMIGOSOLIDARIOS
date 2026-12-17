@@ -29,6 +29,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [module.records, query]);
 
   const selectedRecord = records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
 
   return (
     <section className="space-y-6" aria-labelledby="m16-title">

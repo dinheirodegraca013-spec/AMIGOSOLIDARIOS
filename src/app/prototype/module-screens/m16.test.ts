@@ -107,4 +107,36 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
       "Ocorrências — fluxo ainda não homologado",
     );
   });
+
+  it("não reabre detalhes após o registro sumir e voltar nos dados", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    if (!openButton)
+      throw new Error("Botão do primeiro exemplo não encontrado");
+
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+
+    const withoutSelectedRecord = {
+      ...m16,
+      records: m16.records.filter((record) => record.id !== "M16-demo-1"),
+    };
+    act(() =>
+      root.render(
+        createElement(M16PrototypeScreen, { module: withoutSelectedRecord }),
+      ),
+    );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+
+    act(() => root.render(createElement(M16PrototypeScreen, { module: m16 })));
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+  });
 });
