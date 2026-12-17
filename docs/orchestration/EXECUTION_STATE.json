@@ -1,11 +1,11 @@
 {
   "current_operational_checkpoint":   {
-    "observed_at": "2026-12-17T03:39:19Z",
+    "observed_at": "2026-12-17T04:06:20Z",
     "branch": "codex/sigs-login-demo-navigation-2026-12-15",
-    "working_code_head": "94fab98",
+    "working_code_head": "23766a1",
     "remote_pr": 4,
-    "remote_head": "67cac26227ffc11cad30ef6bb6313b57c24f421e",
-    "status": "m22_m28_checkpoint_ci_182_success; hosted persistence and institutional gates unchanged",
+    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
+    "status": "M05 trigger RBAC hardening; CI #186 success; hosted persistence and institutional gates unchanged",
     "latest_local_tests": {
       "M03": "CI #151 migrations/seed, pgTAP, two-session PostgreSQL profile race PASS",
       "M02": "14/14 focused; Biome/diff-check PASS",
@@ -16,12 +16,12 @@
       "M05": "ReceptionDesk 26/26; Biome 2 files PASS; TypeScript PASS; diff-check PASS"
     },
     "database_ci": {
-      "latest_observed_run": 182,
+      "latest_observed_run": 186,
       "state": "SUCCESS isolated Supabase stack, migrations/seed, pgTAP, Auth/MFA/recovery and concurrency checks",
       "application": "SUCCESS",
       "gitleaks": "SUCCESS",
       "database_tests": "SUCCESS",
-      "scope_note": "CI local isolated only; no hosted DEV writes or operational hosted persistence proven."
+      "scope_note": "CI local isolated only; hosted DEV operations remain disabled/unverified."
     },
     "dev": {
       "project": "ephujmowttoqckmlizpm",
@@ -34,17 +34,17 @@
       "security_advisor": "leaked-password protection disabled; read-only observation"
     },
     "production_changed": false,
-    "ci_run": 182,
-    "ci_run_id": 49968349734,
+    "ci_run": 186,
+    "ci_run_id": 49972362070,
     "ci_state": "SUCCESS",
-    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49968349734",
-    "tree_sha": "52473a5e0b9e8764c9c2012e628a647ac2ffe073",
+    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49972362070",
+    "tree_sha": "f3dc375a211fb78dcb9660def0f8f681d27924df",
     "local_remote_tree_match": true,
     "active_subagents": 0,
-    "peak_simultaneous_subagents_this_turn": 2,
+    "peak_simultaneous_subagents_this_turn": 1,
     "budget_telemetry": "unavailable for five-hour and weekly windows"
   },
-  "updated_at": "2026-12-17T03:39:19Z",
+  "updated_at": "2026-12-17T04:06:20Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",

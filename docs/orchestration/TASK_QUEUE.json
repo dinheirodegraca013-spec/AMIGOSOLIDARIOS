@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:16:21Z",
+  "updated_at": "2026-12-17T04:06:20Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -117,7 +117,7 @@
       "requirement": "candidate reception flow",
       "priority": "P1",
       "owner": "m05_reception_candidate",
-      "status": "IN_PROGRESS",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M01",
         "M02",
@@ -129,10 +129,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Recepção integrada candidata mantém check-in/out e busca por nome/ID via API. Novo gate de UI remove CPF/telefone até D00 aprovar; mensagem explicita a restrição. API/server gate permanece efetivo e sem mudanças. Hospedado segue sem schema operacional.",
-      "commit": "7df6c7fcc739ac918154c37c00c086a00bdea37f",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "ReceptionDesk focal 26/26; Biome 2 arquivos PASS; typecheck PASS; git diff --check PASS. CI remoto deste patch pendente."
+      "evidence": "M05 candidate check-in/out/history remains gated for hosted use; visit and event triggers independently require AAL2, active same-unit assignment and approved reception.visits.manage. Grants/policies remain closed. CI #186 passed isolated migrations/pgTAP and all jobs; PR #4 fa21c68.",
+      "commit": "fa21c68b82d8012014041596943f4ad54e48beec",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4 (integrated candidate)",
+      "tests": "CI #186 SUCCESS: application; isolated Supabase migrations/seed and pgTAP (M05 plan 28, including 4 trigger-denial assertions); Auth/MFA/recovery, races; Gitleaks. Static count 28/28 and diff-check PASS."
     },
     {
       "id": "M07-001",

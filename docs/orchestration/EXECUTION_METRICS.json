@@ -67,7 +67,7 @@
     },
     "local_working_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14"
   },
-  "updated_at": "2026-12-17T03:39:19Z",
+  "updated_at": "2026-12-17T04:06:20Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -786,7 +786,7 @@
       "subagents_started": 3,
       "subagents_completed": 3,
       "active_subagents": 0,
-      "peak_simultaneous_subagents": 2,
+      "peak_simultaneous_subagents": 1,
       "peak_simultaneous_including_orchestrator": 3
     },
     "usage_telemetry": {
@@ -798,65 +798,42 @@
   }
 ,
   "latest_autonomous_checkpoint":   {
-    "observed_at": "2026-12-17T03:39:19Z",
-    "local_head": "94fab98",
-    "remote_head": "67cac26227ffc11cad30ef6bb6313b57c24f421e",
-    "ci_run": 182,
-    "ci_run_id": 49968349734,
+    "observed_at": "2026-12-17T04:06:20Z",
+    "local_head": "23766a1",
+    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
+    "ci_run": 186,
+    "ci_run_id": 49972362070,
     "ci_state": "SUCCESS",
     "pr": 4,
     "pr_state": "open_draft",
     "modules_touched": [
-      "M04",
-      "M08",
-      "M10",
-      "M16",
-      "M17",
-      "M21",
-      "M22",
-      "M26",
-      "M28",
-      "M29",
-      "M31",
-      "M34"
+      "M05"
     ],
     "verification": {
-      "M04_focused_tests": "5 PASS",
-      "M08_focused_tests": "5 PASS",
-      "M10_focused_tests": "5 reported PASS",
-      "M16_focused_tests": "4 reported PASS",
-      "M17_focused_tests": "3 PASS",
-      "M21_focused_tests": "4 reported PASS",
-      "M22_focused_tests": "4 reported PASS",
-      "M26_focused_tests": "3 PASS",
-      "M28_focused_tests": "4 PASS",
-      "M29_focused_tests": "5 reported PASS",
-      "M31_focused_tests": "4 PASS",
-      "M34_focused_tests": "4 reported PASS",
-      "cross_module_tests": "37/37 M10+M16+M21+M22+M26+M28+M29+M31+M34 PASS",
-      "typecheck": "PASS",
+      "M05_pgtap": "28 assertions passed in CI #186, including 4 authorization-denial trigger cases",
+      "M05_static_plan": "28/28 assertion calls match pgTAP plan",
       "diff_check": "PASS"
     },
-    "peak_simultaneous_subagents": 2,
-    "effective_peak_including_orchestrator": 3,
+    "peak_simultaneous_subagents": 1,
+    "effective_peak_including_orchestrator": 2,
     "hosted_persistence_verified": "0/37",
     "hosted_dev_changed": false,
     "production_changed": false,
     "deployment_created": false,
     "usage_telemetry": "Current five-hour/weekly readings unavailable; prior snapshot remains historical only.",
-    "remote_tree": "52473a5e0b9e8764c9c2012e628a647ac2ffe073",
+    "remote_tree": "f3dc375a211fb78dcb9660def0f8f681d27924df",
     "ci_jobs": {
       "application": "SUCCESS",
       "isolated_supabase_migrations_pgtap_auth_mfa_races": "SUCCESS",
       "gitleaks": "SUCCESS"
     },
-    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49968349734",
-    "tree_match": "Tested code tree 52473a5 matches local and remote M22/M28 checkpoint; CI #182 SUCCESS.",
+    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49972362070",
+    "tree_match": "M05 trigger RBAC tree f3dc375 matches local and remote; CI #186 SUCCESS across application, isolated database and Gitleaks.",
     "active_subagents": 0,
     "agents_spawned_this_turn": 2,
     "agents_completed_this_turn": 2,
-    "peak_simultaneous_subagents_this_turn": 2,
-    "peak_including_orchestrator": 3,
-    "budget_telemetry": "five-hour and weekly readings unavailable; calculator recommends conservative waves"
+    "peak_simultaneous_subagents_this_turn": 1,
+    "peak_including_orchestrator": 2,
+    "budget_telemetry": "five-hour and weekly readings unavailable; conservative wave"
   }
 }

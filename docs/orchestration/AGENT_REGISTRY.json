@@ -5,7 +5,14 @@
     "root_included": true,
     "max_subagents": 100
   },
-  "current_wave": {"observed_at":"2026-12-15T08:00:26Z","started":5,"completed":5,"active":0,"peak_simultaneous":3,"per_agent_cost":"unavailable"},
+  "current_wave": {
+    "observed_at": "2026-12-17T04:06:20Z",
+    "started": 2,
+    "completed": 2,
+    "active": 0,
+    "peak_simultaneous": 1,
+    "per_agent_cost": "unavailable"
+  },
   "unavailable": [
     "tempo individual",
     "créditos e limites",
@@ -384,7 +391,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-15T23:00:01Z",
+  "updated_at": "2026-12-17T04:06:20Z",
   "agents": [
     {
       "id": "root",
@@ -537,14 +544,14 @@
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-15T05:33:19Z",
+    "observed_at": "2026-12-17T04:06:20Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 0,
+    "peak_concurrent_subagents_this_wave": 1,
     "capacity_source": "100 é capacidade anunciada do runtime; não significa agentes ativos.",
-    "note": "Nenhum subagente foi iniciado neste turno. A onda anterior de 37 agentes M01–M37 concluiu 37/37; 0 ativos agora."
+    "note": "Nesta etapa: 2 subagentes concluídos em sequência, pico 1 subagente simultâneo (2 contando o orquestrador)."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",

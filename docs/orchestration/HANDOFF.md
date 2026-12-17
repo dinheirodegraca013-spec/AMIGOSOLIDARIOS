@@ -165,3 +165,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Revisões focadas M05 e M06 não reproduziram bugs; M05 já descarta respostas obsoletas ao trocar a visão, e o M06 focal passou 19/19. Nenhuma mudança de código foi necessária nesta checagem.
 - PR atualizado, ainda Draft. Persistência hosted permanece 0/37; nenhuma escrita em DEV hospedado, Production, permissões ou deployment. Telemetria 5h/semanal indisponível; onda conservadora (2 subagentes simultâneos, 3 incluindo o orquestrador).
 - Próximo passo: continuar somente em tarefa READY independente; escrita operacional hospedada segue condicionada aos gates institucionais registrados.
+
+
+## M05 trigger RBAC hardening — CI #186 — 2026-12-17
+
+- Os triggers de visita e evento agora chamam `sigs_assert_reception_visit_manager`, repetindo AAL2, assignment ativa e permissão aprovada por unidade. RLS FORCE, zero policies, grants revogados e RPCs fechadas permanecem.
+- pgTAP: quatro novas negativas para ator sem assignment e assignment sem permissão; `plan(28)` conferido com 28 assertions. CI #186 passou aplicação, migrations/seed, pgTAP, Auth/MFA/recovery, corridas e Gitleaks.
+- Revisão independente sem achados; `git diff --check` PASS. A mudança candidata está no PR #4; não houve escrita hospedada, produção ou deployment.
+- Persistência hosted continua 0/37; aprovação institucional segue pendente.

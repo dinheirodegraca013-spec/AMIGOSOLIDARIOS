@@ -23,7 +23,7 @@
       },
       {
         "id": "M05",
-        "state": "Reception visit history refreshes first page of current view; 31 focused tests. Read access remains candidate; hosted persistence unverified."
+        "state": "M05 visit/event write triggers now enforce AAL2, active unit assignment and approved reception.manage permission; 28 pgTAP assertions passed in CI #186. RLS/grants remain closed; hosted persistence unverified."
       },
       {
         "id": "M06",
@@ -63,7 +63,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-17T03:39:19Z",
+  "updated_at": "2026-12-17T04:06:20Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -784,14 +784,14 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:39:19Z",
+    "observed_at": "2026-12-17T04:06:20Z",
     "ci_state": "SUCCESS",
-    "local_head": "94fab98",
+    "local_head": "23766a1",
     "pr": 4,
-    "remote_head": "67cac26227ffc11cad30ef6bb6313b57c24f421e",
+    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
     "production_changed": false,
-    "tree_match": "M22/M28 tested tree matches local and remote checkpoint; CI #182 passed application, isolated database suite and Gitleaks.",
-    "ci_run": 182,
+    "tree_match": "M05 trigger RBAC candidate tree matches local and remote; CI #186 passed application, isolated migrations/pgTAP/Auth-MFA/races and Gitleaks.",
+    "ci_run": 186,
     "hosted_persistence_verified": "0/37",
     "deployment_created": false
   }
