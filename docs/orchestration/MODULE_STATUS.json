@@ -936,10 +936,17 @@
       "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
     },
     "ci": {
-      "run": 211,
-      "run_id": 50004078263,
-      "state": "IN_PROGRESS"
+      "number": 212,
+      "run_id": 50004587399,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
     },
-    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes"
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
+    "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
   }
 }

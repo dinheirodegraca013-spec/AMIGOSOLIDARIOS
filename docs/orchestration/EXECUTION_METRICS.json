@@ -1086,10 +1086,37 @@
       "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
     },
     "ci": {
-      "run": 211,
-      "run_id": 50004078263,
-      "state": "IN_PROGRESS"
+      "code_run": 211,
+      "code_run_id": 50004078263,
+      "code_state": "CANCELLED_SUPERSEDED",
+      "documentation_run": 212,
+      "documentation_run_id": 50004587399,
+      "documentation_state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399"
     },
-    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes"
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
+    "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
+  },
+  "latest_accessibility_checkpoint": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "code_commit": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "documentation_commit": "b5bb5317973bece268470f9b08757182dd0dbb5e",
+    "tree": "0f702f50a097a7cb456765115b014e329567983e",
+    "ci": {
+      "number": 212,
+      "run_id": 50004587399,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "pr": 4,
+    "pr_state": "open_draft",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
   }
 }

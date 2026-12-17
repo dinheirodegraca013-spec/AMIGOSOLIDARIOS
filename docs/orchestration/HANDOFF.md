@@ -266,3 +266,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Publicado em fast-forward no PR #4; tree `67fcc48babfab5386851ad3bcf514098105540e9` conferida. CI #211 (run `50004078263`) está em andamento.
 - Sete subagentes concluíram; pico observado 4 simultâneos (5 com o orquestrador). Saldo das janelas 5h/semanal indisponível; orçamento conservador.
 - Alteração somente em protótipos sintéticos; Supabase hosted e Production, grants/RLS e deployments inalterados.
+
+
+## CI #212 — checkpoint combinado de acessibilidade — 2026-12-17
+
+- CI #211 foi cancelado automaticamente quando o checkpoint documental mais novo substituiu o commit de código. O CI #212 no head `b5bb5317973bece268470f9b08757182dd0dbb5e` concluiu SUCCESS em aplicação, Supabase local isolado (startup, migrations/seed, pgTAP, Auth/MFA/recovery e corridas M01/M03/M07) e Gitleaks.
+- Árvore publicada conferida: `0f702f50a097a7cb456765115b014e329567983e`. PR #4 segue aberto em Draft. Nenhum hosted DEV, Production, grant/RLS ou deployment foi alterado.

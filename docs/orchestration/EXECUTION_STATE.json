@@ -173,13 +173,15 @@
   },
   "active_subagents": 0,
   "latest_verified_ci": {
-    "run": 201,
-    "run_id": 49984800952,
+    "number": 212,
+    "run_id": 50004587399,
     "state": "SUCCESS",
-    "application": "SUCCESS",
-    "migrations_pgtap_auth_mfa_races": "SUCCESS",
-    "gitleaks": "SUCCESS",
-    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+    "jobs": {
+      "application": "SUCCESS",
+      "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    }
   },
   "latest_local_verification": {
     "observed_at": "2026-12-17T07:49:51Z",
@@ -189,7 +191,7 @@
     "typecheck": "PASS",
     "biome": "PASS on 12 files",
     "diff_check": "PASS",
-    "ci": "#211 in progress",
+    "ci": "#212 SUCCESS; application, DB/pgTAP/Auth/MFA/races, Gitleaks",
     "hosted_dev": "no writes in this wave",
     "production_changed": false
   },
@@ -571,10 +573,26 @@
       "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
     },
     "ci": {
-      "run": 211,
-      "run_id": 50004078263,
-      "state": "IN_PROGRESS"
+      "number": 212,
+      "run_id": 50004587399,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
     },
-    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes"
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
+    "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
+  },
+  "previous_verified_ci_2026_12_17": {
+    "run": 201,
+    "run_id": 49984800952,
+    "state": "SUCCESS",
+    "application": "SUCCESS",
+    "migrations_pgtap_auth_mfa_races": "SUCCESS",
+    "gitleaks": "SUCCESS",
+    "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
   }
 }

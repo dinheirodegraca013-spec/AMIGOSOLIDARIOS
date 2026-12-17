@@ -1503,7 +1503,7 @@
       "M19",
       "M34 keyboard/ARIA and modal focus behavior"
     ],
-    "result": "26/26 focused tests, typecheck/Biome/diff-check PASS; code commit published; CI #211 in progress; no hosted/Production changes"
+    "result": "26/26 focused tests; typecheck/Biome/diff-check PASS; code CI #211 cancelled as superseded; combined checkpoint CI #212 SUCCESS; no hosted/Production changes"
   },
   "previous_wave_checkpoint_20261217": {
     "observed_at": "2026-12-17T04:06:20Z",
@@ -1547,7 +1547,7 @@
       "M19",
       "M34 keyboard/ARIA and modal focus behavior"
     ],
-    "result": "26/26 focused tests, typecheck/Biome/diff-check PASS; code commit published; CI #211 in progress; no hosted/Production changes"
+    "result": "26/26 focused tests; typecheck/Biome/diff-check PASS; code CI #211 cancelled as superseded; combined checkpoint CI #212 SUCCESS; no hosted/Production changes"
   },
   "previous_wave_2026_12_17_0706": {
     "observed_at": "2026-12-17T07:06:00Z",
