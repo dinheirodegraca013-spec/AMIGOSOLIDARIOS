@@ -34,12 +34,33 @@ describe("protótipo M19 — detalhes compatíveis com filtros", () => {
   it("mantém qualquer ação assistencial desativada até homologação", () => {
     clickButton("Ver detalhes de DEMO-01");
 
+    const detailToggle = container.querySelector<HTMLButtonElement>(
+      '[aria-label="Ocultar detalhes de DEMO-01"]',
+    );
+    expect(detailToggle?.getAttribute("aria-expanded")).toBe("true");
+    expect(detailToggle?.getAttribute("aria-controls")).toBe(
+      "m19-selected-details",
+    );
+    expect(container.querySelector("#m19-selected-details")).not.toBeNull();
+
     const action = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Ação bloqueada até homologação"),
     );
 
     expect(action).toBeDefined();
     expect(action?.disabled).toBe(true);
+  });
+
+  it("remove a referência ARIA ao fechar os detalhes", () => {
+    clickButton("Ver detalhes de DEMO-01");
+    clickButton("Ocultar detalhes de DEMO-01");
+
+    const detailToggle = container.querySelector<HTMLButtonElement>(
+      '[aria-label="Ver detalhes de DEMO-01"]',
+    );
+    expect(detailToggle?.getAttribute("aria-expanded")).toBe("false");
+    expect(detailToggle?.hasAttribute("aria-controls")).toBe(false);
+    expect(container.querySelector("#m19-selected-details")).toBeNull();
   });
 
   it("fecha os detalhes quando o filtro de situação esconde o registro", () => {

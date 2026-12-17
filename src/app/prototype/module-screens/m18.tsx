@@ -299,24 +299,26 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             {showFlow ? "Ocultar etapas" : "Ver etapas propostas"}
           </button>
         </div>
-        {showFlow && (
-          <ol className="mt-4 space-y-3" id="m18-proposed-flow">
-            {module.flow.map((step, index) => (
-              <li
-                className="flex gap-3 rounded-lg bg-slate-50 p-3 text-sm"
-                key={step}
+        <ol
+          className="mt-4 space-y-3"
+          hidden={!showFlow}
+          id="m18-proposed-flow"
+        >
+          {module.flow.map((step, index) => (
+            <li
+              className="flex gap-3 rounded-lg bg-slate-50 p-3 text-sm"
+              key={step}
+            >
+              <span
+                aria-hidden="true"
+                className="font-semibold text-emerald-800"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-semibold text-emerald-800"
-                >
-                  {index + 1}.
-                </span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        )}
+                {index + 1}.
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">

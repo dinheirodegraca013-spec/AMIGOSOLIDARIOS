@@ -9,6 +9,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração local: os encaminhamentos e retornos são fictícios; nada é enviado ou persistido.",
@@ -53,12 +54,44 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   useEffect(() => {
     if (!selected) return;
 
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setSelectedId(null);
+    function handleDialogKeydown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedId(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.tabIndex >= 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (active === last || !dialog.contains(active))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", handleDialogKeydown);
+    return () => window.removeEventListener("keydown", handleDialogKeydown);
   }, [selected]);
 
   useEffect(() => {
@@ -269,7 +302,9 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
           aria-labelledby="m08-detail-title"
           aria-modal="true"
           className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4"
+          ref={dialogRef}
           role="dialog"
+          tabIndex={-1}
         >
           <section className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">

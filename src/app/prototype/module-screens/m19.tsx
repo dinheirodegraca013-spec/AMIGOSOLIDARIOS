@@ -261,6 +261,11 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <td className="px-4 py-4 text-slate-600">{item.updatedAt}</td>
                   <td className="px-4 py-4 text-right">
                     <button
+                      aria-controls={
+                        selectedId === item.id
+                          ? "m19-selected-details"
+                          : undefined
+                      }
                       aria-expanded={selectedId === item.id}
                       aria-label={`${selectedId === item.id ? "Ocultar" : "Ver"} detalhes de ${item.id}`}
                       className="rounded-md px-2 py-1 font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -302,6 +307,7 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
         <section
           aria-labelledby="m19-selected-title"
           className="rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+          id="m19-selected-details"
         >
           <h3
             className="font-semibold text-emerald-950"

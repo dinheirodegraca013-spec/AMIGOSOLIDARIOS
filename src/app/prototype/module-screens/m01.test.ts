@@ -54,6 +54,24 @@ function openDetailsFor(rowLabel: string) {
 }
 
 describe("protótipo M01 — ciclo de vínculo da unidade", () => {
+  it("não deixa aria-controls apontar para um detalhe que não existe", () => {
+    const row = [...container.querySelectorAll("tbody tr")].find((candidate) =>
+      candidate.textContent?.includes("Unidade fictícia A"),
+    );
+    const button = row?.querySelector("button");
+    if (!button) throw new Error("Botão de detalhes não encontrado");
+
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(button.hasAttribute("aria-controls")).toBe(false);
+
+    act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const controlledId = button.getAttribute("aria-controls");
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(controlledId).toBe("m01-detail-unit-a");
+    expect(document.getElementById(controlledId ?? "")).not.toBeNull();
+  });
+
   it("não mantém detalhes ou ações de uma unidade escondida pelo filtro", () => {
     openDetailsFor("Unidade fictícia A");
     expect(container.textContent).toContain("Simular inativação");

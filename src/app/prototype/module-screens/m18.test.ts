@@ -23,6 +23,26 @@ afterEach(() => {
 });
 
 describe("protótipo M18 — seleção coerente com filtros", () => {
+  it("mantém o destino de aria-controls presente ao recolher o fluxo", () => {
+    const toggle = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver etapas propostas"),
+    );
+    if (!toggle) throw new Error("Controle do fluxo não encontrado");
+
+    expect(toggle.getAttribute("aria-controls")).toBe("m18-proposed-flow");
+    expect(document.getElementById("m18-proposed-flow")).not.toBeNull();
+    expect(
+      document.getElementById("m18-proposed-flow")?.hasAttribute("hidden"),
+    ).toBe(true);
+
+    act(() => toggle.click());
+
+    expect(
+      document.getElementById("m18-proposed-flow")?.hasAttribute("hidden"),
+    ).toBe(false);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  });
+
   it("resume e filtra somente os exemplos demonstrativos", () => {
     const maintenance = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent?.includes("Em manutenção — exemplo"),

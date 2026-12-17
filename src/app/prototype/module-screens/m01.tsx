@@ -334,7 +334,11 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <td className="px-5 py-4 text-right">
                     <button
                       aria-expanded={expandedId === row.id}
-                      aria-controls={`m01-detail-${row.id}`}
+                      aria-controls={
+                        expandedId === row.id
+                          ? `m01-detail-${row.id}`
+                          : undefined
+                      }
                       className="rounded-md px-2 py-1 font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                       onClick={() => {
                         setExpandedId(expandedId === row.id ? null : row.id);

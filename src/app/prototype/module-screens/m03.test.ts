@@ -31,6 +31,38 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M03 — identidade central reutilizada", () => {
+  it("anuncia a contagem de resultados quando a busca muda", () => {
+    const resultCount = container.querySelector('[role="status"]');
+    const search =
+      container.querySelector<HTMLInputElement>("#m03-demo-search");
+    if (!resultCount || !search)
+      throw new Error("Busca ou contagem não encontrada");
+
+    expect(resultCount.textContent).toContain("3 resultado(s)");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "FICTÍCIO-001");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(resultCount.textContent).toContain("1 resultado(s)");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(resultCount.textContent).toContain("3 resultado(s)");
+  });
+
   it("vincula outro serviço à ficha selecionada sem criar novo cadastro", () => {
     clickButton("Selecionar cadastro");
     expect(container.querySelector("tbody tr")?.className).toContain(

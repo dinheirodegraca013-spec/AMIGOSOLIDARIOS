@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 const illustrativeBars = [
@@ -20,9 +20,18 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [period, setPeriod] = useState("Período demonstrativo");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const dialogCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração: indicadores sem valores calculados e sem conexão com dados institucionais.",
   );
+
+  useEffect(() => {
+    if (!selectedId) return;
+
+    dialogCloseButtonRef.current?.focus();
+    return () => openerRef.current?.focus();
+  }, [selectedId]);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -60,6 +69,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   }
 
   function openIndicator(record: PrototypeRecord) {
+    openerRef.current = document.activeElement as HTMLElement | null;
     setSelectedId(record.id);
     setNotice(
       "Detalhes do catálogo abertos localmente. Fonte, fórmula e escopo ainda não foram homologados.",
@@ -343,6 +353,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
                     aria-label="Fechar detalhes"
                     className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
                     onClick={() => setSelectedId(null)}
+                    ref={dialogCloseButtonRef}
                     type="button"
                   >
                     ×

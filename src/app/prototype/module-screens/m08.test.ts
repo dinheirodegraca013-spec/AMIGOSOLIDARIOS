@@ -63,6 +63,33 @@ describe("protótipo M08 — filtro e detalhe", () => {
     );
   });
 
+  it("mantém o foco dentro do diálogo com Tab e Shift+Tab", () => {
+    clickAccessibleButton("Abrir detalhes de ENC-DEMO-001");
+    const close = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Fechar detalhes"]',
+    );
+    if (!close) throw new Error("Botão de fechar detalhes não encontrado");
+
+    const forward = new KeyboardEvent("keydown", {
+      bubbles: true,
+      cancelable: true,
+      key: "Tab",
+    });
+    act(() => close.dispatchEvent(forward));
+    expect(forward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(close);
+
+    const backward = new KeyboardEvent("keydown", {
+      bubbles: true,
+      cancelable: true,
+      key: "Tab",
+      shiftKey: true,
+    });
+    act(() => close.dispatchEvent(backward));
+    expect(backward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(close);
+  });
+
   it("fecha detalhes quando o registro selecionado deixa de corresponder ao filtro", () => {
     clickAccessibleButton("Abrir detalhes de ENC-DEMO-002");
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
