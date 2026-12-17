@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(24);
+SELECT plan(28);
 
 SELECT has_table('public','reception_visits','M05 candidate visits exist');
 SELECT has_table('public','reception_visit_events','M05 candidate event history exists');
@@ -24,6 +24,16 @@ INSERT INTO public.units(organization_id,name)
 INSERT INTO public.beneficiaries(full_name,origin_unit_id,created_by)
   SELECT 'M05 synthetic beneficiary',unit.id,'a50eab11-0000-4000-8000-000000000051'
   FROM public.units unit WHERE unit.name='M05 synthetic unit';
+SELECT throws_ok($$INSERT INTO public.reception_visits(unit_id,beneficiary_id,created_by,updated_by)
+  VALUES ((SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+    (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'),
+    'a50eab11-0000-4000-8000-000000000051','a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'visit trigger rejects an AAL2 actor without an active unit assignment');
+SELECT throws_ok($$INSERT INTO public.reception_visit_events(visit_id,unit_id,event_type,actor_id)
+  VALUES ('a50eab11-0000-4000-8000-000000000052',
+    (SELECT id FROM public.units WHERE name='M05 synthetic unit'),'check_in',
+    'a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'event trigger rejects an AAL2 actor without an active unit assignment');
 SELECT throws_ok($$SELECT private.sigs_reception_visit_create(
   (SELECT id FROM public.units WHERE name='M05 synthetic unit'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'))$$,
@@ -35,6 +45,16 @@ SELECT throws_ok($$SELECT private.sigs_reception_visit_checkout(
 INSERT INTO public.user_unit_assignments(auth_user_id,unit_id,assigned_by)
   SELECT 'a50eab11-0000-4000-8000-000000000051',id,'a50eab11-0000-4000-8000-000000000051'
   FROM public.units WHERE name='M05 synthetic unit';
+SELECT throws_ok($$INSERT INTO public.reception_visits(unit_id,beneficiary_id,created_by,updated_by)
+  VALUES ((SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+    (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'),
+    'a50eab11-0000-4000-8000-000000000051','a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'visit trigger rejects an assignment without approved reception permission');
+SELECT throws_ok($$INSERT INTO public.reception_visit_events(visit_id,unit_id,event_type,actor_id)
+  VALUES ('a50eab11-0000-4000-8000-000000000052',
+    (SELECT id FROM public.units WHERE name='M05 synthetic unit'),'check_in',
+    'a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'event trigger rejects an assignment without approved reception permission');
 SELECT throws_ok($$SELECT private.sigs_reception_visit_create(
   (SELECT id FROM public.units WHERE name='M05 synthetic unit'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'))$$,

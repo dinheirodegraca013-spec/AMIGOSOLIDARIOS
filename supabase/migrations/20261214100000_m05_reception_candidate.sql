@@ -41,6 +41,7 @@ BEGIN
     RAISE EXCEPTION 'AAL2 actor required.' USING ERRCODE = '42501';
   END IF;
   IF TG_OP = 'DELETE' THEN RAISE EXCEPTION 'Visit deletion is prohibited.' USING ERRCODE = '42501'; END IF;
+  PERFORM private.sigs_assert_reception_visit_manager(NEW.unit_id);
   SELECT u.status = 'active' INTO active_unit FROM public.units u WHERE u.id = NEW.unit_id FOR SHARE;
   IF active_unit IS DISTINCT FROM true OR NOT EXISTS (
     SELECT 1 FROM public.beneficiaries b WHERE b.id = NEW.beneficiary_id AND b.origin_unit_id = NEW.unit_id
@@ -67,6 +68,7 @@ BEGIN
   IF TG_OP <> 'INSERT' OR auth.uid() IS NULL OR (SELECT auth.jwt() ->> 'aal') IS DISTINCT FROM 'aal2' THEN
     RAISE EXCEPTION 'Events are append-only and require an AAL2 actor.' USING ERRCODE = '42501';
   END IF;
+  PERFORM private.sigs_assert_reception_visit_manager(NEW.unit_id);
   NEW.actor_id := auth.uid(); NEW.occurred_at := transaction_timestamp(); RETURN NEW;
 END $function$;
 
