@@ -89,4 +89,34 @@ describe("protótipo M22 — jornada local de doações", () => {
     expect(search?.value).toBe("");
     expect(container.textContent).toContain("Organização demonstrativa A");
   });
+
+  it("does not reopen stale detail after the selected record is removed and restored", () => {
+    clickButton("Propostas");
+    const detailButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Ver detalhe",
+    );
+    const selected = m22.records[0];
+    if (!detailButton || !selected)
+      throw new Error("Exemplo de proposta não encontrado");
+
+    act(() =>
+      detailButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const detail = () => container.querySelector('aside[aria-live="polite"]');
+    expect(detail()).not.toBeNull();
+
+    const withoutSelected = {
+      ...m22,
+      records: m22.records.filter(({ id }) => id !== selected.id),
+    };
+    act(() =>
+      root.render(
+        createElement(M22PrototypeScreen, { module: withoutSelected }),
+      ),
+    );
+    expect(detail()).toBeNull();
+
+    act(() => root.render(createElement(M22PrototypeScreen, { module: m22 })));
+    expect(detail()).toBeNull();
+  });
 });

@@ -454,8 +454,8 @@
       "id": "M22",
       "name": "Doações e parceiros",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M22 focused tests 4/4 reported PASS; stale detail clears when the selected record is removed. Demo only; API/persistence absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m22",
@@ -550,8 +550,8 @@
       "id": "M28",
       "name": "Financeiro",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "reconcile_active_screen_and_detail_after_source_change",
+      "evidence": "M28 focused tests 4/4 PASS; source changes reconcile active screen and remove stale/invisible detail. Demo only; API/persistence absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m28",
@@ -784,13 +784,13 @@
     "draft": true,
     "deployments_created": 0,
     "hosted_dev_changed": false,
-    "observed_at": "2026-12-17T03:21:34Z",
-    "ci_state": "SUCCESS; CI #177 was cancelled when superseded",
-    "local_head": "df5a2c6",
+    "observed_at": "2026-12-17T03:29:35Z",
+    "ci_state": "SUCCESS",
+    "local_head": "e322c1d",
     "pr": 4,
-    "remote_head": "13784e4140db82bf95019364d317589315beb4ce",
+    "remote_head": "7f18ffb50350537891ed8323547e6c4df3f4244f",
     "production_changed": false,
-    "tree_match": "Remote M16 tree matched CI #180 SUCCESS; local M31 fix pending publication.",
-    "ci_run": 180
+    "tree_match": "Remote M31 tree matched CI #181 SUCCESS; local M22/M28 fixes pending publication.",
+    "ci_run": 181
   }
 }

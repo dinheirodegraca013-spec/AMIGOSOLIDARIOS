@@ -38,6 +38,9 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = module.records.find(
     (record) => record.id === selectedId,
   );
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
   const currentFlow = Math.min(flowStep, module.flow.length - 1);
 
   return (

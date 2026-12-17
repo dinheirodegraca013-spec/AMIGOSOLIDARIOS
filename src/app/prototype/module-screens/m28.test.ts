@@ -90,6 +90,45 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     );
   });
 
+  it("reconcilia seleção de tela e detalhe quando os registros mudam", () => {
+    clickButton("Receitas — fontes e recursos");
+    clickButton("Ver controles deste exemplo");
+
+    const updatedModule = {
+      ...m28,
+      screens: [
+        "Visão geral demonstrativa",
+        "Despesas — solicitações e comprovantes",
+      ],
+      records: m28.records.filter((record) =>
+        record.values.type.startsWith("Despesa"),
+      ),
+    };
+    act(() =>
+      root.render(createElement(M28PrototypeScreen, { module: updatedModule })),
+    );
+
+    expect(
+      [...container.querySelectorAll("button")]
+        .find(
+          (button) =>
+            button.textContent?.trim() === "Visão geral demonstrativa",
+        )
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      1,
+    );
+    expect(container.textContent).not.toContain(
+      "Fonte, classificação e comprovante",
+    );
+
+    act(() => root.render(createElement(M28PrototypeScreen, { module: m28 })));
+    expect(container.textContent).not.toContain(
+      "Fonte, classificação e comprovante",
+    );
+  });
+
   it("limpa a busca e a área selecionada em uma ação", () => {
     clickButton("Receitas — fontes e recursos");
     setSearch("sem correspondência");
