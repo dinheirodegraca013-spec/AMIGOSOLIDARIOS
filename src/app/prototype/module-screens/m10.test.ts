@@ -119,6 +119,47 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     expect(container.textContent).toContain("2 de 2 exemplos visíveis");
   });
 
+  it("redefine um filtro de situação que desaparece após atualização dos dados", () => {
+    const records = m10.records.map((record, index) =>
+      index === 1
+        ? {
+            ...record,
+            values: {
+              ...record.values,
+              followUpStatus: "Situação candidata temporária",
+            },
+          }
+        : record,
+    );
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records },
+        }),
+      ),
+    );
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m10-status-filter");
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Situação candidata temporária";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records: records.slice(0, 1) },
+        }),
+      ),
+    );
+
+    expect(filter.value).toBe("all");
+    expect(container.textContent).toContain("1 de 1 exemplos visíveis");
+  });
+
   it("registra interação demonstrativa no histórico local sem mudar estado", () => {
     openFirstRecord();
     const before = container.textContent;

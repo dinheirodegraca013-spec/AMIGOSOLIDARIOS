@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -25,6 +25,11 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
         : [],
     [module.records, statusColumn],
   );
+  useEffect(() => {
+    if (statusFilter !== "all" && !statusOptions.includes(statusFilter)) {
+      setStatusFilter("all");
+    }
+  }, [statusFilter, statusOptions]);
   const rows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     return module.records.filter((record) => {
