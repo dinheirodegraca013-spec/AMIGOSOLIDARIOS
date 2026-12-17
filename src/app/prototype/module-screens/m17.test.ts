@@ -65,4 +65,16 @@ describe("M17 local demonstration", () => {
     setStatusFilter("todos");
     expect(container.querySelector("#m17-record-detail")).toBeNull();
   });
+
+  it("filters missing synthetic readings from the times and odometer fields", () => {
+    clickButton("Deslocamentos");
+
+    setStatusFilter("sem-horarios");
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-02");
+    expect(container.textContent).not.toContain("ATIVIDADE-DEMO-01");
+
+    setStatusFilter("com-exemplo");
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
+    expect(container.textContent).not.toContain("ATIVIDADE-DEMO-02");
+  });
 });

@@ -35,11 +35,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
         .toLocaleLowerCase("pt-BR")
         .includes(query);
       const status = record.values.status ?? "";
+      const hasMissingReadings = /sem horários|sem leitura/i.test(
+        `${record.values.times ?? ""} ${record.values.odometer ?? ""} ${status}`,
+      );
       const matchesStatus =
         statusFilter === "todos" ||
         (statusFilter === "sem-horarios"
-          ? /sem horários|sem leitura/i.test(status)
-          : !/sem horários|sem leitura/i.test(status));
+          ? hasMissingReadings
+          : !hasMissingReadings);
       return matchesQuery && matchesStatus;
     });
   }, [module.records, search, statusFilter]);

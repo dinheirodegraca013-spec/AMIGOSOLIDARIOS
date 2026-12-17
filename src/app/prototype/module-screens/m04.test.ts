@@ -184,4 +184,36 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
       container.querySelector<HTMLSelectElement>("#m04-origin-select")?.value,
     ).toBe("Procura espontânea");
   });
+
+  it("remove o resultado anterior ao iniciar uma nova simulação", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(container.querySelector('[role="status"]')).toBeTruthy();
+
+    const beginAgainButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!beginAgainButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      beginAgainButton.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.querySelector("form")).toBeTruthy();
+  });
 });

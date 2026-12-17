@@ -270,7 +270,10 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
           </div>
           <button
             className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
-            onClick={() => setFormOpen((open) => !open)}
+            onClick={() => {
+              if (!formOpen) setSimulatedEntry([]);
+              setFormOpen((open) => !open);
+            }}
             type="button"
           >
             {formOpen ? "Fechar simulação" : "Nova simulação"}
