@@ -281,6 +281,44 @@ describe("department candidate API", () => {
     expect(mocks.from).not.toHaveBeenCalledWith("user_department_assignments");
   });
 
+  it("PATCH reports a stale version without returning department data", async () => {
+    deptQuery.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({
+        data: { id: departmentId, status: "active", version: 2 },
+        error: null,
+      });
+
+    const response = await PATCH(
+      request("PATCH", { name: "Novo nome", version: 1 }),
+      departmentContext,
+    );
+
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({
+      ok: false,
+      conflict: true,
+      currentVersion: 2,
+    });
+    expect(deptQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
+  });
+
+  it("PATCH returns not found when the department is outside the requested unit", async () => {
+    deptQuery.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: null, error: null });
+
+    const response = await PATCH(
+      request("PATCH", { name: "Novo nome", version: 1 }),
+      departmentContext,
+    );
+
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(deptQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
+    expect(deptQuery.eq).toHaveBeenCalledWith("version", 1);
+  });
+
   it("PATCH fails closed before unit data when a requested capability is absent", async () => {
     mocks.authorize.mockResolvedValue(null);
     expect(
@@ -315,3 +353,4 @@ describe("department candidate API", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 });
+
