@@ -174,3 +174,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aprovação para migrations hospedadas segue exigida por `DECISIONS.md`; o objetivo de persistência DEV não especifica lote/versionamento e não abre RBAC, grants ou RLS. SIGS-CORE-DEV-E2E segue bloqueado; Production inalterada.
 - Recuperação das worktrees: M01 route/test e M08/M11/M17/unit-list examinados possuem blobs já iguais aos do PR. A variante M07 de `op-sigs-integration` diverge e é menos completa; nenhuma foi portada. Todas as worktrees antigas, inclusive sujas, foram preservadas.
 - Agentes nesta onda: 3 tarefas de subagentes concluídas; pico observado 2 simultâneos (3 contando o orquestrador); ativos 0. Uso de 5h/semanal indisponível.
+
+## Revalidação — 2026-12-18T08:38Z
+
+- Supabase connector, somente leitura: DEV `ephujmowttoqckmlizpm`, 5 migrations até `20261211211621`, 0 tabelas públicas, 1 tabela privada (`sigs_auth_recovery_grants`, 0 linhas). Nenhuma escrita foi feita.
+- CI #245 / run `50254759805` no commit `95039f798e105eedafa4d234638ded6f4090b675`: sucesso nos quatro jobs (aplicação, migrations/pgTAP, preflight de histórico DEV local e Gitleaks).
+- Stack Supabase temporário via WSL, com identificador próprio e banco vazio sintético: 38 arquivos pgTAP / 798 testes passaram; o stack foi parado após a validação. O ponteiro `.git` Windows do worktree não é resolvido pelo CLI em WSL; a cópia temporária isolada evitou modificar o worktree.
+- Worktrees candidatas M01/M02/M03 foram comparadas ao checkout ativo; as APIs, testes e fluxo de cadastro já estavam presentes. Outras diferenças revisadas eram demonstrativas ou divergentes; nenhum arquivo de código foi transplantado.
+- **Bloqueio mantido:** migration operacional hospedada e grants/RBAC/EXECUTE dependem de autorização institucional específica. O task `SIGS-CORE-DEV-E2E-001` segue BLOCKED; Production e permissões permanecem inalteradas.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T08:01:25Z",
+  "updated_at": "2026-12-18T08:38:24Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -732,20 +732,64 @@
     "next": "await specific institutional approval before hosted schema apply; continue other authorized work"
   },
   "latest_usage_snapshot": {
-    "observed_at": "2026-12-18T08:01:25Z",
-    "five_hour_used_percent": 19,
-    "five_hour_resets_at": "2026-12-17T15:33:12Z",
-    "weekly_used_percent": 52,
-    "weekly_resets_at": "2026-12-22T00:33:26Z",
+    "observed_at": "2026-12-18T08:38:24Z",
+    "five_hour_used_percent": 36,
+    "five_hour_resets_at": "2026-12-18T09:08:11Z",
+    "weekly_used_percent": 7,
+    "weekly_resets_at": "2026-12-24T22:10:48Z",
     "credits_balance": "0",
     "budget_calculator": {
       "reserve_pp": 12,
-      "five_hour_usable_pp": 69,
-      "five_hour_sustainable_pp_h": 21.852807,
-      "weekly_usable_pp": 36,
-      "weekly_sustainable_pp_h": 0.332836,
+      "five_hour_usable_pp": 52,
+      "five_hour_sustainable_pp_h": 104.757,
+      "weekly_usable_pp": 81,
+      "weekly_sustainable_pp_h": 0.514,
       "observed_rate_available": false,
-      "advice": "conservative waves; weekly limit is more restrictive"
+      "advice": "weekly window is limiting; keep agent waves lean despite five-hour reset approaching"
     }
+  },
+  "latest_goal_checkpoint_2026_12_18_0838": {
+    "observed_at": "2026-12-18T08:38:24Z",
+    "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "remote_head": "95039f798e105eedafa4d234638ded6f4090b675",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "ci": {
+      "run_id": 50254759805,
+      "state": "SUCCESS",
+      "jobs": ["application", "migrations_pgtap", "local_dev_migration_history_preflight", "gitleaks"]
+    },
+    "audit_artifacts_published": [
+      "docs/audit/PROGRESS_REPORT.md",
+      "docs/audit/PROGRESS_METRICS.json",
+      "docs/audit/MODULE_MATURITY_MATRIX.csv"
+    ],
+    "local_database_validation": {
+      "environment": "temporary WSL Supabase project sigs-local-audit-95039f7; synthetic/empty; stopped after tests",
+      "pgtap": "38 files, 798 tests, PASS",
+      "source_tree": "matches audited repository code; no source change in this wave"
+    },
+    "hosted_dev_read_only": {
+      "project_id": "ephujmowttoqckmlizpm",
+      "migrations": 5,
+      "latest_migration": "20261211211621",
+      "public_tables": 0,
+      "private_tables": 1,
+      "private_table_rows": 0,
+      "observed_at": "2026-12-18T08:28Z"
+    },
+    "orchestration": {
+      "new_subagents_started": 7,
+      "active_at_close": 0,
+      "peak_simultaneous_subagents": 4,
+      "peak_including_orchestrator": 5,
+      "files_changed_for_functional_code": 0,
+      "finding": "candidate M01-M03/M02 API changes reviewed were already present in the active checkout; other dirty-worktree candidates were demo-only or divergent"
+    },
+    "blocker": "SIGS-CORE-DEV-E2E-001 remains blocked by absent hosted operational schema and institutional approval for the migration/RBAC/EXECUTE path",
+    "hosted_database_changed": false,
+    "production_changed": false,
+    "next": "continue authorized independent module work; enable hosted persistence only after the specific institutional gate is resolved"
   }
 }

@@ -357,3 +357,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Revisão M07 confirmou que o teste F04 já está no head e cobre Psicologia, Profissional designado, dados restritos, bloqueio sem UUID válido e ausência de POST. CI #242 validou esse código; nenhuma alteração duplicada.
 - Três subagentes distintos concluíram sequencialmente, pico um subagente simultâneo (dois com orquestrador), zero ativos. Uso: 19% janela 5h, 52% semanal, créditos 0; calculadora com reserva 12pp recomenda onda conservadora, semana como limitador.
 - PR #4 permanece Draft; sem alterações hosted, RBAC/RLS, dados reais, Production ou deployment.
+
+## Checkpoint de retomada — auditoria e teste isolado — 2026-12-18T08:38Z
+
+- Branch PR #4 `codex/sigs-login-demo-navigation-2026-12-15`, remoto em `95039f798e105eedafa4d234638ded6f4090b675`, Draft. Auditoria publicada em `docs/audit/`; CI #245 passou nos quatro jobs.
+- DEV foi consultado somente leitura: 5 migrations, zero tabelas públicas, uma tabela privada sem linhas. Nenhuma escrita hosted/Production.
+- WSL Supabase em projeto temporário isolado: migrations aplicadas e pgTAP 38/798 PASS; stack parado após o teste. O worktree Windows não abre diretamente no WSL por causa do ponteiro Git; use cópia temporária com project_id distinto para validações locais.
+- A revisão das worktrees não encontrou patch funcional independente ainda não integrado; preservar os seis worktrees sujos e o `BACKLOG.md` local.
+- Próximo caminho crítico: aguardar/reunir decisão institucional específica para schema/RBAC/EXECUTE hosted. Enquanto isso, escolher uma entrega funcional de outro módulo sem criar comportamento demonstrativo como se fosse operacional. Limites consultados às 08:38Z: 36% usado em 5h (renova 09:08Z), 7% semanal (renova 24/12 22:10Z), sem créditos; reserva 12pp torna a janela semanal limitante (~0,514 pp/h).
