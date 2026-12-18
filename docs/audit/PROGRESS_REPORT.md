@@ -1,8 +1,8 @@
 # Auditoria quantitativa de maturidade SIGS
 
 - **Data:** 2026-12-18 (UTC)
-- **Repositório/branch/commit:** `dinheirodegraca013-spec/AMIGOSOLIDARIOS`, `codex/sigs-pr4-ci220-ledger-2026-12-17`, `e1d017353b4f80030eeccd76304af834d54dc451`
-- **PR:** #4, aberta como Draft; o HEAD auditado coincide com o remoto no momento da coleta.
+- **Repositório/branch/commit-base:** `dinheirodegraca013-spec/AMIGOSOLIDARIOS`, `codex/sigs-pr4-ci220-ledger-2026-12-17`, `c44fcb950283066d4f674e856725921101906bf6` (antes desta atualização dos artefatos).
+- **PR:** #4, aberta como Draft; checkpoint-base consultado no remoto.
 - **Ambiente:** código, documentação e evidências locais/CI. Nenhuma escrita em banco hospedado, permissão institucional ou Production.
 
 ## Painel
@@ -39,17 +39,17 @@ Os 37 módulos têm componente demonstrativo dedicado e verificação de build d
 
 - A matriz `docs/01-requisitos/matriz-rastreabilidade-Q001-Q250.csv` contém 280 linhas Q001–Q280; todas estão `ImplementationStatus=TODO`, `QuestionStatus` pendente de homologação, `TraceabilityStatus=TODO_STAGE_00` e mapeamento de módulo candidato pendente de revisão. Ela mistura o baseline e o adendo; por isso 2.1 usa o subconjunto Q001–Q250.
 - SIGS 2.1: 35 módulos, 250 questionamentos, 80 regras e 18 marcos. SIGS 2.2 é adendo proposto: 37 módulos, 280 questionamentos, 100 regras e os mesmos 18 marcos. Q251–Q280 e RN081–RN100 não estão homologados.
-- O `TASK_QUEUE.json` registra 81 tarefas: 62 `TECHNICALLY_ACCEPTED`, 4 `DONE`, 2 `TESTING`, 1 `INTEGRATION`, 12 `BLOCKED`, 0 prontas. Esses rótulos medem tarefas do ledger, não módulos, requisitos funcionais aceitos nem aceite institucional.
+- O `TASK_QUEUE.json` atualizado em 2026-12-18 08:01:25Z registra 81 tarefas: 62 `TECHNICALLY_ACCEPTED`, 4 `DONE`, 2 `TESTING`, 1 `INTEGRATION`, 12 `BLOCKED`, 0 prontas. Esses rótulos medem tarefas do ledger, não módulos, requisitos funcionais aceitos nem aceite institucional.
 - “Concluídas”: 4 `DONE` no ledger; “tecnicamente aceitas”: outras 62 tarefas administrativas/técnicas; “pendentes em execução”: 3 (`TESTING`/`INTEGRATION`); “bloqueadas”: 12; “prontas”: 0. Não somar categorias como maturidade funcional.
 
 ## Repositório, publicação e operação
 
 - PR #4 continua Draft. O worktree auditado não contém commits locais à frente do remoto; HEAD local/remoto observado é o commit acima.
 - Há uma alteração preexistente e não relacionada em `docs/00-governanca/BACKLOG.md` no worktree ativo; foi preservada e excluída dos registros desta auditoria.
-- A coleta de Git registrou 61 worktrees, 7 com alterações locais. Os diffs das demais worktrees não foram individualmente revisados; portanto há trabalho candidato local não publicado, sem inventário confiável de arquivos/commits seguros para integrar. Não integrar às cegas.
-- O inventário hospedado documentado mais recente registra DEV saudável, cinco migrations e zero tabelas operacionais públicas; a coleta desta auditoria não repetiu consulta remota. Persistência hospedada de produção não foi tentada. Nenhuma mudança em DEV/Production durante esta auditoria.
-- CI #243 passou no commit `e0f576ede6b3cabb301060bc8afa072b78f5546d`. CI #244 para o HEAD auditado estava em andamento na última consulta registrada; `gh` não está instalado no executor desta auditoria, então o resultado final não pôde ser confirmado aqui.
-- Agentes nesta onda de auditoria: 4 subagentes efetivamente iniciados, pico simultâneo observado de 4 subagentes (5 agentes incluindo o principal), 4 concluídos e 0 ativos ao fechar a coleta. A capacidade máxima configurada em até 100 não é evidência de utilização nem produtividade; não há justificativa para preencher slots sem tarefas independentes.
+- A coleta de Git registrou 61 worktrees, 7 com alterações locais e 52 worktrees limpas contendo commits fora da ancestralidade do checkpoint. Branches divergentes e alterações locais não foram revisadas integralmente arquivo a arquivo; existe trabalho candidato local não publicado, mas não há inventário completo de mudanças seguras para integrar.
+- DEV foi consultado somente leitura em 2026-12-18: cinco migrations, zero tabelas operacionais públicas, uma tabela privada de recuperação com zero linhas. Nenhuma escrita hospedada nem alteração em Production foi feita.
+- CI #246 no checkpoint `c44fcb9` passou nos quatro jobs (aplicação, migrations/pgTAP, preflight local DEV e Gitleaks). CI #245 também passou nos quatro jobs.
+- Coleta inicial: 4 subagentes iniciados, pico simultâneo 4 (5 incluindo o principal), 4 concluídos. Atualização: mais 2 tarefas delegadas, pico simultâneo 2 (3 incluindo o principal); 0 subagentes ativos ao encerrar. Capacidade máxima configurada de 100 não é evidência de utilização nem produtividade.
 - Velocidade de desenvolvimento e horas restantes: **desconhecidas**. O ledger não fornece série de throughput confiável por entrega funcional, esforço ou retrabalho; prazos seriam especulativos.
 
 ## Gargalos e caminho crítico
@@ -70,5 +70,5 @@ Trabalho paralelizável: revisão isolada das 7 worktrees alteradas; testes/comp
 - Requisitos: `docs/01-requisitos/matriz-rastreabilidade-Q001-Q250.csv`, contada com delimitador `;`.
 - Tarefas, bloqueios e gates: `docs/orchestration/TASK_QUEUE.json`, `BLOCKERS.md`, `DECISIONS.md` e `EXECUTION_STATE.json`.
 - Git/worktrees/PR: checkout e inspeção Git local; coleta paralela registrou 61 worktrees/7 sujas e PR #4 Draft.
-- Limitações: percentuais de frontend/backend e cobertura global de banco/integrações ficam desconhecidos por falta de denominador e ligação verificável entre critérios e implementação. Evidência documental de estado hospedado é datada de 2026-12-17 e não foi atualizada por nova leitura remota nesta auditoria. Inventário completo de diffs em todas as worktrees, aceites item a item das 80/100 regras e aceite formal dos 18 marcos não foi executado.
+- Limitações: percentuais de frontend/backend e cobertura global de banco/integrações ficam desconhecidos por falta de denominador e ligação verificável entre critérios e implementação. Inventário completo de diffs em todas as worktrees, aceites item a item das 80/100 regras e aceite formal dos 18 marcos não foi executado. A consulta DEV é somente leitura e não comprova persistência operacional.
 
