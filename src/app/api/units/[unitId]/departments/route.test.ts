@@ -353,4 +353,3 @@ describe("department candidate API", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 });
-
