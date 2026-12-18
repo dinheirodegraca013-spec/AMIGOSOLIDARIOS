@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T12:18:07Z",
+  "updated_at": "2026-12-18T08:01:25Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1562,7 +1562,7 @@
         "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
       ],
       "acceptance": "the real M07 screen updates a descriptive preview on form selection, marks server-generated values, omits restricted fields, and does not prefill or copy beneficiary data; API gates remain unchanged",
-      "evidence": "The actual M07 page renders dynamic F01–F08 descriptive fields, marks the server-generated date, omits RG/CPF/Cartão SUS, and never prefills beneficiary data. Focused 11/11; Biome, TypeScript and diff-check PASS; CI #235 / run 50041333863 SUCCESS on the repaired tree. PR head 4102263659d665d1e7a2c29c208bee921ed874fa; institutional operational approval remains separate.",
+      "evidence": "The actual M07 page renders dynamic F01–F08 descriptive fields, marks the server-generated date, omits RG/CPF/Cartão SUS, and never prefills beneficiary data. Focused 11/11; Biome, TypeScript and diff-check PASS; CI #235 / run 50041333863 SUCCESS on the repaired tree. PR head 4102263659d665d1e7a2c29c208bee921ed874fa; institutional operational approval remains separate. The existing M07 test also verifies F04 preview (Psicologia, Profissional designado), omits restricted fields, keeps submit disabled without a valid UUID, and sends no POST; independently confirmed in head e0f576e and covered by CI #242.",
       "tests": "requests-candidate.test.ts 11/11; Biome 2 files; tsc --noEmit; git diff --check; CI #235 all four jobs SUCCESS."
     },
     {
@@ -1718,6 +1718,21 @@
     "ci": {
       "M14": 241,
       "M20": 242
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_functional_increment_2026_12_17_1223": {
+    "observed_at": "2026-12-18T08:01:25Z",
+    "state": "CI #243 verified the orchestration checkpoint; F04 M07 preview gap was confirmed already covered, no duplicate code change",
+    "task_ids": [
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001"
+    ],
+    "commit": "e0f576ede6b3cabb301060bc8afa072b78f5546d",
+    "tree": "3ed6f07436c746f9f97ce12c37f36b04a79f1f58",
+    "ci": {
+      "docs": 243,
+      "M20": 242,
+      "M14": 241
     },
     "hosted_or_production_changes": false
   }

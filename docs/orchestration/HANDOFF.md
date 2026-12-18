@@ -349,3 +349,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - PR #4 remains Draft. No hosted Supabase migration, grant/RLS, Auth change, real data, Production or manual deployment. Preexisting local `docs/00-governanca/BACKLOG.md` remains untouched by this wave.
 - Codex usage snapshot: 17% used in five-hour window (reset 15:33:12Z), 51% weekly (reset 22 Dec 00:33:26Z), credits 0. With reserve 12 pp and no observed burn rate, calculator recommends conservative waves; weekly window is the limiter.
 - Agents: two distinct subagents completed sequentially; peak one simultaneous subagent (two agents including orchestrator), zero active at close.
+
+
+## CI #243 and M07 preview coverage — 2026-12-18T08:01:25Z
+
+- CI #243 / run `50051297273` SUCCESS nos quatro jobs: aplicação; banco isolado, migrations/pgTAP, Auth/MFA e corridas; preflight local M01–M07; Gitleaks. Validou o checkpoint documental `e0f576e`.
+- Revisão M07 confirmou que o teste F04 já está no head e cobre Psicologia, Profissional designado, dados restritos, bloqueio sem UUID válido e ausência de POST. CI #242 validou esse código; nenhuma alteração duplicada.
+- Três subagentes distintos concluíram sequencialmente, pico um subagente simultâneo (dois com orquestrador), zero ativos. Uso: 19% janela 5h, 52% semanal, créditos 0; calculadora com reserva 12pp recomenda onda conservadora, semana como limitador.
+- PR #4 permanece Draft; sem alterações hosted, RBAC/RLS, dados reais, Production ou deployment.
