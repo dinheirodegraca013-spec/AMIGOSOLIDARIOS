@@ -938,4 +938,3 @@ describe("BeneficiariesClient", () => {
     ).toBe("Pessoa Sintética");
   });
 });
-
