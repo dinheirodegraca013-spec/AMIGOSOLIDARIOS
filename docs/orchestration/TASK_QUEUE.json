@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:15:14Z",
+  "updated_at": "2026-12-18T09:30:03Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -946,10 +946,8 @@
       "requirement": "validar localmente e publicar diagnóstico seguro e correção de teclado/foco",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "CI-STARTUP-DIAG-005"
-      ],
+      "status": "DONE",
+      "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
         "package.json",
@@ -960,10 +958,10 @@
         "docs/orchestration/**"
       ],
       "acceptance": "checks locais passam; arquivos publicados com integridade e CI remoto observado sem alterar main/Production.",
-      "evidence": "Local checks pass: Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check. Commit e6efd3d published; all 10 local/remote blobs match. CI #119 app/Gitleaks PASS, database startup FAILURE; Vercel selected Preview READY. See EXECUTION_METRICS.",
+      "evidence": "Acceptance met: local Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check passed; commit e6efd3d was published with all 10 local/remote blobs matching; CI #119 was observed; no main/Production change. Its database startup failure remains separately tracked by CI-STARTUP-DIAG-005. Later PR #4 head cae3298 passed application, local M01-M07 preflight, isolated migrations/pgTAP and security jobs.",
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "Draft PR #2",
-      "tests": "Local suite PASS; CI #119 database startup blocker."
+      "tests": "Local suite PASS; CI #119 observed (app/Gitleaks PASS, database startup failure recorded separately); latest PR #4 CI head cae3298 all jobs PASS."
     },
     {
       "id": "FE-INTERACTION-002",
