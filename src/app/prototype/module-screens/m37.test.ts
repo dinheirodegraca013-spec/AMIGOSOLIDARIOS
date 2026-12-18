@@ -32,11 +32,42 @@ function selectExample(record: string) {
 }
 
 describe("protótipo M37 — consulta de itens fictícios", () => {
+  it("mantém cada aria-controls apontando para um detalhe existente", () => {
+    const controlledButtons = () =>
+      [...container.querySelectorAll<HTMLButtonElement>("tbody button")].filter(
+        (button) => button.hasAttribute("aria-controls"),
+      );
+
+    expect(controlledButtons()).toHaveLength(0);
+
+    selectExample("F08 de exemplo");
+
+    const controls = controlledButtons();
+    expect(controls).toHaveLength(1);
+    expect(controls[0]?.getAttribute("aria-controls")).toBe(
+      "m37-selected-record",
+    );
+    expect(
+      container.querySelector(`#${controls[0]?.getAttribute("aria-controls")}`),
+    ).not.toBeNull();
+
+    selectExample("F08 de exemplo");
+    expect(controlledButtons()).toHaveLength(0);
+  });
+
   it("abre e fecha detalhes sem executar movimentação", () => {
     selectExample("F08 de exemplo");
 
+    const exampleButton = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.includes("F08 de exemplo"),
+    );
+    expect(exampleButton?.getAttribute("aria-expanded")).toBe("true");
+
     expect(container.textContent).toContain("Detalhes do exemplo selecionado");
     expect(container.textContent).toContain("Nenhuma movimentação");
+    expect(container.textContent).toContain(
+      "Validar critérios e alçada após homologação",
+    );
 
     const closeButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Fechar detalhes",
@@ -46,6 +77,17 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
       closeButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
     );
 
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+  });
+
+  it("fecha os detalhes ao acionar novamente o mesmo item", () => {
+    selectExample("F08 de exemplo");
+    selectExample("F08 de exemplo");
+
+    const exampleButton = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.includes("F08 de exemplo"),
+    );
+    expect(exampleButton?.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("#m37-selected-record")).toBeNull();
   });
 
@@ -62,5 +104,16 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
 
     expect(container.querySelector("#m37-selected-record")).toBeNull();
     expect(container.textContent).toContain("Ativo patrimonial candidato");
+  });
+
+  it("fecha os detalhes com Escape", () => {
+    selectExample("F08 de exemplo");
+    expect(container.querySelector("#m37-selected-record")).not.toBeNull();
+
+    act(() =>
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })),
+    );
+
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
   });
 });

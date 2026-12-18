@@ -99,7 +99,7 @@ SELECT ok(
   'the audit table remains private and all API-role grants remain revoked'
 );
 SELECT ok(
-  (SELECT relrowsecurity
+  (SELECT relrowsecurity AND relforcerowsecurity
    FROM pg_class
    WHERE oid = 'public.beneficiaries'::regclass)
   AND NOT has_table_privilege(
@@ -204,14 +204,16 @@ SELECT is(
   2,
   'a successful central profile update increments the concurrency token once'
 );
+WITH stale_update AS (
+  UPDATE public.beneficiaries
+  SET full_name = 'Nome sintético obsoleto'
+  WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid
+    AND profile_version = 1
+  RETURNING id
+)
+SELECT count(*)::integer AS stale_update_count FROM stale_update \gset
 SELECT is(
-  (WITH stale_update AS (
-     UPDATE public.beneficiaries
-     SET full_name = 'Nome sintético obsoleto'
-     WHERE id = 'faca1d00-0000-4000-8000-000000000083'::uuid
-       AND profile_version = 1
-     RETURNING id
-   ) SELECT count(*)::integer FROM stale_update),
+  :'stale_update_count'::integer,
   0,
   'a stale profile version cannot overwrite a newer profile'
 );

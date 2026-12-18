@@ -75,12 +75,6 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
     setNotice("Filtros demonstrativos limpos.");
   }
 
-  function previewAction(label: string) {
-    setNotice(
-      `${label}: disponível somente como prévia. Nenhuma pessoa, elegibilidade ou benefício foi registrado.`,
-    );
-  }
-
   return (
     <section aria-labelledby="m19-screen-title" className="space-y-6">
       <header>
@@ -117,19 +111,20 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
       >
         {[
-          ["Acompanhamentos na amostra", String(demoFollowUps.length)],
+          ["Acompanhamentos no recorte", String(visibleFollowUps.length)],
           [
-            "Em análise humana",
+            "Em análise humana no recorte",
             String(
-              demoFollowUps.filter((item) => item.status === "Em análise")
+              visibleFollowUps.filter((item) => item.status === "Em análise")
                 .length,
             ),
           ],
           [
-            "Retornos pendentes",
+            "Retornos pendentes no recorte",
             String(
-              demoFollowUps.filter((item) => item.status === "Retorno pendente")
-                .length,
+              visibleFollowUps.filter(
+                (item) => item.status === "Retorno pendente",
+              ).length,
             ),
           ],
           ["Elegibilidade ou benefícios", "Não calculados"],
@@ -266,6 +261,11 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <td className="px-4 py-4 text-slate-600">{item.updatedAt}</td>
                   <td className="px-4 py-4 text-right">
                     <button
+                      aria-controls={
+                        selectedId === item.id
+                          ? "m19-selected-details"
+                          : undefined
+                      }
                       aria-expanded={selectedId === item.id}
                       aria-label={`${selectedId === item.id ? "Ocultar" : "Ver"} detalhes de ${item.id}`}
                       className="rounded-md px-2 py-1 font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -307,6 +307,7 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
         <section
           aria-labelledby="m19-selected-title"
           className="rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+          id="m19-selected-details"
         >
           <h3
             className="font-semibold text-emerald-950"
@@ -319,11 +320,11 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
             status nem encaminha o caso.
           </p>
           <button
-            className="mt-3 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-            onClick={() => previewAction("Ação de acompanhamento")}
+            className="mt-3 cursor-not-allowed rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-500"
+            disabled
             type="button"
           >
-            Pré-visualizar ação (desativada)
+            Ação bloqueada até homologação
           </button>
         </section>
       )}

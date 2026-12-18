@@ -31,8 +31,48 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M03 — identidade central reutilizada", () => {
+  it("anuncia a contagem de resultados quando a busca muda", () => {
+    const resultCount = container.querySelector("#m03-result-count");
+    const search =
+      container.querySelector<HTMLInputElement>("#m03-demo-search");
+    if (!resultCount || !search)
+      throw new Error("Busca ou contagem não encontrada");
+
+    expect(resultCount.textContent).toContain("3 resultado(s)");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "FICTÍCIO-001");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(resultCount.textContent).toContain("1 resultado(s)");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(resultCount.textContent).toContain("3 resultado(s)");
+  });
+
   it("vincula outro serviço à ficha selecionada sem criar novo cadastro", () => {
-    clickButton("Ver cadastro");
+    const status = container.querySelector<HTMLElement>("#m03-action-status");
+    expect(status).toBeTruthy();
+    expect(status?.textContent).toBe("");
+
+    clickButton("Selecionar cadastro");
+    expect(container.querySelector("tbody tr")?.className).toContain(
+      "bg-emerald-50/70",
+    );
+    expect(container.textContent).toContain("Cadastro selecionado");
     const serviceSelect = container.querySelector<HTMLSelectElement>(
       "#m03-request-service",
     );
@@ -50,10 +90,12 @@ describe("protótipo M03 — identidade central reutilizada", () => {
       "Psicologia · Currículo · Fisioterapia",
     );
     expect(container.textContent).toContain("sem duplicar o cadastro central");
+    expect(container.querySelector("#m03-action-status")).toBe(status);
+    expect(status?.textContent).toContain("foi vinculado à ficha");
   });
 
   it("não duplica um serviço já associado à mesma ficha", () => {
-    clickButton("Ver cadastro");
+    clickButton("Selecionar cadastro");
     const serviceSelect = container.querySelector<HTMLSelectElement>(
       "#m03-request-service",
     );

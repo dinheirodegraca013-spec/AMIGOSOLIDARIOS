@@ -1,5 +1,76 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "current_operational_scorecard": {
+    "scope": "M01-M11 core; evidence counts only",
+    "prototype_ui_routes": "11/11 core routes, 37/37 project routes present; demonstrations only",
+    "hosted_dev_persistence": "0/11 core modules verified with operational hosted tables/data; M07 candidate was validated only in isolated CI.",
+    "accepted_operational_journeys": "0/1 hosted; M03-M07 candidate journey remains fail-closed.",
+    "module_states": [
+      {
+        "id": "M01",
+        "state": "M01 fail-closed create RPC passed CI #199 (pgTAP 14/14); duplicate success announcement removed from unit-list UI (26 focused tests) and both PR changes passed full CI #201. No operational persistence/grants; activation awaits approved RBAC read path and institutional authority/field allowlist."
+      },
+      {
+        "id": "M02",
+        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified. Whitespace-only draft labels now receive a field-level validation message and focus (included in combined 25/25 focused suite)."
+      },
+      {
+        "id": "M03",
+        "state": "POST rejects forged created_at, created_by, origin_unit_id; 57 route tests. Candidate RPC remains fail-closed; no hosted persistence. Persistent polite action region and explicit result-count selector added; focused announcement test passes."
+      },
+      {
+        "id": "M04",
+        "state": "Demonstrative/fail-closed; latest local demo fix clears stale simulation result (5 tests reported PASS); referral model pending institutional decision. Hosted persistence unverified. Persistent live region announces creation separately from the synthetic detail; focused test passes."
+      },
+      {
+        "id": "M05",
+        "state": "Visit/event write triggers enforce AAL2, active unit assignment and approved reception.manage permission (pgTAP 28/28 in CI #186); UI now clears cached visits/cursor after 401/403. RLS/grants remain closed; hosted persistence unverified."
+      },
+      {
+        "id": "M06",
+        "state": "Queue triggers recheck AAL2, approved role, active unit/department assignment, queue.manage + beneficiary.identity.read, and active service-department link for new passages; helper locks authorization rows with FOR SHARE; CI #194 full isolated validation passed; hosted RPC grants remain closed."
+      },
+      {
+        "id": "M07",
+        "state": "Closed M07 candidate now serializes initial request events with FOR UPDATE; pgTAP plan 21/21 and CI #205 passed. CI #206 also passed a real two-session race (one event persists; duplicate rejected), application, Auth/MFA, M01/M03 races, and Gitleaks. No hosted persistence; institutional approval and access grants remain closed. Invalid beneficiary UUID is announced; referral/equipment errors are linked to inputs through aria-describedby; focused suite passes. The real M07 form screen now previews allowed fields and server-generated date; CI #235 passed; candidate remains fail-closed."
+      },
+      {
+        "id": "M08",
+        "state": "Fail-closed module; local UI now moves focus into synthetic detail and returns it to the trigger; 6 focused tests pass. Operational routing remains institutionally gated."
+      },
+      {
+        "id": "M09",
+        "state": "Clinical/social separation candidate; schema and roles pending; synthetic detail selection clears on search/status change (M09 4/4, CI #239 SUCCESS); no operational API or persistence."
+      },
+      {
+        "id": "M10",
+        "state": "Session-only follow-up demo; selection clears when the selected record disappears from refreshed data (5 focused tests reported PASS). SLA/data ownership and persistence remain pending. M10 synthetic status filter now resets to All when its option disappears after refresh; 6/6 focused tests and CI #236 passed; no SLA rules or persistence."
+      },
+      {
+        "id": "M11",
+        "state": "Synthetic schedule filters/week reset clear selected detail and stale aria-live notice; focused test 4/4 and full CI #201 passed. Demonstration only; no booking/API/persistence."
+      },
+      {
+        "id": "M14",
+        "state": "Synthetic agenda detail closes on section switch; M14 aria-controls now exists only while the expanded detail panel exists. Focused 5/5, Biome, TypeScript, diff-check and CI #241 all passed. Clinical operation remains institutionally gated."
+      },
+      {
+        "id": "M20",
+        "state": "Synthetic detail clears when filtered out; flow toggle now exposes aria-controls only while its list is mounted. Expanded/closed/reopened regression passed (4/4), Biome, TypeScript, diff-check and CI #242 all passed. Synthetic candidate only; no operational benefits or persistence."
+      },
+      {
+        "id": "M27",
+        "state": "Synthetic asset detail persists while item matches filter and clears when hidden; 4 focused tests. Operational asset management remains planned."
+      }
+    ],
+    "latest_local_frontend_validation": {
+      "observed_at": "2026-12-17T06:15:53Z",
+      "vitest": "1337/1337 in 133 files",
+      "typecheck": "PASS",
+      "biome": "PASS on five files",
+      "scope": "local synthetic UI only; no API or persistence enabled"
+    }
+  },
+  "updated_at": "2026-12-17T12:18:07Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -11,101 +82,139 @@
     "HOMOLOGATED"
   ],
   "checkpoint": {
-    "pr": 2,
-    "code_sha": "1880199820d01f84aac1042941fe87c5a76aea75",
-    "ci_run": 125,
-    "ci_state": "FAILURE_DATABASE_STARTUP",
-    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363",
-    "verified_at": "2026-12-15T03:27:42Z",
-    "preview_state": "Vercel Preview READY no projeto amigosolidariosofc; deployment target retornado como null na consulta do deployment",
+    "pr": 4,
+    "code_sha": "c22933966f791657e3c75927af39ded0875a2c63",
+    "ci_run": 201,
+    "ci_state": "SUCCESS",
+    "ci_evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952",
+    "verified_at": "2026-12-17T02:37:31Z",
+    "preview_state": "Último Preview READY observado: commit 7297cdb; M01 e M05 respondem 200 com título correto. Deployment do head 90dfe599 está rate-limited pela cota diária.",
     "production": "not changed",
     "docs_snapshot_parent": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
     "previous_green_code_sha": "070f307ea794b71f7ef8663569b43ee382b88c62",
     "previous_green_ci_run": 73,
-    "ci_run_id": 49454912363,
-    "latest_remote_note": "CI #125: aplicação SUCCESS, Gitleaks SUCCESS; banco falhou em Start isolated local Supabase stack. Migrations, pgTAP, Auth/MFA e corridas foram ignorados. Preview selecionado READY. Production intacta.",
+    "ci_run_id": 49984800952,
+    "latest_remote_note": "CI #201 validated M01/M11 UI changes and the 65-task orchestration checkpoint. M01 operational activation remains gated; no hosted DEV/Production writes or access changes.",
     "local_frontend_commit": "5fa002ecc7e959bafa1553373ad47d72ab8d2c57",
-    "remote_head": "1880199820d01f84aac1042941fe87c5a76aea75",
-    "publication": "published_to_draft_pr_2"
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "publication": "published_via_connected_github_account",
+    "observed_at": "2026-12-15T10:22:19Z",
+    "remote_pr": 4,
+    "latest_ci": 201,
+    "latest_ci_result": "SUCCESS: application; isolated migrations/seed; pgTAP; Auth/MFA/recovery; concurrency checks; Gitleaks."
   },
   "modules": [
     {
       "id": "M01",
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
-      "code_state": "partial_candidate_with_historical_assignment_guard_test",
-      "evidence": "CI/pgTAP SQL continua pendente. Nova regressão local: atualização combinada nome+status deve retornar 403 sem consultar/gravar banco quando falta uma das permissões; Vitest 8/8, Biome e diff-check PASS. Nenhuma permissão alterada.",
+      "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
+      "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
         "source": "src/app/prototype/module-screens/m01.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes a dangling aria-controls reference. Demo only; no operational capability added."
+        }
+      ]
     },
     {
       "id": "M02",
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "CI #37 green validates candidate artifacts; formal 02E/TC073-TC084 and institutional decisions remain pending. Vitest 16/16; nomes de serviço vazios/trim são rejeitados. Catálogos continuam candidatos.",
+      "evidence": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "latest_interaction_candidate": {
+        "observed_at": "2026-12-17T07:20:00Z",
+        "change": "Tabs operam por ArrowLeft/ArrowRight com foco circular; somente a aba ativa entra na ordem de tabulação; aviso anterior é limpo.",
+        "verification": "Vitest 5/5, Biome nos dois arquivos, typecheck e diff-check PASS; protótipo sintético, sem persistência."
       }
     },
     {
       "id": "M03",
       "name": "CRM Social",
       "status": "IN_PROGRESS",
-      "code_state": "optimistic_concurrency_candidate_local_tests_pass_database_ci_pending",
-      "evidence": "Proteção profile_version/If-Match; rota retorna 412 para versão obsoleta. Novo teste de duas chamadas concorrentes com versão igual: um 200 e um 412; rota 54/54, Biome e diff-check PASS. Mocks não substituem a corrida PostgreSQL; pgTAP/CI pendentes.",
+      "code_state": "beneficiary_create_rpc_candidate_fail_closed",
+      "evidence": "Search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m03",
         "source": "src/app/prototype/module-screens/m03.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only."
+      },
+      "workspace_ui": {
+        "state": "TECHNICAL_CANDIDATE",
+        "route": "/workspace/beneficiaries",
+        "capability": "busca por nome ou ID interno exato",
+        "verification": "36 testes focados no componente, suíte geral 1195/1195, CI #131 application SUCCESS",
+        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+        "pr": 4,
+        "limits": "CPF/telefone continuam bloqueados; backend não alterado; integração autenticada real e homologação pendentes"
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "M03 search result count is announced with role=status; focused accessibility test included in 26/26 wave. Demo only; no operational capability added."
+        }
+      ]
     },
     {
       "id": "M04",
       "name": "Origens e indicações",
       "status": "BLOCKED",
       "code_state": "origin_parser_candidate_not_integrated",
-      "evidence": "Parser de origem candidato, sem persistência. Novo teste rejeita channelId como substituto da origem; testes focados 12/12, Biome e diff-check PASS. Semântica/persistência aguardam D00-02/03/16.",
+      "evidence": "Parser de origem candidato, sem persistência. Novo teste rejeita channelId como substituto da origem; testes focados 12/12, Biome e diff-check PASS. Semântica/persistência aguardam D00-02/03/16. Prévia demonstrativa mantém cadastro fictício selecionado e cobre filtros/limpeza; não grava dados. Decisões D00 continuam bloqueando a persistência.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m04",
         "source": "src/app/prototype/module-screens/m04.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "workspace_ui": {
+        "state": "DEMO_ONLY",
+        "route": "/prototype/m04",
+        "verification": "2 testes focados; suíte geral 1195/1195; CI #131 application SUCCESS",
+        "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+        "pr": 4,
+        "limits": "origem/indicação continua sem endpoint autorizado/persistência; aguarda D00-02/03/16"
       }
     },
     {
       "id": "M05",
       "name": "Recepção",
       "status": "IN_PROGRESS",
-      "code_state": "forms_preview_registry_immutable_persistence_gated",
-      "evidence": "F01–F08 exibidos como prévia; botão/handler bloqueiam envio até homologação. Teste dos oito formulários 20/20 local e CI #69; campos ainda não são coletados/persistidos. F01–F08 protegidos contra mutação acidental; 7/7 testes. Prévia continua sem coleta/envio/persistência.",
+      "code_state": "reception_search_gate_and_manual_queue_handoff_candidate",
+      "evidence": "Reception visit history refreshes first page of current view; 31 focused tests. Read access remains candidate; hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",
         "source": "src/app/prototype/m05-reception-demo.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -113,15 +222,15 @@
       "id": "M06",
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
-      "code_state": "queue_fail_closed_tests_added",
-      "evidence": "Commit 41289d9; CI #71 SUCCESS incluiu migrations/pgTAP e app. RPCs de associação exigem AAL2, permissão específica e vínculo ativo exato; pgTAP 01o/01v/01y 50/50 local e teste concorrente manual. Grants/API RLS continuam fechados; sem homologação. 8/8 testes cobrem falha de autorização em leitura/escrita; sem alteração de RLS/grants.",
+      "code_state": "queue_deep_link_fail_closed_manual_selection_and_m07_request_handoff",
+      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
         "source": "src/app/prototype/module-screens/m06.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -129,64 +238,103 @@
       "id": "M07",
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
-      "code_state": "atomic_request_candidate_validation_tested_pgtap_pending",
-      "evidence": "Formatter de código legível segue candidato; interface não o publica como protocolo oficial até homologação. plano pgTAP 01s fecha estaticamente em 35 assertions; sem runtime SQL local/CI neste checkpoint.",
+      "code_state": "closed_request_candidate_event_serialization_two_session_race_ci_206",
+      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval. Actual request form-field preview passed focused verification and CI #235; UI remains a candidate and grants/RLS and hosted operational persistence remain closed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
         "source": "src/app/prototype/module-screens/m07.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+      },
+      "latest_verified_candidate": {
+        "frontend": "Internal M07 page dynamically previews allowed F01–F08 fields and marks the server-generated date; it does not prefill beneficiary data. Candidate form remains gated.",
+        "backend": "request RPC and write guards tested in isolated database",
+        "integration": "Request RPC and write guards passed isolated CI #206 race; field preview passed CI #235 (run 50041333863).",
+        "security": "AAL2/RBAC/unit checks and append-only event guard retained; API grants closed",
+        "operational_maturity": "candidate only; hosted persistence and institutional homologation not achieved",
+        "test_evidence": "CI #205 run 49993755494: all three jobs SUCCESS; CI #206 run 49994943227: application, isolated database/auth/concurrency and Gitleaks SUCCESS; CI #235 all four jobs SUCCESS on repaired queue plus M07 preview."
+      },
+      "latest_read_contract_test": {
+        "observed_at": "2026-12-17T07:20:00Z",
+        "change": "Cobertura da leitura do detalhe fail-closed; inválidos retornam 400 antes de autorização e IDs válidos não leem/exibem detalhe sem acesso.",
+        "verification": "Vitest 4/4, Biome, typecheck e diff-check PASS; rota e permissões inalteradas."
+      },
+      "latest_request_form_preview": {
+        "observed_at": "2026-12-17T11:38:11Z",
+        "change": "actual M07 request page renders selected-form safe field preview",
+        "verification": "focused 11/11; Biome; TypeScript; diff-check PASS; CI #235 SUCCESS",
+        "maturity": "candidate UI only; no operational grant or persistence",
+        "no_permission_change": true,
+        "no_hosted_database_change": true
       }
     },
     {
       "id": "M08",
       "name": "Encaminhamentos",
       "status": "BLOCKED",
-      "code_state": "fail_closed_candidate_body_not_read_tested",
-      "evidence": "API permanece 403 fail-closed; RBAC, estados e homologação pendentes. Nenhuma liberação de acesso. 3/3 testes; API continua fechada até homologação.",
+      "code_state": "fail_closed_candidate_api_pending_institutional_approval_plus_accessible_detail_focus",
+      "evidence": "Dialog traps Tab/Shift+Tab; Escape and focus return retained. Accessibility tests in 26/26 wave; no API or persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m08",
         "source": "src/app/prototype/module-screens/m08.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Dialog traps Tab/Shift+Tab; Escape and focus return retained. Accessibility tests in 26/26 wave; no API or persistence."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Dialog traps Tab/Shift+Tab; existing Escape and focus-return behavior retained. Accessibility tests included in 26/26 wave; no API, submission, or persistence."
+        }
+      ]
     },
     {
       "id": "M09",
       "name": "Atendimentos e resultados",
       "status": "PLANNED",
-      "code_state": "candidate_create_dto_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint Contrato local estrito; 12/12 testes, sem API/persistência/permissão.",
+      "code_state": "candidate_create_dto_not_integrated; synthetic_detail_selection_clears_on_filter_change",
+      "evidence": "Administrative create candidate contract is strict (12/12 contract tests) and remains unwired from API/persistence pending approved M09 model and transitions. Recent synthetic UI fix clears detail selection when search/status changes; focused 4/4, Biome, TypeScript, diff-check and CI #239 SUCCESS. No business state or clinical data changed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m09",
         "source": "src/app/prototype/module-screens/m09.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T11:56:19Z",
+          "change": "clear selectedId when synthetic search or status filter changes",
+          "verification": "M09 4/4; Biome; TypeScript; diff-check; CI #239 SUCCESS",
+          "scope": "synthetic interaction only; no attendance state or business rule changed"
+        }
       }
     },
     {
       "id": "M10",
       "name": "Acompanhamentos e SLA",
       "status": "PLANNED",
-      "code_state": "candidate_followup_contract_not_integrated",
-      "evidence": "parâmetros e homologação pendentes 12/12 testes; sem API, cálculo de SLA, estados ou pausas homologados.",
+      "code_state": "synthetic_status_filter_reconciles_when_option_removed",
+      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions. Latest: when refreshed records remove the selected status option, filter resets to All and visible records return; 6/6 focused, Biome, TypeScript, diff-check and CI #236 all four jobs PASS. Session-only; no API, persistence, SLA calculation or approved transition.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m10",
         "source": "src/app/prototype/module-screens/m10.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T11:38:11Z",
+          "change": "reconcile controlled status filter when the selected option disappears from refreshed synthetic records",
+          "verification": "M10 6/6; Biome; TypeScript; diff-check; CI #236 SUCCESS",
+          "scope": "synthetic UI only; no SLA or business transition rules"
+        }
       }
     },
     {
@@ -201,7 +349,7 @@
         "source": "src/app/prototype/module-screens/m11.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -216,9 +364,14 @@
         "route": "/prototype/m12",
         "source": "src/app/prototype/module-screens/m12.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_review": "FOCUSED_KEYBOARD_FOCUS_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T08:24:24Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T08:24:24Z",
+          "change": "Atalho para a area clinica transfere o foco para a aba ativada, que substitui o botao de origem.",
+          "verification": "M12 focused Vitest 4/4; Biome, TypeScript e diff-check PASS; prototipo sintetico, sem API/persistencia."
+        }
       }
     },
     {
@@ -233,7 +386,7 @@
         "source": "src/app/prototype/module-screens/m13.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -242,14 +395,14 @@
       "name": "Fisioterapia",
       "status": "PLANNED",
       "code_state": "clinical_access_fail_closed_tests_only",
-      "evidence": "requer homologação clínica e privacidade 2/2 testes; sem schema, grant ou fluxo clínico.",
+      "evidence": "Synthetic agenda detail closes on section switch; 4 focused tests. Clinical operation remains institutionally gated.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m14",
         "source": "src/app/prototype/module-screens/m14.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -265,7 +418,7 @@
         "source": "src/app/prototype/module-screens/m15.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -273,15 +426,15 @@
       "id": "M16",
       "name": "Equipes externas",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_team_disappears",
+      "evidence": "M16 focused tests 4/4 reported PASS; selected detail closes when its team disappears from current records. Demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m16",
         "source": "src/app/prototype/module-screens/m16.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -289,16 +442,16 @@
       "id": "M17",
       "name": "Motoristas",
       "status": "PLANNED",
-      "code_state": "candidate_trip_assignment_dto_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint 4/4 testes; somente UUIDs opacos; alçadas e fluxo operacional não homologados.",
+      "code_state": "synthetic_filters_plus_empty_state_reset",
+      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Demo only; no API/persistence or operational approval.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
         "source": "src/app/prototype/module-screens/m17.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-17T06:15:53Z",
+        "interaction_scope": "demonstração sintética; filtros controlados em memória e ação de limpeza; não operacional"
       }
     },
     {
@@ -306,46 +459,58 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "Parser de identidade de veículo candidato e não integrado. Corrigido para rejeitar caracteres de controle inclusive nas extremidades; testes 10/10, Biome e diff-check PASS. Regras operacionais e homologação pendentes.",
+      "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M19",
       "name": "Assistência e núcleos familiares",
       "status": "PLANNED",
       "code_state": "explicit_grant_scope_test_only",
-      "evidence": "sem aceite verificado neste checkpoint 2/2 testes no resolvedor geral; famílias e autorização M19 por finalidade/caso não implementadas.",
+      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m19",
         "source": "src/app/prototype/module-screens/m19.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Details button references its panel only while expanded; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M20",
       "name": "Benefícios e cestas básicas",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m20",
         "source": "src/app/prototype/module-screens/m20.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -353,15 +518,15 @@
       "id": "M21",
       "name": "Estoque e almoxarifado",
       "status": "PLANNED",
-      "code_state": "candidate_inventory_ledger_projection_not_integrated",
-      "evidence": "sem aceite verificado neste checkpoint 10/10 testes; não define conversão, reserva, saldo negativo ou autorização.",
+      "code_state": "synthetic_preview_clears_when_movement_inputs_change",
+      "evidence": "M21 focused tests 4/4 PASS; cross-module M10/M21 tests 9/9 PASS. Preview only; no conversion, reservation, negative balance, persistence, or authorization is enabled.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m21",
         "source": "src/app/prototype/module-screens/m21.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -369,15 +534,15 @@
       "id": "M22",
       "name": "Doações e parceiros",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M22 focused tests 4/4 reported PASS; stale detail clears when the selected record is removed. Demo only; API/persistence absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m22",
         "source": "src/app/prototype/module-screens/m22.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -393,7 +558,7 @@
         "source": "src/app/prototype/module-screens/m23.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -409,7 +574,7 @@
         "source": "src/app/prototype/module-screens/m24.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -425,7 +590,7 @@
         "source": "src/app/prototype/module-screens/m25.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -433,15 +598,15 @@
       "id": "M26",
       "name": "Tarefas e processos internos",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M26 focused tests 3/3 PASS; combined M10/M21/M26 tests 12/12 PASS. Demo only; API/persistence remain absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m26",
         "source": "src/app/prototype/module-screens/m26.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -450,14 +615,14 @@
       "name": "Patrimônio e manutenção",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "evidence": "Synthetic asset detail persists while item matches filter and clears when hidden; 4 focused tests. Operational asset management remains planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m27",
         "source": "src/app/prototype/module-screens/m27.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -465,15 +630,15 @@
       "id": "M28",
       "name": "Financeiro",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "reconcile_active_screen_and_detail_after_source_change",
+      "evidence": "M28 focused tests 4/4 PASS; source changes reconcile active screen and remove stale/invisible detail. Demo only; API/persistence absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m28",
         "source": "src/app/prototype/module-screens/m28.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -481,15 +646,15 @@
       "id": "M29",
       "name": "Documentos",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_detail_clears_when_record_disappears",
+      "evidence": "M29 focused tests 5/5 reported PASS. Demo only; API/persistence remain absent.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m29",
         "source": "src/app/prototype/module-screens/m29.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -505,7 +670,7 @@
         "source": "src/app/prototype/module-screens/m30.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -513,15 +678,15 @@
       "id": "M31",
       "name": "Ouvidoria e satisfação",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "synthetic_filters_reconcile_after_source_change",
+      "evidence": "M31 focused tests 4/4 PASS; combined M10/M16/M21/M26/M29/M31/M34 29/29 PASS. UI demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m31",
         "source": "src/app/prototype/module-screens/m31.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "CODE_REVIEW_ONLY",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -537,7 +702,7 @@
         "source": "src/app/prototype/module-screens/m32.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -553,7 +718,7 @@
         "source": "src/app/prototype/module-screens/m33.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -561,17 +726,23 @@
       "id": "M34",
       "name": "Business Intelligence",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "selected_indicator_detail_uses_current_props",
+      "evidence": "Details dialog focuses close control and returns focus to opener; focused test included in 26/26 wave. Demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m34",
         "source": "src/app/prototype/module-screens/m34.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
-      }
+        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
+        "interaction_verified_at": "2026-12-17T07:49:51Z",
+        "interaction_scope": "Details dialog focuses close control and returns focus to opener; focused test included in 26/26 wave. Demo only."
+      },
+      "evidence_history": [
+        {
+          "observed_at": "2026-12-17T07:49:51Z",
+          "evidence": "Details dialog moves focus to close control and restores focus to opener; focused accessibility test included in 26/26 wave. Demo only."
+        }
+      ]
     },
     {
       "id": "M35",
@@ -585,7 +756,7 @@
         "source": "src/app/prototype/module-screens/m35.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -601,7 +772,7 @@
         "source": "src/app/prototype/module-screens/m36.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
         "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
       }
     },
@@ -610,15 +781,21 @@
       "name": "Equipamentos hospitalares e assistivos",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "proposta; implementação integral não iniciada",
+      "evidence": "Proposta M37 não aprovada; implementação funcional integral não iniciada. Incremento seguro de acessibilidade: aria-controls exposto somente na linha selecionada enquanto o painel existe; teste 5/5, Biome, TypeScript, diff-check e CI #237 SUCCESS.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m37",
         "source": "src/app/prototype/module-screens/m37.tsx",
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T03:22:38Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-15T04:51:14Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-17T11:38:11Z",
+          "change": "remove stale aria-controls relations and bind the selected row to its existing detail panel",
+          "verification": "M37 5/5; Biome; TypeScript; diff-check; CI #237 SUCCESS",
+          "scope": "accessibility-only synthetic UI; proposal remains unapproved"
+        }
       }
     }
   ],
@@ -658,5 +835,231 @@
     "validation": "Vitest 1188/1188; Node 39/39; Biome 331; typecheck/build PASS; 69 rotas",
     "remote_checkpoint": "em integração no Draft PR #2",
     "limits": "Não converte qualquer módulo para IMPLEMENTED/INTEGRATED/TESTED/HOMOLOGATED no backend. Sem API ou persistência."
+  },
+  "latest_ui_delivery_checkpoint": {
+    "observed_at": "2026-12-15T04:29:22Z",
+    "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+    "pr": 4,
+    "ci_run": 131,
+    "validation": "Vitest 1195/1195; Node 39/39; Biome 331; TypeScript; build 69 rotas; CI app/Gitleaks PASS, Supabase startup FAIL.",
+    "functional_scope": "M03 internal ID search via existing API; M04 demo-only state consistency; login link to M01-M37 prototype.",
+    "institutional_state": "Not homologated; no production/main/hosted Supabase changes."
+  },
+  "frontend_sweep": {
+    "reviewed_at": "2026-12-15T04:51:14Z",
+    "reviewed_modules": 37,
+    "result": "FOCUSED_INTERACTION_TEST_PASS",
+    "code_commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+    "verification": "Vitest 1219/1219, TypeScript PASS, build 69 paths PASS",
+    "scope": "existing prototype screens; synthetic data, in-memory only; no operational integration",
+    "remote_ci": {
+      "run": 133,
+      "state": "application_and_gitleaks_pass_database_startup_failure",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49467153599",
+      "database_tests": "SKIPPED"
+    },
+    "runtime_smoke": {
+      "routes_200": "37/37",
+      "synthetic_banner": "37/37",
+      "observed_at": "2026-12-15T05:15:59Z",
+      "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+      "metadata_title": "37/37 generated correctly by local build; M01/M05 live spot check on 7297cdb"
+    },
+    "latest_code_commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+    "latest_ci": {
+      "run": 137,
+      "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225"
+    }
+  },
+  "latest_verified_checkpoint": {
+    "draft": true,
+    "deployments_created": 0,
+    "hosted_dev_changed": false,
+    "observed_at": "2026-12-17T06:51:00Z",
+    "ci_state": "SUCCESS",
+    "local_head": "c004119834d80bd22fe7ca39a4a6dd3a25afaed3",
+    "pr": 4,
+    "remote_head": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+    "production_changed": false,
+    "tree_match": "local tree 2cf2d4e8f0eedf8926b83051414f04a22e6eb143 equals published PR tree; CI #206 full success including M07 two-session event race.",
+    "ci_run": 206,
+    "ci_run_id": 49994943227,
+    "hosted_persistence_verified": "0/37",
+    "deployment_created": false
+  },
+  "latest_local_validation": {
+    "observed_at": "2026-12-17T06:51:00Z",
+    "vitest": "CI #206 SUCCESS (test count not reported here); local npm test could not start because vitest is absent in this worktree",
+    "typecheck": "PASS in CI #206",
+    "biome": "PASS in CI #206",
+    "diff_check": "PASS",
+    "m07_pgtap": "plan 21/21; CI #205 database suite SUCCESS",
+    "m07_concurrency": "two-session PostgreSQL test PASS in CI #206: duplicate rejected; exactly one event persisted",
+    "ci": "SUCCESS #206 across application, database/Auth/concurrency and Gitleaks"
+  },
+  "latest_environment_reconciliation": {
+    "observed_at": "2026-12-17T07:06:00Z",
+    "supabase_dev": "ACTIVE_HEALTHY",
+    "hosted_migrations": 5,
+    "last_migration": "20261211211621",
+    "public_tables": 0,
+    "private_tables": 1,
+    "critical_advisories": 0,
+    "security_warnings": [
+      "auth_leaked_password_protection disabled"
+    ],
+    "hosted_changes": false,
+    "production_changes": false,
+    "hosted_operational_persistence": "0/37",
+    "local_ci": "#205/#206/#207 SUCCESS; isolated Supabase only",
+    "worktree_recovery": "M01 route/test and M08/M11/M17/unit-list pending file changes match PR blobs; older M07 request candidate is less complete and was not ported."
+  },
+  "latest_followup_2026_12_17_0720": {
+    "pr": 4,
+    "remote_head_at_start": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "ci_208": "SUCCESS",
+    "local_tests": {
+      "m02": "5/5",
+      "m07_request_detail": "4/4",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "diff_check": "PASS"
+    },
+    "working_tree_changes": [
+      "src/app/prototype/module-screens/m02.tsx",
+      "src/app/prototype/module-screens/m02.test.ts",
+      "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
+    ],
+    "publication": "published fast-forward on PR #4; GitHub tree matches local; CI #209 SUCCESS",
+    "observed_at": "2026-12-17T07:33:51Z",
+    "remote_commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "local_commit": "27d1c0bb4c3e67b12bedaf4492fc88c10c9c87ff"
+  },
+  "latest_accessibility_wave_2026_12_17": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr": 4,
+    "head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "state": "open_draft",
+    "scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "verified": {
+      "focused_vitest": "26/26 across 6 files",
+      "typecheck": "PASS",
+      "biome": "PASS on 12 files",
+      "diff_check": "PASS"
+    },
+    "subagents": {
+      "started": 7,
+      "completed": 7,
+      "active": 0,
+      "peak_simultaneous": 4,
+      "peak_including_orchestrator": 5,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "ci": {
+      "number": 212,
+      "run_id": 50004587399,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
+    "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
+  },
+  "latest_frontend_regression_checkpoint_2026_12_17": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "scope": "M03, M05, M06, M12",
+    "M12": "Atalho clinico transfere foco para a aba aberta; validacao focal 4/4.",
+    "M21_M25": "Revisao sem falha nova; testes focados 20/20.",
+    "remote_ci_215": "SUCCESS no head anterior com preflight DEV; nao cobre a correcao M12 local.",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "operational_maturity_changed": false
+  },
+  "latest_frontend_search_integrity_checkpoint": {
+    "observed_at": "2026-12-17T11:05:45Z",
+    "commit": "25f85c184e25d2638cd33ffd71808139d096004d",
+    "ci_232": {
+      "run_id": 50037384462,
+      "state": "SUCCESS",
+      "jobs": [
+        "application",
+        "local M01-M07 migration preflight",
+        "database migrations/pgTAP/Auth/MFA/races",
+        "Gitleaks"
+      ]
+    },
+    "modules": {
+      "M05": {
+        "change": "query change clears stale beneficiary results, selection, and dependent form immediately",
+        "tests": "34/34",
+        "status": "candidate UI behavior; institutional permissions unchanged"
+      },
+      "M06": {
+        "change": "query change clears stale beneficiary results and selection immediately",
+        "tests": "21/21",
+        "status": "candidate UI behavior; institutional permissions unchanged"
+      }
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false
+  },
+  "latest_m07_form_preview_checkpoint": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "task_id": "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+    "state": "local candidate; awaiting CI",
+    "change": "actual M07 page renders selected form safe field list",
+    "verification": "11/11 focal; Biome, TypeScript, diff-check PASS",
+    "no_permission_change": true,
+    "no_hosted_database_change": true
+  },
+  "latest_goal_ui_increment_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "M07": "safe form-field preview verified CI #235",
+    "M10": "stale status filter correction verified CI #236",
+    "M37": "aria-controls accessibility correction verified CI #237",
+    "M11": "review found no new reproducible issue",
+    "hosted_operational_persistence": "0/11",
+    "accepted_hosted_journeys": "0/1",
+    "external_changes": false
+  },
+  "latest_dev_migration_preflight_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "environment": "DEV",
+    "project_id": "ephujmowttoqckmlizpm",
+    "hosted_migration_count": 5,
+    "hosted_public_table_count": 0,
+    "local_bundle_migration_count": 56,
+    "hosted_baseline_included": 5,
+    "missing_baseline": 0,
+    "gated_m08_excluded": true,
+    "config_hash_matches": true,
+    "lock_hash_matches": true,
+    "database_operation_performed": false,
+    "bundle_path": "C:\\Users\\User\\AppData\\Local\\Temp\\sigs-dev-preflight-pr4-20261217",
+    "ci239_preflight": "SUCCESS",
+    "hosted_apply_authorized": false
+  },
+  "latest_goal_ui_increment_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "M09": "stale synthetic detail selection correction verified CI #239",
+    "DEV_migration_preflight": "56-version schema-only local bundle; five-entry baseline matched; no hosted operation",
+    "hosted_operational_persistence": "0/11",
+    "accepted_hosted_journeys": "0/1",
+    "external_changes": false
   }
 }

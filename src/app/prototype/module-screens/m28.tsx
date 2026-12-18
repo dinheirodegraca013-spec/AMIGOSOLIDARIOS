@@ -9,25 +9,32 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
   const [query, setQuery] = useState("");
   const [expandedRecordId, setExpandedRecordId] = useState<string | null>(null);
+  const currentScreen = module.screens.includes(activeScreen)
+    ? activeScreen
+    : (module.screens[0] ?? "Visão geral demonstrativa");
+  if (activeScreen !== currentScreen) {
+    setActiveScreen(currentScreen);
+    setExpandedRecordId(null);
+  }
 
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     return module.records.filter((record) => {
       const matchesScreen =
-        activeScreen === module.screens[0] ||
-        (activeScreen.startsWith("Receitas") &&
+        currentScreen === module.screens[0] ||
+        (currentScreen.startsWith("Receitas") &&
           record.values.type.startsWith("Recebimento")) ||
-        (activeScreen.startsWith("Despesas") &&
+        (currentScreen.startsWith("Despesas") &&
           record.values.type.startsWith("Despesa")) ||
-        (activeScreen.startsWith("Conciliação") &&
+        (currentScreen.startsWith("Conciliação") &&
           record.values.type.startsWith("Conciliação")) ||
-        (activeScreen.startsWith("Centros de custo") &&
+        (currentScreen.startsWith("Centros de custo") &&
           record.values.control
             .toLocaleLowerCase("pt-BR")
             .includes("centro")) ||
-        (activeScreen.startsWith("Prestação de contas") &&
+        (currentScreen.startsWith("Prestação de contas") &&
           record.values.type.startsWith("Prestação de contas")) ||
-        (activeScreen.startsWith("Fechamento") &&
+        (currentScreen.startsWith("Fechamento") &&
           record.values.type.startsWith("Fechamento"));
       const matchesQuery =
         !normalizedQuery ||
@@ -36,7 +43,14 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
         );
       return matchesScreen && matchesQuery;
     });
-  }, [activeScreen, module.records, module.screens, query]);
+  }, [currentScreen, module.records, module.screens, query]);
+
+  if (
+    expandedRecordId !== null &&
+    !visibleRecords.some((record) => record.id === expandedRecordId)
+  ) {
+    setExpandedRecordId(null);
+  }
 
   return (
     <main className="space-y-6">
@@ -87,14 +101,17 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
           <legend className="sr-only">Áreas demonstrativas</legend>
           {module.screens.map((screen) => (
             <button
-              aria-pressed={activeScreen === screen}
+              aria-pressed={currentScreen === screen}
               className={`rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${
-                activeScreen === screen
+                currentScreen === screen
                   ? "border-emerald-800 bg-emerald-800 text-white"
                   : "border-slate-300 text-slate-800 hover:bg-slate-50"
               }`}
               key={screen}
-              onClick={() => setActiveScreen(screen)}
+              onClick={() => {
+                setActiveScreen(screen);
+                setExpandedRecordId(null);
+              }}
               type="button"
             >
               {screen}
@@ -115,7 +132,10 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
               id="m28-demo-filter"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setExpandedRecordId(null);
+              }}
               aria-describedby="m28-filter-help m28-filter-results"
               placeholder="Buscar nesta demonstração"
             />
@@ -131,6 +151,18 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             {visibleRecords.length} áreas demonstrativas visíveis
           </p>
+          <button
+            className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!query && currentScreen === module.screens[0]}
+            onClick={() => {
+              setQuery("");
+              setActiveScreen(module.screens[0] ?? "Visão geral");
+              setExpandedRecordId(null);
+            }}
+            type="button"
+          >
+            Limpar filtros
+          </button>
         </div>
 
         <section

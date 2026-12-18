@@ -32,6 +32,7 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
     })),
   );
   const [statusFilter, setStatusFilter] = useState("all");
+  const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(
     module.records[0]?.id ?? null,
   );
@@ -41,14 +42,19 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
     () => [...new Set(records.map(displayStatus))],
     [records],
   );
-  const filteredRecords = useMemo(
-    () =>
-      records.filter(
-        (record) =>
-          statusFilter === "all" || displayStatus(record) === statusFilter,
-      ),
-    [records, statusFilter],
-  );
+  const filteredRecords = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase("pt-BR");
+    return records.filter((record) => {
+      const matchesStatus =
+        statusFilter === "all" || displayStatus(record) === statusFilter;
+      const matchesSearch =
+        query.length === 0 ||
+        [record.values.protocol, record.values.beneficiary]
+          .filter(Boolean)
+          .some((value) => value?.toLocaleLowerCase("pt-BR").includes(query));
+      return matchesStatus && matchesSearch;
+    });
+  }, [records, search, statusFilter]);
   const selected = records.find((record) => record.id === selectedId) ?? null;
   const columns = module.columns.filter((column) =>
     visibleColumns.includes(column.id),
@@ -157,8 +163,15 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                   const nextFilter = event.target.value;
                   const nextRecords = records.filter(
                     (record) =>
-                      nextFilter === "all" ||
-                      displayStatus(record) === nextFilter,
+                      (nextFilter === "all" ||
+                        displayStatus(record) === nextFilter) &&
+                      [record.values.protocol, record.values.beneficiary]
+                        .filter(Boolean)
+                        .some((value) =>
+                          value
+                            ?.toLocaleLowerCase("pt-BR")
+                            .includes(search.trim().toLocaleLowerCase("pt-BR")),
+                        ),
                   );
                   setStatusFilter(nextFilter);
                   setSelectedId(nextRecords[0]?.id ?? null);
@@ -176,6 +189,35 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
           </div>
 
           <div className="overflow-x-auto">
+            <label className="block border-b border-slate-100 px-5 py-3 text-sm font-medium text-slate-700">
+              Buscar por protocolo ou nome fictício
+              <input
+                aria-label="Buscar solicitação por protocolo ou nome fictício"
+                className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal sm:max-w-md"
+                onChange={(event) => {
+                  const nextSearch = event.target.value;
+                  const query = nextSearch.trim().toLocaleLowerCase("pt-BR");
+                  const nextRecords = records.filter((record) => {
+                    const matchesStatus =
+                      statusFilter === "all" ||
+                      displayStatus(record) === statusFilter;
+                    const matchesSearch =
+                      query.length === 0 ||
+                      [record.values.protocol, record.values.beneficiary]
+                        .filter(Boolean)
+                        .some((value) =>
+                          value?.toLocaleLowerCase("pt-BR").includes(query),
+                        );
+                    return matchesStatus && matchesSearch;
+                  });
+                  setSearch(nextSearch);
+                  setSelectedId(nextRecords[0]?.id ?? null);
+                }}
+                placeholder="Ex.: DEMO-M07-0001"
+                type="search"
+                value={search}
+              />
+            </label>
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>

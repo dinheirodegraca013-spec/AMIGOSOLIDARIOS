@@ -73,4 +73,48 @@ describe("protótipo M32 — prévia local de comunicação", () => {
     expect(sendButton?.hasAttribute("disabled")).toBe(true);
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("oculta a prévia ao mudar as escolhas depois de gerá-la", () => {
+    selectValue("m32-purpose", "Lembrete");
+    selectValue("m32-channel", "Notificação interna");
+    selectValue(
+      "m32-template",
+      "Lembrete demonstrativo — sem pessoa, data ou endereço real",
+    );
+    clickButton("Gerar prévia local");
+    expect(container.querySelector("#m32-preview-title")).not.toBeNull();
+
+    selectValue("m32-channel", "E-mail");
+
+    expect(container.querySelector("#m32-preview-title")).toBeNull();
+    expect(container.textContent).not.toContain(
+      "Prévia criada somente nesta tela",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("limpa as três escolhas e a prévia local", () => {
+    selectValue("m32-purpose", "Lembrete");
+    selectValue("m32-channel", "Notificação interna");
+    selectValue(
+      "m32-template",
+      "Lembrete demonstrativo — sem pessoa, data ou endereço real",
+    );
+    clickButton("Gerar prévia local");
+
+    clickButton("Limpar seleção");
+
+    expect(
+      container.querySelector<HTMLSelectElement>("#m32-purpose")?.value,
+    ).toBe("");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m32-channel")?.value,
+    ).toBe("");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m32-template")?.value,
+    ).toBe("");
+    expect(container.querySelector("#m32-preview-title")).toBeNull();
+    expect(container.textContent).toContain("Seleção e prévia local limpas.");
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

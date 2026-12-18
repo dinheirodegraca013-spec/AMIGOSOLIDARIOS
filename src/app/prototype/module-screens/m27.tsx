@@ -3,16 +3,25 @@
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
+function filterAssets(
+  records: PrototypeModule["records"],
+  query: string,
+): PrototypeModule["records"] {
+  const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+  if (!normalizedQuery) return records;
+  return records.filter((record) =>
+    Object.values(record.values).some((value) =>
+      value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+    ),
+  );
+}
+
 export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
+  const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
+  const [showFieldCatalog, setShowFieldCatalog] = useState(false);
   const filteredAssets = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    if (!normalizedQuery) return module.records;
-    return module.records.filter((record) =>
-      Object.values(record.values).some((value) =>
-        value.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
-      ),
-    );
+    return filterAssets(module.records, query);
   }, [module.records, query]);
 
   return (
@@ -49,6 +58,48 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
         ))}
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">Campos patrimoniais candidatos</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Consulte a proposta de cadastro sem inserir dados.
+            </p>
+          </div>
+          <button
+            aria-expanded={showFieldCatalog}
+            aria-controls="m27-field-catalog"
+            className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            onClick={() => setShowFieldCatalog((current) => !current)}
+            type="button"
+          >
+            {showFieldCatalog ? "Ocultar campos" : "Consultar campos"}
+          </button>
+        </div>
+        {showFieldCatalog ? (
+          <ul
+            className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            id="m27-field-catalog"
+          >
+            {module.fields.map((field) => (
+              <li
+                className="rounded-lg border border-slate-200 p-3"
+                key={field.id}
+              >
+                <p className="text-sm font-medium text-slate-900">
+                  {field.label}
+                </p>
+                <p className="mt-1 text-xs text-slate-600">
+                  {field.proposed
+                    ? "Proposta pendente de homologação"
+                    : "Campo"}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
       <section
         aria-labelledby="m27-assets-title"
         className="rounded-2xl border border-slate-200 bg-white p-5"
@@ -75,7 +126,18 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
               id="m27-asset-filter"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                const nextQuery = event.target.value;
+                setQuery(nextQuery);
+                if (
+                  selectedAssetId &&
+                  !filterAssets(module.records, nextQuery).some(
+                    (asset) => asset.id === selectedAssetId,
+                  )
+                ) {
+                  setSelectedAssetId(null);
+                }
+              }}
               aria-describedby="m27-filter-help m27-filter-results"
               placeholder="Descrição, classe ou condição"
             />
@@ -109,6 +171,26 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Demonstração
                   </span>
                 </div>
+                <button
+                  aria-expanded={selectedAssetId === asset.id}
+                  className="mt-3 rounded-md text-sm font-medium text-emerald-900 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                  onClick={() =>
+                    setSelectedAssetId((current) =>
+                      current === asset.id ? null : asset.id,
+                    )
+                  }
+                  type="button"
+                >
+                  {selectedAssetId === asset.id
+                    ? "Fechar ficha demonstrativa"
+                    : "Ver ficha demonstrativa"}
+                </button>
+                {selectedAssetId === asset.id ? (
+                  <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                    Ficha visual de exemplo. Nenhuma alteração ou movimentação é
+                    registrada.
+                  </p>
+                ) : null}
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                   {module.columns.map((column) => (
                     <div className="min-w-0" key={column.id}>

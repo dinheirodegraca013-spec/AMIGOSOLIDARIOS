@@ -44,6 +44,15 @@ function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
+function setSelectValue(select: HTMLSelectElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(
+    HTMLSelectElement.prototype,
+    "value",
+  )?.set;
+  setter?.call(select, value);
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   container = document.createElement("div");
@@ -81,6 +90,10 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Unidade A");
     expect(container.textContent).toContain("Pessoa Sintética");
+    const registrationLink = container.querySelector<HTMLAnchorElement>(
+      'a[href="/workspace/units/6ba7b810-9dad-41d1-80b4-00c04fd430c8/reception?beneficiaryId=6ba7b811-9dad-41d1-80b4-00c04fd430c8"]',
+    );
+    expect(registrationLink?.textContent).toBe("Registrar entrada");
     expect(
       container.querySelector<HTMLButtonElement>('button[type="submit"]')
         ?.disabled,
@@ -125,7 +138,7 @@ describe("BeneficiariesClient", () => {
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
-      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
       .mockResolvedValueOnce(
         response({
           ok: true,
@@ -170,6 +183,85 @@ describe("BeneficiariesClient", () => {
     );
     expect(container.textContent).toContain("Cadastro enviado.");
     expect(container.textContent).toContain("Nome Social Sintético");
+    const continueLink = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>("a"),
+    ).find((link) => link.textContent === "Prosseguir para recepção");
+    expect(continueLink?.getAttribute("href")).toBe(
+      `/workspace/units/${unitId}/reception?beneficiaryId=${firstPersonId}`,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
+  });
+
+  it("does not post a second registration while the first is pending", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const fullName = container.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    if (!fullName) throw new Error("Identity input not found");
+    setInputValue(fullName, "Cadastro Sintético");
+
+    await act(async () => {
+      const form = container.querySelector("form");
+      form?.requestSubmit();
+      form?.requestSubmit();
+    });
+
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it.each([
+    ["missing id", { ok: true }],
+    ["invalid id", { ok: true, id: "not-a-uuid" }],
+    ["unsuccessful payload", { ok: false, id: firstPersonId }],
+  ])("does not create a reception link for %s", async (_label, body) => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response(body, 201))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+
+    await renderClient();
+    const fullName = container.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    if (!fullName) throw new Error("Identity input not found");
+    setInputValue(fullName, "Cadastro Sintético");
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+    });
+
+    expect(container.textContent).toContain("Cadastro enviado.");
+    expect(
+      [...container.querySelectorAll("a")].some(
+        (link) => link.textContent === "Prosseguir para recepção",
+      ),
+    ).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
   });
 
   it("loads subsequent pages and does not duplicate records", async () => {
@@ -207,7 +299,9 @@ describe("BeneficiariesClient", () => {
     );
     const rows = Array.from(container.querySelectorAll("li"));
     expect(
-      rows.filter((row) => row.textContent === "Pessoa Sintética"),
+      rows.filter(
+        (row) => row.querySelector("p")?.textContent === "Pessoa Sintética",
+      ),
     ).toHaveLength(1);
     expect(container.textContent).toContain("Outra Pessoa Sintética");
   });
@@ -387,6 +481,90 @@ describe("BeneficiariesClient", () => {
     );
   });
 
+  it("searches an exact internal ID through the authorized API", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const modeSelect = container.querySelector<HTMLSelectElement>(
+      '[aria-label="Buscar beneficiário por"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!modeSelect || !searchForm)
+      throw new Error("Internal-ID search controls not found");
+
+    await act(async () => {
+      setSelectValue(modeSelect, "id");
+      await Promise.resolve();
+    });
+    const idInput = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Número interno do beneficiário"]',
+    );
+    if (!idInput) throw new Error("Internal-ID input not found");
+    setInputValue(idInput, firstPersonId.toUpperCase());
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      4,
+      `/api/units/${unitId}/beneficiaries?page=1&mode=id&q=${firstPersonId}`,
+      expect.objectContaining({ method: "GET", cache: "no-store" }),
+    );
+    expect(container.textContent).toContain("Pessoa Sintética");
+  });
+
+  it("clears previously displayed records when internal-ID search is denied", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: false }, 403));
+
+    await renderClient();
+    const modeSelect = container.querySelector<HTMLSelectElement>(
+      '[aria-label="Buscar beneficiário por"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!modeSelect || !searchForm)
+      throw new Error("Internal-ID search controls not found");
+    await act(async () => {
+      setSelectValue(modeSelect, "id");
+      await Promise.resolve();
+    });
+    const idInput = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Número interno do beneficiário"]',
+    );
+    if (!idInput) throw new Error("Internal-ID input not found");
+    setInputValue(idInput, firstPersonId);
+    await act(async () => searchForm.requestSubmit());
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      4,
+      `/api/units/${unitId}/beneficiaries?page=1&mode=id&q=${firstPersonId}`,
+      expect.objectContaining({ method: "GET" }),
+    );
+    expect(container.textContent).toContain("Acesso não autorizado");
+    expect(container.textContent).not.toContain("Pessoa Sintética");
+  });
+
   it("clears previously displayed records when a search is denied", async () => {
     vi.spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(response(authorizedUnits))
@@ -425,6 +603,71 @@ describe("BeneficiariesClient", () => {
         button.textContent?.startsWith("Editar "),
       ),
     ).toBe(false);
+  });
+
+  it("locks the unit selector while a profile update is pending", async () => {
+    const twoUnits = {
+      ok: true,
+      units: [
+        { id: unitId, name: "Unidade A", code: null, status: "active" },
+        {
+          id: "6ba7b813-9dad-41d1-80b4-00c04fd430c8",
+          name: "Unidade B",
+          code: null,
+          status: "active",
+        },
+      ],
+    };
+    let finishPatch: ((value: Response) => void) | undefined;
+    const pendingPatch = new Promise<Response>((resolve) => {
+      finishPatch = resolve;
+    });
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(twoUnits))
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      )
+      .mockReturnValueOnce(pendingPatch)
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          canUpdate: true,
+          beneficiaries: [person],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const unitSelect = container.querySelector<HTMLSelectElement>(
+      'select:not([aria-label="Buscar beneficiário por"])',
+    );
+    const editButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Editar Pessoa Sintética",
+    );
+    await act(async () => editButton?.click());
+    const editForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Editar Pessoa Sintética"]',
+    );
+    if (!unitSelect || !editForm || !finishPatch)
+      throw new Error("Pending profile update controls not found");
+
+    await act(async () => {
+      editForm.requestSubmit();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const lockedWhileSaving = unitSelect.disabled;
+
+    await act(async () => {
+      finishPatch?.(response({ ok: true }));
+    });
+
+    expect(lockedWhileSaving).toBe(true);
+    expect(unitSelect.disabled).toBe(false);
   });
 
   it("updates only identity fields when the server grants permission", async () => {

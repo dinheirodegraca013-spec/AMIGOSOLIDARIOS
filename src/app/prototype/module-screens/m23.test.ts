@@ -68,4 +68,44 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       "A pré-visualização não registra turma",
     );
   });
+
+  it("limpa a proposta selecionada ao alterar os filtros", () => {
+    clickButton("Revisar proposta");
+    expect(container.textContent).toContain("Revisão da proposta:");
+
+    const search = container.querySelector<HTMLInputElement>("#m23-search");
+    if (!search) throw new Error("Pesquisa do catálogo não encontrada");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "Preparação profissional");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).not.toContain("Revisão da proposta:");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).not.toContain("Revisão da proposta:");
+  });
+
+  it("limpa os detalhes ao sair do catálogo e não os restaura ao voltar", () => {
+    clickButton("Revisar proposta");
+    expect(container.textContent).toContain("Revisão da proposta:");
+
+    clickButton("Planejamento de turmas");
+    clickButton("Catálogo demonstrativo");
+
+    expect(container.textContent).not.toContain("Revisão da proposta:");
+  });
 });

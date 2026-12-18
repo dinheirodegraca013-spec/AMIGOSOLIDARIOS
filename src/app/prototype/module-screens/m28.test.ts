@@ -30,6 +30,19 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function setSearch(value: string) {
+  const input = container.querySelector<HTMLInputElement>("#m28-demo-filter");
+  if (!input) throw new Error("Campo de busca não encontrado");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
 describe("protótipo M28 — controles financeiros informativos", () => {
   it("abre e fecha detalhes dos controles sem criar operações", () => {
     expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
@@ -57,5 +70,84 @@ describe("protótipo M28 — controles financeiros informativos", () => {
         button.textContent?.includes("Lançar pagamento"),
       ),
     ).toBe(false);
+  });
+
+  it("fecha detalhes quando a busca oculta e depois restaura um exemplo", () => {
+    clickButton("Receitas — fontes e recursos");
+    clickButton("Ver controles deste exemplo");
+    expect(container.textContent).toContain(
+      "Fonte, classificação e comprovante",
+    );
+
+    setSearch("sem correspondência");
+    expect(container.textContent).toContain(
+      "Nenhuma área demonstrativa corresponde aos filtros",
+    );
+    setSearch("");
+
+    expect(container.textContent).not.toContain(
+      "Fonte, classificação e comprovante",
+    );
+  });
+
+  it("reconcilia seleção de tela e detalhe quando os registros mudam", () => {
+    clickButton("Receitas — fontes e recursos");
+    clickButton("Ver controles deste exemplo");
+
+    const updatedModule = {
+      ...m28,
+      screens: [
+        "Visão geral demonstrativa",
+        "Despesas — solicitações e comprovantes",
+      ],
+      records: m28.records.filter((record) =>
+        record.values.type.startsWith("Despesa"),
+      ),
+    };
+    act(() =>
+      root.render(createElement(M28PrototypeScreen, { module: updatedModule })),
+    );
+
+    expect(
+      [...container.querySelectorAll("button")]
+        .find(
+          (button) =>
+            button.textContent?.trim() === "Visão geral demonstrativa",
+        )
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      1,
+    );
+    expect(container.textContent).not.toContain(
+      "Fonte, classificação e comprovante",
+    );
+
+    act(() => root.render(createElement(M28PrototypeScreen, { module: m28 })));
+    expect(container.textContent).not.toContain(
+      "Fonte, classificação e comprovante",
+    );
+  });
+
+  it("limpa a busca e a área selecionada em uma ação", () => {
+    clickButton("Receitas — fontes e recursos");
+    setSearch("sem correspondência");
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      0,
+    );
+
+    clickButton("Limpar filtros");
+
+    expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
+      5,
+    );
+    expect(
+      container.querySelector<HTMLInputElement>("#m28-demo-filter")?.value,
+    ).toBe("");
+    expect(
+      [...container.querySelectorAll("button")].find(
+        (button) => button.textContent?.trim() === "Limpar filtros",
+      )?.disabled,
+    ).toBe(true);
   });
 });

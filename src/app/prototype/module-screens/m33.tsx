@@ -272,13 +272,25 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
         aria-labelledby="m33-history-title"
         className="rounded-2xl border border-slate-200 bg-white p-5"
       >
-        <h2 className="font-semibold" id="m33-history-title">
-          Histórico desta sessão
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Registra somente as prévias abertas nesta tela; desaparece ao sair e
-          não representa envio ou entrega.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="font-semibold" id="m33-history-title">
+              Histórico desta sessão
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Registra somente as prévias abertas nesta tela; desaparece ao sair
+              e não representa envio ou entrega.
+            </p>
+          </div>
+          <button
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={previewHistory.length === 0}
+            onClick={() => setPreviewHistory([])}
+            type="button"
+          >
+            Limpar histórico desta sessão
+          </button>
+        </div>
         {previewHistory.length > 0 ? (
           <ol className="mt-4 space-y-2">
             {previewHistory.map(({ id, title }) => (

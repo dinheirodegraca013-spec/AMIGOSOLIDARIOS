@@ -23,6 +23,26 @@ afterEach(() => {
 });
 
 describe("protótipo M16 — seleção consistente ao filtrar", () => {
+  it("expõe nomes acessíveis e alterna os detalhes do exemplo", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    expect(openButton?.getAttribute("aria-label")).toBe(
+      "Ver detalhes de Equipe demonstrativa A",
+    );
+    expect(openButton?.getAttribute("aria-expanded")).toBe("false");
+
+    act(() =>
+      openButton?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+    expect(openButton?.getAttribute("aria-expanded")).toBe("true");
+    expect(openButton?.getAttribute("aria-label")).toBe(
+      "Fechar Equipe demonstrativa A",
+    );
+  });
+
   it("limpa os detalhes quando o filtro oculta o exemplo selecionado", () => {
     const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
       row.textContent?.includes("Equipe demonstrativa A"),
@@ -54,6 +74,67 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
     expect(container.querySelector("tbody")?.textContent).toContain(
       "Equipe demonstrativa B",
     );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+  });
+
+  it("fecha os detalhes ao trocar para outra seção do módulo", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    if (!openButton)
+      throw new Error("Botão do primeiro exemplo não encontrado");
+
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+
+    const occurrencesTab = [...container.querySelectorAll("nav button")].find(
+      (button) => button.textContent === "Ocorrências",
+    );
+    if (!occurrencesTab) throw new Error("Aba de ocorrências não encontrada");
+    act(() =>
+      occurrencesTab.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+    expect(container.textContent).toContain(
+      "Ocorrências — fluxo ainda não homologado",
+    );
+  });
+
+  it("não reabre detalhes após o registro sumir e voltar nos dados", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    if (!openButton)
+      throw new Error("Botão do primeiro exemplo não encontrado");
+
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+
+    const withoutSelectedRecord = {
+      ...m16,
+      records: m16.records.filter((record) => record.id !== "M16-demo-1"),
+    };
+    act(() =>
+      root.render(
+        createElement(M16PrototypeScreen, { module: withoutSelectedRecord }),
+      ),
+    );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+
+    act(() => root.render(createElement(M16PrototypeScreen, { module: m16 })));
     expect(container.textContent).not.toContain(
       "Detalhes do exemplo selecionado",
     );

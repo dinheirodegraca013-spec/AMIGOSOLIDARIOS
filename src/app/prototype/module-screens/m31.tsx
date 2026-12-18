@@ -32,24 +32,32 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
     ],
     [module.records],
   );
+  const effectiveCategoryFilter = categories.includes(categoryFilter)
+    ? categoryFilter
+    : "all";
+  const effectivePeriodFilter = periods.includes(periodFilter)
+    ? periodFilter
+    : "all";
   const filteredRecords = useMemo(
     () =>
       module.records.filter((record) => {
         const category = record.values.category ?? "Categoria não definida";
         const period = record.values.period ?? "Período não definido";
         return (
-          (categoryFilter === "all" || category === categoryFilter) &&
-          (periodFilter === "all" || period === periodFilter)
+          (effectiveCategoryFilter === "all" ||
+            category === effectiveCategoryFilter) &&
+          (effectivePeriodFilter === "all" || period === effectivePeriodFilter)
         );
       }),
-    [categoryFilter, module.records, periodFilter],
+    [effectiveCategoryFilter, effectivePeriodFilter, module.records],
   );
   const filteredTotal = filteredRecords.reduce(
     (total, record) => total + countFrom(record),
     0,
   );
   const maximum = Math.max(...filteredRecords.map(countFrom), 1);
-  const hasFilters = categoryFilter !== "all" || periodFilter !== "all";
+  const hasFilters =
+    effectiveCategoryFilter !== "all" || effectivePeriodFilter !== "all";
 
   function resetFilters() {
     setCategoryFilter("all");
@@ -124,7 +132,7 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
                 className="mt-1 block min-w-52 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m31-category-filter"
                 onChange={(event) => setCategoryFilter(event.target.value)}
-                value={categoryFilter}
+                value={effectiveCategoryFilter}
               >
                 <option value="all">Todas as categorias</option>
                 {categories.map((category) => (
@@ -140,7 +148,7 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
                 className="mt-1 block min-w-48 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m31-period-filter"
                 onChange={(event) => setPeriodFilter(event.target.value)}
-                value={periodFilter}
+                value={effectivePeriodFilter}
               >
                 <option value="all">Todos os períodos</option>
                 {periods.map((period) => (

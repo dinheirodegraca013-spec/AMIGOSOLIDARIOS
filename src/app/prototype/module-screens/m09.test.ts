@@ -23,6 +23,78 @@ afterEach(() => {
 });
 
 describe("protótipo M09 — registro local de atendimento", () => {
+  it("fecha os detalhes quando a busca oculta o exemplo selecionado", () => {
+    const viewButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver exemplo"),
+    );
+    if (!viewButton) throw new Error("Ação de detalhes não encontrada");
+
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo fictício");
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m09-demo-search");
+    if (!search) throw new Error("Busca demonstrativa não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "sem-correspondencia");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à pesquisa e ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("2 exemplo(s) visível(is)");
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+    expect(
+      container
+        .querySelector<HTMLButtonElement>("tbody button")
+        ?.getAttribute("aria-pressed"),
+    ).toBe("false");
+  });
+
+  it("filtra a fila pela situação e fecha detalhes que saem do resultado", () => {
+    const viewButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver exemplo"),
+    );
+    if (!viewButton) throw new Error("Ação de detalhes não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo fictício");
+
+    const filter = container.querySelector<HTMLSelectElement>(
+      "#m09-demo-status-filter",
+    );
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Aguardando retorno (candidato)";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("1 exemplo(s) visível(is)");
+    expect(container.textContent).toContain(
+      "Atendimento administrativo — exemplo",
+    );
+    expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
+  });
+
   it("adiciona atendimento fictício à fila e informa que não houve gravação real", () => {
     const form = container.querySelector<HTMLFormElement>("form");
     const selects = form?.querySelectorAll("select");
@@ -49,5 +121,44 @@ describe("protótipo M09 — registro local de atendimento", () => {
     expect(container.textContent).toContain(
       "Nenhuma pessoa real, API ou registro institucional foi alterado",
     );
+  });
+
+  it("não usa campos fora da allowlist administrativa para filtrar a fila", () => {
+    act(() => root.unmount());
+    const contaminatedModule = {
+      ...m09,
+      records: [
+        {
+          ...m09.records[0],
+          values: {
+            ...m09.records[0].values,
+            clinicalNote: "Fixture sintética: campo reservado de teste",
+          },
+        },
+      ],
+    };
+    root = createRoot(container);
+    act(() =>
+      root.render(
+        createElement(M09PrototypeScreen, { module: contaminatedModule }),
+      ),
+    );
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m09-demo-search");
+    if (!search) throw new Error("Busca demonstrativa não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "campo reservado de teste");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à pesquisa e ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Fixture sintética");
   });
 });

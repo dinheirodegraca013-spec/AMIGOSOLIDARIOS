@@ -137,7 +137,7 @@ describe("department candidate API", () => {
     });
   });
 
-  it("GET returns separate capability flags and exposes inactive rows for status managers", async () => {
+  it("GET does not read department rows for status managers without read capability", async () => {
     mocks.authorize.mockImplementation(async (_client, input) =>
       input.permissionCode === "institution.departments.status.update"
         ? { serverResolved: true }
@@ -145,6 +145,7 @@ describe("department candidate API", () => {
     );
     const response = await GET(request("GET"), unitContext);
     expect(response.status).toBe(200);
+    expect(mocks.from).not.toHaveBeenCalledWith("departments");
     expect(deptQuery.eq).not.toHaveBeenCalledWith("status", "active");
     expect(await response.json()).toMatchObject({
       ok: true,
@@ -152,6 +153,7 @@ describe("department candidate API", () => {
       canCreate: false,
       canUpdateMetadata: false,
       canUpdateStatus: true,
+      items: [],
     });
   });
 
@@ -277,6 +279,44 @@ describe("department candidate API", () => {
       version: 2,
     });
     expect(mocks.from).not.toHaveBeenCalledWith("user_department_assignments");
+  });
+
+  it("PATCH reports a stale version without returning department data", async () => {
+    deptQuery.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({
+        data: { id: departmentId, status: "active", version: 2 },
+        error: null,
+      });
+
+    const response = await PATCH(
+      request("PATCH", { name: "Novo nome", version: 1 }),
+      departmentContext,
+    );
+
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({
+      ok: false,
+      conflict: true,
+      currentVersion: 2,
+    });
+    expect(deptQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
+  });
+
+  it("PATCH returns not found when the department is outside the requested unit", async () => {
+    deptQuery.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: null, error: null });
+
+    const response = await PATCH(
+      request("PATCH", { name: "Novo nome", version: 1 }),
+      departmentContext,
+    );
+
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ ok: false });
+    expect(deptQuery.eq).toHaveBeenCalledWith("unit_id", unitId);
+    expect(deptQuery.eq).toHaveBeenCalledWith("version", 1);
   });
 
   it("PATCH fails closed before unit data when a requested capability is absent", async () => {

@@ -68,4 +68,28 @@ describe("protótipo M25 — filtros agregados de RH", () => {
       "Filtros da demonstração reiniciados",
     );
   });
+
+  it("compara os períodos com barras agregadas do escopo selecionado", () => {
+    const chart = container.querySelector('[role="img"]');
+    expect(chart?.getAttribute("aria-label")).toBe(
+      "Comparação fictícia entre os períodos atual e anterior",
+    );
+    expect(chart?.textContent).toContain("Anterior");
+    expect(chart?.textContent).toContain("12");
+    expect(chart?.textContent).toContain("10");
+
+    selectValue("m25-scope", "unit-a");
+
+    expect(chart?.textContent).toContain("7");
+    expect(chart?.textContent).toContain("6");
+    const ties = [...(chart?.querySelectorAll(".grid") ?? [])].find((row) =>
+      row.textContent?.includes("Vínculos"),
+    );
+    expect(
+      ties?.querySelector(".bg-emerald-700")?.getAttribute("style"),
+    ).toContain("100%");
+    expect(
+      ties?.querySelector(".bg-slate-400")?.getAttribute("style"),
+    ).toContain("85.71428571428571%");
+  });
 });

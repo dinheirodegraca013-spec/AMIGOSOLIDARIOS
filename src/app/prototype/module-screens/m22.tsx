@@ -38,6 +38,9 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = module.records.find(
     (record) => record.id === selectedId,
   );
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
   const currentFlow = Math.min(flowStep, module.flow.length - 1);
 
   return (
@@ -220,6 +223,18 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="search"
                 value={query}
               />
+              {query && (
+                <button
+                  className="mt-2 text-sm font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedId(null);
+                  }}
+                  type="button"
+                >
+                  Limpar filtro
+                </button>
+              )}
             </div>
           </div>
 

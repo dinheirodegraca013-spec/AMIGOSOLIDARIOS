@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   maybeSingle: vi.fn(),
   insert: vi.fn(),
   single: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
@@ -60,7 +61,7 @@ const origin = "http://127.0.0.1:3000";
 const userId = "11111111-1111-4111-8111-111111111111";
 const organizationId = "22222222-2222-4222-8222-222222222222";
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
-const routeClient = { from: mocks.from };
+const routeClient = { from: mocks.from, rpc: mocks.rpc };
 const query = {
   select: mocks.select,
   order: mocks.order,
@@ -72,6 +73,13 @@ const query = {
 
 function request() {
   return new NextRequest(`${origin}/api/units`, {
+    method: "GET",
+    headers: { Host: "127.0.0.1:3000" },
+  });
+}
+
+function queryRequest(search: string) {
+  return new NextRequest(`${origin}/api/units?${search}`, {
     method: "GET",
     headers: { Host: "127.0.0.1:3000" },
   });
@@ -115,6 +123,7 @@ beforeEach(() => {
     data: { id: unitId },
     error: null,
   });
+  mocks.rpc.mockReset().mockResolvedValue({ data: unitId, error: null });
   mocks.from.mockReset().mockReturnValue(query);
   mocks.createClient.mockReset().mockReturnValue(routeClient);
 });
@@ -128,6 +137,16 @@ describe("GET /api/units", () => {
     const response = await GET(request());
 
     expect(response.status).toBe(403);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("rejects unsupported query parameters before authentication or lookup", async () => {
+    const response = await GET(queryRequest("status=active&status=inactive"));
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ ok: false });
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.authorize).not.toHaveBeenCalled();
     expect(mocks.from).not.toHaveBeenCalled();
@@ -383,7 +402,7 @@ describe("POST /api/units", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
-  it("derives the singleton organization and returns only the created ID", async () => {
+  it("delegates the narrowly scoped create to the database RPC", async () => {
     const response = await POST(
       postRequest('{"name":"Unidade A","code":"UA-01"}'),
     );
@@ -394,16 +413,14 @@ describe("POST /api/units", () => {
       permissionCode: "institution.units.metadata.create",
       scope: { type: "institution" },
     });
-    expect(mocks.from).toHaveBeenNthCalledWith(1, "organizations");
-    expect(mocks.select).toHaveBeenNthCalledWith(1, "id");
-    expect(mocks.select).toHaveBeenNthCalledWith(2, "id");
-    expect(mocks.eq).toHaveBeenCalledExactlyOnceWith("singleton_key", true);
-    expect(mocks.from).toHaveBeenNthCalledWith(2, "units");
-    expect(mocks.insert).toHaveBeenCalledExactlyOnceWith({
-      organization_id: organizationId,
-      name: "Unidade A",
-      code: "UA-01",
-    });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_unit_metadata_create",
+      {
+        p_name: "Unidade A",
+        p_code: "UA-01",
+      },
+    );
+    expect(mocks.from).not.toHaveBeenCalled();
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
@@ -411,51 +428,26 @@ describe("POST /api/units", () => {
     const response = await POST(postRequest('{"name":"Unidade sem código"}'));
 
     expect(response.status).toBe(201);
-    expect(mocks.insert).toHaveBeenCalledExactlyOnceWith({
-      organization_id: organizationId,
-      name: "Unidade sem código",
-      code: null,
-    });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_unit_metadata_create",
+      {
+        p_name: "Unidade sem código",
+        p_code: null,
+      },
+    );
   });
 
-  it("does not insert if the singleton organization is missing or invalid", async () => {
-    mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
-
-    const missing = await POST(postRequest('{"name":"Unidade A"}'));
-
-    expect(missing.status).toBe(503);
-    expect(mocks.from).toHaveBeenCalledExactlyOnceWith("organizations");
-    expect(mocks.insert).not.toHaveBeenCalled();
-
-    mocks.from.mockClear();
-    mocks.maybeSingle.mockResolvedValueOnce({
-      data: { id: "invalid" },
-      error: null,
-    });
-    const invalid = await POST(postRequest('{"name":"Unidade A"}'));
-
-    expect(invalid.status).toBe(503);
-    expect(mocks.from).toHaveBeenCalledExactlyOnceWith("organizations");
-    expect(mocks.insert).not.toHaveBeenCalled();
-  });
-
-  it("maps duplicate code to 409 and keeps other database failures generic", async () => {
-    mocks.single.mockResolvedValueOnce({
-      data: null,
-      error: { code: "23505" },
-    });
+  it("maps duplicate codes and keeps other RPC failures generic", async () => {
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: "23505" } });
     const duplicate = await POST(
       postRequest('{"name":"Unidade A","code":"UA-01"}'),
     );
-    mocks.single.mockResolvedValueOnce({
-      data: null,
-      error: { code: "42501", message: "permission denied" },
-    });
-    const unavailable = await POST(postRequest('{"name":"Unidade A"}'));
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: "42501" } });
+    const forbidden = await POST(postRequest('{"name":"Unidade A"}'));
 
     expect(duplicate.status).toBe(409);
     expect(await duplicate.json()).toEqual({ ok: false });
-    expect(unavailable.status).toBe(503);
-    expect(await unavailable.text()).toBe('{"ok":false}');
+    expect(forbidden.status).toBe(503);
+    expect(await forbidden.text()).toBe('{"ok":false}');
   });
 });

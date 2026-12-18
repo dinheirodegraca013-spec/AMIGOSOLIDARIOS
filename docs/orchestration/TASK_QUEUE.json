@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-18T09:30:03Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -9,9 +9,31 @@
     "TESTING",
     "INTEGRATION",
     "TECHNICALLY_ACCEPTED",
+    "DONE",
     "HOMOLOGATED"
   ],
   "tasks": [
+    {
+      "id": "M02-ASSOCIATION-AUTH-STATE",
+      "module": "M02 service catalog",
+      "requirement": "clear stale service-department association data and controls after authorization denial",
+      "priority": "P1",
+      "owner": "m02_association_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing scoped association API/RPC",
+        "active-unit authorization"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/services/services-catalog.tsx",
+        "src/app/workspace/units/[unitId]/services/services-catalog.test.ts"
+      ],
+      "acceptance": "POST/PATCH 401 or 403 clears stale association data and actions; no access is granted and no data is persisted after denial",
+      "evidence": "Implemented in local commit 19e03ad on worktree based on PR #4 head b143e86; UI clears panel data/selection and shows denial notice.",
+      "commit": "19e03ad0ee8aa2f759a282760bef213195e21980",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "ServicesCatalog focused 14/14; Biome and git diff --check PASS. Database pgTAP not rerun; remote Supabase startup blocker unchanged."
+    },
     {
       "id": "FE-PROTOTYPE-001",
       "module": "M01-M37",
@@ -95,7 +117,7 @@
       "requirement": "candidate reception flow",
       "priority": "P1",
       "owner": "m05_reception_candidate",
-      "status": "IN_PROGRESS",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "M01",
         "M02",
@@ -107,10 +129,10 @@
         "supabase/migrations/20261214100000_m05_reception_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Prévia F01–F08 bloqueia envio até homologação; teste parametrizado 20/20 e CI #69 verde; persistência dos campos continua pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #45 SUCCESS; 159/159 testes focados integrados localmente; critérios completos de homologação pendentes."
+      "evidence": "M05 candidate check-in/out/history remains gated for hosted use; visit and event triggers independently require AAL2, active same-unit assignment and approved reception.visits.manage. Grants/policies remain closed. CI #186 passed isolated migrations/pgTAP and all jobs; PR #4 fa21c68.",
+      "commit": "fa21c68b82d8012014041596943f4ad54e48beec",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4 (integrated candidate)",
+      "tests": "CI #186 SUCCESS: application; isolated Supabase migrations/seed and pgTAP (M05 plan 28, including 4 trigger-denial assertions); Auth/MFA/recovery, races; Gitleaks. Static count 28/28 and diff-check PASS."
     },
     {
       "id": "M07-001",
@@ -127,13 +149,16 @@
       "files": [
         "src/app/api/units/[unitId]/requests/**",
         "src/app/workspace/units/[unitId]/requests/**",
-        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
+        "supabase/migrations/20261214110000_m07_requests_candidate.sql",
+        "supabase/migrations/20261215070000_m07_request_create_scope_candidate.sql",
+        "supabase/migrations/20261217110000_m07_request_trigger_scope_guard.sql",
+        "supabase/tests/03_m07_request_create_scope_candidate.test.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "CI #45 aprovou app e pgTAP para fluxo candidato atômico; acesso e homologação ainda fechados.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
+      "evidence": "Closed candidate remains fail-closed. CI #205 passed migrations/seed and pgTAP with 21 planned assertions; CI #206 passed application, migrations/seed, pgTAP, Auth MFA/recovery, M01/M03 races, the M07 two-session initial-event race, and Gitleaks. Race invariant: one initial event committed, concurrent duplicate rejected. No hosted grants, policies, migration, data, or Production changes.",
+      "commit": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #205 run 49993755494 SUCCESS; CI #206 run 49994943227 SUCCESS in all three jobs, including the M07 event-race script."
     },
     {
       "id": "M08-001",
@@ -153,10 +178,10 @@
         "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
       ],
       "acceptance": "candidate closed pending approval",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
+      "evidence": "Endpoint continua fail-closed (403); em 2026-12-15 a interação sintética M08 passou a fechar por Escape. Sem API operacional, escrita, grants ou homologação.",
       "commit": "63522577653d1a6afba99738f75372bd687901a9",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
+      "tests": "M08 foco 4/4, Biome, typecheck e diff-check PASS; CI #143/#144: aplicação SUCCESS, Supabase startup FAILURE antes de migrations/pgTAP."
     },
     {
       "id": "GATES-001",
@@ -295,16 +320,18 @@
       "owner": "root",
       "status": "BLOCKED",
       "depends_on": [
-        "Supabase DEV admin: disable public signup"
+        "D-08: Supabase DEV admin disables public signup and verifies supported password protections"
       ],
       "files": [
         "src/app/api/ready/route.ts"
       ],
       "acceptance": "/api/ready returns 200 only after hosted DEV config has signup disabled and other checks pass",
-      "evidence": "Vercel Preview /api/ready HTTP 503 verificado às 12:32:41Z; publicSignupPolicy=enabled. Requer admin Supabase DEV.",
+      "evidence": "Latest Auth configuration evidence: read-only recheck 2026-12-17 showed public signup enabled and leaked-password protection disabled (current plan reported unsupported); no Auth setting was changed. DEV database read-only recheck 2026-12-18: 5 migrations, 0 operational public tables, 1 private recovery table with 0 rows. D-08 records the admin decision; connector does not expose an Auth update operation.",
       "commit": null,
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Preview readiness snapshot 2026-12-14T12:32:41Z"
+      "tests": "Consulta Supabase somente leitura 2026-12-15; CI #141 Supabase startup falhou antes das migrations.",
+      "blocker": "A conexão disponível não oferece operação de configuração Auth; controle deve permanecer sem alteração até ferramenta/autoridade apropriada.",
+      "next_step": "Manter o achado documentado e revalidar após mudança administrativa autorizada; não alterar configuração por UI sem confirmação específica."
     },
     {
       "id": "CI-003",
@@ -652,7 +679,7 @@
       "requirement": "prevenir sobrescrita concorrente de dados do perfil central sem duplicar PII nem abrir permissões",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [
         "CI local Supabase start/replay migration"
       ],
@@ -665,12 +692,12 @@
         "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
       ],
       "acceptance": "duas atualizações concorrentes com a mesma versão não sobrescrevem dados; resposta obsoleta 412 e UI atualizável; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudança",
-      "evidence": "Código candidato publicado em fba5e72; controles 412/auditoria mínima preservados. Local: 1074 Vitest, 31 Node, lint/typecheck e build webpack passaram; SQL aguarda novo CI.",
-      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
+      "evidence": "CI #151 validou migrations/seed, pgTAP, Auth/MFA/recovery E2E e corrida M03 em duas sessões no stack isolado; uma escrita v1→v2, concorrente obsoleta sem sobrescrita, auditoria append-only. Candidato local apenas; DEV hospedado continua sem tabelas operacionais e grants/policies fechados.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-      "blocker": "CI run 49347560223 falhou no startup Supabase; a causa foi unclassified. Próximo CI precisa executar 01x/01B e validar migrações.",
-      "next_step": "Recuperar diagnóstico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
+      "tests": "CI #151: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+      "blocker": "Persistência hospedada e habilitação do fluxo aguardam schema DEV e homologação institucional; nenhuma alteração hosted foi feita.",
+      "next_step": "Manter rota/controles fail-closed; avançar somente após schema e autorização institucional apropriados."
     },
     {
       "id": "CI-STARTUP-DIAGNOSTIC-002",
@@ -697,19 +724,17 @@
       "requirement": "provar atualização otimista simultânea em duas sessões com auditoria mínima",
       "priority": "P0",
       "owner": "m03_concurrency_test",
-      "status": "INTEGRATION",
-      "depends_on": [
-        "CI-STARTUP-DIAGNOSTIC-002"
-      ],
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
       "files": [
         "scripts/e2e/03-m03-profile-update-race.sh",
         ".github/workflows/ci.yml"
       ],
       "acceptance": "uma escrita v1→v2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "Script agora exige SIGS_LOCAL_DB_PASSWORD; workflow extrai apenas do DB_URL do Supabase local depois de validar host/porta e mascara valor. bash -n PASS; SQL race ainda não rodou.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "execução SQL pendente no próximo CI"
+      "evidence": "CI #151 executou a corrida PostgreSQL de duas sessões: atualização única, concorrente obsoleta rejeitada, auditoria append-only preservada e fixtures sintéticas limpas.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #151 PASS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244"
     },
     {
       "id": "GOV-CHECKPOINT-INTEGRITY-002",
@@ -862,7 +887,7 @@
       "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
@@ -871,12 +896,12 @@
         "scripts/ci/summarize-supabase-start-failure.mjs"
       ],
       "acceptance": "startup Supabase passa e suíte de banco/pgTAP/Auth/MFA/corridas termina ou evidência sanitizada identifica falha raiz",
-      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
+      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplicação e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagnóstico sanitizado: exitCode 1, Docker disponível, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda não observáveis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada. CI #153–#155 iniciaram a stack; #155 concluiu aplicação, migrations/pgTAP, Auth/MFA e corridas com sucesso em 2026-12-15. Isso confirma recuperação observada e repetida, mas não identifica a causa das falhas históricas intermitentes. CI #156 também passou a inicialização, migrations/pgTAP, Auth/MFA/corridas, aplicação e Gitleaks (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); a causa exata das falhas históricas intermitentes continua desconhecida.",
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
-      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
-      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.; CI #155 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49653242295; CI #156 SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230",
+      "blocker": "Nenhum bloqueio aos testes atuais; causa raiz da intermitência histórica não classificada.",
+      "next_step": "Se o startup voltar a falhar, capturar somente diagnóstico sanitizado por etapa; não repetir tentativa sem evidência nova."
     },
     {
       "id": "FE-M05-F01-F08-INTERACTIVE",
@@ -921,10 +946,8 @@
       "requirement": "validar localmente e publicar diagnóstico seguro e correção de teclado/foco",
       "priority": "P0",
       "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "CI-STARTUP-DIAG-005"
-      ],
+      "status": "DONE",
+      "depends_on": [],
       "files": [
         ".github/workflows/ci.yml",
         "package.json",
@@ -935,10 +958,10 @@
         "docs/orchestration/**"
       ],
       "acceptance": "checks locais passam; arquivos publicados com integridade e CI remoto observado sem alterar main/Production.",
-      "evidence": "Local checks pass: Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check. Commit e6efd3d published; all 10 local/remote blobs match. CI #119 app/Gitleaks PASS, database startup FAILURE; Vercel selected Preview READY. See EXECUTION_METRICS.",
+      "evidence": "Acceptance met: local Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check passed; commit e6efd3d was published with all 10 local/remote blobs matching; CI #119 was observed; no main/Production change. Its database startup failure remains separately tracked by CI-STARTUP-DIAG-005. Later PR #4 head cae3298 passed application, local M01-M07 preflight, isolated migrations/pgTAP and security jobs.",
       "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
       "pr": "Draft PR #2",
-      "tests": "Local suite PASS; CI #119 database startup blocker."
+      "tests": "Local suite PASS; CI #119 observed (app/Gitleaks PASS, database startup failure recorded separately); latest PR #4 CI head cae3298 all jobs PASS."
     },
     {
       "id": "FE-INTERACTION-002",
@@ -958,6 +981,757 @@
       "commit": "1880199820d01f84aac1042941fe87c5a76aea75",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
       "tests": "Local Vitest 1188/1188, Node 39/39, Biome 331, typecheck/build/diff-check PASS. CI #125 app/Gitleaks SUCCESS, DB startup FAILURE."
+    },
+    {
+      "id": "FE-LOGIN-PROTOTYPE-ENTRY-001",
+      "module": "M01-M37",
+      "requirement": "navegação a partir do login para demonstrações públicas com dados sintéticos",
+      "priority": "P1",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/login-form.tsx",
+        "src/app/login-form.test.ts"
+      ],
+      "acceptance": "link acessível com aviso explícito de dados fictícios, sem persistência e sem dados reais",
+      "evidence": "Publicado no Draft PR #4; commit 871f562.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest 1195/1195; Biome; typecheck; build 69 rotas; CI #131 app SUCCESS."
+    },
+    {
+      "id": "M03-IDENTITY-INTERNAL-ID-SEARCH-001",
+      "module": "M03",
+      "requirement": "pesquisar cadastro central por nome ou ID interno exato",
+      "priority": "P1",
+      "owner": "m03_beneficiary_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M01 authorization"
+      ],
+      "files": [
+        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
+        "src/app/workspace/beneficiaries/data-contract.ts",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
+        "src/app/workspace/beneficiaries/data-contract.test.ts"
+      ],
+      "acceptance": "ID deve ser UUID completo; chamada usa endpoint existente e trata 403 removendo resultados anteriores; CPF/telefone não são habilitados",
+      "evidence": "Draft PR #4; implementação e testes de componente; CI #131 application SUCCESS.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "36 testes focados; Vitest 1195/1195; typecheck e Biome PASS."
+    },
+    {
+      "id": "M04-INDICATION-DEMO-STATE-001",
+      "module": "M04",
+      "requirement": "manter a identidade fictícia selecionada coerente na prévia de indicação",
+      "priority": "P2",
+      "owner": "m04_referral_ui",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "D00-02/03/16 para persistência operacional"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m04.tsx",
+        "src/app/prototype/module-screens/m04.test.ts"
+      ],
+      "acceptance": "simulação local preserva a pessoa selecionada e filtros limpam estado inválido; não escreve dados",
+      "evidence": "Draft PR #4; somente preview de dados fictícios; M04 operacional segue BLOCKED.",
+      "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "2 testes focados; suíte geral e CI da aplicação passaram."
+    },
+    {
+      "id": "CI-SUPABASE-STARTUP-ROOT-CAUSE-001",
+      "module": "CI",
+      "requirement": "obter causa classificada para falha de inicialização do Supabase local sem expor logs/segredos",
+      "priority": "P0",
+      "owner": "orquestrador",
+      "status": "BLOCKED",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/summarize-supabase-start-failure.mjs",
+        "scripts/ci/summarize-supabase-start-failure.test.mjs"
+      ],
+      "acceptance": "diagnóstico sanitizado identifica etapa/causa permitida; só então migrations, pgTAP, Auth/MFA e corridas voltam a executar; não publicar saída bruta",
+      "evidence": "CI #137: Docker daemon available; Supabase CLI exit 1; sanitized output says 4,271 bytes and unclassified; no services recognized. Local environment has Supabase CLI 3.6.0 but no Docker. Raw CLI output is withheld, so exact cause cannot be inferred. Atualização 2026-12-15: CI #148–#151 iniciou o stack; #151 concluiu migrations, pgTAP, Auth/MFA e corridas com sucesso. A falha de startup anterior é intermitente e sua causa exata continua não classificada. Current PR CIs #205/#206/#207 (runs 49993755494, 49994943227, 49996079106) all completed successfully, including Supabase stack startup and migrations. No new failure signature exists to classify; historical root cause remains unknown.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #205, #206 e #207: stack/migrations/database SUCCESS; não demonstram a causa das falhas históricas.",
+      "blocker": "Falha histórica não reproduzida nos últimos três CIs verdes; a saída bruta antiga não foi retida, portanto não há evidência para identificar sua causa exata.",
+      "next_step": "Reabrir somente se um novo CI falhar no startup; classificar apenas a etapa/categoria sanitizada, sem expor logs brutos."
+    },
+    {
+      "id": "FE-PROTOTYPE-SWEEP-20261215",
+      "module": "M01–M37",
+      "requirement": "Revisar e validar as interações das 37 telas demonstrativas após auditoria de prioridade frontend",
+      "priority": "P0",
+      "owner": "Codex orchestrator + 37 module agents",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/m05-reception-demo.test.ts",
+        "src/app/prototype/m05-reception-demo.tsx",
+        "src/app/prototype/module-screens/m01.test.ts",
+        "src/app/prototype/module-screens/m01.tsx",
+        "src/app/prototype/module-screens/m02.test.ts",
+        "src/app/prototype/module-screens/m04.test.ts",
+        "src/app/prototype/module-screens/m04.tsx",
+        "src/app/prototype/module-screens/m06.test.ts",
+        "src/app/prototype/module-screens/m06.tsx",
+        "src/app/prototype/module-screens/m08.test.ts",
+        "src/app/prototype/module-screens/m09.test.ts",
+        "src/app/prototype/module-screens/m09.tsx",
+        "src/app/prototype/module-screens/m14.test.ts",
+        "src/app/prototype/module-screens/m14.tsx",
+        "src/app/prototype/module-screens/m15.test.ts",
+        "src/app/prototype/module-screens/m15.tsx",
+        "src/app/prototype/module-screens/m16.test.ts",
+        "src/app/prototype/module-screens/m16.tsx",
+        "src/app/prototype/module-screens/m19.test.ts",
+        "src/app/prototype/module-screens/m19.tsx",
+        "src/app/prototype/module-screens/m20.test.ts",
+        "src/app/prototype/module-screens/m20.tsx",
+        "src/app/prototype/module-screens/m21.test.ts",
+        "src/app/prototype/module-screens/m23.test.ts",
+        "src/app/prototype/module-screens/m23.tsx",
+        "src/app/prototype/module-screens/m24.test.ts",
+        "src/app/prototype/module-screens/m24.tsx",
+        "src/app/prototype/module-screens/m27.test.ts",
+        "src/app/prototype/module-screens/m27.tsx",
+        "src/app/prototype/module-screens/m28.test.ts",
+        "src/app/prototype/module-screens/m28.tsx",
+        "src/app/prototype/module-screens/m29.test.ts",
+        "src/app/prototype/module-screens/m29.tsx",
+        "src/app/prototype/module-screens/m30.test.ts",
+        "src/app/prototype/module-screens/m31.test.ts",
+        "src/app/prototype/module-screens/m32.test.ts",
+        "src/app/prototype/module-screens/m32.tsx",
+        "src/app/prototype/module-screens/m34.test.ts",
+        "src/app/prototype/module-screens/m34.tsx",
+        "src/app/prototype/module-screens/m35.test.ts",
+        "src/app/prototype/module-screens/m37.test.ts",
+        "src/app/prototype/module-screens/m37.tsx",
+        "src/lib/prototype/modules/m24.ts"
+      ],
+      "acceptance": "37 módulos revisados individualmente; estados coerentes com filtros; campos/ações bloqueados permanecem bloqueados; dados exclusivamente sintéticos; suíte e build passam",
+      "evidence": "Publicado no Draft PR #4, commit b3dc0d74a0e2fa84427afa667893028a9730bf5b. CI #133: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local; testes de banco ignorados.",
+      "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest 1219/1219; Node 39/39; Biome 332 files; TypeScript PASS; Next build PASS (69 paths); CI #133 application/Gitleaks PASS, database startup FAILURE."
+    },
+    {
+      "id": "CI-DEDUPLICATION-001",
+      "module": "CI",
+      "requirement": "evitar executar duas vezes os mesmos jobs em push de branch e pull_request",
+      "priority": "P1",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance": "branches de trabalho verificadas uma vez por pull_request; pushes em main continuam validados",
+      "evidence": "Workflow 90dfe restringe push a main e mantém pull_request. Uma execução #137 foi observada no commit.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Commit 90dfe: uma única execução de CI #137; app/Gitleaks PASS."
+    },
+    {
+      "id": "FE-PROTOTYPE-METADATA-001",
+      "module": "M01–M37",
+      "requirement": "cada página demonstrativa apresenta título e descrição próprios",
+      "priority": "P2",
+      "owner": "orquestrador",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/[moduleId]/page.tsx"
+      ],
+      "acceptance": "37 títulos gerados a partir do módulo; aviso de demonstração preservado",
+      "evidence": "Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb retornou M01/M05 HTTP 200 com título próprio. Head 90dfe aguarda deploy por limite diário da Vercel.",
+      "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #137 application SUCCESS; build local 69 rotas; spot check remoto M01/M05."
+    },
+    {
+      "id": "SIGS-M03-M05-DEEPLINK-001",
+      "module": "M03/M05",
+      "requirement": "Integra a navegação de cadastro à recepção com validação e busca autorizada.",
+      "priority": "P0",
+      "owner": "integration",
+      "status": "DONE",
+      "depends_on": [],
+      "acceptance": "Somente UUIDs na URL; M05 valida e consulta por GET autorizado; nenhum check-in automático.",
+      "evidence": "Commit 1223bbe; teste cruzado focal 25/25; Biome e diff-check."
+    },
+    {
+      "id": "SIGS-M03-M07-PGTAP-JOURNEY-001",
+      "module": "M03-M07",
+      "requirement": "Validar jornada sintética candidata em pgTAP.",
+      "priority": "P0",
+      "owner": "database/CI",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "CI-SUPABASE-START-ROOT-CAUSE"
+      ],
+      "acceptance": "Executar identity/check-in/queue/transfer/history/request e verificar permissões.",
+      "evidence": "CI #151 aplicou migrations/seed e aprovou pgTAP da jornada candidata M03–M07 no Supabase local isolado. Não comprova uso autenticado com grants/policies hospedados nem UI ponta a ponta.",
+      "commit": "f241fa217a30fc72504e0f63e5ad8eb32a72d3cc",
+      "tests": "CI #151 PASS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244",
+      "blocker": "DEV hospedado sem tabelas operacionais públicas; grants, policies e homologação permanecem fechados.",
+      "next_step": "Retomar E2E autenticado apenas após provisionamento/homologação institucional do schema DEV."
+    },
+    {
+      "id": "CI-SUPABASE-START-ROOT-CAUSE",
+      "module": "CI",
+      "requirement": "Reproduzir e corrigir causa do startup Supabase sem enfraquecer segurança.",
+      "priority": "P0",
+      "owner": "infrastructure",
+      "status": "BLOCKED",
+      "depends_on": [],
+      "acceptance": "Migrations e pgTAP executam e passam no CI.",
+      "evidence": "CI #220 and #221 passed Supabase startup, migrations, pgTAP, Auth/MFA and race jobs in isolated CI. The historical intermittent startup cause remains unknown and has not reproduced; no additional speculative fix is justified.",
+      "tests": "CI #151 stack/migrations/pgTAP/Auth/MFA/corridas SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244; nenhum diagnóstico bruto divulgado.",
+      "blocker": "No active startup failure. Root cause of historical intermittent CI startup failures is unknown; task only resumes if a new failure appears.",
+      "next_step": "If a future CI startup fails, inspect its sanitized step-level evidence once and classify the new failure; do not repeat successful startup or speculate."
+    },
+    {
+      "id": "SIGS-CORE-DEV-E2E-001",
+      "module": "M01-M11",
+      "requirement": "Completar jornada sintética persistida em DEV com permissões verificadas.",
+      "priority": "P0",
+      "owner": "integration",
+      "status": "BLOCKED",
+      "depends_on": [
+        "SIGS-DEV-OPERATIONAL-SCHEMA",
+        "SIGS-INSTITUTIONAL-GATES"
+      ],
+      "acceptance": "Login ao histórico funcional com persistência DEV, regras e autorizações validadas.",
+      "evidence": "CI #151 and Actions run 50263413554 validate candidate migrations/pgTAP/Auth/MFA/races only in disposable local Supabase. Run 50263413554 passed synthetic local Auth/MFA and M01/M03/M07 two-session races; it does not prove the browser-to-database operational journey. Read-only hosted DEV recheck 2026-12-18: 5 migrations through 20261211211621, 0 operational public tables, 1 private recovery table with 0 rows. No hosted writes; Production unchanged. The M03 RPC remains non-executable by API roles; RBAC/RLS/grants and hosted migration approval remain closed under D-02/D-03/D-04.",
+      "tests": "Actions run 50263413554: application, isolated migrations/pgTAP, Auth/MFA/recovery, M01/M03/M07 races and secret checks passed; isolated candidate evidence only, no hosted E2E browser journey.",
+      "blocker": "A política do repositório exige aprovação específica antes de aplicar migrations hospedadas; schema operacional ausente e caminho RBAC/EXECUTE permanece fechado. Sem grants/policies ou produção.",
+      "next_step": "Continuar preparação local/CI fail-closed; aplicar schema hosted apenas após aprovação específica do lote e reconciliação versionada do histórico."
+    },
+    {
+      "id": "M05-M06-CHECKIN-QUEUE-LINK",
+      "module": "M05 reception → M06 queue",
+      "requirement": "manual handoff from a successful reception check-in to a unit-scoped beneficiary prefill in the queue",
+      "priority": "P1",
+      "owner": "root + m06_prefill_beneficiary",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing M05 check-in API",
+        "existing same-unit M06 beneficiary detail API",
+        "M01/M02 authorization gates"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
+        "src/app/workspace/units/[unitId]/queue/page.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.tsx"
+      ],
+      "acceptance": "after check-in, user can navigate manually; M06 revalidates beneficiary through authorized same-unit GET; no queue entry is created until explicit user submission",
+      "evidence": "O handoff manual M05→M06 foi publicado no commit a7946aebdf68282045d4623f63ce84f4bc038316; CI #154 aprovou aplicação, migrations/pgTAP e Gitleaks. Refinamentos locais de aviso/seleção seguem em tarefa separada e ainda aguardam CI. Hosted DEV/Production inalterados.",
+      "commit": "a7946aebdf68282045d4623f63ce84f4bc038316",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "CI #154 SUCCESS; local focado 41/41; Vitest 1283/1283; Node 39/39; Biome; TypeScript; diff-check"
+    },
+    {
+      "id": "M03-M05-CREATE-RECEPTION-LINK",
+      "module": "M03 beneficiary identity → M05 reception",
+      "requirement": "offer a manual reception handoff after authorized beneficiary creation",
+      "priority": "P1",
+      "owner": "m03_created_to_reception",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing AAL2/RBAC-gated beneficiary POST",
+        "M05 same-unit detail GET"
+      ],
+      "files": [
+        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
+        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts"
+      ],
+      "acceptance": "show reception link only for a valid UUID returned by the successful create response; M05 revalidates it; never check in automatically",
+      "evidence": "Local commit b7e7caa65faf3ea8a97c51672666ba412a7d6e1c (integrated locally as 76b5f59). Focal tests 22/22; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome 7 files, TypeScript and diff-check PASS. CI #156 SUCCESS (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); PR #4 permanece Draft. O escopo continua candidato, sem acesso operacional hospedado.",
+      "commit": "76b5f59",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "M03 focal 22/22; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check; CI #156 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230"
+    },
+    {
+      "id": "M06-DEEPLINK-UX-FAIL-CLOSED",
+      "module": "M06 queue",
+      "requirement": "surface malformed/duplicate beneficiary links and preserve manual selection across delayed lookup",
+      "priority": "P1",
+      "owner": "m05_m06_security_review",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M06 unit-scoped authorized beneficiary GET"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/queue/page.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.test.ts"
+      ],
+      "acceptance": "invalid or duplicated beneficiaryId displays a warning in the actual page flow; a late GET never overrides user input; no unauthorized fetch or automatic POST",
+      "evidence": "Local commit 99c656cbe26947702688362efdc74beab011ce36. Queue/reception focused tests 43/43; combined M03/M05/M06 65/65; full Vitest 1288/1288; Biome, TypeScript and diff-check PASS. CI #156 SUCCESS (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230); PR #4 permanece Draft. O escopo continua candidato, sem acesso operacional hospedado.",
+      "commit": "99c656cbe26947702688362efdc74beab011ce36",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "M05/M06 focused 43/43; combined focal 65/65; full Vitest 1288/1288; Biome; TypeScript; diff-check; CI #156 SUCCESS https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230"
+    },
+    {
+      "id": "M03-IDENTITY-CREATE-RPC-CANDIDATE",
+      "module": "M03 beneficiary identity",
+      "requirement": "replace the direct table insert with a narrow atomic DB RPC that independently enforces AAL2, active unit assignment, and approved unit-scoped identity-create permission",
+      "priority": "P1",
+      "owner": "m03_create_rpc_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing M03 candidate schema and permission catalog",
+        "institutional approval before any API EXECUTE grant"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/beneficiaries/route.ts",
+        "src/app/api/units/[unitId]/beneficiaries/route.test.ts",
+        "supabase/migrations/20261215060000_m03_beneficiary_create_rpc_candidate.sql",
+        "supabase/tests/02_m03_beneficiary_create_rpc_candidate.test.sql"
+      ],
+      "acceptance": "API calls an atomic candidate RPC; DB derives actor and checks exact scope; RLS/table access/policies and RPC EXECUTE remain closed for all API roles",
+      "evidence": "Commit local 0032ce9 + 98fc1e5 publicado no head 3f84c73d80563764012c806cebbedcc5499019d5. Testes de rota 54/54, TypeScript, Biome e diff-check PASS; CI #156 SUCCESS: migrations/pgTAP (inclui current_user=postgres), Auth/MFA/corridas, aplicação e Gitleaks. https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230. RPC e tabela seguem sem grants para papéis API; candidato não operacional.",
+      "commit": "3f84c73d80563764012c806cebbedcc5499019d5",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Rota 54/54; TypeScript, Biome, diff-check PASS; CI #156 SUCCESS em aplicação, migrations/pgTAP, Auth/MFA/corridas e Gitleaks: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230",
+      "blocker": "Acesso operacional permanece fechado; qualquer grant EXECUTE depende de aprovação institucional.",
+      "next_step": "Manter EXECUTE revogado até homologação; só então avaliar o fluxo autorizado de ativação em DEV."
+    },
+    {
+      "id": "M01-UNIT-METADATA-CREATE-RPC-CANDIDATE",
+      "module": "M01 organization units",
+      "requirement": "Prepare the narrowly scoped unit metadata create path as a fail-closed candidate",
+      "priority": "P1",
+      "owner": "m01_backend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "CI #199 full isolated validation",
+        "institutional approval of authority and field allowlist before activation"
+      ],
+      "files": [
+        "src/app/api/units/route.ts",
+        "supabase/migrations/20261217120000_m01_unit_metadata_create_rpc_candidate.sql",
+        "supabase/tests/05_m01_unit_metadata_create_rpc_candidate.test.sql"
+      ],
+      "acceptance": "POST delegates only name/code to the candidate RPC; database repeats AAL2 and exact approved institution RBAC checks under FOR SHARE; RPC/table grants and policies remain closed",
+      "evidence": "PR #4 candidate commit 4077e3e. API unit tests 26/26. CI #199 passed application, isolated migrations/seed, pgTAP (14/14), Auth/MFA/recovery, races, and Gitleaks. Security review found no bypass; the route remains non-operational until an approved RBAC read path/grants and institutional authority/field allowlist exist. No hosted DEV or Production writes. M01 interface regression: duplicate success live announcement removed; units-list 26/26, Biome PASS.",
+      "commit": "4077e3e77ac4b98878f5b3c546cd0d6eec20be4e",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest 26/26; Biome and TypeScript PASS; CI #199 SUCCESS; pgTAP assertions 14/14."
+    },
+    {
+      "id": "M01-UNIT-LIST-STATUS-ANNOUNCEMENT",
+      "module": "M01 organization units UI",
+      "requirement": "Announce a successful unit creation only once to assistive technology",
+      "priority": "P2",
+      "owner": "m01_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/workspace/units/units-list.tsx",
+        "src/app/workspace/units/units-list.test.ts"
+      ],
+      "acceptance": "One status region announces successful creation; authorization failure still clears/does not announce success; no database or access behavior changes",
+      "evidence": "Regression fixed: removed the duplicate live region. Focused units-list tests 26/26 and Biome passed locally; CI #201 passed application, isolated migrations/seed, pgTAP, Auth/MFA/recovery, races and Gitleaks. UI interaction only, no operational persistence.",
+      "tests": "Vitest units-list 26/26; Biome PASS."
+    },
+    {
+      "id": "M11-STALE-DETAIL-ANNOUNCEMENT",
+      "module": "M11 schedule demonstration UI",
+      "requirement": "Clear the live detail announcement when a filter or week reset closes the selected event",
+      "priority": "P2",
+      "owner": "m11_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m11.tsx",
+        "src/app/prototype/module-screens/m11.test.ts"
+      ],
+      "acceptance": "Changing service/unit/professional filter and resetting demo week clears selection and stale aria-live detail message; no booking or persistence is added",
+      "evidence": "Regression fixed in synthetic schedule. Focused M11 test 4/4; combined M01/M11 tests 30/30; Biome and diff-check passed locally. CI #201 passed application, isolated migrations/seed, pgTAP, Auth/MFA/recovery, races and Gitleaks.",
+      "tests": "Vitest M11 4/4 (combined run 30/30); Biome PASS."
+    },
+    {
+      "id": "M02-KEYBOARD-TABS-001",
+      "module": "M02 service catalog",
+      "requirement": "operar abas do protótipo por teclado com foco e seleção coerentes",
+      "priority": "P1",
+      "owner": "ui_next_gap",
+      "status": "DONE",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "ArrowLeft/ArrowRight movem foco e aba com retorno circular; aria-selected/tabIndex seguem a aba ativa e avisos obsoletos são limpos; sem persistência.",
+      "evidence": "Implementado localmente; CI #208 do head anterior SUCCESS. Published in PR #4 by fast-forward; tree 9970c8071aebe9ce52973bc513514be2ba08961a; CI #209 SUCCESS.",
+      "tests": "Vitest 5/5; Biome 2 arquivos; typecheck e git diff --check PASS. Aguardando checkpoint e CI do novo head. CI #209 run 50001113311: application, migrations/pgTAP and Gitleaks SUCCESS.",
+      "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4"
+    },
+    {
+      "id": "M07-DETAIL-FAIL-CLOSED-TEST-001",
+      "module": "M07 requests",
+      "requirement": "fixar por teste o contrato fechado de leitura do detalhe da solicitação",
+      "priority": "P1",
+      "owner": "api_next_gap",
+      "status": "DONE",
+      "depends_on": [
+        "homologação institucional de RBAC permanece pendente"
+      ],
+      "files": [
+        "src/app/api/units/[unitId]/requests/[requestId]/route.test.ts"
+      ],
+      "acceptance": "UUID/query inválidos retornam 400 antes da autorização; caso válido sem permissão retorna 403, sem consultar banco nem expor detalhe; rota e grants não mudam.",
+      "evidence": "Teste local novo; nenhum acesso operacional foi habilitado. Published in PR #4 by fast-forward; tree 9970c8071aebe9ce52973bc513514be2ba08961a; CI #209 SUCCESS.",
+      "tests": "Vitest 4/4; Biome, typecheck e diff-check PASS. Aguardando checkpoint e CI do novo head. CI #209 run 50001113311: application, migrations/pgTAP and Gitleaks SUCCESS.",
+      "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4"
+    },
+    {
+      "id": "M02-DRAFT-DIALOG-FOCUS-001",
+      "module": "M02 service catalog",
+      "requirement": "manter o foco no diálogo de rascunho local e devolvê-lo ao acionador ao fechar",
+      "priority": "P2",
+      "owner": "m01_m02_delivery",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; apenas protótipo local sintético"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "foco inicial no diálogo, Tab/Shift+Tab confinados, Escape fecha e restaura foco; sem persistência ou chamada de API.",
+      "evidence": "Publicado no PR #4, commit 8849052a046f897189e8b606f0edb67cb96c70ce; CI #220 SUCCESS.",
+      "tests": "Vitest combinado M02+M05 39/39; TypeScript, Biome e diff-check PASS; CI #220 SUCCESS."
+    },
+    {
+      "id": "M05-CHECKOUT-DENIAL-CLEAR-001",
+      "module": "M05 reception",
+      "requirement": "remover lista/paginação previamente autorizada após 401/403 em leitura ou check-out",
+      "priority": "P1",
+      "owner": "m05_m07_delivery",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "permissão hosted permanece fechada; candidato local apenas"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
+        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
+      ],
+      "acceptance": "401/403 limpa visitas e cursor; resposta de negação não mantém registros/ações previamente exibidos.",
+      "evidence": "Publicado no PR #4, commit 8849052a046f897189e8b606f0edb67cb96c70ce; CI #220 SUCCESS.",
+      "tests": "Vitest combinado M02+M05 39/39; TypeScript, Biome e diff-check PASS; CI #220 SUCCESS."
+    },
+    {
+      "id": "M02-NONEMPTY-LABEL-ACCESSIBLE-001",
+      "module": "M02 service catalog",
+      "requirement": "rejeitar nome de rascunho formado somente por espaços com erro acessível e foco no campo",
+      "priority": "P2",
+      "owner": "m02_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; validação de protótipo local sintético"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m02.tsx",
+        "src/app/prototype/module-screens/m02.test.ts"
+      ],
+      "acceptance": "validação informa regra, foca o campo, limpa erro ao editar e não salva rascunho inválido",
+      "evidence": "Implementação local candidata; sem persistência ou chamada de API. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
+    },
+    {
+      "id": "M03-M04-PERSISTENT-STATUS-ANNOUNCEMENTS-001",
+      "module": "M03/M04 prototype accessibility",
+      "requirement": "manter regiões de status disponíveis para leitores de tela e separar anúncio dos detalhes da demonstração",
+      "priority": "P2",
+      "owner": "m03_m04_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "nenhuma; interface demonstrativa"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m03.tsx",
+        "src/app/prototype/module-screens/m03.test.ts",
+        "src/app/prototype/module-screens/m04.tsx",
+        "src/app/prototype/module-screens/m04.test.ts"
+      ],
+      "acceptance": "anúncios persistentes, contagem de resultados identificável e detalhes da simulação fora da região live",
+      "evidence": "Implementação local candidata; M03/M04 continuam demonstrações sem persistência operacional. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
+    },
+    {
+      "id": "M07-REQUEST-FORM-ACCESSIBLE-ERRORS-001",
+      "module": "M07 requests",
+      "requirement": "anunciar ID de beneficiário inválido e associar erros de encaminhamento/equipamento aos campos",
+      "priority": "P2",
+      "owner": "m05_m07_form_errors",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "gates institucionais e acesso M07 permanecem fechados"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
+      ],
+      "acceptance": "erros têm aria-invalid/aria-describedby e indicação acessível; envio inválido não contorna validação nem gate",
+      "evidence": "Implementação local candidata no formulário interno M07; nenhum acesso, grant ou persistência habilitado. Published in PR #4 commit 7a8b4d131c84f760704e3a7ada644126582aab4d; CI #222 passed all four jobs.",
+      "tests": "Vitest focal M02/M03/M04/M07 25/25; full Vitest 1356/1356 (134 files); Node 39/39; TypeScript, Biome 337 files and git diff --check PASS. CI #222 run 50025152477 SUCCESS."
+    },
+    {
+      "id": "SIGS-DEV-MIXED-MIGRATION-HISTORY-001",
+      "module": "M01-M07 release tooling / CI",
+      "requirement": "validar em stack local descartável a aplicação do bundle M01-M07 após as cinco versões presentes no histórico hospedado de DEV, preservando versões e exclusão M08",
+      "priority": "P1",
+      "owner": "root",
+      "status": "DONE",
+      "depends_on": [
+        "CI do PR #4 comprovar o fluxo no stack local; nenhuma migration hosted autorizada nesta tarefa"
+      ],
+      "files": [
+        "scripts/supabase-dev-release/hosted-baseline.json",
+        "scripts/supabase-dev-release/prepare-mixed-history.mjs",
+        "scripts/supabase-dev-release/prepare-mixed-history.test.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance": "fixture copia exatamente as cinco versões registradas no snapshot, seed permanece vazio, CLI local aplica as 56 versões da allowlist com --include-all, M08 permanece excluída e histórico final local coincide",
+      "evidence": "CI #229 / run 50032750764: fixture mixed-history gerada; stack local resetada com cinco versões; db push local --include-all aplicado sem M08; migration list confirmou 56/56 versões locais e aplicadas coincidentes. Aplicação, banco, pgTAP/Auth/MFA/corridas e Gitleaks passaram.",
+      "tests": "node --test dos dois geradores: 14/14; CI #229 SUCCESS em todos os quatro jobs; Biome em arquivos de código/workflow e git diff --check PASS. Somente stack local descartável; nenhuma operação hosted."
+    },
+    {
+      "id": "SIGS-M06-SEARCH-FRESHNESS-001",
+      "module": "M06 queue",
+      "requirement": "clear stale beneficiary choices while a new query loads",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M06 unit-scoped authorized beneficiary search"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/queue/queue-board.tsx",
+        "src/app/workspace/units/[unitId]/queue/queue-board.test.ts"
+      ],
+      "acceptance": "changing the search immediately removes prior results and selection; only current-query results can be selected; no submission occurs without explicit action",
+      "evidence": "Commit 13d8f0a2ee388dbbadf0c1e2140084ffe79833b1; CI #231 / run 50035775039 SUCCESS nos quatro jobs. Teste focal 21/21, Biome, TypeScript e diff-check passaram; nenhum hosted/Production alterado.",
+      "tests": "queue-board.test.ts 21/21; Biome 2 arquivos; tsc --noEmit; git diff --check; CI #231 SUCCESS."
+    },
+    {
+      "id": "SIGS-M05-SEARCH-FRESHNESS-001",
+      "module": "M05 reception",
+      "requirement": "clear stale beneficiary choices while a new reception search loads",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing authorized same-unit beneficiary search"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
+        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
+      ],
+      "acceptance": "changing the search immediately clears previous options, selected beneficiary and dependent form; check-in stays disabled until a result from the current search is explicitly selected; no POST while a new search is pending",
+      "evidence": "Commit 25f85c184e25d2638cd33ffd71808139d096004d; CI #232 / run 50037384462 SUCCESS nos quatro jobs (aplicação, preflight local, banco/pgTAP e Gitleaks). O teste reproduziu a falha antes da correção; recepção 34/34, Biome, TypeScript e diff-check passaram. Nenhum hosted/Production alterado.",
+      "tests": "reception-desk.test.ts 34/34; Biome 2 arquivos; tsc --noEmit; git diff --check; CI #232 SUCCESS."
+    },
+    {
+      "id": "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+      "module": "M07 requests",
+      "requirement": "show a safe, accurate preview of the selected request form fields",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing F01–F08 form definitions",
+        "existing fail-closed request API"
+      ],
+      "files": [
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.tsx",
+        "src/app/workspace/units/[unitId]/requests/requests-candidate.test.ts"
+      ],
+      "acceptance": "the real M07 screen updates a descriptive preview on form selection, marks server-generated values, omits restricted fields, and does not prefill or copy beneficiary data; API gates remain unchanged",
+      "evidence": "The actual M07 page renders dynamic F01–F08 descriptive fields, marks the server-generated date, omits RG/CPF/Cartão SUS, and never prefills beneficiary data. Focused 11/11; Biome, TypeScript and diff-check PASS; CI #235 / run 50041333863 SUCCESS on the repaired tree. PR head 4102263659d665d1e7a2c29c208bee921ed874fa; institutional operational approval remains separate. The existing M07 test also verifies F04 preview (Psicologia, Profissional designado), omits restricted fields, keeps submit disabled without a valid UUID, and sends no POST; independently confirmed in head e0f576e and covered by CI #242.",
+      "tests": "requests-candidate.test.ts 11/11; Biome 2 files; tsc --noEmit; git diff --check; CI #235 all four jobs SUCCESS."
+    },
+    {
+      "id": "SIGS-M10-STALE-FILTER-RECONCILIATION-001",
+      "module": "M10 follow-up",
+      "requirement": "reconcile a selected status filter when refreshed synthetic data removes that status",
+      "priority": "P2",
+      "owner": "m10_ui_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M10 records"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m10.tsx",
+        "src/app/prototype/module-screens/m10.test.ts"
+      ],
+      "acceptance": "when the selected status disappears, both control and filter logic return to All and current records remain visible",
+      "evidence": "Regression reproduced 0-of-1 rows with the control showing All; after correction M10 focused suite 6/6, Biome, TypeScript, diff-check PASS. Commit ee8018bcc025b72229a8dfe2c271174282095aa3; CI #236 / run 50042619351 SUCCESS, all four jobs. Synthetic-only; no SLA rules or persistence.",
+      "tests": "m10.test.ts 6/6; Biome 2 files; tsc --noEmit; git diff --check; CI #236 all four jobs SUCCESS."
+    },
+    {
+      "id": "SIGS-M37-ARIA-CONTROLS-001",
+      "module": "M37 assistive-equipment candidate",
+      "requirement": "only expose aria-controls when the matching selected-record panel exists",
+      "priority": "P2",
+      "owner": "m11_ui_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M37 detail panel"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m37.tsx",
+        "src/app/prototype/module-screens/m37.test.ts"
+      ],
+      "acceptance": "unselected rows do not reference absent or another row detail; selected row points to the existing panel",
+      "evidence": "Regression failed before correction with three stale references; M37 focused suite 5/5, Biome, TypeScript, diff-check PASS; CI #237 / run 50043384316 SUCCESS, all four jobs. Commit 8bf80ac4ce8d3793f7f65b129a4552834bf7bc14. M37 proposal remains unapproved; accessibility-only candidate.",
+      "tests": "m37.test.ts 5/5; Biome 2 files; tsc --noEmit; git diff --check; CI #237 all four jobs SUCCESS."
+    },
+    {
+      "id": "SIGS-M09-STALE-DETAIL-SELECTION-001",
+      "module": "M09 attendance demo",
+      "requirement": "clear selected synthetic attendance detail when search or status filters change",
+      "priority": "P2",
+      "owner": "m10_ui_candidate",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing M09 synthetic records/detail"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m09.tsx",
+        "src/app/prototype/module-screens/m09.test.ts"
+      ],
+      "acceptance": "filtering a selected record out and then clearing the filter does not reopen its stale detail or mark its button selected",
+      "evidence": "Regression reproduced stale detail after search cleared; fix clears selectedId on search/status changes. M09 4/4, Biome, TypeScript, diff-check PASS. CI #239 / run 50046278422 all four jobs SUCCESS on code commit 1a14a5ca. Synthetic only; no DTO/API/schema/persistence/business rule changes.",
+      "tests": "m09.test.ts 4/4; Biome 2 files; tsc --noEmit; git diff --check; CI #239 SUCCESS."
+    },
+    {
+      "id": "SIGS-DEV-BUNDLE-PREFLIGHT-001",
+      "module": "M01-M07 DEV migration readiness",
+      "requirement": "prepare exact-version schema-only bundle and verify its baseline against current read-only DEV inventory",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "read-only DEV migration history",
+        "institutional approval before hosted apply"
+      ],
+      "files": [
+        "scripts/supabase-dev-release/prepare-bundle.mjs",
+        "scripts/supabase-dev-release/hosted-baseline.json",
+        "scripts/supabase-dev-release/manifest.json"
+      ],
+      "acceptance": "bundle contains the 56 allowlisted versioned M01-M07 migrations, includes all 5 hosted baseline migrations, excludes gated M08, and performs no DB operation",
+      "evidence": "Read-only DEV inventory on 2026-12-17: exactly five migration versions and zero public tables. Local bundle prepared under OS temp path, 56/56 migrations, 0 baseline missing, M08 excluded, config/lock hashes match, database_operation_performed=false. CI #239 local baseline-history preflight SUCCESS. Does not authorize/apply hosted migrations.",
+      "tests": "prepare-bundle.mjs exit 0; manifest/file count and baseline cross-check; M08 exclusion; config/lock SHA match; CI #239 preflight SUCCESS; no DB connection by generator."
+    },
+    {
+      "id": "SIGS-M20-ARIA-CONTROLS-001",
+      "module": "M20 benefits demo",
+      "requirement": "keep aria-controls synchronized with the presence of the synthetic flow list",
+      "priority": "P2",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "existing synthetic M20 flow toggle"
+      ],
+      "files": [
+        "src/app/prototype/module-screens/m20.tsx",
+        "src/app/prototype/module-screens/m20.test.ts"
+      ],
+      "acceptance": "expanded state points to the mounted list; collapsed state removes the reference; reopening restores a valid target; no operational action or persistence is introduced",
+      "evidence": "Regression reproduced before correction. Vitest 4/4, Biome, TypeScript and diff-check passed. Independent review confirmed only the ARIA relationship changed. Published as 34e2a528c1782a1e614966eca5c3789e24715dae; CI #242 / run 50050006554 SUCCESS in all four jobs.",
+      "tests": "m20.test.ts 4/4; Biome 2 files; tsc --noEmit; git diff --check; independent source review; CI #242 all four jobs SUCCESS."
     }
-  ]
+  ],
+  "latest_functional_increment_2026_12_17_0720": {
+    "observed_at": "2026-12-17T07:33:51Z",
+    "state": "DONE; published and CI-verified",
+    "task_ids": [
+      "M02-KEYBOARD-TABS-001",
+      "M07-DETAIL-FAIL-CLOSED-TEST-001"
+    ],
+    "no_hosted_or_production_changes": true,
+    "commit": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "ci_209": "SUCCESS"
+  },
+  "latest_functional_increment_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "state": "DONE; code checkpoint published and CI-verified",
+    "task_ids": [
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+      "SIGS-M10-STALE-FILTER-RECONCILIATION-001",
+      "SIGS-M37-ARIA-CONTROLS-001"
+    ],
+    "commit": "8bf80ac4ce8d3793f7f65b129a4552834bf7bc14",
+    "tree": "3cb76d816ba6bcd9a53f47529ab107b57d1929e8",
+    "ci": {
+      "M07": 235,
+      "M10": 236,
+      "M37": 237
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_functional_increment_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "state": "DONE; code checkpoint published and CI-verified, local DEV bundle preflight prepared",
+    "task_ids": [
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001",
+      "SIGS-M10-STALE-FILTER-RECONCILIATION-001",
+      "SIGS-M37-ARIA-CONTROLS-001",
+      "SIGS-M09-STALE-DETAIL-SELECTION-001",
+      "SIGS-DEV-BUNDLE-PREFLIGHT-001"
+    ],
+    "commit": "1a14a5caed35ce8313b90c87a376698d7b4b224d",
+    "tree": "05379957c4bca87fd0433d3cf786e3add9aad1d9",
+    "ci": {
+      "M10": 236,
+      "M37": 237,
+      "M07": 235,
+      "M09": 239
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_functional_increment_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "state": "DONE; M20 synthetic accessibility fix published and CI-verified; M14 CI verification completed",
+    "task_ids": [
+      "SIGS-M20-ARIA-CONTROLS-001"
+    ],
+    "commit": "34e2a528c1782a1e614966eca5c3789e24715dae",
+    "tree": "cf1fb2fb6fcd2d02daa558f4d2421ef4c433230e",
+    "ci": {
+      "M14": 241,
+      "M20": 242
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_functional_increment_2026_12_17_1223": {
+    "observed_at": "2026-12-18T08:01:25Z",
+    "state": "CI #243 verified the orchestration checkpoint; F04 M07 preview gap was confirmed already covered, no duplicate code change",
+    "task_ids": [
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001"
+    ],
+    "commit": "e0f576ede6b3cabb301060bc8afa072b78f5546d",
+    "tree": "3ed6f07436c746f9f97ce12c37f36b04a79f1f58",
+    "ci": {
+      "docs": 243,
+      "M20": 242,
+      "M14": 241
+    },
+    "hosted_or_production_changes": false
+  }
 }

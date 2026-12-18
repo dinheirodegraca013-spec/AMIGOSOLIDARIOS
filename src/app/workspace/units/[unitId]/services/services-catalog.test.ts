@@ -169,6 +169,180 @@ it("loads service departments and exposes no association writes without its own 
   expect(container.textContent).not.toContain("Encerrar");
 });
 
+it("ignores a late department response after another service panel is selected", async () => {
+  const departmentForActive = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const departmentForInactive = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+  const pending: Array<(response: Response) => void> = [];
+  vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+    if (String(input) === `/api/units/${unitId}/services`)
+      return Promise.resolve(Response.json(payload({ canManage: true })));
+    return new Promise((resolve) => pending.push(resolve));
+  });
+  await act(async () =>
+    root.render(createElement(ServicesCatalog, { unitId })),
+  );
+  const serviceRows = [...container.querySelectorAll("li")];
+  const activeButton = [
+    ...(serviceRows[0]?.querySelectorAll("button") ?? []),
+  ].find((button) => button.textContent === "Setores associados");
+  const inactiveButton = [
+    ...(serviceRows[1]?.querySelectorAll("button") ?? []),
+  ].find((button) => button.textContent === "Setores associados");
+  if (!activeButton || !inactiveButton)
+    throw new Error("Service association controls not found");
+  await act(async () => activeButton.click());
+  await act(async () => inactiveButton.click());
+  expect(pending).toHaveLength(2);
+
+  await act(async () =>
+    pending[1]?.(
+      Response.json({
+        ok: true,
+        canManageDepartments: false,
+        departments: [{ id: departmentForInactive, name: "Recepção" }],
+        associations: [],
+      }),
+    ),
+  );
+  await act(async () =>
+    pending[0]?.(
+      Response.json({
+        ok: true,
+        canManageDepartments: false,
+        departments: [{ id: departmentForActive, name: "Orientação" }],
+        associations: [],
+      }),
+    ),
+  );
+
+  expect(container.textContent).toContain("Serviço encerrado");
+  expect(container.textContent).toContain("Recepção");
+  expect(container.textContent).not.toContain("Orientação");
+});
+
+it("requires the association API to confirm its ID before reporting success", async () => {
+  const departmentId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const fetchMock = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(Response.json(payload({ canManage: true })))
+    .mockResolvedValueOnce(
+      Response.json({
+        ok: true,
+        canManageDepartments: true,
+        departments: [{ id: departmentId, name: "Recepção" }],
+        associations: [],
+      }),
+    )
+    .mockResolvedValueOnce(Response.json({ ok: true }, { status: 201 }));
+  await act(async () =>
+    root.render(createElement(ServicesCatalog, { unitId })),
+  );
+  const openPanel = Array.from(
+    container.querySelectorAll<HTMLButtonElement>("button"),
+  ).find((button) => button.textContent === "Setores associados");
+  if (!openPanel) throw new Error("Association panel button not found");
+  await act(async () => openPanel.click());
+
+  const form = container.querySelector<HTMLFormElement>(
+    '[aria-label="Associar setor"]',
+  );
+  const select = form?.querySelector<HTMLSelectElement>("select");
+  if (!form || !select) throw new Error("Association form not found");
+  setFieldValue(select, departmentId);
+  await act(async () => form.requestSubmit());
+
+  expect(fetchMock).toHaveBeenCalledTimes(3);
+  expect(fetchMock.mock.calls[2][0]).toBe(
+    `/api/units/${unitId}/services/${activeId}/departments`,
+  );
+  expect(fetchMock.mock.calls[2][1]).toMatchObject({
+    method: "POST",
+    body: JSON.stringify({ departmentId }),
+  });
+  expect(container.textContent).toContain(
+    "Não foi possível registrar a associação.",
+  );
+  expect(container.textContent).not.toContain("Associação registrada.");
+});
+
+it.each([
+  ["POST", 401],
+  ["POST", 403],
+  ["PATCH", 401],
+  ["PATCH", 403],
+] as const)(
+  "clears stale association data and controls when %s returns %i",
+  async (method, status) => {
+    const associationId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    const destinationDepartmentId = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input, init) => {
+        const url = String(input);
+        if (url === `/api/units/${unitId}/services`)
+          return Response.json(payload({ canManage: true }));
+        if (url.endsWith(`/services/${activeId}/departments`)) {
+          if ((init?.method ?? "GET") === "GET")
+            return Response.json({
+              ok: true,
+              canManageDepartments: true,
+              departments: [
+                { id: inactiveId, name: "Recepção" },
+                { id: destinationDepartmentId, name: "Orientação" },
+              ],
+              associations: [
+                {
+                  id: associationId,
+                  department_id: inactiveId,
+                  assigned_at: "2026-12-13T00:00:00Z",
+                  version: 1,
+                },
+              ],
+            });
+          return new Response(JSON.stringify({ ok: false }), { status });
+        }
+        if (url.endsWith(`/services/${activeId}/departments/${associationId}`))
+          return new Response(JSON.stringify({ ok: false }), { status });
+        return new Response(JSON.stringify({ ok: false }), { status: 404 });
+      });
+    await act(async () =>
+      root.render(createElement(ServicesCatalog, { unitId })),
+    );
+    const openPanel = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button"),
+    ).find((button) => button.textContent === "Setores associados");
+    if (!openPanel) throw new Error("Association panel button not found");
+    await act(async () => openPanel.click());
+    expect(container.textContent).toContain("Recepção");
+
+    if (method === "POST") {
+      const form = container.querySelector<HTMLFormElement>(
+        '[aria-label="Associar setor"]',
+      );
+      const select = form?.querySelector<HTMLSelectElement>("select");
+      if (!form || !select) throw new Error("Association form not found");
+      setFieldValue(select, destinationDepartmentId);
+      await act(async () => form.requestSubmit());
+    } else {
+      const endButton = Array.from(
+        container.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((button) => button.textContent === "Encerrar");
+      if (!endButton) throw new Error("End association button not found");
+      await act(async () => endButton.click());
+    }
+
+    expect(fetchMock).toHaveBeenCalled();
+    expect(container.textContent).not.toContain("Recepção");
+    expect(container.querySelector('[aria-label="Associar setor"]')).toBeNull();
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent === "Encerrar",
+      ),
+    ).toBe(false);
+    expect(container.textContent).toContain("Acesso não autorizado");
+  },
+);
+
 it("requires an explicit status when creating a service and confirms the returned ID", async () => {
   const fetchMock = vi
     .spyOn(globalThis, "fetch")

@@ -616,6 +616,7 @@ describe("document traceability validation", () => {
       "d23441a48e516b6c34aea4fa41551a30e30af803",
       "d23441a48e516b6c34aea4fa41551a30e30af803",
       "d23441a48e516b6c34aea4fa41551a30e30af803",
+      "d23441a48e516b6c34aea4fa41551a30e30af803",
     ]);
     expect(ciWorkflow).toContain("fetch-depth: 0");
     expect(ciWorkflow).toContain(

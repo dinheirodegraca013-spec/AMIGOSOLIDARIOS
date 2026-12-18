@@ -9,7 +9,7 @@ import {
 const now = "2026-12-14T12:00:00.000Z";
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const assignmentId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
-const clinicalPermissionCandidate = "health.physiotherapy.record.read";
+const clinicalPermissionCandidates = ["read", "write"] as const;
 
 function makePrincipal(
   roleCode: AuthorizationAssignment["roleCode"],
@@ -50,36 +50,42 @@ function makePrincipal(
 }
 
 describe("M14 clinical access gate", () => {
-  it("denies a physiotherapist role without an explicit clinical grant", () => {
-    const principal = makePrincipal("PHYSIOTHERAPIST");
+  it.each(clinicalPermissionCandidates)(
+    "denies clinical %s access without an explicit clinical grant",
+    (action) => {
+      const principal = makePrincipal("PHYSIOTHERAPIST");
 
-    expect(
-      isAuthorized(
-        principal,
-        {
-          permissionCode: clinicalPermissionCandidate,
-          scope: { type: "unit", unitId },
-        },
-        now,
-      ),
-    ).toBe(false);
-  });
+      expect(
+        isAuthorized(
+          principal,
+          {
+            permissionCode: `health.physiotherapy.record.${action}`,
+            scope: { type: "unit", unitId },
+          },
+          now,
+        ),
+      ).toBe(false);
+    },
+  );
 
-  it("does not let an administrative grant authorize a M14 clinical record", () => {
-    const principal = makePrincipal(
-      "SUPER_ADMIN",
-      "beneficiary.admin_timeline.read",
-    );
+  it.each(clinicalPermissionCandidates)(
+    "does not let an administrative %s grant authorize a M14 clinical record",
+    (action) => {
+      const principal = makePrincipal(
+        "SUPER_ADMIN",
+        `beneficiary.admin_timeline.${action}`,
+      );
 
-    expect(
-      isAuthorized(
-        principal,
-        {
-          permissionCode: clinicalPermissionCandidate,
-          scope: { type: "unit", unitId },
-        },
-        now,
-      ),
-    ).toBe(false);
-  });
+      expect(
+        isAuthorized(
+          principal,
+          {
+            permissionCode: `health.physiotherapy.record.${action}`,
+            scope: { type: "unit", unitId },
+          },
+          now,
+        ),
+      ).toBe(false);
+    },
+  );
 });

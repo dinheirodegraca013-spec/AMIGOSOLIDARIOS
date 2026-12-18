@@ -30,6 +30,20 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function setSearch(value: string) {
+  const input = container.querySelector<HTMLInputElement>("#m01-search");
+  if (!input) throw new Error("Campo de filtro não encontrado");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 function openDetailsFor(rowLabel: string) {
   const row = [...container.querySelectorAll("tbody tr")].find((candidate) =>
     candidate.textContent?.includes(rowLabel),
@@ -40,6 +54,37 @@ function openDetailsFor(rowLabel: string) {
 }
 
 describe("protótipo M01 — ciclo de vínculo da unidade", () => {
+  it("não deixa aria-controls apontar para um detalhe que não existe", () => {
+    const row = [...container.querySelectorAll("tbody tr")].find((candidate) =>
+      candidate.textContent?.includes("Unidade fictícia A"),
+    );
+    const button = row?.querySelector("button");
+    if (!button) throw new Error("Botão de detalhes não encontrado");
+
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(button.hasAttribute("aria-controls")).toBe(false);
+
+    act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const controlledId = button.getAttribute("aria-controls");
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(controlledId).toBe("m01-detail-unit-a");
+    expect(document.getElementById(controlledId ?? "")).not.toBeNull();
+  });
+
+  it("não mantém detalhes ou ações de uma unidade escondida pelo filtro", () => {
+    openDetailsFor("Unidade fictícia A");
+    expect(container.textContent).toContain("Simular inativação");
+
+    setSearch("não existe");
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde ao filtro.",
+    );
+    expect(container.textContent).not.toContain("Simular inativação");
+    expect(container.textContent).not.toContain("Código opcional: DEMO-A");
+  });
+
   it("encerra vínculo ao inativar e exige vínculo novo ao reativar", () => {
     openDetailsFor("Unidade fictícia A");
     clickButton("Simular inativação");
@@ -48,6 +93,9 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
 
     clickButton("Contas e vínculos");
     expect(container.textContent).toContain("Encerrado — simulação local");
+    expect(container.textContent).not.toContain(
+      "Simulação local: a unidade foi inativada",
+    );
 
     clickButton("Instituição e unidades");
     openDetailsFor("Unidade fictícia A");

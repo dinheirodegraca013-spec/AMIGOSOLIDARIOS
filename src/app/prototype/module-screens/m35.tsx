@@ -178,17 +178,29 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
                   Exemplos estáticos; nenhum relatório foi produzido.
                 </p>
               </div>
-              <label className="w-full text-sm font-medium sm:w-auto">
-                Buscar exemplo
-                <input
-                  autoComplete="off"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal sm:w-64"
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Ex.: solicitações"
-                  type="search"
-                  value={query}
-                />
-              </label>
+              <div className="w-full text-sm font-medium sm:w-auto">
+                <label htmlFor="m35-report-search">Buscar exemplo</label>
+                <div className="mt-1 flex gap-2">
+                  <input
+                    autoComplete="off"
+                    className="block min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 font-normal sm:w-64"
+                    id="m35-report-search"
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Ex.: solicitações"
+                    type="search"
+                    value={query}
+                  />
+                  {query && (
+                    <button
+                      className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                      onClick={() => setQuery("")}
+                      type="button"
+                    >
+                      Limpar busca
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">

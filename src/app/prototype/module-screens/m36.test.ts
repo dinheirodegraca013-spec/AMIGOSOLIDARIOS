@@ -62,5 +62,16 @@ describe("protótipo M36 — seleção de solicitação fictícia", () => {
 
     expect(container.textContent).not.toContain("DEMO-002 · exemplo fictício");
     expect(container.textContent).toContain("DEMO-001");
+
+    act(() => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(search, "");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).not.toContain("DEMO-002 · exemplo fictício");
   });
 });

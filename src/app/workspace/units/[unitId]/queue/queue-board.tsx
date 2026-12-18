@@ -43,7 +43,13 @@ type Passage = {
   events: Event[];
 };
 type CaseHistory = { beneficiaryName: string; passages: Passage[] };
-type Payload = { items: QueueItem[]; canRead: boolean; canManage: boolean };
+type QueueCursor = { arrivedAt: string; id: string };
+type Payload = {
+  items: QueueItem[];
+  nextCursor: QueueCursor | null;
+  canRead: boolean;
+  canManage: boolean;
+};
 type Department = { id: string; name: string };
 type State =
   | { kind: "loading" }
@@ -102,11 +108,18 @@ function parsePayload(value: unknown): Payload | null {
     typeof value.canManage !== "boolean" ||
     !Array.isArray(value.items) ||
     !value.items.every(isItem) ||
+    (value.nextCursor !== null &&
+      (!object(value.nextCursor) ||
+        typeof value.nextCursor.arrivedAt !== "string" ||
+        !Number.isFinite(Date.parse(value.nextCursor.arrivedAt)) ||
+        typeof value.nextCursor.id !== "string" ||
+        !uuidPattern.test(value.nextCursor.id))) ||
     !value.canRead
   )
     return null;
   return {
     items: value.items as QueueItem[],
+    nextCursor: value.nextCursor as QueueCursor | null,
     canRead: value.canRead,
     canManage: value.canManage,
   };
@@ -114,10 +127,16 @@ function parsePayload(value: unknown): Payload | null {
 async function readQueue(
   unitId: string,
   departmentId: string,
+  cursor?: QueueCursor | null,
   signal?: AbortSignal,
 ): Promise<Payload | null> {
+  const params = new URLSearchParams({ departmentId });
+  if (cursor) {
+    params.set("cursorArrivedAt", cursor.arrivedAt);
+    params.set("cursorId", cursor.id);
+  }
   const response = await fetch(
-    `/api/units/${encodeURIComponent(unitId)}/queue?departmentId=${encodeURIComponent(departmentId)}`,
+    `/api/units/${encodeURIComponent(unitId)}/queue?${params.toString()}`,
     {
       method: "GET",
       mode: "same-origin",
@@ -185,16 +204,32 @@ const eventLabels: Record<string, string> = {
   transferred: "Transferência",
 };
 
-export function QueueBoard({ unitId }: { unitId: string }) {
+export function QueueBoard({
+  unitId,
+  initialBeneficiaryId,
+  invalidBeneficiaryLink = false,
+}: {
+  unitId: string;
+  initialBeneficiaryId?: string;
+  invalidBeneficiaryLink?: boolean;
+}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [departments, setDepartments] = useState<Department[]>([]);
   const [departmentsState, setDepartmentsState] = useState<
     "loading" | "ready" | "error"
   >("loading");
   const [departmentId, setDepartmentId] = useState("");
+  const departmentIdRef = useRef("");
+  departmentIdRef.current = departmentId;
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [pageError, setPageError] = useState("");
+  const pageRequestId = useRef(0);
+  const pageController = useRef<AbortController | null>(null);
   const isManageable = state.kind === "ready" && state.canManage;
   const [services, setServices] = useState<Service[]>([]);
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]);
+  const [prefilledBeneficiary, setPrefilledBeneficiary] =
+    useState<Beneficiary | null>(null);
   const [query, setQuery] = useState("");
   const [selectedBeneficiary, setSelectedBeneficiary] = useState("");
   const [serviceId, setServiceId] = useState("");
@@ -204,22 +239,176 @@ export function QueueBoard({ unitId }: { unitId: string }) {
     caseId: string;
     data: CaseHistory;
   } | null>(null);
+  const historyRequestId = useRef(0);
+  const historyController = useRef<AbortController | null>(null);
+  const clearHistory = useCallback(() => {
+    historyRequestId.current += 1;
+    historyController.current?.abort();
+    historyController.current = null;
+    setHistory(null);
+  }, []);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const beneficiarySelectionTouched = useRef(false);
+  const selectedBeneficiaryIsKnown =
+    Boolean(selectedBeneficiary) &&
+    beneficiaries.some((person) => person.id === selectedBeneficiary);
+
+  const resetPagination = useCallback(() => {
+    pageRequestId.current += 1;
+    pageController.current?.abort();
+    pageController.current = null;
+    setLoadingMore(false);
+    setPageError("");
+    setState((current) =>
+      current.kind === "ready" ? { ...current, nextCursor: null } : current,
+    );
+  }, []);
+
+  useEffect(() => {
+    if (invalidBeneficiaryLink) {
+      setNotice("Link de beneficiário inválido. Nenhuma entrada foi criada.");
+      return;
+    }
+    if (!initialBeneficiaryId) return;
+    if (!uuidPattern.test(initialBeneficiaryId)) {
+      setNotice("Link de beneficiário inválido. Nenhuma entrada foi criada.");
+      return;
+    }
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await fetch(
+          `/api/units/${encodeURIComponent(unitId)}/beneficiaries/${encodeURIComponent(initialBeneficiaryId)}`,
+          {
+            method: "GET",
+            mode: "same-origin",
+            credentials: "same-origin",
+            cache: "no-store",
+            redirect: "error",
+            signal: controller.signal,
+          },
+        );
+        const body: unknown = response.ok ? await response.json() : null;
+        const row = object(body) && body.ok === true ? body.beneficiary : null;
+        if (
+          !object(row) ||
+          row.id !== initialBeneficiaryId ||
+          typeof row.fullName !== "string" ||
+          (row.socialName !== null && typeof row.socialName !== "string")
+        ) {
+          if (!controller.signal.aborted)
+            setNotice(
+              "Não foi possível validar o beneficiário do link. Nenhuma entrada foi criada.",
+            );
+          return;
+        }
+        if (
+          !controller.signal.aborted &&
+          !beneficiarySelectionTouched.current
+        ) {
+          const person = {
+            id: row.id,
+            fullName: row.fullName,
+            socialName: row.socialName,
+          };
+          setPrefilledBeneficiary(person);
+          setBeneficiaries((current) =>
+            current.some((entry) => entry.id === person.id)
+              ? current
+              : [person, ...current],
+          );
+          setSelectedBeneficiary(person.id);
+        }
+      } catch {
+        if (!controller.signal.aborted)
+          setNotice(
+            "Não foi possível validar o beneficiário do link. Nenhuma entrada foi criada.",
+          );
+      }
+    })();
+    return () => controller.abort();
+  }, [unitId, initialBeneficiaryId, invalidBeneficiaryLink]);
 
   const refresh = useCallback(async () => {
     if (!departmentId) return false;
+    resetPagination();
     const payload = await readQueue(unitId, departmentId);
     setState(payload ? { kind: "ready", ...payload } : { kind: "error" });
     return Boolean(payload);
-  }, [unitId, departmentId]);
+  }, [unitId, departmentId, resetPagination]);
+
+  async function loadMore() {
+    if (
+      state.kind !== "ready" ||
+      !state.nextCursor ||
+      loadingMore ||
+      pageController.current !== null ||
+      !departmentId
+    )
+      return;
+    const selectedDepartment = departmentId;
+    const requestId = ++pageRequestId.current;
+    const controller = new AbortController();
+    pageController.current = controller;
+    setLoadingMore(true);
+    setPageError("");
+    try {
+      const page = await readQueue(
+        unitId,
+        selectedDepartment,
+        state.nextCursor,
+        controller.signal,
+      );
+      if (
+        controller.signal.aborted ||
+        requestId !== pageRequestId.current ||
+        departmentIdRef.current !== selectedDepartment
+      )
+        return;
+      if (!page) {
+        setPageError("Não foi possível carregar mais entradas.");
+        return;
+      }
+      setState((current) => {
+        if (current.kind !== "ready") return current;
+        const seen = new Set(current.items.map((item) => item.id));
+        const appended = page.items.filter((item) => {
+          if (seen.has(item.id)) return false;
+          seen.add(item.id);
+          return true;
+        });
+        return {
+          ...current,
+          items: [...current.items, ...appended],
+          nextCursor: page.nextCursor,
+          canRead: page.canRead,
+          canManage: page.canManage,
+        };
+      });
+    } catch {
+      if (!controller.signal.aborted && requestId === pageRequestId.current)
+        setPageError("Não foi possível carregar mais entradas.");
+    } finally {
+      if (requestId === pageRequestId.current) {
+        pageController.current = null;
+        setLoadingMore(false);
+      }
+    }
+  }
   useEffect(() => {
     const controller = new AbortController();
+    pageRequestId.current += 1;
+    pageController.current?.abort();
+    pageController.current = null;
+    setLoadingMore(false);
+    setPageError("");
     setDepartments([]);
     setDepartmentId("");
+    departmentIdRef.current = "";
     setServices([]);
-    setHistory(null);
+    clearHistory();
     setState({ kind: "loading" });
     setDepartmentsState("loading");
     void (async () => {
@@ -256,8 +445,16 @@ export function QueueBoard({ unitId }: { unitId: string }) {
         if (!controller.signal.aborted) setDepartmentsState("error");
       }
     })();
-    return () => controller.abort();
-  }, [unitId]);
+    return () => {
+      controller.abort();
+      pageRequestId.current += 1;
+      pageController.current?.abort();
+      pageController.current = null;
+      historyRequestId.current += 1;
+      historyController.current?.abort();
+      historyController.current = null;
+    };
+  }, [unitId, clearHistory]);
   useEffect(() => {
     if (
       !departmentId ||
@@ -268,8 +465,8 @@ export function QueueBoard({ unitId }: { unitId: string }) {
     }
     const controller = new AbortController();
     setState({ kind: "loading" });
-    setHistory(null);
-    void readQueue(unitId, departmentId, controller.signal)
+    clearHistory();
+    void readQueue(unitId, departmentId, null, controller.signal)
       .then((payload) => {
         if (!controller.signal.aborted)
           setState(payload ? { kind: "ready", ...payload } : { kind: "error" });
@@ -278,7 +475,7 @@ export function QueueBoard({ unitId }: { unitId: string }) {
         if (!controller.signal.aborted) setState({ kind: "error" });
       });
     return () => controller.abort();
-  }, [unitId, departmentId, departments]);
+  }, [unitId, departmentId, departments, clearHistory]);
   useEffect(() => {
     if (!isManageable) return;
     const controller = new AbortController();
@@ -377,6 +574,7 @@ export function QueueBoard({ unitId }: { unitId: string }) {
       setNotice("Selecione o serviço de destino da mesma unidade.");
       return;
     }
+    resetPagination();
     busyRef.current = true;
     setBusy(true);
     setNotice("");
@@ -441,6 +639,7 @@ export function QueueBoard({ unitId }: { unitId: string }) {
       busyRef.current
     )
       return;
+    resetPagination();
     busyRef.current = true;
     setBusy(true);
     setNotice("");
@@ -483,22 +682,46 @@ export function QueueBoard({ unitId }: { unitId: string }) {
     }
   }
   async function showHistory(caseId: string) {
+    const selectedDepartment = departmentId;
+    const requestId = ++historyRequestId.current;
+    historyController.current?.abort();
+    const controller = new AbortController();
+    historyController.current = controller;
+    setHistory(null);
+
+    function isCurrentRequest() {
+      return (
+        !controller.signal.aborted &&
+        requestId === historyRequestId.current &&
+        departmentIdRef.current === selectedDepartment
+      );
+    }
+
     try {
       const response = await fetch(
-        `/api/units/${encodeURIComponent(unitId)}/queue/${encodeURIComponent(caseId)}?departmentId=${encodeURIComponent(departmentId)}`,
+        `/api/units/${encodeURIComponent(unitId)}/queue/${encodeURIComponent(caseId)}?departmentId=${encodeURIComponent(selectedDepartment)}`,
         {
           mode: "same-origin",
           credentials: "same-origin",
           cache: "no-store",
           redirect: "error",
+          signal: controller.signal,
         },
       );
+      if (!isCurrentRequest()) return;
+      if (response.status === 401 || response.status === 403) {
+        setState({ kind: "error" });
+        setHistory(null);
+        setNotice("Acesso não autorizado. Nenhuma entrada foi exibida.");
+        return;
+      }
       if (!response.ok) {
         setHistory(null);
         setNotice("Não foi possível consultar o histórico.");
         return;
       }
       const body: unknown = await response.json();
+      if (!isCurrentRequest()) return;
       if (
         !object(body) ||
         body.ok !== true ||
@@ -538,10 +761,16 @@ export function QueueBoard({ unitId }: { unitId: string }) {
         },
       });
     } catch {
-      setHistory(null);
-      setNotice("Não foi possível consultar o histórico.");
+      if (isCurrentRequest()) {
+        setHistory(null);
+        setNotice("Não foi possível consultar o histórico.");
+      }
+    } finally {
+      if (requestId === historyRequestId.current)
+        historyController.current = null;
     }
   }
+
   function startTransfer(caseId: string) {
     setTransferFor(caseId);
     setDestinationServiceId("");
@@ -591,10 +820,12 @@ export function QueueBoard({ unitId }: { unitId: string }) {
               className="mt-1 min-h-11 w-full rounded-lg border px-3"
               value={departmentId}
               onChange={(event) => {
+                resetPagination();
+                clearHistory();
+                departmentIdRef.current = event.target.value;
                 setDepartmentId(event.target.value);
                 setState({ kind: "loading" });
                 setServices([]);
-                setHistory(null);
                 setTransferFor(null);
               }}
             >
@@ -644,24 +875,37 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                       className="mt-1 min-h-11 w-full rounded-lg border px-3"
                       value={query}
                       onChange={(event) => {
+                        beneficiarySelectionTouched.current = true;
                         setQuery(event.target.value);
+                        setBeneficiaries([]);
                         setSelectedBeneficiary("");
                       }}
                       disabled={busy}
                     />
                   </label>
-                  {beneficiaries.length ? (
+                  {(query.trim().length >= 3
+                    ? beneficiaries
+                    : prefilledBeneficiary
+                      ? [prefilledBeneficiary]
+                      : beneficiaries
+                  ).length ? (
                     <label className="mt-3 block text-sm font-medium">
                       Beneficiário
                       <select
                         className="mt-1 min-h-11 w-full rounded-lg border px-3"
                         value={selectedBeneficiary}
-                        onChange={(event) =>
-                          setSelectedBeneficiary(event.target.value)
-                        }
+                        onChange={(event) => {
+                          beneficiarySelectionTouched.current = true;
+                          setSelectedBeneficiary(event.target.value);
+                        }}
                       >
                         <option value="">Selecione</option>
-                        {beneficiaries.map((person) => (
+                        {(query.trim().length >= 3
+                          ? beneficiaries
+                          : prefilledBeneficiary
+                            ? [prefilledBeneficiary]
+                            : beneficiaries
+                        ).map((person) => (
                           <option key={person.id} value={person.id}>
                             {displayName(person)}
                           </option>
@@ -691,6 +935,16 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                   >
                     Adicionar à fila
                   </button>
+                  {state.kind === "ready" &&
+                    state.canManage &&
+                    selectedBeneficiaryIsKnown && (
+                      <a
+                        className="ml-3 inline-block underline"
+                        href={`/workspace/units/${encodeURIComponent(unitId)}/requests?beneficiaryId=${encodeURIComponent(selectedBeneficiary)}`}
+                      >
+                        Registrar solicitação
+                      </a>
+                    )}
                 </form>
               ) : null}
               <section aria-label="Entradas da fila">
@@ -815,6 +1069,21 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                     ))}
                   </ul>
                 )}
+                {pageError ? (
+                  <p className="mt-3 text-sm text-red-700" role="alert">
+                    {pageError}
+                  </p>
+                ) : null}
+                {state.nextCursor ? (
+                  <button
+                    className="mt-4 min-h-10 rounded-lg border border-emerald-800 px-4 font-medium text-emerald-900 disabled:opacity-60"
+                    type="button"
+                    disabled={loadingMore || busy}
+                    onClick={() => void loadMore()}
+                  >
+                    {loadingMore ? "Carregando…" : "Carregar mais entradas"}
+                  </button>
+                ) : null}
               </section>
               {history ? (
                 <section
@@ -828,7 +1097,7 @@ export function QueueBoard({ unitId }: { unitId: string }) {
                     <button
                       type="button"
                       className="min-h-9 rounded-lg border px-3"
-                      onClick={() => setHistory(null)}
+                      onClick={clearHistory}
                     >
                       Fechar
                     </button>

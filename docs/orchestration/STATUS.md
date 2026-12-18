@@ -1,3 +1,29 @@
+## Checkpoint — 2026-12-15 05:33 UTC
+
+- PR #4 continua Draft, head 90dfe5994a1e547a6672e9cec6051693f20f4f96, 56 arquivos alterados; main permanece em 9c9dbf9.
+- Smoke HTTP do Preview: 37/37 rotas M01–M37 responderam 200 e mostraram aviso de dados fictícios. Isso valida resposta das páginas, não todas as interações.
+- Corrigido título/descrição por módulo. Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb confirmou M01 e M05 com títulos próprios.
+- CI #137: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local. Docker disponível, saída sanitizada unclassified, sem serviços Supabase reconhecidos; migrations, pgTAP, Auth/MFA e corridas não executaram.
+- Workflow limita push a main e mantém validação de PR; uma única execução (#137) foi observada para o commit.
+- Deployment do head 90dfe599 foi bloqueado pelo limite diário da Vercel (>100 deployments/dia). Preview pronto anterior permanece em 7297cdb; Production, Supabase hospedado e main não foram alterados.
+- Agentes: 0 subagentes ativos neste turno. A onda anterior revisou M01–M37 (37/37 concluídos).
+
+## Revisão interativa dos protótipos M01–M37 — 2026-12-15T04:51:14Z
+
+- 37/37 módulos receberam uma revisão individual em paralelo; pico observado nesta rodada: 37 subagentes, todos concluídos e 0 ativos ao registrar.
+- As 37 rotas demonstrativas já existiam; este checkpoint adiciona correções de interação e testes em 24 módulos (telas ajustadas: 18; testes sem mudança de tela: 6). 13 módulos foram revisados sem alteração necessária.
+- Commit de código: b3dc0d74a0e2fa84427afa667893028a9730bf5b. Validação da branch candidata: Vitest 1219/1219 em 131 arquivos; testes Node 39/39; Biome 332 arquivos; TypeScript PASS; build Next.js PASS com 69 caminhos, incluindo M01–M37; git diff --check PASS.
+- Os protótipos continuam com dados sintéticos/estado local. Nenhuma API, banco, permissão ou Production foi habilitada. CI #133 [run](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49467153599) para o commit de código: aplicação e Gitleaks passaram; o job de banco falhou na inicialização do Supabase local; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
+- PR #4 segue em rascunho e baseado na branch de aceleração (PR #2). Sem merge em main, mudança no Supabase hospedado ou homologação institucional.
+## Checkpoint UI/CI — 2026-12-15 04:29 UTC
+
+- Draft PR #4 (871f562) melhora a entrada pelo login às demonstrações M01–M37, habilita busca M03 por nome/ID interno completo via API existente e corrige o estado da prévia M04.
+- Validação local: Vitest 1195/1195, Node 39/39, Biome 331, TypeScript, diff-check e build Webpack (69 rotas) PASS.
+- CI #131: aplicação SUCCESS, Gitleaks SUCCESS; job do banco falhou ao iniciar Supabase local. Migrations, pgTAP, Auth/MFA e corridas não executaram. Causa permanece unclassified; sem saída bruta acessível.
+- M04 continua sem persistência autorizada; M03 continua candidato e CPF/telefone bloqueados. Protótipos não equivalem a módulos operacionais/homologados.
+- Agentes nesta rodada: 3 iniciados, 3 concluídos, 0 ativos ao encerrar; pico real 3.
+- Sem mudança em main, Production, Supabase hospedado, grants, RLS ou acesso institucional.
+
 ## Resultado do CI #119 e Preview — 15/12/2026
 
 - CI [run 49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) terminou: aplicação SUCCESS, Gitleaks SUCCESS e job de banco FAILURE ao iniciar a stack Supabase local.
@@ -239,3 +265,43 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - Commit `1880199820d01f84aac1042941fe87c5a76aea75` publicado no Draft PR #2. Vercel Preview lookup do projeto `amigosolidariosofc` retornou READY para esse commit.
 - CI #125 [49454912363](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49454912363): aplicação SUCCESS e Gitleaks SUCCESS; banco FAILURE em `Start isolated local Supabase stack`. Migrations/pgTAP/Auth/MFA/corridas foram ignorados; causa-raiz não identificada.
 - Production, `main`, acesso institucional e Supabase hospedado não foram alterados.
+
+## Checkpoint M01 read gate — 2026-12-15T08:10:00Z
+
+- Correção local: GET de departamentos exige `institution.departments.read`; ator sem leitura recebe `items=[]` sem consulta SQL, mesmo quando pode gerenciar status. Teste focal 10/10; suíte integrada 1247/1247 Vitest, Node 39/39, Biome 332 arquivos, typecheck e build de 69 rotas PASS.
+- Commit local em worktree isolada baseada no head remoto `faf975a94d339ba7cf365c68a1abba039834cf87`; push ao PR #4 recebeu 403 e a atualização de ref pelo conector GitHub falhou. Head remoto segue inalterado; CI pós-patch pendente.
+- CI #138 no head anterior: aplicação e Gitleaks SUCCESS; startup Supabase FAILURE; pgTAP/Auth/MFA não executados. Vercel havia informado limite diário superior a 100 deployments.
+- 0 agentes ativos; pico observado nesta rodada: 7 simultâneos. Protótipos seguem sem API/persistência. `main`, Production, Supabase hospedado, policies e grants não foram alterados.
+
+## Checkpoint de integração 2026-12-15
+- M03→M05 protegido por teste cruzado focal 25/25. Suíte local completa: 1271 Vitest/132 arquivos e 39 Node; Biome, TypeScript e build/69 rotas passaram.
+- CI #139: aplicação e Gitleaks passaram; Supabase falhou antes das migrations/pgTAP. Causa não identificada; nenhuma repetição sem hipótese.
+- PR #4 Draft remoto d896124; integração local ainda não publicada. Sem deployment ou alteração em ambiente hospedado, main ou Production.
+
+## Hipótese CI — 2026-12-15
+- Restabelecida localmente a combinação Supabase CLI 3.5.0 + experimental.stack=true do último CI verde (#73). Logs atuais permanecem protegidos; validação aguarda a execução do checkpoint consolidado.
+
+## Incrementos locais M02/M05 — 2026-12-17T09:17:41Z
+
+- M02: diálogo candidato agora recebe foco, confina Tab/Shift+Tab, fecha com Escape e devolve foco ao acionador.
+- M05: 401/403 na leitura ou check-out limpa visitas e paginação já carregadas.
+- Vitest focal combinado 39/39; TypeScript, Biome (4 arquivos) e diff-check PASS.
+- Registrado na fila e scorecard; ainda candidato local sem publicação. Sem alterações Supabase hosted, Production ou deployment.
+
+## CI #220 — checkpoint M02/M05 — 2026-12-17T09:28:25Z
+
+- Commit `8849052a046f897189e8b606f0edb67cb96c70ce` no PR #4; aplicação, Supabase local/migrations/pgTAP/Auth/MFA/corridas, Gitleaks e bundle M01–M07 passaram.
+- M02: foco confinado e restaurado no diálogo; M05: lista/cursor são limpos após 401/403. Testes focais 39/39; TypeScript, Biome e diff-check PASS.
+- Validação em stack isolado, sem provar persistência hospedada. PR Draft; Production e hosted DEV inalterados.
+
+## Acessibilidade dos fluxos M02–M04/M07 — 2026-12-17
+
+- M02 valida nomes só com espaços; M03/M04 anunciam status por regiões persistentes; M07 anuncia UUID inválido e associa mensagens aos campos.
+- Verificação focal combinada: 25/25; TypeScript, Biome e `git diff --check` passaram. Instalação local usou `npm ci --ignore-scripts`; nenhuma migration ou segredo foi alterado.
+- Candidato ainda local; sem alteração no Supabase hosted, Production, grants/RLS ou deployment. PR #4 permanece Draft.
+
+## CI #222 — acessibilidade M02–M04/M07 — 2026-12-17
+
+- CI #222 (run 50025152477) concluiu SUCCESS nos quatro jobs: aplicação; bundle M01–M07; migrations/pgTAP/Auth/MFA/corridas; Gitleaks. [Execução #222](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50025152477).
+- O checkpoint `7a8b4d1` valida as correções M02/M03/M04/M07 e a sincronização dos registros de execução. Validação local completa: Vitest 1.356/1.356, Node 39/39, TypeScript, Biome (337 arquivos) e diff-check PASS.
+- CI isolado; sem escrita hosted, mudança em Production, grants/RLS/Auth ou deployment manual. PR #4 continua Draft; o Preview da Vercel está limitado por quota.

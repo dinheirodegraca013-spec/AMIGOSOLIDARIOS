@@ -29,6 +29,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [module.records, query]);
 
   const selectedRecord = records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
 
   return (
     <section className="space-y-6" aria-labelledby="m16-title">
@@ -79,6 +82,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-pressed={view === item.id}
             onClick={() => {
               setView(item.id);
+              setSelectedId(null);
               setNotice("");
             }}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${
@@ -184,6 +188,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
+                          aria-label={`${expanded ? "Fechar" : "Ver detalhes de"} ${record.values.team ?? "equipe demonstrativa"}`}
                           onClick={() =>
                             setSelectedId(expanded ? null : record.id)
                           }

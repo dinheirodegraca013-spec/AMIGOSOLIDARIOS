@@ -1,3 +1,13 @@
+## Checkpoint — 2026-12-15 05:33 UTC
+
+- PR #4 continua Draft, head 90dfe5994a1e547a6672e9cec6051693f20f4f96, 56 arquivos alterados; main permanece em 9c9dbf9.
+- Smoke HTTP do Preview: 37/37 rotas M01–M37 responderam 200 e mostraram aviso de dados fictícios. Isso valida resposta das páginas, não todas as interações.
+- Corrigido título/descrição por módulo. Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb confirmou M01 e M05 com títulos próprios.
+- CI #137: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local. Docker disponível, saída sanitizada unclassified, sem serviços Supabase reconhecidos; migrations, pgTAP, Auth/MFA e corridas não executaram.
+- Workflow limita push a main e mantém validação de PR; uma única execução (#137) foi observada para o commit.
+- Deployment do head 90dfe599 foi bloqueado pelo limite diário da Vercel (>100 deployments/dia). Preview pronto anterior permanece em 7297cdb; Production, Supabase hospedado e main não foram alterados.
+- Agentes: 0 subagentes ativos neste turno. A onda anterior revisou M01–M37 (37/37 concluídos).
+
 ## CI #119 — Supabase local ainda bloqueado
 
 - Run [49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) falhou em Start isolated local Supabase stack; Docker disponível, exit code 1, categoria unclassified.
@@ -110,3 +120,65 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aplicação e Gitleaks SUCCESS; `Start isolated local Supabase stack` FAILURE; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
 - Diagnóstico sanitizado: Docker disponível, log 4.271 bytes, categoria `unclassified`; o texto original foi removido pelo workflow. A mudança 711e6c6 não identificou a assinatura específica.
 - A Preview selecionada `amigosolidariosofc` está READY; `/prototype` e `/prototype/m05` responderam HTTP 200. O deployment secundário `amigosolidarios` terminou ERROR por diretório `public` ausente; nenhum target Production foi alterado.
+
+## Atualização operacional — 2026-12-15
+- CI Supabase: sem causa reproduzida. A combinação CLI/config foi comparada com o último CI verde; a hipótese de regressão está em validação, sem logs brutos publicados.
+- DEV: última leitura conhecida mostrou cinco migrações e nenhuma tabela operacional pública verificada. Nenhuma alteração hospedada nesta onda.
+- Vercel: sem deployment manual; cota diária anteriormente atingida.
+
+## Hipótese de recuperação do CI — 2026-12-15
+- O último CI de banco verde observado (commit 070f307, run #73) usava Supabase CLI 3.5.0 e experimental.stack=true. O commit 5e5e2f7 mudou para CLI 3.6.0 e a forma de configuração experimental; falhas de startup vieram depois.
+- Restaurado localmente o par conhecido como funcional. O restante do diagnóstico sanitizado permanece. A hipótese só será confirmada se o próximo job iniciar o Supabase; migrations/pgTAP seguem sem resultado.
+
+## Checkpoint de integridade e CI — 2026-12-15 08:32Z
+- A publicação inicial 6be1c35 truncou dois JSON; o fast-forward 411adbd os restaurou. A árvore local e remota foi verificada idêntica: 433c1186568455a3e3a99964a5b80c63e3f0e3d8.
+- CI #141: aplicação e Gitleaks SUCCESS; Supabase local FAILURE antes de migrations. CLI 3.5.0 e Docker disponível; resumo sanitized: 4.271 bytes, UTF-8 válido, categoria unclassified, zero containers. Retorno à combinação CLI/config do último CI verde não resolveu; causa segue desconhecida. Sem pgTAP, Auth/MFA ou teste de corrida.
+- Recurso de diagnóstico seguro: expandir taxonomia a partir de assinatura concreta, sem imprimir linhas brutas. Evitar nova repetição de CLI/config sem hipótese nova.
+## Verificação DEV — 2026-12-15 08:34Z
+- Consulta somente leitura ao Supabase `ephujmowttoqckmlizpm`: cinco migrations hospedadas e zero tabelas no schema público. Nenhuma migração, dado, grant ou policy foi alterado.
+- Consequência: APIs M01–M07 existentes ainda não podem demonstrar persistência real neste DEV; o CI local Supabase também não iniciou. Manter a jornada E2E bloqueada até recuperar o CI/schema autorizado, sem inventar grants nem regras institucionais.
+
+## Checkpoint funcional — 2026-12-15 08:55Z
+- M07 recebeu prévia interativa de campos F01–F08 na área interna; campos restritos/sem autorização não aparecem. A tela não coleta valores, não envia POST e não grava dados; envio segue explicitamente bloqueado por decisões institucionais pendentes.
+- Validação local: 4/4 testes focais; suíte 1274/1274 em 132 arquivos, Node 39/39, Biome 334 arquivos, TypeScript e build Webpack/69 rotas aprovados. CI #141 e DEV seguem bloqueados conforme evidências anteriores.
+- Signup público continua habilitado no DEV; a conexão Supabase não oferece operação para alterar Auth, e a skill computer-use proíbe mudanças de configuração de segurança via UI sem confirmação no momento da ação.
+## Checkpoint M02 UI auth denial — 2026-12-15 09:30Z
+- Local candidate clears stale association data/actions after POST/PATCH 401/403. Focused tests 14/14 and lint/diff checks pass.
+- No permissions or persistence were opened. CI #145 application/security PASS; Supabase startup failed before migrations/pgTAP.
+## M03 cleanup e auditoria append-only — 2026-12-15 09:38Z
+- A revisão encontrou que o script apagava evento imutável e falhava no cleanup. Alterado localmente para preservar auditorias e remover só fixtures de negócio; runtime PostgreSQL segue pendente.
+- CI #146 falhou no startup Supabase antes de migrations/pgTAP. Sem mudança em grants, policies ou ambientes hosted.
+
+## CI #151 — validação integrada local — 2026-12-15 10:22Z
+- Aplicação, Gitleaks, Supabase isolado, verificação REST, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03: SUCCESS em [CI #151](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244).
+- A jornada candidata M03–M07 e concorrência M03 estão tecnicamente verificadas no CI local. Isso não demonstra persistência hosted: inventário DEV read-only segue com 5 migrations e 0 tabelas operacionais públicas; Production inalterada.
+- Causa da falha de startup anterior segue desconhecida, embora #148–#151 tenham iniciado o stack; só reabrir diagnóstico se houver nova falha. Configuração de proteção de senha vazada permanece pendente; nenhum ajuste hosted foi feito.
+
+## Estado verificado — checkpoint M01/M11 — 2026-12-17 05:42Z
+
+- CI #201 passou aplicação, Supabase isolado (migrations/seed, pgTAP, Auth/MFA/recovery e corridas) e Gitleaks; CI #202 passou o checkpoint documental.
+- M01 permanece candidato: o resolver da rota depende de leitura RBAC que segue sem grants/policies, e a RPC mantém EXECUTE revogado. Ativação também depende de decisão institucional sobre autoridade e allowlist de campos. Nenhum acesso hosted foi aberto.
+- Última consulta read-only ao DEV registrada em 15/12: cinco migrations e zero tabelas públicas; não revalidada nesta rodada. Nenhuma escrita hosted/Production nesta rodada.
+- A fila tem 65 tarefas, zero READY e dez BLOCKED por gates/dependências registrados. Não inventar permissões nem tratar CI local como persistência hosted.
+
+## Checkpoint 2026-12-17 06:20Z
+- PR #4 está aberto em Draft no head `e838cde`; o candidato de M08/M17 foi isolado em worktree baseada nesse head. CI do candidato ainda pendente.
+- DEV hospedado responde `ACTIVE_HEALTHY`, mas não há tabelas públicas; não existe persistência operacional comprovada. A autorização DEV não define lote/versionamento de migrations nem abre RBAC/grants; não aplicar lote cego.
+- Gates institucionais permanecem: caminho RBAC aprovado, autoridade/allowlist de campos e aprovação específica de migrations hospedadas. Production continua sem alteração.
+
+
+## Revalidação de bloqueios e worktrees — 2026-12-17T07:06:00Z
+
+- CI #205/#206/#207 SUCCESS; Supabase local inicializa, aplica migrations e passa pgTAP/Auth/MFA/corridas. A causa exata das falhas antigas de startup continua desconhecida e sem reprodução; tarefa movida para BLOCKED até nova falha, sem diagnóstico especulativo.
+- DEV hospedado consultado somente leitura: `ACTIVE_HEALTHY`; 5 migrations até `20261211211621`; 0 tabelas em `public`, 1 em `private`. Advisory crítico: nenhum; aviso `auth_leaked_password_protection` permanece. Nenhuma alteração de configuração Auth.
+- Aprovação para migrations hospedadas segue exigida por `DECISIONS.md`; o objetivo de persistência DEV não especifica lote/versionamento e não abre RBAC, grants ou RLS. SIGS-CORE-DEV-E2E segue bloqueado; Production inalterada.
+- Recuperação das worktrees: M01 route/test e M08/M11/M17/unit-list examinados possuem blobs já iguais aos do PR. A variante M07 de `op-sigs-integration` diverge e é menos completa; nenhuma foi portada. Todas as worktrees antigas, inclusive sujas, foram preservadas.
+- Agentes nesta onda: 3 tarefas de subagentes concluídas; pico observado 2 simultâneos (3 contando o orquestrador); ativos 0. Uso de 5h/semanal indisponível.
+
+## Revalidação — 2026-12-18T08:38Z
+
+- Supabase connector, somente leitura: DEV `ephujmowttoqckmlizpm`, 5 migrations até `20261211211621`, 0 tabelas públicas, 1 tabela privada (`sigs_auth_recovery_grants`, 0 linhas). Nenhuma escrita foi feita.
+- CI #245 / run `50254759805` no commit `95039f798e105eedafa4d234638ded6f4090b675`: sucesso nos quatro jobs (aplicação, migrations/pgTAP, preflight de histórico DEV local e Gitleaks).
+- Stack Supabase temporário via WSL, com identificador próprio e banco vazio sintético: 38 arquivos pgTAP / 798 testes passaram; o stack foi parado após a validação. O ponteiro `.git` Windows do worktree não é resolvido pelo CLI em WSL; a cópia temporária isolada evitou modificar o worktree.
+- Worktrees candidatas M01/M02/M03 foram comparadas ao checkout ativo; as APIs, testes e fluxo de cadastro já estavam presentes. Outras diferenças revisadas eram demonstrativas ou divergentes; nenhum arquivo de código foi transplantado.
+- **Bloqueio mantido:** migration operacional hospedada e grants/RBAC/EXECUTE dependem de autorização institucional específica. O task `SIGS-CORE-DEV-E2E-001` segue BLOCKED; Production e permissões permanecem inalteradas.

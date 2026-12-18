@@ -35,6 +35,18 @@ describe("email autocomplete mode", () => {
 });
 
 describe("LoginForm", () => {
+  it("provides a clearly labeled link to the synthetic module prototype", () => {
+    renderLoginForm();
+
+    const link = container.querySelector<HTMLAnchorElement>(
+      'a[href="/prototype"]',
+    );
+    expect(link?.textContent).toBe("Explorar o protótipo do SIGS");
+    expect(container.textContent).toContain(
+      "Demonstração com dados fictícios, sem persistência. Não informe dados reais.",
+    );
+  });
+
   it("explains that sign-in accepts only the authorized synthetic test account", () => {
     renderLoginForm({ signInConfigured: true, recoveryConfigured: false });
 

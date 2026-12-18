@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type LoginView = "sign-in" | "recovery";
@@ -397,6 +398,20 @@ export function LoginForm({
               Ainda não tem acesso? Procure o administrador da sua instituição.
               O SIGS não oferece cadastro público.
             </p>
+            {!recovery && (
+              <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <Link
+                  className="font-semibold text-emerald-900 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                  href="/prototype"
+                >
+                  Explorar o protótipo do SIGS
+                </Link>
+                <p className="mt-1 text-sm leading-5 text-emerald-950">
+                  Demonstração com dados fictícios, sem persistência. Não
+                  informe dados reais.
+                </p>
+              </div>
+            )}
           </div>
 
           <p className="mx-auto mt-12 w-full max-w-md text-xs leading-5 text-slate-500">

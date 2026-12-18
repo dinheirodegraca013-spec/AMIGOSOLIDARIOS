@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   authorize: vi.fn(),
   createClient: vi.fn(),
   from: vi.fn(),
-  insert: vi.fn(),
+  rpc: vi.fn(),
   select: vi.fn(),
   eq: vi.fn(),
   ilike: vi.fn(),
@@ -49,7 +49,8 @@ const GET =
 const origin = "http://127.0.0.1:3000";
 const unitId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const userId = "11111111-1111-4111-8111-111111111111";
-const routeClient = { from: mocks.from };
+const beneficiaryId = "22222222-2222-4222-8222-222222222222";
+const routeClient = { from: mocks.from, rpc: mocks.rpc };
 
 function request(
   body: string,
@@ -113,14 +114,13 @@ beforeEach(() => {
     serverResolved: true,
     subjectId: userId,
   });
-  mocks.insert.mockReset().mockResolvedValue({ error: null });
+  mocks.rpc.mockReset().mockResolvedValue({ data: beneficiaryId, error: null });
   mocks.select.mockReset().mockReturnValue(listQuery);
   mocks.eq.mockReset().mockReturnValue(listQuery);
   mocks.ilike.mockReset().mockReturnValue(listQuery);
   mocks.order.mockReset().mockReturnValue(listQuery);
   mocks.range.mockReset().mockResolvedValue({ data: [], error: null });
   mocks.from.mockReset().mockReturnValue({
-    insert: mocks.insert,
     select: mocks.select,
   });
   mocks.createClient.mockReset().mockReturnValue(routeClient);
@@ -475,7 +475,7 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 
-  it("denies an AAL1 session before RBAC or insert", async () => {
+  it("denies an AAL1 session before RBAC or RPC", async () => {
     mocks.hasAal2.mockResolvedValueOnce(false);
 
     const response = await POST(
@@ -487,7 +487,7 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(mocks.hasAal2).toHaveBeenCalledExactlyOnceWith(routeClient);
     expect(mocks.authorize).not.toHaveBeenCalled();
     expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it("continues to RBAC when the session is AAL2", async () => {
@@ -515,7 +515,7 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
 
     expect(response.status).toBe(400);
     expect(mocks.authorize).not.toHaveBeenCalled();
-    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it("denies when the session has no approved identity-create capability", async () => {
@@ -533,24 +533,30 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
       scope: { type: "unit", unitId },
     });
     expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it.each([
     ["missing required name", { socialName: "Nome" }],
     ["blank name", { fullName: " \u00a0 " }],
     ["client provenance", { fullName: "Pessoa", createdBy: userId }],
+    [
+      "forged creation timestamp",
+      { fullName: "Pessoa", created_at: "2026-01-01T00:00:00Z" },
+    ],
+    ["forged creation actor", { fullName: "Pessoa", created_by: userId }],
     ["client unit override", { fullName: "Pessoa", originUnitId: unitId }],
+    ["forged origin unit", { fullName: "Pessoa", origin_unit_id: unitId }],
     ["client ID override", { fullName: "Pessoa", id: userId }],
     ["extra personal data", { fullName: "Pessoa", cpf: "00000000000" }],
-  ])("rejects %s without calling insert", async (_label, body) => {
+  ])("rejects %s without calling the RPC", async (_label, body) => {
     const response = await POST(request(JSON.stringify(body)), context());
 
     expect(response.status).toBe(400);
     expect(mocks.authorize).not.toHaveBeenCalled();
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
   it("rejects non-JSON input before authorization or Supabase", async () => {
@@ -575,7 +581,7 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 
-  it("writes only the validated identity and server-derived provenance", async () => {
+  it("calls the narrow RPC with only the validated identity and unit", async () => {
     const response = await POST(
       request(
         JSON.stringify({
@@ -588,18 +594,16 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
 
     expect(response.status).toBe(201);
     const body = await response.json();
-    expect(body).toEqual({ ok: true, id: expect.any(String) });
-    expect(body.id).toMatch(
-      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    expect(body).toEqual({ ok: true, id: beneficiaryId });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_beneficiary_create",
+      {
+        p_unit_id: unitId,
+        p_full_name: "Pessoa Sintética",
+        p_social_name: "Nome Social",
+      },
     );
-    expect(mocks.from).toHaveBeenCalledExactlyOnceWith("beneficiaries");
-    expect(mocks.insert).toHaveBeenCalledExactlyOnceWith({
-      id: body.id,
-      full_name: "Pessoa Sintética",
-      social_name: "Nome Social",
-      origin_unit_id: unitId,
-      created_by: userId,
-    });
+    expect(mocks.from).not.toHaveBeenCalled();
     expect(Object.keys(body).sort()).toEqual(["id", "ok"]);
     expect(JSON.stringify(body)).not.toContain(userId);
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
@@ -613,18 +617,19 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
 
     expect(response.status).toBe(201);
     const body = await response.json();
-    expect(body).toEqual({ ok: true, id: expect.any(String) });
-    expect(mocks.insert).toHaveBeenCalledExactlyOnceWith({
-      id: body.id,
-      full_name: "Pessoa Sintética",
-      social_name: null,
-      origin_unit_id: unitId,
-      created_by: userId,
-    });
+    expect(body).toEqual({ ok: true, id: beneficiaryId });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      "sigs_beneficiary_create",
+      {
+        p_unit_id: unitId,
+        p_full_name: "Pessoa Sintética",
+        p_social_name: null,
+      },
+    );
   });
 
-  it("returns a generic unavailable response when Supabase denies the insert", async () => {
-    mocks.insert.mockResolvedValueOnce({
+  it("returns a generic unavailable response when Supabase denies the RPC", async () => {
+    mocks.rpc.mockResolvedValueOnce({
       error: { code: "42501", message: "table privileges are unavailable" },
     });
 
@@ -638,5 +643,20 @@ describe("POST /api/units/[unitId]/beneficiaries", () => {
     expect(body).toEqual({ ok: false });
     expect(JSON.stringify(body)).not.toContain("42501");
     expect(JSON.stringify(body)).not.toContain("table privileges");
+  });
+
+  it("fails closed when the RPC response does not contain a UUID", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: { id: beneficiaryId },
+      error: null,
+    });
+
+    const response = await POST(
+      request(JSON.stringify({ fullName: "Pessoa Sintética" })),
+      context(),
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ ok: false });
   });
 });

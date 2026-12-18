@@ -208,6 +208,55 @@ describe("isCurrentUserAuthorized", () => {
     expect(await isCurrentUserAuthorized(request)).toBe(false);
   });
 
+  it.each([
+    {
+      label: "role assigned to another unit",
+      user_roles: [
+        makeUserRole({ unit_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }),
+      ],
+      role_permissions: [makeRolePermission()],
+      user_unit_assignments: [
+        {
+          assignment_id: membershipId,
+          auth_user_id: userId,
+          unit_id: unitId,
+          ended_at: null,
+        },
+      ],
+    },
+    {
+      label: "permission granted for another unit",
+      user_roles: [makeUserRole()],
+      role_permissions: [
+        makeRolePermission({ unit_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }),
+      ],
+      user_unit_assignments: [
+        {
+          assignment_id: membershipId,
+          auth_user_id: userId,
+          unit_id: unitId,
+          ended_at: null,
+        },
+      ],
+    },
+    {
+      label: "active membership from another unit",
+      user_roles: [makeUserRole()],
+      role_permissions: [makeRolePermission()],
+      user_unit_assignments: [
+        {
+          assignment_id: membershipId,
+          auth_user_id: userId,
+          unit_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          ended_at: null,
+        },
+      ],
+    },
+  ])("denies a unit-scoped authorization with $label", async (rows) => {
+    setData(rows);
+    expect(await isCurrentUserAuthorized(request)).toBe(false);
+  });
+
   it("denies malformed and unapproved role or permission rows", async () => {
     setData({ user_roles: [makeUserRole({ is_approved: false })] });
     expect(await isCurrentUserAuthorized(request)).toBe(false);

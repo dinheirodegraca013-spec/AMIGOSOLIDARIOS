@@ -339,9 +339,6 @@ export function UnitsList() {
                   >
                     {saving ? "Salvando…" : "Cadastrar unidade"}
                   </button>
-                  <p role="status" aria-live="polite" className="mt-2">
-                    {notice}
-                  </p>
                 </div>
               </form>
             </section>

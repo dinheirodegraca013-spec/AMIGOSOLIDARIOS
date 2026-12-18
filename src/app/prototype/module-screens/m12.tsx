@@ -34,6 +34,12 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [notice, setNotice] = useState("");
   const activeArea = clinicalAreas.find((area) => area.id === view);
 
+  function showClinicalArea(areaId: (typeof clinicalAreas)[number]["id"]) {
+    setView(areaId);
+    setNotice("");
+    document.getElementById(`m12-tab-${areaId}`)?.focus();
+  }
+
   return (
     <section aria-labelledby="m12-title">
       <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -79,25 +85,51 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
         ))}
       </div>
 
-      <nav
+      <div
         aria-label="Áreas demonstrativas de medicina e enfermagem"
         className="mt-8 flex gap-2 overflow-x-auto border-b border-slate-200"
+        role="tablist"
       >
         {views.map((item) => (
           <button
-            aria-pressed={view === item.id}
+            aria-controls="m12-tabpanel"
+            aria-selected={view === item.id}
             className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
+            id={`m12-tab-${item.id}`}
             key={item.id}
             onClick={() => {
               setView(item.id);
               setNotice("");
             }}
+            onKeyDown={(event) => {
+              const currentIndex = views.findIndex(
+                (candidate) => candidate.id === item.id,
+              );
+              let nextIndex: number | null = null;
+
+              if (event.key === "ArrowRight")
+                nextIndex = (currentIndex + 1) % views.length;
+              if (event.key === "ArrowLeft")
+                nextIndex = (currentIndex - 1 + views.length) % views.length;
+              if (event.key === "Home") nextIndex = 0;
+              if (event.key === "End") nextIndex = views.length - 1;
+
+              if (nextIndex !== null) {
+                event.preventDefault();
+                const nextView = views[nextIndex];
+                setView(nextView.id);
+                setNotice("");
+                document.getElementById(`m12-tab-${nextView.id}`)?.focus();
+              }
+            }}
+            role="tab"
+            tabIndex={view === item.id ? 0 : -1}
             type="button"
           >
             {item.label}
           </button>
         ))}
-      </nav>
+      </div>
 
       {notice && (
         <p
@@ -109,9 +141,11 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
       )}
 
       {activeArea ? (
-        <section
+        <div
           aria-labelledby={`${activeArea.id}-locked-title`}
           className="mt-6 rounded-2xl border border-rose-200 bg-white p-6"
+          id="m12-tabpanel"
+          role="tabpanel"
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -157,9 +191,14 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Verificar estado demonstrativo
           </button>
-        </section>
+        </div>
       ) : view === "acceptance" ? (
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <div
+          aria-labelledby="m12-tab-acceptance"
+          className="mt-6 rounded-2xl border border-slate-200 bg-white p-6"
+          id="m12-tabpanel"
+          role="tabpanel"
+        >
           <h2 className="text-xl font-semibold">{module.screens[3]}</h2>
           <p className="mt-2 text-sm text-slate-600">
             Itens para revisão institucional e profissional antes de qualquer
@@ -186,9 +225,14 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Revisar checklist
           </button>
-        </section>
+        </div>
       ) : (
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <div
+          aria-labelledby="m12-tab-overview"
+          className="mt-6 rounded-2xl border border-slate-200 bg-white p-6"
+          id="m12-tabpanel"
+          role="tabpanel"
+        >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h2 className="text-xl font-semibold">Áreas profissionais</h2>
@@ -220,7 +264,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </div>
                 <button
                   className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100"
-                  onClick={() => setView(area.id)}
+                  onClick={() => showClinicalArea(area.id)}
                   type="button"
                 >
                   Ver gate de {area.label.toLowerCase()}
@@ -228,7 +272,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       )}
 
       <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">

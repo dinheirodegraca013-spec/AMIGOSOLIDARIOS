@@ -169,6 +169,9 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Campos do {selectedForm} ·{" "}
                     {psychologyForms[selectedForm].label}
                   </p>
+                  <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
+                    Modalidade: {psychologyForms[selectedForm].setting}
+                  </p>
                 </div>
                 <label
                   className="text-sm font-medium"

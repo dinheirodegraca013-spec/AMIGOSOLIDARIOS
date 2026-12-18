@@ -182,19 +182,28 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
       </div>
 
-      {notice && (
-        <p
-          role="status"
-          className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"
-        >
-          {notice}
-        </p>
-      )}
+      <p
+        id="m03-action-status"
+        aria-atomic="true"
+        aria-live="polite"
+        role="status"
+        className={
+          notice
+            ? "rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"
+            : "sr-only"
+        }
+      >
+        {notice}
+      </p>
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="border-b border-slate-100 px-5 py-4">
           <h3 className="font-semibold">Cadastros demonstrativos</h3>
-          <p className="mt-1 text-sm text-slate-500">
+          <p
+            id="m03-result-count"
+            className="mt-1 text-sm text-slate-500"
+            role="status"
+          >
             {filteredRecords.length} resultado(s) · dados fictícios
           </p>
         </div>
@@ -222,7 +231,14 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredRecords.map((record) => (
-                  <tr key={record.reference}>
+                  <tr
+                    key={record.reference}
+                    className={
+                      selectedReference === record.reference
+                        ? "bg-emerald-50/70"
+                        : undefined
+                    }
+                  >
                     <td className="px-5 py-4 font-medium text-slate-900">
                       {record.reference}
                     </td>
@@ -246,8 +262,11 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                         }}
                         className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                         aria-pressed={selectedReference === record.reference}
+                        aria-label={`Selecionar cadastro ${record.reference}`}
                       >
-                        Ver cadastro
+                        {selectedReference === record.reference
+                          ? "Cadastro selecionado"
+                          : "Selecionar cadastro"}
                       </button>
                     </td>
                   </tr>

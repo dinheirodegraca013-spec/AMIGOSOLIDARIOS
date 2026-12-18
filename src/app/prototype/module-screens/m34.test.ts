@@ -41,4 +41,116 @@ describe("M34 — recortes gerenciais bloqueados", () => {
       "Catálogo de indicadores candidatos",
     );
   });
+
+  it("fecha a definição quando a busca muda para outro recorte", () => {
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum indicador candidato foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    const search = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    if (!search) throw new Error("A busca do catálogo não foi encontrada");
+
+    act(() => {
+      const setInputValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setInputValue?.call(search, "sem correspondência");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("fecha a definição pelo teclado com Escape", () => {
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum indicador candidato foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("move o foco ao diálogo e o devolve ao botão de origem", () => {
+    const reviewButton =
+      container.querySelector<HTMLButtonElement>("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum indicador candidato foi encontrado");
+
+    reviewButton.focus();
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const closeButton = container.querySelector<HTMLButtonElement>(
+      '[role="dialog"] button[aria-label="Fechar detalhes"]',
+    );
+    expect(closeButton).not.toBeNull();
+    expect(document.activeElement).toBe(closeButton);
+
+    act(() =>
+      closeButton?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(document.activeElement).toBe(reviewButton);
+  });
+
+  it("mostra o indicador atual e fecha se ele sair dos registros", () => {
+    const record = m34.records[0];
+    if (!record) throw new Error("Nenhum indicador candidato foi encontrado");
+    const reviewButton = container.querySelector("tbody button");
+    if (!reviewButton)
+      throw new Error("Nenhum botão de revisão foi encontrado");
+
+    act(() =>
+      reviewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain(
+      record.values.indicator,
+    );
+
+    const updatedRecord = {
+      ...record,
+      values: { ...record.values, indicator: "Indicador atualizado" },
+    };
+    const updatedModule = {
+      ...m34,
+      records: [updatedRecord, ...m34.records.slice(1)],
+    };
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: updatedModule })),
+    );
+    expect(container.querySelector('[role="dialog"]')?.textContent).toContain(
+      "Indicador atualizado",
+    );
+
+    const withoutRecord = {
+      ...updatedModule,
+      records: updatedModule.records.slice(1),
+    };
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: withoutRecord })),
+    );
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: updatedModule })),
+    );
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
 });

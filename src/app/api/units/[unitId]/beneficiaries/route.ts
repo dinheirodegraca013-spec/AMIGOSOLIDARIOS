@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { hasCurrentAal2Session } from "../../../../../lib/auth/assurance";
 import {
@@ -276,17 +275,27 @@ export async function POST(request: NextRequest, context: RouteContext) {
     });
     if (!principal) return authResponse(403, { ok: false }, response);
 
-    const beneficiaryId = randomUUID();
-    const { error } = await client.from("beneficiaries").insert({
-      id: beneficiaryId,
-      full_name: identity.fullName,
-      social_name: identity.socialName,
-      origin_unit_id: unitId,
-      created_by: principal.subjectId,
-    });
-    if (error) return authResponse(503, { ok: false }, response);
+    const { data: beneficiaryId, error } = await client.rpc(
+      "sigs_beneficiary_create",
+      {
+        p_unit_id: unitId,
+        p_full_name: identity.fullName,
+        p_social_name: identity.socialName,
+      },
+    );
+    if (
+      error ||
+      typeof beneficiaryId !== "string" ||
+      !uuidPattern.test(beneficiaryId)
+    ) {
+      return authResponse(503, { ok: false }, response);
+    }
 
-    return authResponse(201, { ok: true, id: beneficiaryId }, response);
+    return authResponse(
+      201,
+      { ok: true, id: beneficiaryId.toLowerCase() },
+      response,
+    );
   } catch {
     return response
       ? authResponse(503, { ok: false }, response)

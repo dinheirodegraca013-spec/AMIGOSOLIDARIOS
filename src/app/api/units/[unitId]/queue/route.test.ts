@@ -108,6 +108,75 @@ describe("queue API scope guards", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
+  it("rejects incomplete or malformed queue cursors before creating a client", async () => {
+    for (const query of [
+      `departmentId=${departmentId}&cursorId=${caseId}`,
+      `departmentId=${departmentId}&cursorArrivedAt=2026-12-14&cursorId=${caseId}`,
+      `departmentId=${departmentId}&cursorArrivedAt=2026-12-14T12%3A00%3A00Z&cursorId=bad`,
+      `departmentId=${departmentId}&departmentId=${departmentId}`,
+      `departmentId=${departmentId}&unexpected=1`,
+    ]) {
+      const response = await GET(
+        getRequest(`/api/units/${unitId}/queue?${query}`),
+        { params: Promise.resolve({ unitId }) },
+      );
+      expect(response.status).toBe(400);
+    }
+    expect(mocks.createClient).not.toHaveBeenCalled();
+  });
+
+  it("passes a complete stable cursor to the scoped pagination RPC", async () => {
+    const arrivedAt = "2026-12-14T12:00:00.123456Z";
+    mocks.rpc.mockResolvedValueOnce({ data: [], error: null });
+    const response = await GET(
+      getRequest(
+        `/api/units/${unitId}/queue?departmentId=${departmentId}&cursorArrivedAt=${encodeURIComponent(arrivedAt)}&cursorId=${caseId}`,
+      ),
+      { params: Promise.resolve({ unitId }) },
+    );
+    expect(response.status).toBe(200);
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list_page", {
+      p_unit_id: unitId,
+      p_department_id: departmentId,
+      p_after_arrived_at: arrivedAt,
+      p_after_id: caseId,
+    });
+  });
+
+  it("returns 50 queue items and a stable cursor when the RPC returns a 51st", async () => {
+    const timestamp = "2026-12-14T12:00:00.123456Z";
+    const rows = Array.from({ length: 51 }, (_, index) => {
+      const id = `dddddddd-dddd-4ddd-8ddd-${String(index + 1).padStart(12, "0")}`;
+      return {
+        id,
+        case_id: id,
+        beneficiary_id: userId,
+        beneficiary_name: `Pessoa ${index + 1}`,
+        service_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        service_name: "Atendimento",
+        service_active: true,
+        service_department_active: true,
+        status: "waiting",
+        version: 1,
+        arrived_at: timestamp,
+      };
+    });
+    mocks.rpc.mockResolvedValueOnce({ data: rows, error: null });
+
+    const response = await GET(getRequest(), {
+      params: Promise.resolve({ unitId }),
+    });
+
+    expect(response.status).toBe(200);
+    const payload = await response.json();
+    expect(payload.items).toHaveLength(50);
+    expect(payload.items[0].id).toBe(rows[0].id);
+    expect(payload.nextCursor).toEqual({
+      arrivedAt: timestamp,
+      id: rows[49].id,
+    });
+  });
+
   it("requires explicit departmentId for case history before creating a client", async () => {
     const response = await getCase(
       getRequest(`/api/units/${unitId}/queue/${caseId}`),
@@ -192,10 +261,13 @@ describe("queue API scope guards", () => {
           arrivedAt: passage.arrived_at,
         },
       ],
+      nextCursor: null,
     });
-    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list", {
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list_page", {
       p_unit_id: unitId,
       p_department_id: departmentId,
+      p_after_arrived_at: null,
+      p_after_id: null,
     });
     expect(mocks.from).not.toHaveBeenCalled();
   });
@@ -246,9 +318,11 @@ describe("queue API scope guards", () => {
         },
       ],
     });
-    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list", {
+    expect(mocks.rpc).toHaveBeenCalledWith("sigs_queue_list_page", {
       p_unit_id: unitId,
       p_department_id: departmentId,
+      p_after_arrived_at: null,
+      p_after_id: null,
     });
     expect(mocks.from).not.toHaveBeenCalled();
   });

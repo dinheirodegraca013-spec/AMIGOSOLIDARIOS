@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { receptionFormDefinitions } from "../../../../../lib/reception/form-definitions";
-import { formatCandidateProtocolCode } from "../../../../../lib/requests/protocol-code";
+import { isWithinRequestTextLimit } from "../../../../../lib/requests/input";
 import {
   authJson,
   authorizeRequests,
@@ -49,12 +49,14 @@ function parseRequestInput(value: unknown): RequestInput | null {
       row.referral === null ||
       (typeof row.referral === "string" &&
         row.referral.trim().length > 0 &&
+        isWithinRequestTextLimit(row.referral) &&
         row.referral === row.referral.trim())
     ) ||
     (form.id === "F08" &&
       !(
         typeof row.equipmentRequested === "string" &&
         row.equipmentRequested.trim().length > 0 &&
+        isWithinRequestTextLimit(row.equipmentRequested) &&
         row.equipmentRequested === row.equipmentRequested.trim()
       ))
   )
@@ -83,33 +85,16 @@ export async function POST(request: NextRequest, context: RouteContext) {
   const input = parseRequestInput(parsed.value);
   if (!input) return authResponse(400, { ok: false });
 
-  const unitId = rawUnitId.toLowerCase();
-  const checked = await authorizeRequests(request, unitId, "write");
+  const checked = await authorizeRequests(
+    request,
+    rawUnitId.toLowerCase(),
+    "write",
+  );
   if ("denied" in checked) return checked.denied;
+
   try {
-    const [unit, beneficiary] = await Promise.all([
-      checked.client
-        .from("units")
-        .select("id")
-        .eq("id", unitId)
-        .eq("status", "active")
-        .maybeSingle(),
-      checked.client
-        .from("beneficiaries")
-        .select("id")
-        .eq("id", input.beneficiaryId)
-        .eq("origin_unit_id", unitId)
-        .maybeSingle(),
-    ]);
-    if (unit.error || beneficiary.error)
-      return authResponse(503, { ok: false }, checked.response);
-    if (
-      unit.data?.id !== unitId ||
-      beneficiary.data?.id !== input.beneficiaryId
-    )
-      return authResponse(404, { ok: false }, checked.response);
     const { data, error } = await checked.client.rpc("sigs_request_create", {
-      p_unit_id: unitId,
+      p_unit_id: rawUnitId.toLowerCase(),
       p_beneficiary_id: input.beneficiaryId,
       p_form_id: input.formId,
       p_form_version: input.formVersion,
@@ -117,16 +102,11 @@ export async function POST(request: NextRequest, context: RouteContext) {
       p_equipment_requested: input.equipmentRequested ?? null,
     });
     if (error) return dbFailure(error, checked.response);
-    if (!validUuid(data))
+    if (typeof data !== "string" || !validUuid(data))
       return authResponse(503, { ok: false }, checked.response);
     return authResponse(
       201,
-      {
-        ok: true,
-        requestId: data.toLowerCase(),
-        protocolCode: formatCandidateProtocolCode(data),
-        protocolCodeStatus: "provisional",
-      },
+      { ok: true, id: data.toLowerCase() },
       checked.response,
     );
   } catch {

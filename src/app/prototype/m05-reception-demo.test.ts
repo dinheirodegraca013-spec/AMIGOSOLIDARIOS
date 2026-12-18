@@ -203,4 +203,65 @@ describe("recepção demonstrativa M05", () => {
     ).toBe(true);
     expect(container.querySelector("#m05-equipment")).not.toBeNull();
   });
+
+  it("limpa indicação e serviço ao trocar o cadastro selecionado", () => {
+    act(() =>
+      getButton("Pessoa demonstrativa A").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    act(() =>
+      getButton("Falar com Santiago").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    const indication =
+      container.querySelector<HTMLSelectElement>("#m05-indication");
+    if (!indication) throw new Error("Indication selector not found");
+    act(() => {
+      indication.value = "Amigo — exemplo fictício";
+      indication.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    act(() =>
+      getButton("Pessoa demonstrativa B").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    expect(container.textContent).not.toContain("Campos previstos — F01");
+    expect(container.textContent).toContain(
+      "escolha novamente o formulário e a indicação",
+    );
+  });
+
+  it("limpa indicação ao trocar de formulário", () => {
+    act(() =>
+      getButton("Pessoa demonstrativa A").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    act(() =>
+      getButton("Falar com Santiago").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+    const indication =
+      container.querySelector<HTMLSelectElement>("#m05-indication");
+    if (!indication) throw new Error("Indication selector not found");
+    act(() => {
+      indication.value = "Amigo — exemplo fictício";
+      indication.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    act(() =>
+      getButton("Currículos").dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    expect(
+      container.querySelector<HTMLSelectElement>("#m05-indication")?.value,
+    ).toBe("");
+  });
 });

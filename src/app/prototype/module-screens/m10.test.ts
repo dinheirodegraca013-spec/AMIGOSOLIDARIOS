@@ -52,6 +52,29 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
   });
 
+  it("não restaura seleção antiga quando o registro sai e volta aos dados", () => {
+    openFirstRecord();
+    expect(container.textContent).toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records: m10.records.slice(1) },
+        }),
+      ),
+    );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+
+    act(() => root.render(createElement(M10PrototypeScreen, { module: m10 })));
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+  });
+
   it("fecha detalhes selecionados ao filtrar por situação", () => {
     openFirstRecord();
     const filter =
@@ -66,5 +89,95 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     expect(container.textContent).not.toContain(
       "Detalhes do exemplo SOL-EXEMPLO-01",
     );
+  });
+
+  it("limpa a pesquisa e a situação em um único controle", () => {
+    const input = container.querySelector<HTMLInputElement>("#m10-search");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m10-status-filter");
+    if (!input || !filter)
+      throw new Error("Controles de filtro não encontrados");
+
+    act(() => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(input, "SOL-EXEMPLO-02");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      filter.value = m10.records[1]?.values.followUpStatus ?? "";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    const clearButton =
+      container.querySelector<HTMLButtonElement>("#m10-clear-filters");
+    if (!clearButton) throw new Error("Ação de limpar filtros não encontrada");
+    act(() => clearButton.click());
+
+    expect(input.value).toBe("");
+    expect(filter.value).toBe("all");
+    expect(container.textContent).toContain("2 de 2 exemplos visíveis");
+  });
+
+  it("redefine um filtro de situação que desaparece após atualização dos dados", () => {
+    const records = m10.records.map((record, index) =>
+      index === 1
+        ? {
+            ...record,
+            values: {
+              ...record.values,
+              followUpStatus: "Situação candidata temporária",
+            },
+          }
+        : record,
+    );
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records },
+        }),
+      ),
+    );
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m10-status-filter");
+    if (!filter) throw new Error("Filtro de situação não encontrado");
+    act(() => {
+      filter.value = "Situação candidata temporária";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: { ...m10, records: records.slice(0, 1) },
+        }),
+      ),
+    );
+
+    expect(filter.value).toBe("all");
+    expect(container.textContent).toContain("1 de 1 exemplos visíveis");
+  });
+
+  it("registra interação demonstrativa no histórico local sem mudar estado", () => {
+    openFirstRecord();
+    const before = container.textContent;
+    const button = [...container.querySelectorAll("button")].find((item) =>
+      item.textContent?.includes("Registrar interação demonstrativa"),
+    );
+    if (!button) throw new Error("Ação demonstrativa não encontrada");
+
+    act(() => button.click());
+
+    expect(container.textContent).toContain(
+      "Interação demonstrativa registrada nesta sessão.",
+    );
+    expect(container.textContent).toContain("não muda situação ou prazo");
+    expect(container.textContent).toContain(
+      "Aguardando definição institucional",
+    );
+    expect(container.textContent).toContain("Não definido");
+    expect(container.textContent).not.toBe(before);
   });
 });

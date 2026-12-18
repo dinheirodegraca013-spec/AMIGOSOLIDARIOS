@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [destinationFilter, setDestinationFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [selected, setSelected] = useState<PrototypeRecord | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const [notice, setNotice] = useState(
     "Demonstração local: os encaminhamentos e retornos são fictícios; nada é enviado ou persistido.",
   );
@@ -36,20 +39,75 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [destinationFilter, module.records, query, statusFilter]);
 
+  const selected =
+    visibleRecords.find((record) => record.id === selectedId) ?? null;
+
   useEffect(() => {
-    if (
-      selected &&
-      !visibleRecords.some((record) => record.id === selected.id)
-    ) {
-      setSelected(null);
+    if (selectedId && !selected) {
+      setSelectedId(null);
       setNotice(
         "O detalhe foi fechado porque o registro não corresponde mais aos filtros atuais.",
       );
     }
-  }, [selected, visibleRecords]);
+  }, [selected, selectedId]);
 
-  function openDetails(record: PrototypeRecord) {
-    setSelected(record);
+  useEffect(() => {
+    if (!selected) return;
+
+    function handleDialogKeydown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedId(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.tabIndex >= 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (active === last || !dialog.contains(active))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleDialogKeydown);
+    return () => window.removeEventListener("keydown", handleDialogKeydown);
+  }, [selected]);
+
+  useEffect(() => {
+    if (selected) {
+      closeButtonRef.current?.focus();
+      return;
+    }
+
+    if (!selectedId && triggerRef.current?.isConnected) {
+      triggerRef.current.focus();
+    }
+  }, [selected, selectedId]);
+
+  function openDetails(record: PrototypeRecord, trigger: HTMLButtonElement) {
+    triggerRef.current = trigger;
+    setSelectedId(record.id);
     setNotice(
       "Detalhe aberto somente para consulta dos exemplos sintéticos. Nenhum encaminhamento foi realizado.",
     );
@@ -102,7 +160,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
       </fieldset>
 
-      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)]">
+      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)_auto] md:items-end">
         <label className="text-sm font-medium" htmlFor="m08-search">
           Pesquisar exemplos
           <input
@@ -143,6 +201,22 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
             ))}
           </select>
         </label>
+        <button
+          className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={
+            !query && destinationFilter === "all" && statusFilter === "all"
+          }
+          onClick={() => {
+            setQuery("");
+            setDestinationFilter("all");
+            setStatusFilter("all");
+            setSelectedId(null);
+            setNotice("Filtros da demonstração removidos.");
+          }}
+          type="button"
+        >
+          Limpar filtros
+        </button>
       </div>
 
       <p
@@ -185,7 +259,9 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <button
                     aria-label={`Abrir detalhes de ${record.values.protocol ?? record.id}`}
                     className="rounded-lg border border-emerald-800 px-3 py-2 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-                    onClick={() => openDetails(record)}
+                    onClick={(event) =>
+                      openDetails(record, event.currentTarget)
+                    }
                     type="button"
                   >
                     Abrir detalhes
@@ -226,7 +302,9 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
           aria-labelledby="m08-detail-title"
           aria-modal="true"
           className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4"
+          ref={dialogRef}
           role="dialog"
+          tabIndex={-1}
         >
           <section className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
@@ -242,7 +320,8 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
               <button
                 aria-label="Fechar detalhes"
                 className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
-                onClick={() => setSelected(null)}
+                onClick={() => setSelectedId(null)}
+                ref={closeButtonRef}
                 type="button"
               >
                 ×

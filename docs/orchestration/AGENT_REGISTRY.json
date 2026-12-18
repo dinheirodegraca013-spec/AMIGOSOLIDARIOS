@@ -383,13 +383,13 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-15T02:47:48Z",
+  "updated_at": "2026-12-17T11:56:19Z",
   "agents": [
     {
       "id": "root",
-      "status": "IN_PROGRESS",
-      "task": "corrigir integridade dos registros remotos, acompanhar CI #115 e avançar M01–M08",
-      "branch": "Draft PR #2; head 91eade023d05ed8c59bc56f551d1e0f55d380729",
+      "status": "COMPLETED",
+      "task": "published fail-closed M01 RPC candidate, M01/M11 UI interaction fixes, validated CI #201/#202; no READY tasks remain",
+      "branch": "PR #4 Draft; head cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
       "started_at": "not exposed",
       "specialty": "orchestration/integration"
     },
@@ -503,17 +503,79 @@
       "started_at": "unavailable",
       "specialty": "forms QA",
       "observed_at": "2026-12-14T15:15:58Z"
+    },
+    {
+      "id": "/root/m03_beneficiary_ui",
+      "task": "busca M03 por ID interno exato",
+      "status": "COMPLETED",
+      "result": "36 testes focados; publicado no Draft PR #4",
+      "branch": "codex/sigs-m03-crm-ui-2026-12-15",
+      "started_at": "unavailable",
+      "specialty": "M03 frontend",
+      "observed_at": "2026-12-15T04:29:22Z"
+    },
+    {
+      "id": "/root/m04_referral_ui",
+      "task": "melhoria somente demonstrativa da prévia M04",
+      "status": "COMPLETED",
+      "result": "2 testes focados; sem persistência; publicado no Draft PR #4",
+      "branch": "codex/sigs-m04-referrals-ui-2026-12-15",
+      "started_at": "unavailable",
+      "specialty": "M04 frontend",
+      "observed_at": "2026-12-15T04:29:22Z"
+    },
+    {
+      "id": "/root/ci_root_cause_current",
+      "task": "diagnóstico read-only CI #127",
+      "status": "COMPLETED",
+      "result": "causa unclassified; causa exata indisponível",
+      "branch": "read-only",
+      "started_at": "unavailable",
+      "specialty": "CI diagnosis",
+      "observed_at": "2026-12-15T04:29:22Z"
+    },
+    {
+      "id": "m01_security_review",
+      "status": "COMPLETED",
+      "task": "Read-only review of M01 SECURITY DEFINER/RBAC candidate",
+      "branch": "PR #4 candidate",
+      "specialty": "M01 security",
+      "result": "No bypass found; route remains fail-closed because RBAC reads and RPC EXECUTE are closed."
+    },
+    {
+      "id": "m01_units_ui",
+      "status": "COMPLETED",
+      "task": "Remove duplicate unit-create success live announcement",
+      "branch": "PR #4 Draft",
+      "specialty": "M01 frontend",
+      "result": "Focused tests 26/26; Biome PASS."
+    },
+    {
+      "id": "m04_interaction",
+      "status": "COMPLETED",
+      "task": "Review M04 candidate interactions",
+      "branch": "PR #4 Draft",
+      "specialty": "M04 frontend",
+      "result": "No concrete defect; focused test 1/1 and Biome PASS; no edits."
+    },
+    {
+      "id": "m11_interaction",
+      "status": "COMPLETED",
+      "task": "Clear stale schedule detail announcement on filters/reset",
+      "branch": "PR #4 Draft",
+      "specialty": "M11 frontend",
+      "result": "Focused tests 4/4; Biome PASS."
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-15T02:47:48Z",
+    "observed_at": "2026-12-17T04:06:20Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": null,
-    "capacity_source": "Runtime anuncia capacidade, mas a concorrência real não foi contabilizada neste snapshot.",
-    "note": "2 subagentes concluíram tarefas de implementação nesta rodada; 0 ativos observados ao encerrar. Limite de 100 é capacidade anunciada, não atividade."
+    "peak_concurrent_subagents_this_wave": 1,
+    "capacity_source": "100 é capacidade anunciada do runtime; não significa agentes ativos.",
+    "note": "Nesta etapa: 2 subagentes concluídos em sequência, pico 1 subagente simultâneo (2 contando o orquestrador)."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",
@@ -1198,5 +1260,451 @@
     "ci_run_id": 49454912363,
     "ci_state": "FAILURE_DATABASE_STARTUP",
     "preview": "READY on selected project amigosolidariosofc"
+  },
+  "latest_ui_delivery_wave": {
+    "observed_at": "2026-12-15T04:29:22Z",
+    "spawned_subagents": 3,
+    "completed_subagents": 3,
+    "active_subagents": 0,
+    "peak_simultaneous": 3,
+    "agents": [
+      {
+        "id": "/root/m03_beneficiary_ui",
+        "task": "busca M03 por ID interno exato",
+        "status": "COMPLETED",
+        "result": "36 testes focados; Biome/typecheck/diff-check PASS; publicado no PR #4"
+      },
+      {
+        "id": "/root/m04_referral_ui",
+        "task": "melhoria da prévia de origem/indicação M04",
+        "status": "COMPLETED",
+        "result": "2 testes focados; apenas estado local; endpoint de persistência não existe/autorizado; publicado no PR #4"
+      },
+      {
+        "id": "/root/ci_root_cause_current",
+        "task": "diagnóstico read-only CI #127",
+        "status": "COMPLETED",
+        "result": "causa unclassified; log bruto oculto; nenhum container Supabase reconhecido"
+      }
+    ],
+    "root_implementation": "link de acesso ao protótipo no login, suíte completa, lint/typecheck/build, integração das entregas, CI #131 e sincronização GitHub/Notion."
+  },
+  "latest_snapshot": {
+    "snapshot_at": "2026-12-15T04:51:14Z",
+    "scope": "frontend interaction review M01–M37",
+    "spawned_this_wave": 37,
+    "completed_this_wave": 37,
+    "active_at_snapshot": 0,
+    "failed_this_wave": 0,
+    "peak_concurrency_this_wave": 37,
+    "results": [
+      {
+        "agent_id": "frontend_m01",
+        "module": "M01",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m02",
+        "module": "M02",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m03",
+        "module": "M03",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m04",
+        "module": "M04",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m05",
+        "module": "M05",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m06",
+        "module": "M06",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m07",
+        "module": "M07",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m08",
+        "module": "M08",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m09",
+        "module": "M09",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m10",
+        "module": "M10",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m11",
+        "module": "M11",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m12",
+        "module": "M12",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m13",
+        "module": "M13",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m14",
+        "module": "M14",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m15",
+        "module": "M15",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m16",
+        "module": "M16",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m17",
+        "module": "M17",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m18",
+        "module": "M18",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m19",
+        "module": "M19",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m20",
+        "module": "M20",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m21",
+        "module": "M21",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m22",
+        "module": "M22",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m23",
+        "module": "M23",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m24",
+        "module": "M24",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m25",
+        "module": "M25",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m26",
+        "module": "M26",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m27",
+        "module": "M27",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m28",
+        "module": "M28",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m29",
+        "module": "M29",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m30",
+        "module": "M30",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m31",
+        "module": "M31",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m32",
+        "module": "M32",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m33",
+        "module": "M33",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m34",
+        "module": "M34",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m35",
+        "module": "M35",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m36",
+        "module": "M36",
+        "status": "COMPLETED"
+      },
+      {
+        "agent_id": "frontend_m37",
+        "module": "M37",
+        "status": "COMPLETED"
+      }
+    ],
+    "summary": "24 modules changed; 18 screen components changed; 6 test-only; 13 reviewed with no code change"
+  },
+  "latest_observed_wave": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "started": 7,
+    "completed": 7,
+    "active": 0,
+    "peak_simultaneous": 4,
+    "peak_including_orchestrator": 5,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "result": "26/26 focused tests; typecheck/Biome/diff-check PASS; code CI #211 cancelled as superseded; combined checkpoint CI #212 SUCCESS; no hosted/Production changes"
+  },
+  "previous_wave_checkpoint_20261217": {
+    "observed_at": "2026-12-17T04:06:20Z",
+    "started": 2,
+    "completed": 2,
+    "active": 0,
+    "peak_simultaneous": 1,
+    "per_agent_cost": "unavailable"
+  },
+  "previous_wave_checkpoint_20261217_0542": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "started": 4,
+    "completed": 4,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01 unit-create security review",
+      "M01 units-list status announcement",
+      "M04 no-change interaction review",
+      "M11 stale detail announcement"
+    ],
+    "note": "Four distinct subagents completed; three UI/review agents ran simultaneously at peak. No hosted or Production access."
+  },
+  "current_wave": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "started": 7,
+    "completed": 7,
+    "active": 0,
+    "peak_simultaneous": 4,
+    "peak_including_orchestrator": 5,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "result": "26/26 focused tests; typecheck/Biome/diff-check PASS; code CI #211 cancelled as superseded; combined checkpoint CI #212 SUCCESS; no hosted/Production changes"
+  },
+  "previous_wave_2026_12_17_0706": {
+    "observed_at": "2026-12-17T07:06:00Z",
+    "started": 3,
+    "completed": 3,
+    "active": 0,
+    "peak_simultaneous": 2,
+    "peak_including_orchestrator": 3,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "verify M01 unpublished-work diff against PR",
+      "verify UI worktree diffs against PR",
+      "verify older M07 form diff against PR"
+    ],
+    "note": "Blob comparison showed M01/M08/M11/M17 changes already integrated; older M07 variant was not ported because current PR is more complete. Three agents completed; peak two concurrent. No hosted writes."
+  },
+  "previous_wave_2026_12_17_0733": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "started": 3,
+    "completed": 3,
+    "active": 0,
+    "peak_simultaneous": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "per_agent_cost": "unavailable",
+    "task_scope": [
+      "CI #208 check",
+      "M02 keyboard tabs implementation/test",
+      "M07 detail fail-closed route test"
+    ],
+    "next": "reuse capacity only for a concrete independent task after integrating this checkpoint"
+  },
+  "latest_wave_2026_12_17_0824": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "agents_started": 6,
+    "agents_completed": 6,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 4,
+    "peak_including_orchestrator": 5,
+    "task_groups": [
+      "M03 beneficiary UI race correction",
+      "M05 reception search error correction",
+      "M06 stale department history response correction",
+      "M01-M07 local DEV migration preflight bundle",
+      "M12 keyboard focus regression",
+      "M21-M25 regression review"
+    ],
+    "notes": "Peak counts active subagents, not delegated task count. Usage limits unavailable."
+  },
+  "latest_wave_2026_12_17_0846": {
+    "observed_at": "2026-12-17T08:46:06Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "generated Supabase preflight seed isolation",
+      "local-only CI verification for the exact M01-M07 migration bundle"
+    ],
+    "notes": "Both agents used isolated worktrees; commits reviewed and integrated locally. CI job not yet run. Usage balances unavailable."
+  },
+  "latest_wave_2026_12_17_0853": {
+    "observed_at": "2026-12-17T08:53:34Z",
+    "agents_started": 3,
+    "agents_completed": 3,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "add comment-only seed to DEV migration bundle",
+      "add exact M01-M07 bundle local CI job",
+      "fix bundle CLI lockfile requirement",
+      "update pinned-checkout count regression test"
+    ],
+    "notes": "Third task group reused a completed agent; this record counts distinct agents, not task invocations. CI #217 findings and corrective evidence are in EXECUTION_METRICS."
+  },
+  "latest_wave_2026_12_17_1059": {
+    "observed_at": "2026-12-17T11:05:45Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "read-only M01-M04 safe-gap review",
+      "read-only M05-M07 safe-gap review"
+    ],
+    "notes": "The M05-M07 reviewer identified a reproducible stale-selection bug implemented and verified in CI #232; the M01-M04 review confirmed remaining core changes need institutional decisions."
+  },
+  "latest_wave_2026_12_17_1118": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "agents_started": 4,
+    "agents_completed": 4,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "task_groups": [
+      "M07 detail delta compared with PR; duplicate, already integrated",
+      "M07 request UI pending work compared with PR; older component rejected; preview gap confirmed",
+      "M08/M11/M17/M18/M36 prototype deltas; relevant M08/M11/M17 fixes already integrated",
+      "M01 department API delta compared with PR; least-privilege guard already integrated"
+    ],
+    "notes": "No old worktree was modified or reset; only the actual missing M07 preview was implemented in the active PR worktree."
+  },
+  "latest_wave_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "M10 synthetic stale status filter correction",
+      "M11 synthetic review, no new issue",
+      "M37 aria-controls accessibility correction"
+    ],
+    "notes": "M10 and M37 used isolated worktrees; completed changes reviewed and integrated by fast-forward. No schema, business rules, API, hosted data or Production changes."
+  },
+  "latest_wave_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "agents_started": 1,
+    "agents_completed": 1,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
+    "task_groups": [
+      "M09 stale detail selection interaction and regression test"
+    ],
+    "notes": "Reused one implementer in an isolated worktree based on current checkpoint. Change reviewed and fast-forwarded; no API, SQL, business rule or hosted write."
+  },
+  "latest_wave_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
+    "task_groups": [
+      "read-only M20 aria-controls scan",
+      "independent review of M20 accessibility fix"
+    ],
+    "notes": "Two distinct read-only subagents were used sequentially; peak was one active subagent, not two. M20 implementation and integration were performed by the orchestrator. No hosted or Production access."
+  },
+  "latest_wave_2026_12_17_1223": {
+    "observed_at": "2026-12-18T08:01:25Z",
+    "agents_started": 3,
+    "agents_completed": 3,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 1,
+    "peak_including_orchestrator": 2,
+    "task_groups": [
+      "M20 aria-controls scan",
+      "independent M20 accessibility review",
+      "read-only check of M07 F04 preview test"
+    ],
+    "notes": "Three distinct subagents completed sequentially, one active at peak. M07 F04 test already existed and was covered by CI #242; no duplicate change. No hosted or Production access."
   }
 }

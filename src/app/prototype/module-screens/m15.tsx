@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type QueueFilter = "todas" | "pendentes" | "agenda";
@@ -32,6 +32,13 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   const selectedVisit =
     visits.find((record) => record.id === selectedId) ?? visits[0];
+
+  useEffect(() => {
+    if (selectedId && !visits.some((record) => record.id === selectedId)) {
+      setSelectedId(visits[0]?.id ?? "");
+    }
+  }, [selectedId, visits]);
+
   const flow = module.flow.length
     ? module.flow
     : ["Solicitação demonstrativa", "Revisão dos gates", "Encerrar prévia"];
@@ -191,8 +198,18 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </li>
                 ))}
                 {visits.length === 0 && (
-                  <li className="p-8 text-center text-sm text-slate-500">
-                    Nenhum exemplo corresponde ao filtro.
+                  <li className="flex flex-col items-center gap-3 p-8 text-center text-sm text-slate-600">
+                    <p>Nenhum exemplo corresponde à busca e aos filtros.</p>
+                    <button
+                      className="rounded-lg border border-slate-300 px-3 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                      onClick={() => {
+                        setQuery("");
+                        setFilter("todas");
+                      }}
+                      type="button"
+                    >
+                      Limpar busca e filtros
+                    </button>
                   </li>
                 )}
               </ul>

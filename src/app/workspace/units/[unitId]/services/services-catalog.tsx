@@ -115,6 +115,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
   } | null>(null);
   const [departmentChoice, setDepartmentChoice] = useState("");
   const savingRef = useRef(false);
+  const departmentRequestRef = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -305,6 +306,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
   }
 
   async function loadDepartments(serviceId: string) {
+    const requestId = ++departmentRequestRef.current;
     setDepartmentPanel({
       serviceId,
       payload: null,
@@ -350,6 +352,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         )
       )
         throw new Error("invalid");
+      if (requestId !== departmentRequestRef.current) return;
       setDepartmentPanel({
         serviceId,
         payload: {
@@ -361,6 +364,7 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         error: false,
       });
     } catch {
+      if (requestId !== departmentRequestRef.current) return;
       setDepartmentPanel({
         serviceId,
         payload: null,
@@ -368,6 +372,17 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         error: true,
       });
     }
+  }
+
+  function denyDepartmentAccess(serviceId: string) {
+    setDepartmentChoice("");
+    setDepartmentPanel({
+      serviceId,
+      payload: null,
+      loading: false,
+      error: true,
+    });
+    setNotice("Acesso não autorizado. Nenhuma associação foi alterada.");
   }
 
   async function submitDepartment(event: React.FormEvent<HTMLFormElement>) {
@@ -394,7 +409,29 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
           body: JSON.stringify({ departmentId: departmentChoice }),
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        denyDepartmentAccess(departmentPanel.serviceId);
+        return;
+      }
       if (!response.ok) throw new Error("failed");
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("invalid response");
+      }
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        Array.isArray(result) ||
+        (result as Record<string, unknown>).ok !== true ||
+        typeof (result as Record<string, unknown>).associationId !== "string" ||
+        !uuidPattern.test(
+          (result as Record<string, unknown>).associationId as string,
+        )
+      ) {
+        throw new Error("invalid response");
+      }
       setDepartmentChoice("");
       setNotice("Associação registrada.");
       await loadDepartments(departmentPanel.serviceId);
@@ -425,6 +462,10 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
           body: JSON.stringify({ action: "end", version: association.version }),
         },
       );
+      if (response.status === 401 || response.status === 403) {
+        denyDepartmentAccess(departmentPanel.serviceId);
+        return;
+      }
       if (response.status === 409) {
         setNotice(
           "A associação mudou. Atualize a lista antes de tentar novamente.",
@@ -433,6 +474,22 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
         return;
       }
       if (!response.ok) throw new Error("failed");
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("invalid response");
+      }
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        Array.isArray(result) ||
+        (result as Record<string, unknown>).ok !== true ||
+        (result as Record<string, unknown>).associationId !== association.id ||
+        (result as Record<string, unknown>).version !== association.version + 1
+      ) {
+        throw new Error("invalid response");
+      }
       setNotice("Associação encerrada.");
       await loadDepartments(departmentPanel.serviceId);
     } catch {
@@ -564,11 +621,14 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
                 <button
                   className="mt-3 min-h-10 rounded-lg border border-slate-300 px-3 text-sm"
                   type="button"
-                  onClick={() =>
-                    departmentPanel?.serviceId === service.id
-                      ? setDepartmentPanel(null)
-                      : void loadDepartments(service.id)
-                  }
+                  onClick={() => {
+                    if (departmentPanel?.serviceId === service.id) {
+                      departmentRequestRef.current += 1;
+                      setDepartmentPanel(null);
+                    } else {
+                      void loadDepartments(service.id);
+                    }
+                  }}
                 >
                   {departmentPanel?.serviceId === service.id
                     ? "Fechar setores"
