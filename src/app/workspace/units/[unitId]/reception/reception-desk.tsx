@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getReceptionFormDefinition,
   type ReceptionFormId,
@@ -115,6 +115,7 @@ export function ReceptionDesk({
   const [visitView, setVisitView] = useState<VisitView>("open");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const checkInRef = useRef(false);
   const selectedForm = formId ? getReceptionFormDefinition(formId) : null;
   const selectedBeneficiary = beneficiaries.find(
     (person) => person.id === selectedId,
@@ -261,8 +262,9 @@ export function ReceptionDesk({
 
   async function checkIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!uuidPattern.test(selectedId)) return;
+    if (!uuidPattern.test(selectedId) || checkInRef.current) return;
     const beneficiaryId = selectedId;
+    checkInRef.current = true;
     setBusy(true);
     setError("");
     try {
@@ -296,6 +298,7 @@ export function ReceptionDesk({
     } catch {
       setError("Check-in não autorizado ou indisponível.");
     } finally {
+      checkInRef.current = false;
       setBusy(false);
     }
   }

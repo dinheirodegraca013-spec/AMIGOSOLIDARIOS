@@ -396,6 +396,31 @@ it("searches an existing beneficiary and posts only the selected id for check-in
   ).toBe(false);
 });
 
+it("does not create a duplicate visit on repeated check-in submission", async () => {
+  await render();
+  await selectBeneficiary();
+  const form = container.querySelector("form") as HTMLFormElement;
+
+  await act(async () => {
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+  });
+  await settle();
+
+  expect(
+    fetchMock.mock.calls.filter(
+      ([url, init]) =>
+        String(url).endsWith(`/api/units/${unitId}/reception`) &&
+        init?.method === "POST",
+    ),
+  ).toHaveLength(1);
+  expect(container.textContent).toContain("Check-in registrado.");
+});
+
 it("clears the previous reception choice while a new beneficiary search loads", async () => {
   const nextBeneficiaryId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
   const defaultFetch = fetchMock.getMockImplementation();
