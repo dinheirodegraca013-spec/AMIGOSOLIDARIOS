@@ -458,6 +458,36 @@ describe("M07 candidate screen", () => {
     );
   });
 
+  it("sends only one request when submit fires twice before the response", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(Response.json({ ok: false }, { status: 403 }));
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          initialBeneficiaryId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Request form missing");
+    await act(async () => {
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
+  });
+
   it("counts referral length in Unicode characters before submission", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")

@@ -40,6 +40,7 @@ export function RequestsCandidate({
 }) {
   const activeUnitId = useRef(unitId);
   const unitGeneration = useRef(0);
+  const submittingGenerations = useRef(new Set<number>());
   const [state, setState] = useState<RequestsReadState | "loading">("loading");
   const [selectedFormId, setSelectedFormId] = useState<ReceptionFormId>("F01");
   const [beneficiaryId, setBeneficiaryId] = useState(
@@ -109,6 +110,8 @@ export function RequestsCandidate({
   async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const submittedGeneration = unitGeneration.current;
+    if (submittingGenerations.current.has(submittedGeneration)) return;
+    submittingGenerations.current.add(submittedGeneration);
     setSubmitting(true);
     setSubmissionMessage("");
     try {
@@ -148,6 +151,7 @@ export function RequestsCandidate({
         "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
       );
     } finally {
+      submittingGenerations.current.delete(submittedGeneration);
       if (submittedGeneration === unitGeneration.current) setSubmitting(false);
     }
   }
