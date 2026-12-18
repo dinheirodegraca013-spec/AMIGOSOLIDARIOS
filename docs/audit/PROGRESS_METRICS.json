@@ -3,13 +3,13 @@
     "date_utc": "2026-12-18",
     "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "branch": "codex/sigs-pr4-ci220-ledger-2026-12-17",
-    "commit": "e1d017353b4f80030eeccd76304af834d54dc451",
+    "commit": "c44fcb950283066d4f674e856725921101906bf6",
     "pr": 4,
     "pr_state": "open_draft",
     "confidence_scale": "high|medium|low|unknown, per indicator",
     "limitations": [
       "Frontend/backend and global database/integration denominators are not mapped to acceptance criteria.",
-      "Hosted DEV status is based on a dated read-only inventory recorded 2026-12-17, not a fresh query in this audit.",
+      "Hosted DEV status was freshly queried read-only on 2026-12-18; this does not establish operational persistence.",
       "A full content review of all dirty worktrees, business-rule crosswalks and formal milestone acceptance records was not completed."
     ]
   },
@@ -33,9 +33,9 @@
     "frontend": {"percent": null, "status": "unknown", "confidence": "unknown", "evidence": "37/37 demonstration routes exist; no complete accepted interface-requirement denominator."},
     "frontend_route_presence": {"numerator": 37, "denominator": 37, "percent": 100.0, "confidence": "high", "scope": "demo-route presence only"},
     "backend": {"percent": null, "status": "unknown", "confidence": "unknown", "evidence": "API/test candidates exist; no complete module acceptance crosswalk."},
-    "database_core_hosted_persistence": {"numerator": 0, "denominator": 11, "percent": 0.0, "confidence": "medium", "scope": "M01-M11 core scorecard; prior documented DEV inventory, not fresh remote read"},
+    "database_core_hosted_persistence": {"numerator": 0, "denominator": 11, "percent": 0.0, "confidence": "medium", "scope": "M01-M11 core scorecard; fresh read-only DEV inventory on 2026-12-18 found zero operational public tables"},
     "database_global": {"percent": null, "status": "unknown", "confidence": "unknown"},
-    "integrations_hosted_operational_journey": {"numerator": 0, "denominator": 1, "percent": 0.0, "confidence": "medium", "scope": "accepted hosted operational journey"},
+    "integrations_hosted_operational_journey": {"numerator": 0, "denominator": 1, "percent": 0.0, "confidence": "medium", "scope": "accepted hosted journey; fresh read-only DEV inventory on 2026-12-18 found zero operational public tables"},
     "integrations_global": {"percent": null, "status": "unknown", "confidence": "unknown"},
     "accepted_functional_requirements_sigs_2_1": {"numerator": 0, "denominator": 250, "percent": 0.0, "confidence": "high", "basis": "Q001-Q250 all TODO/pending in master matrix"},
     "accepted_functional_requirements_sigs_2_2": {"numerator": 0, "denominator": 280, "percent": 0.0, "confidence": "high", "basis": "Q001-Q280 all TODO/pending in master matrix; includes proposed Q251-Q280"},
@@ -46,7 +46,7 @@
   "tasks": {
     "ledger_total": 81,
     "by_status": {"TECHNICALLY_ACCEPTED": 62, "DONE": 4, "TESTING": 2, "INTEGRATION": 1, "BLOCKED": 12, "READY": 0},
-    "warning": "Task statuses are not functional module or requirement maturity."
+    "warning": "Task statuses are not functional module or requirement maturity; snapshot updated_at 2026-12-18T08:01:25Z."
   },
   "repository_and_operations": {
     "active_worktree_unpublished_commits": 0,
@@ -54,10 +54,11 @@
     "observed_worktrees": 61,
     "dirty_worktrees": 7,
     "dirty_worktree_diffs_reviewed": false,
-    "candidate_unpublished_work": "present; cannot inventory integration-safe diffs without reviewing seven dirty worktrees and branch divergence",
-    "ci_latest_confirmed_green": {"run": 243, "commit": "e0f576ede6b3cabb301060bc8afa072b78f5546d"},
-    "ci_244_at_audit": "in_progress_at_last_recorded_observation; final state not verified",
-    "hosted_dev_last_documented": {"observed_at": "2026-12-17", "migrations": 5, "public_operational_tables": 0, "fresh_read_this_audit": false},
+    "clean_worktrees_with_unmerged_commits": 52,
+    "candidate_unpublished_work": "present; 52 clean worktrees have non-ancestral commits and seven worktrees are dirty; diffs are not fully reviewed for safe integration",
+    "ci_latest_confirmed_green": {"run": 246, "commit": "c44fcb950283066d4f674e856725921101906bf6", "jobs": 4, "status": "success"},
+    "ci_245": {"run": 245, "status": "success", "jobs": 4},
+    "hosted_dev_last_documented": {"observed_at": "2026-12-18", "migrations": 5, "public_operational_tables": 0, "private_tables": 1, "private_recovery_table_rows": 0, "fresh_read_this_audit": true, "access": "read_only"},
     "production_modified": false,
     "hosted_database_modified": false
   },
@@ -65,9 +66,12 @@
     "audit_wave_subagents_started": 4,
     "audit_wave_peak_simultaneous_subagents": 4,
     "peak_including_primary": 5,
+    "refresh_wave_additional_subagent_tasks": 2,
+    "refresh_wave_peak_simultaneous_subagents": 2,
+    "refresh_wave_peak_including_primary": 3,
     "active_at_close": 0,
     "capacity_slots_configured_max": 100,
-    "interpretation": "Actual used capacity, not configured maximum; four independent read-only workstreams completed.",
+    "interpretation": "Actual used capacity, not configured maximum; four initial audit workstreams completed. A later refresh used two concurrent tasks; the reviewed M02 candidate was already integrated.",
     "parallelizable": ["review dirty worktrees", "frontend interaction work", "requirement/rule crosswalk", "security review of isolated migrations and policies"],
     "critical_path": ["institutional baseline/acceptance decisions", "authorized isolated DEV migration", "RBAC/RLS", "synthetic end-to-end core journey", "technical and institutional acceptance"],
     "development_velocity": null,
