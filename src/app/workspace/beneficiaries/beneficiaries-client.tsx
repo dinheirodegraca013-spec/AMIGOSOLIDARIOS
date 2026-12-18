@@ -62,6 +62,7 @@ export function BeneficiariesClient() {
     useState<BeneficiarySearchMode>("name");
   const [searchNotice, setSearchNotice] = useState("");
   const listRequestId = useRef(0);
+  const createSavingRef = useRef(false);
   const editSavingRef = useRef(false);
 
   const loadPeople = useCallback(
@@ -342,10 +343,12 @@ export function BeneficiariesClient() {
       !units.some((unit) => unit.id === unitId) ||
       unitState !== "ready" ||
       listState !== "ready" ||
-      saving
+      saving ||
+      createSavingRef.current
     )
       return;
 
+    createSavingRef.current = true;
     setSaving(true);
     setNotice("");
     setCreatedBeneficiaryId("");
@@ -391,6 +394,7 @@ export function BeneficiariesClient() {
     } catch {
       setNotice("Não foi possível salvar. Tente novamente.");
     } finally {
+      createSavingRef.current = false;
       setSaving(false);
     }
   }
@@ -743,3 +747,4 @@ export function BeneficiariesClient() {
     </main>
   );
 }
+

@@ -195,6 +195,37 @@ describe("BeneficiariesClient", () => {
     ).toHaveLength(1);
   });
 
+  it("does not post a second registration while the first is pending", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [person], nextPage: null }),
+      );
+
+    await renderClient();
+    const fullName = container.querySelector<HTMLInputElement>(
+      'input[autocomplete="name"]',
+    );
+    if (!fullName) throw new Error("Identity input not found");
+    setInputValue(fullName, "Cadastro Sintético");
+
+    await act(async () => {
+      const form = container.querySelector("form");
+      form?.requestSubmit();
+      form?.requestSubmit();
+    });
+
+    expect(
+      fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
+    ).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
   it.each([
     ["missing id", { ok: true }],
     ["invalid id", { ok: true, id: "not-a-uuid" }],
@@ -907,3 +938,4 @@ describe("BeneficiariesClient", () => {
     ).toBe("Pessoa Sintética");
   });
 });
+
