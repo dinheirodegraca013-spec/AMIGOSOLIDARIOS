@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T18:52:04Z",
+  "updated_at": "2026-12-19T19:02:28Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -798,7 +798,7 @@
     "next": "continue authorized independent module work; enable hosted persistence only after the specific institutional gate is resolved"
   },
   "latest_blocked_audit_2026_12_19": {
-    "observed_at": "2026-12-19T18:52:04Z",
+    "observed_at": "2026-12-19T19:02:28Z",
     "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
     "audited_head": "8f211e0e71b24802dd52524f3f7c053e525660ea",
     "worktree_branch": "codex/sigs-progress-refresh-2026-12-18",
@@ -806,8 +806,8 @@
     "queue_after": {
       "total": 83,
       "TECHNICALLY_ACCEPTED": 63,
-      "DONE": 8,
-      "TESTING": 1,
+      "DONE": 9,
+      "TESTING": 0,
       "INTEGRATION": 1,
       "BLOCKED": 9,
       "BACKLOG": 1,
@@ -858,3 +858,4 @@
     }
   }
 }
+

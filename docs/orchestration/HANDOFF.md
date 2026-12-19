@@ -369,8 +369,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 ## Auditoria da fila BLOCKED — 2026-12-19 18:45 UTC
 
 - Revisados individualmente os 11 itens BLOCKED do snapshot. Matriz de causa, dependências, responsáveis, solução e impacto está em `docs/orchestration/BLOCKERS.md`.
-- Fila após triagem: 83 tarefas; 63 tecnicamente aceitas, 8 DONE, 1 TESTING, 1 INTEGRATION, 9 BLOCKED (8 originais + 1 identificado nesta execução), 1 BACKLOG condicional, 0 IN_PROGRESS e 0 READY. O `READY=0` é deliberado: a fatia M05 de browser está atribuída e o teste M06 aguarda integração; não há outra tarefa sem gate e sem duplicação identificada.
+- Fila após triagem: 83 tarefas; 63 tecnicamente aceitas, 9 DONE, 0 TESTING, 1 INTEGRATION, 9 BLOCKED (8 originais + 1 identificado nesta execução), 1 BACKLOG condicional, 0 IN_PROGRESS e 0 READY. O `READY=0` é deliberado: a fatia M05 de browser está atribuída e o teste M06 aguarda integração; não há outra tarefa sem gate e sem duplicação identificada.
 - M06 paginação: novo pgTAP, 10/10 aprovado em Supabase local descartável; sem escrita hosted. M05 M03→M05: E2E browser bloqueado por RLS forçada e ausência de policies/EXECUTE; sem alterações.
 - CIs atuais passaram. Causa histórica da falha intermitente permanece desconhecida e isolada em `CI-SUPABASE-STARTUP-ROOT-CAUSE-001`.
 - Maturidade SIGS 2.1/2.2 proposta/MVP permanece 35%; consulta DEV somente leitura: 5 migrations, 0 tabelas operacionais públicas, 1 privada vazia. Sem mudanças em DEV ou Production.
 - Próximas decisões: D-02/D-03 (campos e RBAC), D-04 (lote e aplicação no DEV), D-08 (Auth/readiness) e designação de homologador/dono de dados. Até resposta, continuar somente execução local sintética e fail-closed.
+
