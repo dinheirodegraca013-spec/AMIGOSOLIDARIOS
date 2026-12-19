@@ -403,3 +403,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Publicação integrada ao PR #4 Draft. CI do código M26 pendente; o checkpoint anterior #50530975155 passou os quatro jobs.
 - M23/M24 já concluídos e M24 E2E está no CI antes do Supabase. Fila agora tem 87 tarefas; 9 BLOCKED, 2 INTEGRATION e 0 READY. Maturidade não muda: interação sintética sem API/persistência.
 - Sem merge, escrita hospedada, alteração em Production ou permissão.
+
+## 2026-12-19 20:06 UTC — Interfaces M28–M32
+- CI #50532509084 passou nos quatro jobs; M28 marcado tecnicamente aceito.
+- M29 corrige detalhe selecionado após atualização sob filtro; M30 mantém alvo ARIA estável; M32 corrige fallback quando o catálogo de telas muda.
+- Vitest focado 17/17; Biome nos oito arquivos PASS; typecheck geral PASS; diff-check PASS.
+- Código e fila consolidados no checkpoint atual; CI do novo commit pendente. Gates D-02/D-03/D-04 continuam sem aprovação formal; sem escrita hosted/Production.

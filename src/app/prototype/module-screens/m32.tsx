@@ -21,6 +21,9 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [template, setTemplate] = useState("");
   const [previewVisible, setPreviewVisible] = useState(false);
   const [notice, setNotice] = useState("");
+  const effectiveScreen = module.screens.includes(activeScreen)
+    ? activeScreen
+    : (module.screens[0] ?? "Visão geral");
 
   const purposes =
     module.fields.find((field) => field.id === "purpose")?.options ?? [];
@@ -106,7 +109,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {module.screens.map((screen) => (
             <button
-              aria-pressed={activeScreen === screen}
+              aria-pressed={effectiveScreen === screen}
               className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeScreen === screen ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
               key={screen}
               onClick={() => {
@@ -121,7 +124,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
         </nav>
       </div>
 
-      {activeScreen === module.screens[0] ? (
+      {effectiveScreen === module.screens[0] ? (
         <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
           <section
             aria-labelledby="m32-workspace"
@@ -246,7 +249,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
             </p>
           </aside>
         </div>
-      ) : activeScreen === module.screens[3] ? (
+      ) : effectiveScreen === module.screens[3] ? (
         <section
           aria-labelledby="m32-queue-title"
           className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
@@ -308,7 +311,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       ) : (
         <section className="grid gap-4 sm:grid-cols-2">
-          {activeScreen === module.screens[1]
+          {effectiveScreen === module.screens[1]
             ? purposes.map((item) => (
                 <article
                   className="rounded-xl border border-slate-200 bg-white p-4"
@@ -338,7 +341,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       )}
 
-      {previewVisible && activeScreen === module.screens[0] && (
+      {previewVisible && effectiveScreen === module.screens[0] && (
         <section
           aria-labelledby="m32-preview-title"
           className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"

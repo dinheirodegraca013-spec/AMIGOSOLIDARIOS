@@ -47,7 +47,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
       }),
     [documentType, module.records, query, status],
   );
-  const selectedRecord = module.records.find(({ id }) => id === selectedId);
+  const selectedRecord = records.find(({ id }) => id === selectedId);
   if (selectedId !== null && !selectedRecord) {
     setSelectedId(null);
     setNotice("");

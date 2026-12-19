@@ -117,4 +117,28 @@ describe("protótipo M32 — prévia local de comunicação", () => {
     expect(container.textContent).toContain("Seleção e prévia local limpas.");
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("mantém uma seção selecionada quando o catálogo de telas é atualizado", () => {
+    clickButton("Modelos demonstrativos");
+    expect(container.textContent).toContain("Prévia fictícia — não enviada");
+
+    const firstScreen = m32.screens[0];
+    if (!firstScreen) throw new Error("Seção principal não encontrada");
+    const updatedModule = {
+      ...m32,
+      screens: [firstScreen],
+    };
+    act(() =>
+      root.render(createElement(M32PrototypeScreen, { module: updatedModule })),
+    );
+
+    const remainingButton = container.querySelector<HTMLButtonElement>(
+      'nav button[aria-pressed="true"]',
+    );
+    expect(remainingButton?.textContent).toBe(updatedModule.screens[0]);
+    expect(container.textContent).toContain("Montar prévia fictícia");
+    expect(container.textContent).not.toContain(
+      "Prévia fictícia — não enviada",
+    );
+  });
 });

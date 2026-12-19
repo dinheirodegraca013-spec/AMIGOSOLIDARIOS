@@ -128,6 +128,51 @@ describe("protótipo M29 — metadados documentais", () => {
     ).toBeNull();
   });
 
+  it("closes selected metadata when an updated record no longer matches the active filter", () => {
+    const filter = [...container.querySelectorAll<HTMLLabelElement>("label")]
+      .find((label) => label.textContent?.includes("Estado demonstrativo"))
+      ?.querySelector("select");
+    if (!filter) throw new Error("Filtro de estado não encontrado");
+
+    act(() => {
+      filter.value = "Revisão institucional pendente";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const visibleButton = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.trim() === "Ver metadados",
+    );
+    if (!visibleButton) throw new Error("Registro filtrado não encontrado");
+    act(() =>
+      visibleButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(
+      container.querySelector(
+        '[aria-label="Metadados do exemplo selecionado"]',
+      ),
+    ).not.toBeNull();
+
+    const updatedModule = {
+      ...m29,
+      records: m29.records.map((record) =>
+        record.id === "M29-demo-1"
+          ? {
+              ...record,
+              values: { ...record.values, status: "Classificação pendente" },
+            }
+          : record,
+      ),
+    };
+    act(() =>
+      root.render(createElement(M29PrototypeScreen, { module: updatedModule })),
+    );
+
+    expect(
+      container.querySelector(
+        '[aria-label="Metadados do exemplo selecionado"]',
+      ),
+    ).toBeNull();
+  });
+
   it("busca somente metadados demonstrativos e permite limpar a busca", () => {
     const search = container.querySelector<HTMLInputElement>(
       'input[aria-label="Buscar metadados fictícios"]',

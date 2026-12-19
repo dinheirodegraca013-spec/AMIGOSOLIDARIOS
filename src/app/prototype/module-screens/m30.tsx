@@ -254,20 +254,19 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
             {showGates ? "Ocultar controles" : "Ver controles pendentes"}
           </button>
         </div>
-        {showGates && (
-          <ul
-            className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700"
-            id="m30-gates-list"
-          >
-            <li>
-              D00-05/D00-21: classificação, severidade, responsáveis e resposta.
-            </li>
-            <li>D00-03/D00-21: retenção, revisão e descarte.</li>
-            <li>
-              Definição institucional de alçadas, evidências e acesso restrito.
-            </li>
-          </ul>
-        )}
+        <ul
+          className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700"
+          hidden={!showGates}
+          id="m30-gates-list"
+        >
+          <li>
+            D00-05/D00-21: classificação, severidade, responsáveis e resposta.
+          </li>
+          <li>D00-03/D00-21: retenção, revisão e descarte.</li>
+          <li>
+            Definição institucional de alçadas, evidências e acesso restrito.
+          </li>
+        </ul>
       </section>
 
       <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">

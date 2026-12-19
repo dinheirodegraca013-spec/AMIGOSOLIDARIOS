@@ -70,9 +70,16 @@ describe("protótipo M30 — filtro de categorias sintéticas", () => {
     );
     if (!toggle) throw new Error("Controle pendente não encontrado");
 
-    expect(container.querySelector("#m30-gates-list")).toBeNull();
+    expect(
+      container.querySelector("#m30-gates-list")?.hasAttribute("hidden"),
+    ).toBe(true);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
     act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 
+    expect(
+      container.querySelector("#m30-gates-list")?.hasAttribute("hidden"),
+    ).toBe(false);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector("#m30-gates-list")?.textContent).toContain(
       "classificação, severidade, responsáveis e resposta",
     );
@@ -85,7 +92,10 @@ describe("protótipo M30 — filtro de categorias sintéticas", () => {
       throw new Error("Controle para ocultar pendências não encontrado");
     act(() => hide.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 
-    expect(container.querySelector("#m30-gates-list")).toBeNull();
+    expect(
+      container.querySelector("#m30-gates-list")?.hasAttribute("hidden"),
+    ).toBe(true);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(container.textContent).toContain("Fluxo operacional");
   });
 });
