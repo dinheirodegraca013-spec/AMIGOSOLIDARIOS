@@ -462,4 +462,3 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
     </section>
   );
 }
-
