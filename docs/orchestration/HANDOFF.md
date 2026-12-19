@@ -365,3 +365,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - WSL Supabase em projeto temporário isolado: migrations aplicadas e pgTAP 38/798 PASS; stack parado após o teste. O worktree Windows não abre diretamente no WSL por causa do ponteiro Git; use cópia temporária com project_id distinto para validações locais.
 - A revisão das worktrees não encontrou patch funcional independente ainda não integrado; preservar os seis worktrees sujos e o `BACKLOG.md` local.
 - Próximo caminho crítico: aguardar/reunir decisão institucional específica para schema/RBAC/EXECUTE hosted. Enquanto isso, escolher uma entrega funcional de outro módulo sem criar comportamento demonstrativo como se fosse operacional. Limites consultados às 08:38Z: 36% usado em 5h (renova 09:08Z), 7% semanal (renova 24/12 22:10Z), sem créditos; reserva 12pp torna a janela semanal limitante (~0,514 pp/h).
+
+## Auditoria da fila BLOCKED — 2026-12-19 18:45 UTC
+
+- Revisados individualmente os 11 itens BLOCKED do snapshot. Matriz de causa, dependências, responsáveis, solução e impacto está em `docs/orchestration/BLOCKERS.md`.
+- Fila após triagem: 83 tarefas; 63 tecnicamente aceitas, 7 DONE, 1 TESTING, 2 INTEGRATION, 9 BLOCKED (8 originais + 1 identificado nesta execução), 1 BACKLOG condicional, 0 IN_PROGRESS e 0 READY. O `READY=0` é deliberado: a fatia M05 de browser está atribuída e o teste M06 aguarda integração; não há outra tarefa sem gate e sem duplicação identificada.
+- M06 paginação: novo pgTAP, 10/10 aprovado em Supabase local descartável; sem escrita hosted. M05 M03→M05: E2E browser bloqueado por RLS forçada e ausência de policies/EXECUTE; sem alterações.
+- CIs atuais passaram. Causa histórica da falha intermitente permanece desconhecida e isolada em `CI-SUPABASE-STARTUP-ROOT-CAUSE-001`.
+- Maturidade SIGS 2.1/2.2 proposta/MVP permanece 35%; consulta DEV somente leitura: 5 migrations, 0 tabelas operacionais públicas, 1 privada vazia. Sem mudanças em DEV ou Production.
+- Próximas decisões: D-02/D-03 (campos e RBAC), D-04 (lote e aplicação no DEV), D-08 (Auth/readiness) e designação de homologador/dono de dados. Até resposta, continuar somente execução local sintética e fail-closed.

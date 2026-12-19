@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T08:38:24Z",
+  "updated_at": "2026-12-19T18:45:34Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -758,7 +758,12 @@
     "ci": {
       "run_id": 50254759805,
       "state": "SUCCESS",
-      "jobs": ["application", "migrations_pgtap", "local_dev_migration_history_preflight", "gitleaks"]
+      "jobs": [
+        "application",
+        "migrations_pgtap",
+        "local_dev_migration_history_preflight",
+        "gitleaks"
+      ]
     },
     "audit_artifacts_published": [
       "docs/audit/PROGRESS_REPORT.md",
@@ -791,5 +796,64 @@
     "hosted_database_changed": false,
     "production_changed": false,
     "next": "continue authorized independent module work; enable hosted persistence only after the specific institutional gate is resolved"
+  },
+  "latest_blocked_audit_2026_12_19": {
+    "observed_at": "2026-12-19T18:45:34Z",
+    "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
+    "audited_head": "8f211e0e71b24802dd52524f3f7c053e525660ea",
+    "worktree_branch": "codex/sigs-progress-refresh-2026-12-18",
+    "blocked_snapshot_count": 11,
+    "queue_after": {
+      "total": 83,
+      "TECHNICALLY_ACCEPTED": 63,
+      "DONE": 7,
+      "TESTING": 1,
+      "INTEGRATION": 2,
+      "BLOCKED": 9,
+      "BACKLOG": 1,
+      "IN_PROGRESS": 0,
+      "READY": 0
+    },
+    "reclassifications": {
+      "CI_STARTUP_DIAGNOSTIC_002": "TECHNICALLY_ACCEPTED; 13/13 sanitization tests; historical root cause remains separate",
+      "CI_STARTUP_DIAG_005": "DONE; current CI meets alternate acceptance; historical cause remains unknown",
+      "CI_SUPABASE_START_ROOT_CAUSE": "BACKLOG; reopen on new failure"
+    },
+    "new_local_work": {
+      "M06_pgtap": "10/10 PASS in temporary isolated Supabase; INTEGRATION pending CI",
+      "M05_browser_e2e": "Blocked after read-only review confirmed forced RLS/no API-role policies or RPC EXECUTE; no code or environment changed."
+    },
+    "ci": {
+      "run_id": "50274271904",
+      "status": "SUCCESS",
+      "jobs": 4
+    },
+    "dev_read_only": {
+      "project": "ephujmowttoqckmlizpm",
+      "migrations": 5,
+      "public_operational_tables": 0,
+      "private_tables": 1,
+      "private_rows": 0,
+      "observed_at": "2026-12-19T18:21Z"
+    },
+    "maturity_2_1": 35,
+    "maturity_2_2_proposed": 35,
+    "mvp": 35,
+    "hosted_dev_modified": false,
+    "production_modified": false,
+    "active_institutional_decisions": [
+      "D-02",
+      "D-03",
+      "D-04",
+      "D-08",
+      "D00-14/15/16/18",
+      "F01-F08 ownership/field approvals"
+    ],
+    "subagents": {
+      "blocked_audit_started": 11,
+      "simultaneous_peak": null,
+      "peak_reason": "not independently observed in available telemetry",
+      "active_at_close": 0
+    }
   }
 }
