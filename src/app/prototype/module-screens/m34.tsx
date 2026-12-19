@@ -25,6 +25,9 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [notice, setNotice] = useState(
     "Demonstração: indicadores sem valores calculados e sem conexão com dados institucionais.",
   );
+  const effectiveScreen = module.screens.includes(activeScreen)
+    ? activeScreen
+    : (module.screens[0] ?? "Painel");
 
   useEffect(() => {
     if (!selectedId) return;
@@ -57,7 +60,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
   if (selectedId !== null && !selectedIndicator) {
     setSelectedId(null);
   }
-  const restrictedScreen = activeScreen
+  const restrictedScreen = effectiveScreen
     .toLocaleLowerCase("pt-BR")
     .includes("bloqueado");
 
@@ -157,8 +160,8 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
       >
         {module.screens.map((screen) => (
           <button
-            aria-current={activeScreen === screen ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium ${activeScreen === screen ? "border-emerald-700 text-emerald-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}
+            aria-current={effectiveScreen === screen ? "page" : undefined}
+            className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium ${effectiveScreen === screen ? "border-emerald-700 text-emerald-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}
             key={screen}
             onClick={() => {
               setActiveScreen(screen);
@@ -186,7 +189,7 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
             Recorte indisponível para demonstração
           </h3>
           <p className="mt-2 text-sm leading-6 text-amber-950">
-            {activeScreen} permanece bloqueado. Nenhum indicador, gráfico ou
+            {effectiveScreen} permanece bloqueado. Nenhum indicador, gráfico ou
             dado foi consultado. A definição de finalidade, permissões,
             agregação mínima e homologação institucional é necessária antes de
             qualquer integração.

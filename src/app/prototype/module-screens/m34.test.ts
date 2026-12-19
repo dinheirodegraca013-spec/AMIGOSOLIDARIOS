@@ -153,4 +153,29 @@ describe("M34 — recortes gerenciais bloqueados", () => {
     );
     expect(container.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it("mantém uma tela ativa válida quando a lista de telas é atualizada", () => {
+    const blockedScreen = [...container.querySelectorAll("nav button")].find(
+      (item) => item.textContent?.trim() === "Saúde — bloqueado",
+    );
+    if (!blockedScreen) throw new Error("Tela bloqueada não encontrada");
+    act(() =>
+      blockedScreen.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Recorte indisponível");
+
+    const primaryScreen = m34.screens[0];
+    if (!primaryScreen) throw new Error("Tela principal não encontrada");
+    const updatedModule = { ...m34, screens: [primaryScreen] };
+    act(() =>
+      root.render(createElement(M34PrototypeScreen, { module: updatedModule })),
+    );
+
+    const activeButton = container.querySelector<HTMLButtonElement>(
+      'nav button[aria-current="page"]',
+    );
+    expect(activeButton?.textContent).toBe(primaryScreen);
+    expect(container.textContent).not.toContain("Recorte indisponível");
+    expect(container.textContent).toContain("Gráfico demonstrativo");
+  });
 });

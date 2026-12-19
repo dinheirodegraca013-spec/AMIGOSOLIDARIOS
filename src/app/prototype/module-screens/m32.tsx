@@ -110,7 +110,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
           {module.screens.map((screen) => (
             <button
               aria-pressed={effectiveScreen === screen}
-              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeScreen === screen ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+              className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${effectiveScreen === screen ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
               key={screen}
               onClick={() => {
                 setActiveScreen(screen);
@@ -295,7 +295,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
             {module.records.length} exemplos sintéticos · nenhum envio realizado
           </p>
         </section>
-      ) : activeScreen === module.screens[4] ? (
+      ) : effectiveScreen === module.screens[4] ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <h3 className="font-semibold">Gates para eventual homologação</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">

@@ -409,3 +409,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M29 corrige detalhe selecionado após atualização sob filtro; M30 mantém alvo ARIA estável; M32 corrige fallback quando o catálogo de telas muda.
 - Vitest focado 17/17; Biome nos oito arquivos PASS; typecheck geral PASS; diff-check PASS.
 - Código e fila consolidados no checkpoint atual; CI do novo commit pendente. Gates D-02/D-03/D-04 continuam sem aprovação formal; sem escrita hosted/Production.
+
+## 2026-12-19 20:11 UTC — Consolidação M29–M34
+- CI #50533851387 passou nos quatro jobs; M29/M30 tecnicamente aceitos e fila atualizada.
+- M32 recebeu ajuste final para manter fallback, estado ARIA, destaque visual e painel coerentes quando a lista muda.
+- M34 corrige o mesmo tipo de seleção inválida no recorte gerencial; seleção, ARIA e conteúdo continuam alinhados.
+- Verificação local do lote: 23 testes focados PASS, Biome em 10 arquivos PASS, typecheck geral PASS, diff-check PASS. CI do checkpoint final pendente.
+- Nenhuma alteração em persistência, permissões, Auth, DEV hospedado ou Production; D-02/D-03/D-04 seguem gate institucional pendente.

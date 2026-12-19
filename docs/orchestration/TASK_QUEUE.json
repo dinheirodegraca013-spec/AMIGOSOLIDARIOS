@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:06:10Z",
+  "updated_at": "2026-12-19T20:11:46Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1790,15 +1790,15 @@
       "requirement": "fechar metadados selecionados quando um registro atualizado deixa de atender aos filtros ativos",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m29.tsx",
         "src/app/prototype/module-screens/m29.test.ts"
       ],
       "acceptance": "detalhe e aviso são limpos se a atualização do catálogo remove o registro do resultado filtrado; nenhum arquivo ou dado pessoal é exposto.",
-      "evidence": "Implementado; Vitest M29 6/6, Biome PASS, typecheck geral PASS e diff-check PASS. Aguardando CI no checkpoint consolidado.",
-      "tests": "Vitest M29 6/6; Biome PASS; typecheck PASS; CI pendente."
+      "evidence": "M29 publicado; Vitest 6/6, Biome/typecheck/diff-check PASS; CI #50533851387 SUCCESS em 4 jobs.",
+      "tests": "Vitest M29 6/6; Biome/typecheck/diff-check PASS; CI #50533851387 SUCCESS."
     },
     {
       "id": "SIGS-M30-ARIA-GATES-TARGET-001",
@@ -1806,15 +1806,15 @@
       "requirement": "manter aria-controls apontando para painel existente e oculto enquanto fechado",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m30.tsx",
         "src/app/prototype/module-screens/m30.test.ts"
       ],
       "acceptance": "alvo persiste no DOM com hidden sincronizado a aria-expanded ao abrir/fechar; nenhuma função operacional é habilitada.",
-      "evidence": "Implementado; Vitest M30 2/2, Biome PASS, typecheck geral PASS e diff-check PASS. Aguardando CI no checkpoint consolidado.",
-      "tests": "Vitest M30 2/2; Biome PASS; typecheck PASS; CI pendente."
+      "evidence": "M30 publicado; Vitest 2/2, Biome/typecheck/diff-check PASS; CI #50533851387 SUCCESS em 4 jobs.",
+      "tests": "Vitest M30 2/2; Biome/typecheck/diff-check PASS; CI #50533851387 SUCCESS."
     },
     {
       "id": "SIGS-M32-SCREEN-CATALOG-FALLBACK-001",
@@ -1829,8 +1829,24 @@
         "src/app/prototype/module-screens/m32.test.ts"
       ],
       "acceptance": "seção ativa usa item selecionado se ainda disponível ou retorna à primeira seção; aria-pressed, realce visual e painel coincidem; prévia não enviada é limpa conforme seção.",
-      "evidence": "Implementado; Vitest M32 5/5, Biome PASS, typecheck geral PASS e diff-check PASS. Aguardando CI no checkpoint consolidado.",
-      "tests": "Vitest M32 5/5; Biome PASS; typecheck PASS; CI pendente."
+      "evidence": "Fallback, destaque visual, aria-pressed e painéis agora usam a mesma tela efetiva; Vitest 5/5, Biome/typecheck/diff-check PASS. Ajuste final aguarda CI do próximo checkpoint.",
+      "tests": "Vitest M32 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+    },
+    {
+      "id": "SIGS-M34-SCREEN-CATALOG-FALLBACK-001",
+      "module": "M34",
+      "requirement": "manter tela, painel e navegação coerentes quando o catálogo de telas muda",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m34.tsx",
+        "src/app/prototype/module-screens/m34.test.ts"
+      ],
+      "acceptance": "seleção ativa inválida retorna à primeira tela; aria-current, realce visual e painel/grupo bloqueado refletem a mesma tela; sem consultar dados institucionais.",
+      "evidence": "Corrigido; Vitest M34 6/6, Biome e diff-check PASS. Typecheck geral com o lote M28–M34 PASS; aguarda CI remoto.",
+      "tests": "Vitest M34 6/6; Biome/typecheck/diff-check PASS; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
