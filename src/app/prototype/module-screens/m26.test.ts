@@ -106,6 +106,23 @@ describe("protótipo M26 — quadro demonstrativo", () => {
     ).toBe(false);
   });
 
+  it("fecha os detalhes ao ativar novamente o exemplo selecionado", () => {
+    const viewButton =
+      container.querySelector<HTMLButtonElement>("tbody button");
+    if (!viewButton) throw new Error("Ação de detalhe não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(viewButton.getAttribute("aria-pressed")).toBe("true");
+    expect(container.textContent).toContain("Detalhes demonstrativos");
+
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(viewButton.getAttribute("aria-pressed")).toBe("false");
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+  });
+
   it("does not reopen a detail if its record disappears and later returns", () => {
     const viewButton =
       container.querySelector<HTMLButtonElement>("tbody button");

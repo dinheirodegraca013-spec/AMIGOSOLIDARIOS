@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:37:30Z",
+  "updated_at": "2026-12-19T19:43:59Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1751,6 +1751,22 @@
       "acceptance": "etapa M24 browser PASS ocorre antes do gate de Supabase; CI relata separadamente eventual falha de banco",
       "evidence": "CI #50530431853 passou os quatro jobs; E2E M24 passou antes do startup Supabase.",
       "tests": "Playwright M24 PASS; CI completo PASS em aplicação, banco/pgTAP/Auth/MFA/races, Gitleaks e preflight DEV local."
+    },
+    {
+      "id": "SIGS-M26-DETAIL-TOGGLE-001",
+      "module": "M26",
+      "requirement": "permitir reabrir e fechar detalhes da mesma linha demonstrativa",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m26.tsx",
+        "src/app/prototype/module-screens/m26.test.ts"
+      ],
+      "acceptance": "primeiro clique abre; segundo clique fecha; aria-pressed acompanha o estado; nenhuma API ou persistência é usada",
+      "evidence": "Implementado em worktree isolada; Vitest M26 4/4 e Biome PASS. CI aguardando.",
+      "tests": "Vitest M26 4/4; Biome PASS; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1886,6 +1902,23 @@
     ],
     "ci_run": 50530431853,
     "ci_state": "SUCCESS",
+    "maturity_changed": false
+  },
+  "latest_increment_2026_12_19_1944": {
+    "observed_at": "2026-12-19T19:43:59Z",
+    "queue_count": 87,
+    "blocked_count": 9,
+    "ready_count": 0,
+    "done": [
+      "SIGS-M23-ACCESSIBLE-TABS-001",
+      "SIGS-M24-KEYBOARD-BROWSER-001",
+      "SIGS-M24-BROWSER-CI-001"
+    ],
+    "integration": [
+      "SIGS-M26-DETAIL-TOGGLE-001"
+    ],
+    "ci_run_before": "50530975155",
+    "ci_state_before": "SUCCESS",
     "maturity_changed": false
   }
 }

@@ -396,3 +396,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #50530431853 PASS em 4/4 jobs. A aplicação passou testes/lint/typecheck e builds; E2E M24 passou antes do Supabase; stack local, migrations/seed, pgTAP, Auth/MFA/recovery e corridas passaram; Gitleaks e preflight DEV local passaram.
 - PR #4 permanece Draft. Nenhuma alteração hosted/Production. Maturidade SIGS inalterada: os testes confirmam o candidato local, não o aceite operacional.
 - Fila: nove bloqueios de produto/institucionais ou histórico sem falha atual; 12 tarefas DONE, 1 integração residual, zero READY comprovadas.
+
+## Handoff — 2026-12-19 19:44 UTC
+
+- M26 agora fecha os detalhes ao ativar novamente o exemplo selecionado; aria-pressed reflete o estado. Vitest focal 4/4 e Biome PASS em worktree isolada.
+- Publicação integrada ao PR #4 Draft. CI do código M26 pendente; o checkpoint anterior #50530975155 passou os quatro jobs.
+- M23/M24 já concluídos e M24 E2E está no CI antes do Supabase. Fila agora tem 87 tarefas; 9 BLOCKED, 2 INTEGRATION e 0 READY. Maturidade não muda: interação sintética sem API/persistência.
+- Sem merge, escrita hospedada, alteração em Production ou permissão.
