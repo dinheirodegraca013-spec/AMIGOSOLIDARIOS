@@ -31,6 +31,67 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M23 — cursos demonstrativos", () => {
+  it("expõe abas acessíveis e navega por teclado entre elas", () => {
+    const tablist = container.querySelector('[role="tablist"]');
+    const catalogTab = container.querySelector<HTMLButtonElement>(
+      '#m23-tab-catalog[role="tab"]',
+    );
+    if (!tablist || !catalogTab)
+      throw new Error("Abas acessíveis não encontradas");
+
+    expect(tablist.getAttribute("aria-label")).toBe(
+      "Seções de cursos e educação",
+    );
+    expect(catalogTab.getAttribute("aria-selected")).toBe("true");
+    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
+      "m23-panel-catalog",
+    );
+
+    act(() => {
+      catalogTab.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+    });
+    const classesTab = container.querySelector<HTMLButtonElement>(
+      '#m23-tab-classes[role="tab"]',
+    );
+    expect(classesTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(classesTab);
+    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
+      "m23-panel-classes",
+    );
+
+    act(() => {
+      classesTab?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "End", bubbles: true }),
+      );
+    });
+    const gatesTab = container.querySelector<HTMLButtonElement>(
+      '#m23-tab-gates[role="tab"]',
+    );
+    expect(gatesTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(gatesTab);
+    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
+      "m23-panel-gates",
+    );
+
+    act(() => {
+      gatesTab?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+    expect(classesTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(classesTab);
+
+    act(() => {
+      classesTab?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Home", bubbles: true }),
+      );
+    });
+    expect(catalogTab.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(catalogTab);
+  });
+
   it("filtra uma proposta e permite revisar detalhes sem publicar oferta", () => {
     const search = container.querySelector<HTMLInputElement>("#m23-search");
     if (!search) throw new Error("Pesquisa do catálogo não encontrada");
@@ -109,3 +170,4 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     expect(container.textContent).not.toContain("Revisão da proposta:");
   });
 });
+
