@@ -163,6 +163,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {tabs.map((tab) => (
             <button
+              aria-controls={`m23-panel-${tab.id}`}
               aria-selected={activeTab === tab.id}
               className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeTab === tab.id ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
               id={`m23-tab-${tab.id}`}
@@ -181,10 +182,11 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
           ))}
         </div>
 
-        {activeTab === "catalog" && (
+        {
           <div
             aria-labelledby="m23-tab-catalog"
             className="p-4 sm:p-5"
+            hidden={activeTab !== "catalog"}
             id="m23-panel-catalog"
             role="tabpanel"
           >
@@ -311,12 +313,13 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </aside>
               )}
           </div>
-        )}
+        }
 
-        {activeTab === "classes" && (
+        {
           <div
             aria-labelledby="m23-tab-classes"
             className="p-4 sm:p-5"
+            hidden={activeTab !== "classes"}
             id="m23-panel-classes"
             role="tabpanel"
           >
@@ -405,12 +408,13 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
               responsável.
             </p>
           </div>
-        )}
+        }
 
-        {activeTab === "gates" && (
+        {
           <div
             aria-labelledby="m23-tab-gates"
             className="p-4 sm:p-5"
+            hidden={activeTab !== "gates"}
             id="m23-panel-gates"
             role="tabpanel"
           >
@@ -438,7 +442,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
               já concedidas.
             </p>
           </div>
-        )}
+        }
       </div>
 
       <aside
