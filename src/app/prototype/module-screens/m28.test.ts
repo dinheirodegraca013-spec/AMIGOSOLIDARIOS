@@ -52,7 +52,23 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
       1,
     );
+    const toggle = container.querySelector<HTMLButtonElement>(
+      'button[aria-controls="m28-details-M28-demo-receitas"]',
+    );
+    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle?.getAttribute("aria-controls")).toBeTruthy();
+    expect(
+      container
+        .querySelector("#m28-details-M28-demo-receitas")
+        ?.hasAttribute("hidden"),
+    ).toBe(true);
     clickButton("Ver controles deste exemplo");
+    expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      container
+        .querySelector("#m28-details-M28-demo-receitas")
+        ?.hasAttribute("hidden"),
+    ).toBe(false);
 
     expect(container.textContent).toContain(
       "Fonte, classificação e comprovante",
@@ -62,9 +78,12 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     );
 
     clickButton("Ocultar controles");
-    expect(container.textContent).not.toContain(
-      "Fonte, classificação e comprovante",
-    );
+    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      container
+        .querySelector("#m28-details-M28-demo-receitas")
+        ?.hasAttribute("hidden"),
+    ).toBe(true);
     expect(
       [...container.querySelectorAll("button")].some((button) =>
         button.textContent?.includes("Lançar pagamento"),
@@ -85,9 +104,11 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     );
     setSearch("");
 
-    expect(container.textContent).not.toContain(
-      "Fonte, classificação e comprovante",
-    );
+    expect(
+      container
+        .querySelector("#m28-details-M28-demo-receitas")
+        ?.hasAttribute("hidden"),
+    ).toBe(true);
   });
 
   it("reconcilia seleção de tela e detalhe quando os registros mudam", () => {
@@ -119,14 +140,16 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     expect(container.querySelectorAll("#m28-demo-areas article")).toHaveLength(
       1,
     );
-    expect(container.textContent).not.toContain(
-      "Fonte, classificação e comprovante",
-    );
+    expect(
+      container.querySelector("#m28-details-M28-demo-receitas"),
+    ).toBeNull();
 
     act(() => root.render(createElement(M28PrototypeScreen, { module: m28 })));
-    expect(container.textContent).not.toContain(
-      "Fonte, classificação e comprovante",
-    );
+    expect(
+      container
+        .querySelector("#m28-details-M28-demo-receitas")
+        ?.hasAttribute("hidden"),
+    ).toBe(true);
   });
 
   it("limpa a busca e a área selecionada em uma ação", () => {
