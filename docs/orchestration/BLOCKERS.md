@@ -226,3 +226,12 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - Nenhuma alteração em banco hospedado, credenciais, RBAC/RLS, DEV ou Production.
 
 
+
+## Revalidação do andamento — 2026-12-19 19:25 UTC
+
+- Snapshot atualizado da fila: 86 tarefas; 9 BLOCKED, 0 READY, 11 DONE, 1 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG. Os nove itens BLOCKED seguem individualizados na auditoria anterior; nenhum gate foi removido.
+- A tarefa M23 (abas ARIA/teclado) e o E2E M24 (Enter/Espaço em Chromium) foram concluídos localmente. O Playwright confirmou rota HTTP 200 sem sessão, ativação nativa de botões e zero chamadas /api/ com dados sintéticos.
+- Foi adicionado à CI um passo E2E M24 antes do startup Supabase; a própria execução remota ainda está pendente. Sem alteração de permissões ou persistência; Production e DEV hosted inalterados.
+- A fila não tem hoje outra tarefa READY comprovada; a próxima validação está em INTEGRATION. As atividades operacionais restantes dependem dos gates institucionais já listados ou de nova evidência técnica.
+
+
