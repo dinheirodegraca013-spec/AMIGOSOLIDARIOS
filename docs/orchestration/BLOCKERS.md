@@ -259,3 +259,11 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 ## CI #279 — correção de formatação
 
 - E2E M05 de negação por AAL2 passou; falha única foi CR extra no EOF do script do harness. Arquivo normalizado e aguarda novo CI.
+
+
+## Verificação atual — 2026-12-19T23:14:24Z
+
+- CI #284 / run 50552149978 passou integralmente no SHA cf8644c7a28f8f68b588a617db52ba95744088a0, incluindo app, stack Supabase isolada, migrations/pgTAP, Auth/MFA, corridas, preflight local do histórico DEV e Gitleaks.
+- O inventário somente leitura do Supabase DEV ephujmowttoqckmlizpm continua com as mesmas cinco migrations baseline; nenhuma escrita foi realizada.
+- Permanecem bloqueios institucionais D-02 (campos/finalidade/retenção), D-03 (matriz RBAC/RLS) e D-04 (autorização explícita para reconciliar/aplicar M01-M07 em DEV). O endpoint de readiness também depende de configuração administrativa D-08.
+- O teste de negação AAL2 em M05 agora tem CI verde confirmado; isso não comprova acesso atribuído, check-in persistido nem jornada operacional hospedada.

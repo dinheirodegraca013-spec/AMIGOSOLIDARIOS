@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:52:53Z",
+  "updated_at": "2026-12-19T23:14:24Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -882,5 +882,33 @@
     "active_subagents": 0,
     "peak_simultaneous": 2,
     "resource_telemetry": "limits and balances unavailable"
+  },
+  "latest_resume_2026_12_19_2314": {
+    "observed_at": "2026-12-19T23:14:24Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "head": "cf8644c7a28f8f68b588a617db52ba95744088a0",
+    "pr": 4,
+    "ci_run": 50552149978,
+    "ci_state": "SUCCESS",
+    "m05_search_clear": "36/36 focused; Biome and diff-check PASS",
+    "preview": {
+      "project": "amigosolidarios",
+      "state": "READY",
+      "deployment_id": "dpl_G729KAhiPxTU9kwpaEKCyo2zpY1H",
+      "target": null,
+      "sha": "cf8644c7a28f8f68b588a617db52ba95744088a0"
+    },
+    "hosted_supabase_read_only_migrations": 5,
+    "hosted_database_writes": false,
+    "production_changed": false,
+    "maturity_changed": false,
+    "active_subagents": 0,
+    "resource_telemetry": "limits and balances unavailable",
+    "blockers": [
+      "D-02 beneficiary field authority/purpose/retention",
+      "D-03 RBAC/RLS operation and unit matrix",
+      "D-04 explicit approval to reconcile/apply M01-M07 migrations in DEV"
+    ],
+    "next": "advance independently executable M01-M11 work; keep hosted schema and access fail-closed"
   }
 }

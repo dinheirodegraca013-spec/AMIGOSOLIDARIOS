@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-17T12:18:07Z",
+  "updated_at": "2026-12-19T23:14:24Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -207,7 +207,7 @@
       "name": "Recepção",
       "status": "IN_PROGRESS",
       "code_state": "reception_search_gate_and_manual_queue_handoff_candidate",
-      "evidence": "Reception visit history refreshes first page of current view; 31 focused tests. Read access remains candidate; hosted persistence unverified.",
+      "evidence": "Reception visit history refreshes first page of current view; latest search-clear improvement adds an explicit reset that clears the selected beneficiary without POST (36 focused tests; CI #284 SUCCESS). UI remains candidate; hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m05",

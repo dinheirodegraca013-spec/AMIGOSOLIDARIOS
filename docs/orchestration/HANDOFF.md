@@ -448,3 +448,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - O teste de aplicação passou, incluindo o E2E browser M05: sessão AAL1 recebeu 403 e não houve escrita. Migrations, pgTAP, Auth/MFA, corridas, Gitleaks e preflight passaram.
 - CI falhou apenas no Biome por um CR extra no EOF de `scripts/e2e/local-auth-mfa.mjs`, introduzido durante o checkpoint anterior. A linha final foi normalizada para um LF; novo CI pendente.
 - O teste comprova somente a guarda AAL2, não o vínculo/atribuição à unidade.
+
+
+## Checkpoint — 2026-12-19T23:14:24Z
+
+- PR #4 Draft, head cf8644c7a28f8f68b588a617db52ba95744088a0; M05 search-clear change verified by 36 focused tests, Biome, diff-check and CI #284 SUCCESS. Preview amigosolidarios READY for this SHA.
+- CI #284 covered app, isolated Supabase migrations/pgTAP/Auth/MFA/races, local DEV migration-history preflight and Gitleaks. Browser M05 AAL2 test confirmed 403 and zero writes; task moved to TECHNICALLY_ACCEPTED.
+- Read-only Supabase inventory: project ephujmowttoqckmlizpm healthy; migration history still 5 entries. No hosted database writes, Production changes or global maturity increase.
+- D-02/D-03/D-04 remain open; M01-M11 operational journey remains blocked. No subagents remain active; resource telemetry unavailable.
