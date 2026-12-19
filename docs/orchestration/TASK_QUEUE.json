@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:19:34Z",
+  "updated_at": "2026-12-19T19:25:32Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1702,17 +1702,17 @@
       "requirement": "semântica ARIA correta para abas, painéis relacionados no DOM e navegação por setas/Home/End",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m23.tsx",
         "src/app/prototype/module-screens/m23.test.ts"
       ],
       "acceptance": "tablist/tab/tabpanel e aria-selected/controls/labelledby coerentes; painéis inativos hidden; setas/Home/End movem foco e seleção; teste focal e Biome passam",
-      "evidence": "Publicado no PR #4. Vitest M23 5/5, Biome e git diff --check PASS em worktree local; CI pendente.",
+      "evidence": "Publicado no PR #4; Vitest focal 5/5, Biome e diff-check PASS. CI geral do PR verifica o checkpoint.",
       "commit": "9850d2b1a82b633389994512a2c293a9c53ae941",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
-      "tests": "Vitest M23 5/5; Biome PASS; CI em andamento."
+      "tests": "Vitest M23 5/5; Biome PASS; CI pendente."
     },
     {
       "id": "SIGS-M24-KEYBOARD-BROWSER-001",
@@ -1720,7 +1720,7 @@
       "requirement": "comprovar em navegador real que Enter/Espaço alternam os modos Lista/Grade",
       "priority": "P2",
       "owner": "ui_m24",
-      "status": "READY",
+      "status": "DONE",
       "depends_on": [
         "Playwright e Chromium disponíveis; confirmar acesso à rota de protótipo sem backend"
       ],
@@ -1730,8 +1730,27 @@
         "configuração Playwright, se necessária"
       ],
       "acceptance": "teste Chromium usa foco real e ativa Lista/Grade com Enter/Espaço; confirma modo selecionado sem API/DB; se rota exigir sessão indisponível, registrar causa e reclassificar sem contornar autenticação",
-      "evidence": "happy-dom não simula a ativação padrão nativa; Playwright/Chromium disponíveis, mas não há suíte geral de navegador no projeto.",
-      "tests": "Pendente."
+      "evidence": "Playwright Chromium comprovou Lista com Enter e Calendário com Espaço; rota 200 sem sessão e nenhuma chamada /api/. Teste autossuficiente inicia/encerra o servidor Next local.",
+      "tests": "npm run test:e2e:prototype-keyboard PASS; Vitest M23/M24 10/10; Biome e diff-check PASS."
+    },
+    {
+      "id": "SIGS-M24-BROWSER-CI-001",
+      "module": "CI/M24",
+      "requirement": "validar o E2E M24 em Chromium no CI antes do startup Supabase",
+      "priority": "P2",
+      "owner": "CI",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "PR #4 CI após os commits do teste/browser workflow"
+      ],
+      "files": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "scripts/e2e/prototype-keyboard.mjs"
+      ],
+      "acceptance": "etapa M24 browser PASS ocorre antes do gate de Supabase; CI relata separadamente eventual falha de banco",
+      "evidence": "Workflow moveu a instalação Chromium/teste para antes de Start isolated local Supabase stack.",
+      "tests": "Playwright local PASS; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1839,5 +1858,20 @@
       "ci": "PENDING"
     },
     "next_ready": "SIGS-M24-KEYBOARD-BROWSER-001"
+  },
+  "latest_increment_2026_12_19_1925": {
+    "observed_at": "2026-12-19T19:25:32Z",
+    "queue_count": 86,
+    "blocked_count": 9,
+    "ready_count": 0,
+    "done": [
+      "SIGS-M23-ACCESSIBLE-TABS-001",
+      "SIGS-M24-KEYBOARD-BROWSER-001"
+    ],
+    "integration": [
+      "SIGS-M24-BROWSER-CI-001"
+    ],
+    "ci_state": "PENDING",
+    "maturity_changed": false
   }
 }
