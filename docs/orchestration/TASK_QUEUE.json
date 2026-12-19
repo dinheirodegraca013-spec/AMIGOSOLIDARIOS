@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:48:35Z",
+  "updated_at": "2026-12-19T20:52:53Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1914,10 +1914,10 @@
         "scripts/e2e/local-auth-mfa.mjs"
       ],
       "acceptance": "após cancelar enrollment, GET M05 em UUID válido aleatório retorna 403 e zero requests de escrita; evidencia somente a guarda AAL2, sem alegar teste de atribuição à unidade",
-      "evidence": "Teste adicionado. node --check, Biome e diff-check PASS. Execução local parou em local-supabase-status antes do browser; CI pendente.",
+      "evidence": "O E2E browser do CI #279 passou (GET M05 retornou 403 sem escrita). CI global falhou somente no Biome por CR extra no EOF; DB job e demais jobs passaram. Corrigido o terminador neste checkpoint; CI #280 pendente.",
       "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
       "pr": 4,
-      "tests": "Validação estática PASS; E2E local bloqueado por Supabase indisponível; CI pendente."
+      "tests": "E2E M05 AAL2 PASS no job DB/CI #279; CI #279: DB/pgTAP/Auth/races, Gitleaks e preflight SUCCESS; application Test PASS e lint falhou apenas por CR no EOF. node/biome/diff locais PASS no arquivo normalizado; CI #280 pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2104,5 +2104,33 @@
       "peak_simultaneous": 2,
       "peak_including_orchestrator": 3
     }
+  },
+  "latest_increment_2026_12_19_2052": {
+    "observed_at": "2026-12-19T20:52:53Z",
+    "queue_count": 96,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 70,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 2,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "completed": [
+      "SIGS-M24-HYDRATION-CI-002"
+    ],
+    "technically_accepted": [
+      "SIGS-M15-FLOW-STEP-RECONCILE-001",
+      "SIGS-M16-DETAIL-TOGGLE-001"
+    ],
+    "integration": [
+      "SIGS-ACC09-MODULE-OWNER-WAVE-37",
+      "SIGS-M05-AAL2-DENIAL-E2E-001"
+    ],
+    "ci_run": 50538059566,
+    "ci_state": "FAILURE_LINT_ONLY",
+    "failure": "Biome reports one CR at EOF of scripts/e2e/local-auth-mfa.mjs; source normalized; other three jobs pass and application tests including M05 E2E pass.",
+    "new_checkpoint_ci": "PENDING",
+    "maturity_changed": false
   }
 }

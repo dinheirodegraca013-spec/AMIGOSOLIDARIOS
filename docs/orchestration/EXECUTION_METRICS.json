@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:48:35Z",
+  "updated_at": "2026-12-19T20:52:53Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,28 +7,28 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
+      "head_sha": "6209041dd9c054bb370c89b04902c1a98a1ac578",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
       "changed_files": 176,
-      "observed_at": "2026-12-19T20:48:35Z",
-      "note": "PR #4 Draft; CI #278 aprovou os quatro jobs. Novo teste browser da guarda AAL2 M05 em integração; CI deste checkpoint pendente."
+      "observed_at": "2026-12-19T20:52:53Z",
+      "note": "PR #4 Draft, head 6209041. CI #279: M05 browser E2E and application tests passed; lint failed only on stray CR at EOF. Corrected in current checkpoint; CI pending."
     },
     "ci": {
       "current": {
-        "run": 278,
-        "run_id": 50536544975,
-        "state": "SUCCESS",
-        "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50536544975",
-        "observed_at": "2026-12-19T20:48:35Z",
+        "run": 279,
+        "run_id": 50538059566,
+        "state": "FAILURE_LINT_ONLY",
+        "commit": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50538059566",
+        "observed_at": "2026-12-19T20:52:53Z",
         "jobs": {
-          "application": "SUCCESS",
+          "application": "FAILURE_LINT_ONLY; tests including M05 E2E SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
           "gitleaks": "SUCCESS",
           "dev_migration_preflight": "SUCCESS"
         },
-        "summary": "Aplicação/E2E M24, migrations/seed/pgTAP, Auth/MFA e corridas, secret scan e preflight passaram."
+        "summary": "Uma falha de Biome: CR extra no fim de local-auth-mfa.mjs. Correção normaliza EOF neste checkpoint; os outros jobs passaram."
       },
       "historical": [
         {
@@ -1593,19 +1593,14 @@
     "usage_telemetry": "five-hour and weekly balance unavailable; do not infer."
   },
   "latest_ci_recovery_2026_12_19": {
-    "observed_at": "2026-12-19T20:48:35Z",
-    "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
-    "ci_run": 50536544975,
-    "ci_state": "SUCCESS",
-    "ci_jobs": "4/4",
-    "completed_tasks": [
-      "SIGS-M24-HYDRATION-CI-002",
-      "SIGS-M15-FLOW-STEP-RECONCILE-001",
-      "SIGS-M16-DETAIL-TOGGLE-001"
-    ],
-    "new_task": "SIGS-M05-AAL2-DENIAL-E2E-001",
-    "new_task_status": "INTEGRATION",
-    "new_task_validation": "node --check, Biome, diff-check PASS; local Supabase unavailable before browser; CI pending",
+    "observed_at": "2026-12-19T20:52:53Z",
+    "commit": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+    "ci_run": 50538059566,
+    "ci_state": "FAILURE_LINT_ONLY",
+    "m05_browser_e2e": "PASS; AAL1 GET M05 403, zero writes",
+    "failure_cause": "stray CR at EOF of local-auth-mfa.mjs introduced by blob assembly; normalized to one LF",
+    "db_job": "SUCCESS",
+    "other_jobs": "secret scan and DEV preflight SUCCESS",
     "subagents": {
       "distinct_used": 2,
       "completed": 2,
@@ -1613,6 +1608,6 @@
       "peak_simultaneous": 2,
       "peak_including_orchestrator": 3
     },
-    "external_state": "sem escrita DEV hospedado/Production; sem mudanças RBAC/RLS/grants/migrations"
+    "next": "publish LF-only fix, rerun CI"
   }
 }

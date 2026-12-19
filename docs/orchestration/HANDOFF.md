@@ -441,3 +441,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Dois subagentes efetivos, pico 2 (3 incluindo orquestrador); revisão M03 sem regressão nova.
 - Fila 96: 70 tecnicamente aceitas, 14 DONE, 9 BLOCKED, 2 INTEGRATION, 1 BACKLOG, 0 READY. Jornada DEV segue condicionada a D-02/D-03/D-04.
 - Sem escrita em DEV hospedado/Production e sem mudanças a grants, policies ou migrations.
+
+
+## CI #279 — 2026-12-19 20:52 UTC
+
+- O teste de aplicação passou, incluindo o E2E browser M05: sessão AAL1 recebeu 403 e não houve escrita. Migrations, pgTAP, Auth/MFA, corridas, Gitleaks e preflight passaram.
+- CI falhou apenas no Biome por um CR extra no EOF de `scripts/e2e/local-auth-mfa.mjs`, introduzido durante o checkpoint anterior. A linha final foi normalizada para um LF; novo CI pendente.
+- O teste comprova somente a guarda AAL2, não o vínculo/atribuição à unidade.

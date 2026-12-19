@@ -399,7 +399,7 @@
       "observed_at": "2026-12-19T20:48:35Z"
     }
   ],
-  "updated_at": "2026-12-19T20:48:35Z",
+  "updated_at": "2026-12-19T20:52:53Z",
   "agents": [
     {
       "id": "root",
@@ -1773,6 +1773,25 @@
     "outcomes": [
       "M05 test added; static checks pass; local Supabase unavailable; CI pending",
       "M03 existing tests cover denied CPF/phone search and unit scope; no code change"
+    ],
+    "resource_telemetry": "windows, balances and throughput unavailable; no capacity inferred"
+  },
+  "latest_wave_2026_12_19_2052": {
+    "observed_at": "2026-12-19T20:52:53Z",
+    "subagents": {
+      "max_available": 100,
+      "used": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_with_orchestrator": 3
+    },
+    "tasks": [
+      "M05 AAL2 denial browser E2E",
+      "M03 beneficiary privacy/unit-scope regression check"
+    ],
+    "outcomes": [
+      "E2E M05 passed on CI #279; formatting defect found in checkpoint assembly and corrected",
+      "M03 existing denial and scope tests pass; no code change"
     ],
     "resource_telemetry": "windows, balances and throughput unavailable; no capacity inferred"
   }

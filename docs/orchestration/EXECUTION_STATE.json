@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:48:35Z",
+  "updated_at": "2026-12-19T20:52:53Z",
   "project": "SIGS — Amigos Solidários",
   "scope": {
     "baseline": "2.1 + adendo 2.2 proposto",
@@ -866,6 +866,19 @@
     "ci_state": "SUCCESS",
     "local_patch": "scripts/e2e/local-auth-mfa.mjs adds M05 AAL2 denial browser check; static validation passes; local Supabase unavailable",
     "next": "Publish bundled checkpoint and verify CI; keep M05 assignment and hosted access gates closed",
+    "active_subagents": 0,
+    "peak_simultaneous": 2,
+    "resource_telemetry": "limits and balances unavailable"
+  },
+  "latest_resume_2026_12_19_2052": {
+    "observed_at": "2026-12-19T20:52:53Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "head": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+    "pr": 4,
+    "ci_run": 50538059566,
+    "ci_state": "FAILURE_LINT_ONLY",
+    "m05_browser_e2e": "PASS; awaiting CI after EOF normalization",
+    "next": "publish normalized script and updated CI evidence; keep access gates closed",
     "active_subagents": 0,
     "peak_simultaneous": 2,
     "resource_telemetry": "limits and balances unavailable"

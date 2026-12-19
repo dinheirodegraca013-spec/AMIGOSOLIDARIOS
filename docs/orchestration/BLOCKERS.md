@@ -254,3 +254,8 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - Harness verifica que sessão sintética sem AAL2 recebe 403 ao consultar M05 e não dispara escrita; não prova ausência de associação à unidade.
 - Node check, Biome e diff-check passaram. Execução local parou em local-supabase-status; CI do checkpoint deverá validar com stack descartável.
 - Jornada M05 completa permanece bloqueada; RPCs/grants estão fechados e não foi criada fixture de aprovação institucional.
+
+
+## CI #279 — correção de formatação
+
+- E2E M05 de negação por AAL2 passou; falha única foi CR extra no EOF do script do harness. Arquivo normalizado e aguarda novo CI.
