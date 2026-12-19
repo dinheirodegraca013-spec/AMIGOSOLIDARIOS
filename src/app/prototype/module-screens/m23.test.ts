@@ -179,4 +179,3 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     expect(container.textContent).not.toContain("Revisão da proposta:");
   });
 });
-
