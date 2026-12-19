@@ -382,3 +382,11 @@ Atualizado: 2026-12-14T13:46:14Z.
 - PR #4 permanece Draft. M23 recebeu navegação de abas acessível; Vitest focal 5/5, Biome e diff-check PASS; CI do checkpoint ainda pendente.
 - Fila: nove bloqueios atuais detalhados individualmente; M23 está em INTEGRATION. M24 keyboard browser ficou READY como trabalho sintético independente.
 - Maturidade não alterada: melhoria de acessibilidade não acrescenta API, persistência nem aceite operacional. Nenhuma escrita hosted, grant/RLS, DEV ou Production.
+
+
+## Handoff — 2026-12-19 19:25 UTC
+
+- M23 ARIA tabs: local focused tests 5/5; Biome and diff-check PASS.
+- M24 browser test `test:e2e:prototype-keyboard`: Playwright Chromium confirms Enter→Lista and Space→Calendário, HTTP 200 without session and no `/api/` calls. Vitest M23/M24 10/10.
+- Workflow installs Chromium and runs M24 before Supabase startup; CI pending. PR #4 remains Draft; no hosted DEV/Production or permission changes.
+- Queue: 86 tasks, 9 BLOCKED described individually, 11 DONE, 2 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG, 0 READY. Current ready work is exhausted; remaining operational paths depend on institutional gates or new evidence. Maturity unchanged.
