@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:25:32Z",
+  "updated_at": "2026-12-19T19:37:30Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1739,7 +1739,7 @@
       "requirement": "validar o E2E M24 em Chromium no CI antes do startup Supabase",
       "priority": "P2",
       "owner": "CI",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [
         "PR #4 CI após os commits do teste/browser workflow"
       ],
@@ -1749,8 +1749,8 @@
         "scripts/e2e/prototype-keyboard.mjs"
       ],
       "acceptance": "etapa M24 browser PASS ocorre antes do gate de Supabase; CI relata separadamente eventual falha de banco",
-      "evidence": "Workflow moveu a instalação Chromium/teste para antes de Start isolated local Supabase stack.",
-      "tests": "Playwright local PASS; CI pendente."
+      "evidence": "CI #50530431853 passou os quatro jobs; E2E M24 passou antes do startup Supabase.",
+      "tests": "Playwright M24 PASS; CI completo PASS em aplicação, banco/pgTAP/Auth/MFA/races, Gitleaks e preflight DEV local."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1872,6 +1872,20 @@
       "SIGS-M24-BROWSER-CI-001"
     ],
     "ci_state": "PENDING",
+    "maturity_changed": false
+  },
+  "latest_increment_2026_12_19_1937": {
+    "observed_at": "2026-12-19T19:37:30Z",
+    "queue_count": 86,
+    "blocked_count": 9,
+    "ready_count": 0,
+    "done": [
+      "SIGS-M23-ACCESSIBLE-TABS-001",
+      "SIGS-M24-KEYBOARD-BROWSER-001",
+      "SIGS-M24-BROWSER-CI-001"
+    ],
+    "ci_run": 50530431853,
+    "ci_state": "SUCCESS",
     "maturity_changed": false
   }
 }

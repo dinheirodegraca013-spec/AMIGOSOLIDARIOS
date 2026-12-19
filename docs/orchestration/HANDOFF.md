@@ -390,3 +390,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M24 browser test `test:e2e:prototype-keyboard`: Playwright Chromium confirms Enter→Lista and Space→Calendário, HTTP 200 without session and no `/api/` calls. Vitest M23/M24 10/10.
 - Workflow installs Chromium and runs M24 before Supabase startup; CI pending. PR #4 remains Draft; no hosted DEV/Production or permission changes.
 - Queue: 86 tasks, 9 BLOCKED described individually, 11 DONE, 2 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG, 0 READY. Current ready work is exhausted; remaining operational paths depend on institutional gates or new evidence. Maturity unchanged.
+
+## Handoff — CI #505304 — 2026-12-19 19:37 UTC
+
+- CI #50530431853 PASS em 4/4 jobs. A aplicação passou testes/lint/typecheck e builds; E2E M24 passou antes do Supabase; stack local, migrations/seed, pgTAP, Auth/MFA/recovery e corridas passaram; Gitleaks e preflight DEV local passaram.
+- PR #4 permanece Draft. Nenhuma alteração hosted/Production. Maturidade SIGS inalterada: os testes confirmam o candidato local, não o aceite operacional.
+- Fila: nove bloqueios de produto/institucionais ou histórico sem falha atual; 12 tarefas DONE, 1 integração residual, zero READY comprovadas.
