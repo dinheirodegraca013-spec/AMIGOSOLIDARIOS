@@ -569,6 +569,30 @@ async function verifyBrowserAuthJourney() {
       return response.status;
     }, enrollmentBody.factorId);
     assert(canceledFactorProbe === 403, "browser-mfa-canceled-factor-absent");
+    stage = "browser-m05-aal2-denial";
+    const m05WriteRequests = [];
+    const trackM05Writes = (request) => {
+      const pathname = new URL(request.url()).pathname;
+      if (
+        pathname.startsWith("/api/units/") &&
+        pathname.endsWith("/reception") &&
+        request.method() !== "GET"
+      ) {
+        m05WriteRequests.push(request.method());
+      }
+    };
+    page.on("request", trackM05Writes);
+    const m05GuardProbe = await page.evaluate(async (unitId) => {
+      const response = await fetch(`/api/units/${unitId}/reception`, {
+        credentials: "same-origin",
+      });
+      return response.status;
+    }, randomUUID());
+    page.off("request", trackM05Writes);
+    assert(m05GuardProbe === 403, "browser-m05-aal2-required");
+    assert(m05WriteRequests.length === 0, "browser-m05-no-write-without-aal2");
+    result.browserM05Aal2Denied = m05GuardProbe;
+    result.browserM05DeniedWrites = m05WriteRequests.length;
     result.browserMfaCancel = cancelResponse.status();
     result.browserMfaCanceledFactorRejected = canceledFactorProbe;
     result.browserSignIn = signInResponse.status();

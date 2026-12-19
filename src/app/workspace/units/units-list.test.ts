@@ -425,6 +425,11 @@ it("creates a unit, verifies the response, and reloads the authoritative list", 
   );
   expect(container.textContent).toContain("Unidade Centro");
   expect(container.textContent).toContain("Unidade cadastrada.");
+  expect(
+    [...container.querySelectorAll('[role="status"]')].filter(
+      (status) => status.textContent === "Unidade cadastrada.",
+    ),
+  ).toHaveLength(1);
 });
 
 it("does not claim success or leave unit data visible after authorization fails", async () => {

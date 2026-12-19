@@ -31,6 +31,55 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M24 — seleção de eventos", () => {
+  it("mantém rótulos de indicadores únicos", () => {
+    const labels = m24.metrics.map((metric) => metric.label);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
+  it("aplica o filtro de etapa também à contagem do calendário", () => {
+    const day22 = [...container.querySelectorAll("button")].find((button) =>
+      button.getAttribute("aria-label")?.startsWith("22 de dezembro"),
+    );
+    expect(day22?.getAttribute("aria-label")).toContain("1 exemplo(s)");
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+    act(() => {
+      filter.value = "Preparação";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    const filteredDay22 = [...container.querySelectorAll("button")].find(
+      (button) =>
+        button.getAttribute("aria-label")?.startsWith("22 de dezembro"),
+    );
+    expect(filteredDay22?.getAttribute("aria-label")).toContain("0 exemplo(s)");
+    expect(container.textContent).toContain(
+      "1 exemplo(s) fictício(s) visíveis",
+    );
+  });
+
+  it("preserva a etapa selecionada ao navegar para um mês sem exemplos", () => {
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+
+    act(() => {
+      filter.value = "Preparação";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    clickButton("→");
+
+    expect(filter.value).toBe("Preparação");
+    expect(
+      [...filter.options].some((option) => option.value === "Preparação"),
+    ).toBe(true);
+    expect(container.textContent).toContain(
+      "0 exemplo(s) fictício(s) visíveis",
+    );
+  });
+
   it("limpa os detalhes quando o filtro oculta o evento selecionado", () => {
     clickButton("Lista");
     const eventTitle = m24.records[0]?.values.title;
@@ -58,5 +107,30 @@ describe("protótipo M24 — seleção de eventos", () => {
 
     expect(container.querySelector("#m24-detail-title")).toBeNull();
     expect(container.textContent).not.toContain(eventTitle);
+  });
+
+  it("limpa a etapa e a data selecionadas de uma vez", () => {
+    const day18 = [...container.querySelectorAll("button")].find((button) =>
+      button.getAttribute("aria-label")?.startsWith("18 de dezembro"),
+    );
+    if (!day18) throw new Error("Data demonstrativa não encontrada");
+    act(() => day18.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter");
+    if (!filter) throw new Error("Filtro de etapa não encontrado");
+    act(() => {
+      filter.value = "Preparação";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Limpar filtros");
+    clickButton("Limpar filtros");
+
+    expect(filter.value).toBe("all");
+    expect(day18.getAttribute("aria-pressed")).toBe("false");
+    expect(container.textContent).toContain(
+      "2 exemplo(s) fictício(s) visíveis",
+    );
   });
 });

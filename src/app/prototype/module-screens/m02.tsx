@@ -1,6 +1,13 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import {
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 type CatalogTab = "Catálogos" | "Serviços e setores" | "Parâmetros" | "Versões";
@@ -61,6 +68,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     module.fields.find((field) => field.id === "operationalParameter")
       ?.options ?? [];
   const [activeTab, setActiveTab] = useState<CatalogTab>("Catálogos");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const draftTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const draftDialogRef = useRef<HTMLElement | null>(null);
   const [selectedParameter, setSelectedParameter] = useState(
     parameterOptions[0] ?? "",
   );
@@ -101,13 +111,66 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [activeTab, query, records, reviewFilter]);
 
+  useEffect(() => {
+    if (!formOpen) return;
+
+    const dialog = draftDialogRef.current;
+    const focusable = () =>
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.getAttribute("aria-hidden") !== "true");
+
+    focusable()[0]?.focus();
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setFormOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const elements = focusable();
+      const first = elements[0];
+      const last = elements.at(-1);
+      if (!first || !last) {
+        event.preventDefault();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      if (draftTriggerRef.current?.isConnected) draftTriggerRef.current.focus();
+    };
+  }, [formOpen]);
+
   function addLocalDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const resource = String(formData.get("resource") ?? "");
     const label = String(formData.get("label") ?? "").trim();
     const scope = String(formData.get("scope") ?? "").trim();
-    if (!resource || !label) return;
+    const labelField = event.currentTarget.elements.namedItem("label");
+    if (!(labelField instanceof HTMLInputElement)) return;
+    if (!label) {
+      labelField.setCustomValidity(
+        "Informe um nome com pelo menos um caractere além de espaços.",
+      );
+      labelField.focus();
+      labelField.reportValidity();
+      return;
+    }
+    labelField.setCustomValidity("");
+    if (!resource) return;
 
     const nextVersion = records.length + 1;
     setRecords((current) => [
@@ -132,6 +195,24 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
       "Rascunho demonstrativo adicionado apenas nesta tela. Nada foi enviado ou salvo.",
     );
     setFormOpen(false);
+  }
+
+  function handleTabKeyDown(
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const nextIndex =
+      event.key === "ArrowRight"
+        ? (index + 1) % tabs.length
+        : event.key === "ArrowLeft"
+          ? (index - 1 + tabs.length) % tabs.length
+          : null;
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    setActiveTab(tabs[nextIndex]);
+    setNotice("");
+    tabRefs.current[nextIndex]?.focus();
   }
 
   const pendingCount = records.filter((record) =>
@@ -169,6 +250,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             setFormOpen(true);
             setNotice("");
           }}
+          ref={draftTriggerRef}
           type="button"
         >
           Criar rascunho demonstrativo
@@ -208,11 +290,16 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 }`}
                 id={`m02-tab-${index}`}
                 key={tab}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 onClick={() => {
                   setActiveTab(tab);
                   setNotice("");
                 }}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
                 role="tab"
+                tabIndex={activeTab === tab ? 0 : -1}
                 type="button"
               >
                 {tab}
@@ -296,6 +383,16 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                     ),
                   )}
                 </select>
+                <button
+                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  onClick={() => {
+                    setQuery("");
+                    setReviewFilter("Todos");
+                  }}
+                  type="button"
+                >
+                  Limpar filtros
+                </button>
               </div>
             </div>
 
@@ -429,6 +526,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-modal="true"
             className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl"
             role="dialog"
+            ref={draftDialogRef}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -483,9 +581,15 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   id="m02-label"
                   maxLength={80}
                   name="label"
+                  aria-describedby="m02-label-hint"
+                  onInput={(event) => event.currentTarget.setCustomValidity("")}
                   placeholder="ITEM-DEMONSTRATIVO-01"
                   required
                 />
+                <p className="mt-1 text-xs text-slate-600" id="m02-label-hint">
+                  O nome precisa conter ao menos um caractere que não seja
+                  espaço.
+                </p>
               </div>
               <div>
                 <label

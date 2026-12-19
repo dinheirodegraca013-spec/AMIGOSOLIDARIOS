@@ -23,6 +23,50 @@ afterEach(() => {
 });
 
 describe("protótipo M18 — seleção coerente com filtros", () => {
+  it("mantém o destino de aria-controls presente ao recolher o fluxo", () => {
+    const toggle = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Ver etapas propostas"),
+    );
+    if (!toggle) throw new Error("Controle do fluxo não encontrado");
+
+    expect(toggle.getAttribute("aria-controls")).toBe("m18-proposed-flow");
+    expect(document.getElementById("m18-proposed-flow")).not.toBeNull();
+    expect(
+      document.getElementById("m18-proposed-flow")?.hasAttribute("hidden"),
+    ).toBe(true);
+
+    act(() => toggle.click());
+
+    expect(
+      document.getElementById("m18-proposed-flow")?.hasAttribute("hidden"),
+    ).toBe(false);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("resume e filtra somente os exemplos demonstrativos", () => {
+    const maintenance = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.includes("Em manutenção — exemplo"),
+    );
+    if (!maintenance) throw new Error("Resumo de manutenção não encontrado");
+
+    expect(maintenance.textContent).toContain("1");
+    expect(
+      container.querySelectorAll('[aria-label="Veículos demonstrativos"] li'),
+    ).toHaveLength(2);
+
+    act(() => maintenance.click());
+
+    expect(
+      container.querySelectorAll('[aria-label="Veículos demonstrativos"] li'),
+    ).toHaveLength(1);
+    expect(container.querySelector("aside")?.textContent).toContain(
+      "VEICULO-DEMO-02",
+    );
+    expect(container.textContent).toContain(
+      "não representam a frota institucional",
+    );
+  });
+
   it("abre o detalhe do primeiro veículo que corresponde à pesquisa", () => {
     const filter = container.querySelector<HTMLSelectElement>(
       "#m18-availability-filter",

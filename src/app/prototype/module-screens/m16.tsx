@@ -29,6 +29,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [module.records, query]);
 
   const selectedRecord = records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
 
   return (
     <section className="space-y-6" aria-labelledby="m16-title">
@@ -79,6 +82,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-pressed={view === item.id}
             onClick={() => {
               setView(item.id);
+              setSelectedId(null);
               setNotice("");
             }}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${
@@ -114,11 +118,12 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 Exemplos sintéticos; nenhum serviço externo será acionado.
               </p>
             </div>
-            <label className="w-full sm:max-w-xs">
-              <span className="sr-only">
+            <div className="w-full sm:max-w-xs">
+              <label className="sr-only" htmlFor="m16-example-filter">
                 Filtrar equipes e atividades de exemplo
-              </span>
+              </label>
               <input
+                id="m16-example-filter"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 type="search"
                 value={query}
@@ -142,7 +147,19 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 }}
                 placeholder="Filtrar exemplos"
               />
-            </label>
+              {query && (
+                <button
+                  className="mt-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedId(null);
+                  }}
+                  type="button"
+                >
+                  Limpar busca
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="overflow-x-auto">
@@ -184,8 +201,16 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
+                          aria-controls={
+                            expanded
+                              ? "m16-selected-example-details"
+                              : undefined
+                          }
+                          aria-label={`${expanded ? "Fechar" : "Ver detalhes de"} ${record.values.team ?? "equipe demonstrativa"}`}
                           onClick={() =>
-                            setSelectedId(expanded ? null : record.id)
+                            setSelectedId((currentId) =>
+                              currentId === record.id ? null : record.id,
+                            )
                           }
                         >
                           {expanded ? "Fechar" : "Ver exemplo"}
@@ -251,6 +276,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       {selectedRecord && (
         <aside
+          id="m16-selected-example-details"
           className="rounded-xl border border-emerald-200 bg-emerald-50 p-4"
           aria-live="polite"
         >

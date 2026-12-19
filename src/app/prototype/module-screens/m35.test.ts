@@ -31,7 +31,41 @@ function clickButton(label: string) {
   return button;
 }
 
+function searchReports(value: string) {
+  const input = container.querySelector('input[type="search"]');
+  if (!input) throw new Error("Campo de busca não encontrado");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
 describe("protótipo M35 — governança da IA gerencial", () => {
+  it("filtra somente os exemplos sintéticos e informa quando não há resultado", () => {
+    searchReports("solicitações");
+
+    expect(container.textContent).toContain("Resumo agregado de solicitações");
+    expect(container.textContent).not.toContain(
+      "Tendências operacionais por período",
+    );
+
+    searchReports("sem correspondência");
+    expect(container.textContent).toContain(
+      "Nenhum exemplo fictício corresponde à busca.",
+    );
+    expect(container.textContent).toContain("0 de 3 exemplos");
+
+    clickButton("Limpar busca");
+    expect(container.textContent).toContain("3 de 3 exemplos");
+    expect(container.textContent).toContain(
+      "Tendências operacionais por período",
+    );
+  });
+
   it("explica a situação dos gates sem ativar geração ou conexão de dados", () => {
     clickButton("Governança e riscos");
     clickButton("Mostrar situação dos gates");

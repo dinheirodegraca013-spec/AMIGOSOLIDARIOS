@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -8,19 +8,32 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [showFlow, setShowFlow] = useState(true);
   const [notice, setNotice] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [stageFilter, setStageFilter] = useState("all");
 
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    return module.records.filter((record) =>
-      Object.values(record.values)
+    return module.records.filter((record) => {
+      const matchesQuery = Object.values(record.values)
         .join(" ")
         .toLocaleLowerCase("pt-BR")
-        .includes(normalizedQuery),
-    );
-  }, [module.records, query]);
+        .includes(normalizedQuery);
+      const matchesStage =
+        stageFilter === "all" || record.values.stage === stageFilter;
+      return matchesQuery && matchesStage;
+    });
+  }, [module.records, query, stageFilter]);
   const selectedRecord = visibleRecords.find(
     (record) => record.id === selectedId,
   );
+
+  useEffect(() => {
+    if (
+      selectedId &&
+      !visibleRecords.some((record) => record.id === selectedId)
+    ) {
+      setSelectedId(null);
+    }
+  }, [selectedId, visibleRecords]);
 
   return (
     <section aria-labelledby="m20-screen-title" className="space-y-6">
@@ -94,6 +107,40 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="search"
             value={query}
           />
+          <label
+            className="mt-4 block text-sm font-medium text-slate-700"
+            htmlFor="m20-stage-filter"
+          >
+            Filtrar por etapa demonstrativa
+          </label>
+          <select
+            className="mt-1 w-full max-w-xl rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            id="m20-stage-filter"
+            onChange={(event) => setStageFilter(event.target.value)}
+            value={stageFilter}
+          >
+            <option value="all">Todas as etapas</option>
+            {[
+              ...new Set(module.records.map((record) => record.values.stage)),
+            ].map((stage) => (
+              <option key={stage} value={stage}>
+                {stage}
+              </option>
+            ))}
+          </select>
+          <button
+            className="mt-3 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!query && stageFilter === "all"}
+            onClick={() => {
+              setQuery("");
+              setStageFilter("all");
+              setSelectedId(null);
+              setNotice("");
+            }}
+            type="button"
+          >
+            Limpar filtros
+          </button>
         </div>
 
         <div className="overflow-x-auto">
@@ -221,7 +268,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             </p>
           </div>
           <button
-            aria-controls="m20-candidate-flow"
+            aria-controls={showFlow ? "m20-candidate-flow" : undefined}
             aria-expanded={showFlow}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             onClick={() => setShowFlow((visible) => !visible)}

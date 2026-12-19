@@ -113,6 +113,17 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
     );
   }
 
+  function resetDemo() {
+    setTab("itens");
+    setQuery("");
+    setCategory("Todas");
+    setSelectedItem(null);
+    setMovementType("");
+    setQuantity("");
+    setMovementPreview("");
+    setPhysicalCounts({});
+  }
+
   return (
     <section aria-labelledby="m21-title" className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -128,9 +139,18 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
             movimentação. Esta demonstração não realiza transações.
           </p>
         </div>
-        <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700">
-          Implementação parcial · demonstração
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700">
+            Implementação parcial · demonstração
+          </span>
+          <button
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+            onClick={resetDemo}
+            type="button"
+          >
+            Reiniciar demonstração
+          </button>
+        </div>
       </header>
 
       <div
@@ -352,12 +372,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m21-item-select"
-                onChange={(event) =>
+                onChange={(event) => {
                   setSelectedItem(
                     demoStock.find((item) => item.id === event.target.value) ??
                       null,
-                  )
-                }
+                  );
+                  setMovementPreview("");
+                }}
                 value={selectedItem?.id ?? ""}
               >
                 <option disabled value="">
@@ -380,7 +401,10 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m21-movement-type"
-                onChange={(event) => setMovementType(event.target.value)}
+                onChange={(event) => {
+                  setMovementType(event.target.value);
+                  setMovementPreview("");
+                }}
                 value={movementType}
               >
                 <option disabled value="">
@@ -405,7 +429,10 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 id="m21-quantity"
                 inputMode="numeric"
                 min="1"
-                onChange={(event) => setQuantity(event.target.value)}
+                onChange={(event) => {
+                  setQuantity(event.target.value);
+                  setMovementPreview("");
+                }}
                 type="number"
                 value={quantity}
               />

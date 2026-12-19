@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import {
+  authJson,
   authorizeReception,
   authResponse,
   dbFailure,
@@ -17,12 +18,9 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     !jsonContentType(request)
   )
     return authResponse(400, { ok: false });
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return authResponse(400, { ok: false });
-  }
+  const parsed = await authJson(request);
+  if (!parsed.ok) return authResponse(parsed.status, { ok: false });
+  const body: unknown = parsed.value;
   if (
     typeof body !== "object" ||
     body === null ||

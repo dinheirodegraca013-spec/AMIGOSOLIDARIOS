@@ -26,6 +26,9 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [module.records, query, statusFilter]);
   const selectedRecord = module.records.find(({ id }) => id === selectedId);
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
 
   return (
     <main className="space-y-6" aria-labelledby="m26-title">
@@ -134,9 +137,25 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
           </div>
         </div>
 
-        <p className="px-5 pt-4 text-sm text-slate-600" aria-live="polite">
-          {visibleRecords.length} exemplo(s) visível(is) · filtragem nesta tela
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4">
+          <p className="text-sm text-slate-600" aria-live="polite">
+            {visibleRecords.length} exemplo(s) visível(is) · filtragem nesta
+            tela
+          </p>
+          {(query || statusFilter !== "Todas as etapas") && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setStatusFilter("Todas as etapas");
+                setSelectedId(null);
+              }}
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-emerald-900 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            >
+              Limpar filtros
+            </button>
+          )}
+        </div>
 
         {visibleRecords.length > 0 ? (
           <div className="mt-3 overflow-x-auto">
@@ -174,7 +193,11 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
                       <button
                         type="button"
                         aria-pressed={selectedId === record.id}
-                        onClick={() => setSelectedId(record.id)}
+                        onClick={() =>
+                          setSelectedId((currentId) =>
+                            currentId === record.id ? null : record.id,
+                          )
+                        }
                         className="rounded-md border border-emerald-800 px-3 py-1.5 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                       >
                         Ver exemplo

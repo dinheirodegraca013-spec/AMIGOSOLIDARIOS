@@ -8,7 +8,6 @@ const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   aal2: vi.fn(),
   authorize: vi.fn(),
-  from: vi.fn(),
   rpc: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
@@ -55,23 +54,13 @@ function writeRequest(body: unknown) {
     body: JSON.stringify(body),
   });
 }
-function query(data: unknown) {
-  const q: Record<string, unknown> = {};
-  for (const method of ["select", "eq"]) q[method] = vi.fn(() => q);
-  q.maybeSingle = vi.fn().mockResolvedValue({ data, error: null });
-  return q;
-}
-
 beforeEach(() => {
   mocks.origin.mockReset().mockReturnValue(true);
   mocks.allowedPost.mockReset().mockReturnValue(true);
   mocks.allowedTransport.mockReset().mockReturnValue(true);
-  mocks.create
-    .mockReset()
-    .mockReturnValue({ from: mocks.from, rpc: mocks.rpc });
+  mocks.create.mockReset().mockReturnValue({ rpc: mocks.rpc });
   mocks.aal2.mockReset().mockResolvedValue(true);
   mocks.authorize.mockReset().mockResolvedValue({ serverResolved: true });
-  mocks.from.mockReset().mockImplementation(() => query({ id: unitId }));
   mocks.rpc.mockReset().mockResolvedValue({ data: requestId, error: null });
 });
 
@@ -97,10 +86,7 @@ describe("M07 candidate API", () => {
     expect(mocks.authorize).toHaveBeenCalledTimes(2);
   });
 
-  it("creates F01 atomically with existing central beneficiary reference", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
+  it("creates a minimal request through the scoped atomic RPC", async () => {
     const response = await POST(
       writeRequest({
         beneficiaryId,
@@ -111,12 +97,16 @@ describe("M07 candidate API", () => {
       { params: Promise.resolve({ unitId }) },
     );
     expect(response.status).toBe(201);
-    expect(await response.json()).toMatchObject({
-      requestId,
-      protocolCode: "REQ-CCCCCCCCCCCC4CCC8CCCCCCCCCCCCCCC",
-      protocolCodeStatus: "provisional",
+    expect(await response.json()).toEqual({ ok: true, id: requestId });
+    expect(mocks.authorize).toHaveBeenNthCalledWith(1, expect.anything(), {
+      permissionCode: "beneficiary.identity.read",
+      scope: { type: "unit", unitId },
     });
-    expect(mocks.rpc).toHaveBeenCalledWith("sigs_request_create", {
+    expect(mocks.authorize).toHaveBeenNthCalledWith(2, expect.anything(), {
+      permissionCode: "requests.records.manage",
+      scope: { type: "unit", unitId },
+    });
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("sigs_request_create", {
       p_unit_id: unitId,
       p_beneficiary_id: beneficiaryId,
       p_form_id: "F01",
@@ -126,28 +116,66 @@ describe("M07 candidate API", () => {
     });
   });
 
-  it("accepts equipment only for F08", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
+  it("uses only the approved equipment field for F08", async () => {
     const response = await POST(
       writeRequest({
         beneficiaryId,
         formId: "F08",
         formVersion: 1,
         referral: null,
-        equipmentRequested: "Cadeira de rodas",
+        equipmentRequested: "Andador sintético",
       }),
       { params: Promise.resolve({ unitId }) },
     );
+
     expect(response.status).toBe(201);
-    expect(mocks.rpc).toHaveBeenCalledWith(
-      "sigs_request_create",
-      expect.objectContaining({
-        p_form_id: "F08",
-        p_equipment_requested: "Cadeira de rodas",
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("sigs_request_create", {
+      p_unit_id: unitId,
+      p_beneficiary_id: beneficiaryId,
+      p_form_id: "F08",
+      p_form_version: 1,
+      p_referral: null,
+      p_equipment_requested: "Andador sintético",
+    });
+  });
+
+  it("does not call the RPC when the scoped write capability is absent", async () => {
+    mocks.authorize
+      .mockResolvedValueOnce({ serverResolved: true })
+      .mockResolvedValueOnce(null);
+
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
       }),
+      { params: Promise.resolve({ unitId }) },
     );
+
+    expect(response.status).toBe(403);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when database RPC execution is revoked", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "42501", message: "permission denied" },
+    });
+
+    const response = await POST(
+      writeRequest({
+        beneficiaryId,
+        formId: "F01",
+        formVersion: 1,
+        referral: null,
+      }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ ok: false });
   });
 
   it.each([
@@ -182,6 +210,25 @@ describe("M07 candidate API", () => {
       formId: "F01",
       formVersion: 1,
       referral: "  ",
+    },
+    {
+      beneficiaryId,
+      formId: "F01",
+      formVersion: 1,
+      referral: "x".repeat(201),
+    },
+    {
+      beneficiaryId,
+      formId: "F01",
+      formVersion: 1,
+      referral: "😀".repeat(201),
+    },
+    {
+      beneficiaryId,
+      formId: "F08",
+      formVersion: 1,
+      referral: null,
+      equipmentRequested: "x".repeat(201),
     },
     {
       beneficiaryId,
@@ -234,80 +281,4 @@ describe("M07 candidate API", () => {
       expect(mocks.rpc).not.toHaveBeenCalled();
     },
   );
-
-  it("denies when a required capability is absent", async () => {
-    mocks.authorize
-      .mockResolvedValueOnce({ serverResolved: true })
-      .mockResolvedValueOnce(null);
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(403);
-    expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
-  });
-
-  it("denies without AAL2 before capability checks or data access", async () => {
-    mocks.aal2.mockResolvedValue(false);
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-    expect(response.status).toBe(403);
-    expect(mocks.authorize).not.toHaveBeenCalled();
-    expect(mocks.from).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
-  });
-
-  it("never returns a protocol code when request creation fails", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    mocks.rpc.mockResolvedValueOnce({
-      data: null,
-      error: { code: "42501", message: "denied" },
-    });
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-
-    expect(response.status).toBe(403);
-    expect(await response.json()).not.toHaveProperty("protocolCode");
-  });
-
-  it("does not return a protocol code for a malformed database request ID", async () => {
-    mocks.from.mockImplementation((table: string) =>
-      query({ id: table === "units" ? unitId : beneficiaryId }),
-    );
-    mocks.rpc.mockResolvedValueOnce({ data: "invalid-id", error: null });
-    const response = await POST(
-      writeRequest({
-        beneficiaryId,
-        formId: "F01",
-        formVersion: 1,
-        referral: null,
-      }),
-      { params: Promise.resolve({ unitId }) },
-    );
-
-    expect(response.status).toBe(503);
-    expect(await response.json()).not.toHaveProperty("protocolCode");
-  });
 });

@@ -64,4 +64,59 @@ describe("protótipo M22 — jornada local de doações", () => {
       "nenhum dado foi consultado ou salvo",
     );
   });
+
+  it("permite limpar a busca local e restaurar os exemplos", () => {
+    clickButton("Propostas");
+    const search =
+      container.querySelector<HTMLInputElement>("#m22-demo-filter");
+    expect(search).not.toBeNull();
+
+    act(() => {
+      if (search) {
+        Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          "value",
+        )?.set?.call(search, "sem correspondência");
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde ao filtro.",
+    );
+    clickButton("Limpar filtro");
+
+    expect(search?.value).toBe("");
+    expect(container.textContent).toContain("Organização demonstrativa A");
+  });
+
+  it("does not reopen stale detail after the selected record is removed and restored", () => {
+    clickButton("Propostas");
+    const detailButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Ver detalhe",
+    );
+    const selected = m22.records[0];
+    if (!detailButton || !selected)
+      throw new Error("Exemplo de proposta não encontrado");
+
+    act(() =>
+      detailButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    const detail = () => container.querySelector('aside[aria-live="polite"]');
+    expect(detail()).not.toBeNull();
+
+    const withoutSelected = {
+      ...m22,
+      records: m22.records.filter(({ id }) => id !== selected.id),
+    };
+    act(() =>
+      root.render(
+        createElement(M22PrototypeScreen, { module: withoutSelected }),
+      ),
+    );
+    expect(detail()).toBeNull();
+
+    act(() => root.render(createElement(M22PrototypeScreen, { module: m22 })));
+    expect(detail()).toBeNull();
+  });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -8,6 +8,9 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [localEvents, setLocalEvents] = useState<
+    Record<string, { id: number; label: string }[]>
+  >({});
   const statusColumn = module.columns.find(
     (column) => column.id === "followUpStatus",
   );
@@ -22,6 +25,11 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
         : [],
     [module.records, statusColumn],
   );
+  useEffect(() => {
+    if (statusFilter !== "all" && !statusOptions.includes(statusFilter)) {
+      setStatusFilter("all");
+    }
+  }, [statusFilter, statusOptions]);
   const rows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     return module.records.filter((record) => {
@@ -38,7 +46,11 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = module.records.find(
     (record) => record.id === selectedId,
   );
+  if (selectedId !== null && !selectedRecord) {
+    setSelectedId(null);
+  }
   const flow = module.flow;
+  const hasActiveFilters = query.trim().length > 0 || statusFilter !== "all";
 
   function renderRecordDetails(record: PrototypeRecord) {
     return module.columns.map((column) => (
@@ -162,9 +174,24 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             )}
           </div>
-          <p aria-live="polite" className="mt-3 text-sm text-slate-600">
-            {rows.length} de {module.records.length} exemplos visíveis
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p aria-live="polite" className="text-sm text-slate-600">
+              {rows.length} de {module.records.length} exemplos visíveis
+            </p>
+            <button
+              className="rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={!hasActiveFilters}
+              id="m10-clear-filters"
+              onClick={() => {
+                setQuery("");
+                setStatusFilter("all");
+                setSelectedId(null);
+              }}
+              type="button"
+            >
+              Limpar filtros
+            </button>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -244,6 +271,41 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
           <dl className="mt-3 divide-y divide-slate-100">
             {renderRecordDetails(selectedRecord)}
           </dl>
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Histórico desta sessão
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Interação fictícia local; não muda situação ou prazo e não é
+              salva.
+            </p>
+            <button
+              className="mt-3 rounded-md border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              onClick={() =>
+                setLocalEvents((events) => ({
+                  ...events,
+                  [selectedRecord.id]: [
+                    ...(events[selectedRecord.id] ?? []),
+                    {
+                      id: (events[selectedRecord.id]?.at(-1)?.id ?? 0) + 1,
+                      label: "Interação demonstrativa registrada nesta sessão.",
+                    },
+                  ],
+                }))
+              }
+              type="button"
+            >
+              Registrar interação demonstrativa
+            </button>
+            <ol
+              aria-live="polite"
+              className="mt-3 list-inside list-disc text-sm text-slate-700"
+            >
+              {(localEvents[selectedRecord.id] ?? []).map((event) => (
+                <li key={event.id}>{event.label}</li>
+              ))}
+            </ol>
+          </div>
         </section>
       )}
 

@@ -1,3 +1,13 @@
+## Checkpoint — 2026-12-15 05:33 UTC
+
+- PR #4 continua Draft, head 90dfe5994a1e547a6672e9cec6051693f20f4f96, 56 arquivos alterados; main permanece em 9c9dbf9.
+- Smoke HTTP do Preview: 37/37 rotas M01–M37 responderam 200 e mostraram aviso de dados fictícios. Isso valida resposta das páginas, não todas as interações.
+- Corrigido título/descrição por módulo. Build local gerou metadata correta em 37/37; Preview READY do commit 7297cdb confirmou M01 e M05 com títulos próprios.
+- CI #137: aplicação e Gitleaks PASS; banco falhou ao iniciar Supabase local. Docker disponível, saída sanitizada unclassified, sem serviços Supabase reconhecidos; migrations, pgTAP, Auth/MFA e corridas não executaram.
+- Workflow limita push a main e mantém validação de PR; uma única execução (#137) foi observada para o commit.
+- Deployment do head 90dfe599 foi bloqueado pelo limite diário da Vercel (>100 deployments/dia). Preview pronto anterior permanece em 7297cdb; Production, Supabase hospedado e main não foram alterados.
+- Agentes: 0 subagentes ativos neste turno. A onda anterior revisou M01–M37 (37/37 concluídos).
+
 ## CI #119 — Supabase local ainda bloqueado
 
 - Run [49448856756](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49448856756) falhou em Start isolated local Supabase stack; Docker disponível, exit code 1, categoria unclassified.
@@ -110,3 +120,150 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Aplicação e Gitleaks SUCCESS; `Start isolated local Supabase stack` FAILURE; migrations, pgTAP, Auth/MFA e corridas foram ignorados.
 - Diagnóstico sanitizado: Docker disponível, log 4.271 bytes, categoria `unclassified`; o texto original foi removido pelo workflow. A mudança 711e6c6 não identificou a assinatura específica.
 - A Preview selecionada `amigosolidariosofc` está READY; `/prototype` e `/prototype/m05` responderam HTTP 200. O deployment secundário `amigosolidarios` terminou ERROR por diretório `public` ausente; nenhum target Production foi alterado.
+
+## Atualização operacional — 2026-12-15
+- CI Supabase: sem causa reproduzida. A combinação CLI/config foi comparada com o último CI verde; a hipótese de regressão está em validação, sem logs brutos publicados.
+- DEV: última leitura conhecida mostrou cinco migrações e nenhuma tabela operacional pública verificada. Nenhuma alteração hospedada nesta onda.
+- Vercel: sem deployment manual; cota diária anteriormente atingida.
+
+## Hipótese de recuperação do CI — 2026-12-15
+- O último CI de banco verde observado (commit 070f307, run #73) usava Supabase CLI 3.5.0 e experimental.stack=true. O commit 5e5e2f7 mudou para CLI 3.6.0 e a forma de configuração experimental; falhas de startup vieram depois.
+- Restaurado localmente o par conhecido como funcional. O restante do diagnóstico sanitizado permanece. A hipótese só será confirmada se o próximo job iniciar o Supabase; migrations/pgTAP seguem sem resultado.
+
+## Checkpoint de integridade e CI — 2026-12-15 08:32Z
+- A publicação inicial 6be1c35 truncou dois JSON; o fast-forward 411adbd os restaurou. A árvore local e remota foi verificada idêntica: 433c1186568455a3e3a99964a5b80c63e3f0e3d8.
+- CI #141: aplicação e Gitleaks SUCCESS; Supabase local FAILURE antes de migrations. CLI 3.5.0 e Docker disponível; resumo sanitized: 4.271 bytes, UTF-8 válido, categoria unclassified, zero containers. Retorno à combinação CLI/config do último CI verde não resolveu; causa segue desconhecida. Sem pgTAP, Auth/MFA ou teste de corrida.
+- Recurso de diagnóstico seguro: expandir taxonomia a partir de assinatura concreta, sem imprimir linhas brutas. Evitar nova repetição de CLI/config sem hipótese nova.
+## Verificação DEV — 2026-12-15 08:34Z
+- Consulta somente leitura ao Supabase `ephujmowttoqckmlizpm`: cinco migrations hospedadas e zero tabelas no schema público. Nenhuma migração, dado, grant ou policy foi alterado.
+- Consequência: APIs M01–M07 existentes ainda não podem demonstrar persistência real neste DEV; o CI local Supabase também não iniciou. Manter a jornada E2E bloqueada até recuperar o CI/schema autorizado, sem inventar grants nem regras institucionais.
+
+## Checkpoint funcional — 2026-12-15 08:55Z
+- M07 recebeu prévia interativa de campos F01–F08 na área interna; campos restritos/sem autorização não aparecem. A tela não coleta valores, não envia POST e não grava dados; envio segue explicitamente bloqueado por decisões institucionais pendentes.
+- Validação local: 4/4 testes focais; suíte 1274/1274 em 132 arquivos, Node 39/39, Biome 334 arquivos, TypeScript e build Webpack/69 rotas aprovados. CI #141 e DEV seguem bloqueados conforme evidências anteriores.
+- Signup público continua habilitado no DEV; a conexão Supabase não oferece operação para alterar Auth, e a skill computer-use proíbe mudanças de configuração de segurança via UI sem confirmação no momento da ação.
+## Checkpoint M02 UI auth denial — 2026-12-15 09:30Z
+- Local candidate clears stale association data/actions after POST/PATCH 401/403. Focused tests 14/14 and lint/diff checks pass.
+- No permissions or persistence were opened. CI #145 application/security PASS; Supabase startup failed before migrations/pgTAP.
+## M03 cleanup e auditoria append-only — 2026-12-15 09:38Z
+- A revisão encontrou que o script apagava evento imutável e falhava no cleanup. Alterado localmente para preservar auditorias e remover só fixtures de negócio; runtime PostgreSQL segue pendente.
+- CI #146 falhou no startup Supabase antes de migrations/pgTAP. Sem mudança em grants, policies ou ambientes hosted.
+
+## CI #151 — validação integrada local — 2026-12-15 10:22Z
+- Aplicação, Gitleaks, Supabase isolado, verificação REST, migrations/seed, pgTAP, Auth/MFA/recovery E2E e corridas M01/M03: SUCCESS em [CI #151](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49516132244).
+- A jornada candidata M03–M07 e concorrência M03 estão tecnicamente verificadas no CI local. Isso não demonstra persistência hosted: inventário DEV read-only segue com 5 migrations e 0 tabelas operacionais públicas; Production inalterada.
+- Causa da falha de startup anterior segue desconhecida, embora #148–#151 tenham iniciado o stack; só reabrir diagnóstico se houver nova falha. Configuração de proteção de senha vazada permanece pendente; nenhum ajuste hosted foi feito.
+
+## Estado verificado — checkpoint M01/M11 — 2026-12-17 05:42Z
+
+- CI #201 passou aplicação, Supabase isolado (migrations/seed, pgTAP, Auth/MFA/recovery e corridas) e Gitleaks; CI #202 passou o checkpoint documental.
+- M01 permanece candidato: o resolver da rota depende de leitura RBAC que segue sem grants/policies, e a RPC mantém EXECUTE revogado. Ativação também depende de decisão institucional sobre autoridade e allowlist de campos. Nenhum acesso hosted foi aberto.
+- Última consulta read-only ao DEV registrada em 15/12: cinco migrations e zero tabelas públicas; não revalidada nesta rodada. Nenhuma escrita hosted/Production nesta rodada.
+- A fila tem 65 tarefas, zero READY e dez BLOCKED por gates/dependências registrados. Não inventar permissões nem tratar CI local como persistência hosted.
+
+## Checkpoint 2026-12-17 06:20Z
+- PR #4 está aberto em Draft no head `e838cde`; o candidato de M08/M17 foi isolado em worktree baseada nesse head. CI do candidato ainda pendente.
+- DEV hospedado responde `ACTIVE_HEALTHY`, mas não há tabelas públicas; não existe persistência operacional comprovada. A autorização DEV não define lote/versionamento de migrations nem abre RBAC/grants; não aplicar lote cego.
+- Gates institucionais permanecem: caminho RBAC aprovado, autoridade/allowlist de campos e aprovação específica de migrations hospedadas. Production continua sem alteração.
+
+
+## Revalidação de bloqueios e worktrees — 2026-12-17T07:06:00Z
+
+- CI #205/#206/#207 SUCCESS; Supabase local inicializa, aplica migrations e passa pgTAP/Auth/MFA/corridas. A causa exata das falhas antigas de startup continua desconhecida e sem reprodução; tarefa movida para BLOCKED até nova falha, sem diagnóstico especulativo.
+- DEV hospedado consultado somente leitura: `ACTIVE_HEALTHY`; 5 migrations até `20261211211621`; 0 tabelas em `public`, 1 em `private`. Advisory crítico: nenhum; aviso `auth_leaked_password_protection` permanece. Nenhuma alteração de configuração Auth.
+- Aprovação para migrations hospedadas segue exigida por `DECISIONS.md`; o objetivo de persistência DEV não especifica lote/versionamento e não abre RBAC, grants ou RLS. SIGS-CORE-DEV-E2E segue bloqueado; Production inalterada.
+- Recuperação das worktrees: M01 route/test e M08/M11/M17/unit-list examinados possuem blobs já iguais aos do PR. A variante M07 de `op-sigs-integration` diverge e é menos completa; nenhuma foi portada. Todas as worktrees antigas, inclusive sujas, foram preservadas.
+- Agentes nesta onda: 3 tarefas de subagentes concluídas; pico observado 2 simultâneos (3 contando o orquestrador); ativos 0. Uso de 5h/semanal indisponível.
+
+## Revalidação — 2026-12-18T08:38Z
+
+- Supabase connector, somente leitura: DEV `ephujmowttoqckmlizpm`, 5 migrations até `20261211211621`, 0 tabelas públicas, 1 tabela privada (`sigs_auth_recovery_grants`, 0 linhas). Nenhuma escrita foi feita.
+- CI #245 / run `50254759805` no commit `95039f798e105eedafa4d234638ded6f4090b675`: sucesso nos quatro jobs (aplicação, migrations/pgTAP, preflight de histórico DEV local e Gitleaks).
+- Stack Supabase temporário via WSL, com identificador próprio e banco vazio sintético: 38 arquivos pgTAP / 798 testes passaram; o stack foi parado após a validação. O ponteiro `.git` Windows do worktree não é resolvido pelo CLI em WSL; a cópia temporária isolada evitou modificar o worktree.
+- Worktrees candidatas M01/M02/M03 foram comparadas ao checkout ativo; as APIs, testes e fluxo de cadastro já estavam presentes. Outras diferenças revisadas eram demonstrativas ou divergentes; nenhum arquivo de código foi transplantado.
+- **Bloqueio mantido:** migration operacional hospedada e grants/RBAC/EXECUTE dependem de autorização institucional específica. O task `SIGS-CORE-DEV-E2E-001` segue BLOCKED; Production e permissões permanecem inalteradas.
+
+## Auditoria individual da fila BLOCKED — 2026-12-19 18:45 UTC
+
+Escopo: 11 itens que estavam marcados `BLOCKED` no snapshot auditado. Estados abaixo refletem a triagem atual; nenhuma decisão institucional foi presumida. Reclassificações são administrativas e não abrem permissões.
+
+| ID | Estado após triagem | Causa / dependências | Responsável | Solução executável / gate | Impacto no caminho crítico |
+|---|---|---|---|---|---|
+| `M08-001` | BLOCKED | Encaminhamento segue fail-closed; depende de contrato M08, M07, M01/M02 e D00-02/03/16. | Gate: governança institucional sem nome designado; após liberação: `m08_referrals_endpoint`. | Aprovar evento/finalidade/campos/roles/escopo; então implementar e testar endpoint escopado sem habilitar grants antes do aceite. | Bloqueia M08/Parte 05 e encaminhamento para M09; não bloqueia M03–M07 local. |
+| `GATES-001` | BLOCKED | Faltam homologador (D00-14), papéis/autoridades/bootstrap (D00-15), matriz RBAC (D00-16) e evidências/regras de checkpoint (D00-18). | Patrocinador/homologador institucional não designado; RH/gestão, segurança e QA conforme decisão. | Designar aprovador e ratificar autoridade, matriz e critérios; até lá manter testes sintéticos isolados como técnicos, sem signoff. | Bloqueia homologação e acesso M01/M02; não impede trabalho local sem privilégios. |
+| `M04-INDICATION` | BLOCKED | Sem evento canônico de origem recebida; D00-02/03/16 e TC096 pendentes. | Dono institucional do processo M04 não identificado; privacidade/segurança e QA apoiam. | Definir evento/categorias/campos mínimos/finalidade/retention e leitura por unidade; atualizar DER/RLS e executar TC096 após aceite. | Bloqueia M04 e parte dos critérios de M09; não bloqueia módulos independentes. |
+| `M08-ENDPOINT` | BLOCKED | Contrato de criação/leitura, estado, autorização, trilha e persistência não homologado; depende de M07/M01/M02 e D00-02/03/16. | Gate institucional sem responsável nomeado; implementação posterior `m08_referrals_endpoint`. | Após aprovação, entregar API autenticada e escopada, auditoria e testes negativos/positivos; manter endpoint fail-closed até então. | Bloqueia aceite de M08 e os passos seguintes que usam encaminhamento. |
+| `READINESS-DEV` | BLOCKED | Evidência histórica registra signup público habilitado e proteção contra senha vazada indisponível/desabilitada; preview atual protegido impediu revalidação e conector não expõe update Auth. | Administrador Supabase DEV; verificação posterior pelo responsável de release. | Administrador decide/configura signup fechado e confirma controle de senha suportado; só então revalidar `/api/ready`. Não mudar Auth pela UI/conector sem ferramenta/autoridade. | Bloqueia prontidão DEV e caminho E2E hospedado; não bloqueia stack local. |
+| `F01-F08-COLLECTION` | BLOCKED | Formulários da equipe não aprovam coleta por si; faltam finalidade/base legal, necessidade por campo, papéis, acesso, retenção e trilha. | Governança/dono institucional de dados não designado. | Opções: (1) aprovar formalmente campo a campo; (2) restringir ao conjunto já aprovado; (3) manter bloqueado. Recomendação: opção 2 para trabalho permitido, sem ativar coleta pendente. | Bloqueia cadastro integrado e homologação F01–F08; não bloqueia UI/fixtures sintéticas. |
+| `CI-STARTUP-DIAGNOSTIC-002` | TECHNICALLY_ACCEPTED | Sanitizador/classificador allowlisted coberto por 13/13 testes; CI atual passou. A causa histórica não é resolvida por isso. | Orquestrador/CI. | Encerrado como item de implementação; causa histórica isolada permanece em `CI-SUPABASE-STARTUP-ROOT-CAUSE-001`, reabrir com nova assinatura. | Remove duplicação de fila; nenhuma dependência funcional. |
+| `CI-STARTUP-DIAG-005` | DONE | Critério alternativo satisfeito: CI `50274271904` iniciou stack e passou migrations/pgTAP/Auth/MFA/corridas; causa antiga do #119 continua desconhecida. | Orquestrador/CI. | Fechado pelo critério operacional, sem declarar causa antiga corrigida; manter histórico e reabrir só diante de falha nova. | Desbloqueia validação local de banco; sem efeito em DEV hospedado. |
+| `CI-SUPABASE-STARTUP-ROOT-CAUSE-001` | BLOCKED | Falha intermitente histórica não reproduzida; saída antiga foi sanitizada e não permite inferir a causa. CIs atuais passaram. | Infraestrutura/orquestrador. | Aguardar nova falha; inspecionar uma vez somente etapa/categoria permitida. Não especular nem publicar saída bruta. | Não bloqueia CI atual ou desenvolvimento; somente investigação da causa histórica. |
+| `CI-SUPABASE-START-ROOT-CAUSE` | BACKLOG (condicional) | Não há falha ativa; critério operacional de migrations/pgTAP passou no CI atual. Causa histórica permanece desconhecida e tem item dedicado acima. | Infraestrutura. | Reabrir somente se novo startup falhar; usar evidência sanitizada da execução nova. | Retira trabalho duplicado da fila bloqueante; sem efeito no caminho crítico do produto. |
+| `SIGS-CORE-DEV-E2E-001` | BLOCKED | Persistência hosted depende de autorização específica de D-04, D-02/D-03, gates GATES-001 e readiness; inventário DEV: 5 migrations, zero tabelas públicas operacionais. | Decisor institucional para gates ainda não nomeado; integração executa após aprovação. | Aprovar lote versionado M01–M07 e acessos/RPCs específicos; revisar preflight; aplicar apenas em DEV autorizado e executar jornada sintética. | Caminho crítico de persistência operacional do MVP (M01–M11); Production permanece fora do escopo. |
+
+### Decisões humanas ainda indispensáveis
+
+1. **D-02/D-03:** aprovar finalidade/allowlist e matriz mínima de papéis, permissões e escopo por unidade? Alternativas: ratificar matriz mínima documentada com negação por padrão; revisar campo/operação específica; ou manter acesso fechado. **Recomendação:** ratificar apenas campos/operações essenciais, MFA/AAL2, RLS negativa por padrão e auditoria. **Impacto:** sem decisão, cadastro central e leitura/escrita operacional seguem fail-closed.
+2. **D-04:** aprovar o plano enumerado de migrations M01–M07 (M08 excluído) e procedimento de reconciliação no projeto DEV `ephujmowttoqckmlizpm`? Alternativas: autorizar o bundle versionado após preflight; pedir revisão do lote; ou manter apenas teste local. **Recomendação:** autorizar somente após revisão do manifesto e dry-run. **Impacto:** sem isso não há persistência hospedada nem E2E DEV.
+3. **D-08:** administrador pode desabilitar signup público e confirmar os controles Auth suportados? Alternativas: configurar e revalidar; manter DEV indisponível; ou avaliar plano compatível com proteção contra senha vazada. **Recomendação:** fechar signup e manter readiness 503 até controles comprovados. **Impacto:** bloqueia a prontidão hospedada, não o desenvolvimento local.
+4. **D00-14/15/16/18 e F01–F08:** quem é o homologador/dono de dados e qual matriz de campos, responsabilidades e aceite? Alternativas: designar titulares e aprovar por item; aceitar subconjunto já aprovado; ou manter os fluxos bloqueados. **Recomendação:** designar donos e começar pelo subconjunto mínimo aprovado. **Impacto:** sem responsável e aceite, não há homologação nem coleta/uso real.
+
+Enquanto essas decisões aguardam resposta, permanecem em andamento apenas tarefas locais sintéticas e isoladas. A jornada M05 browser foi adicionada como execução técnica condicionada a fixtures compatíveis com as políticas atuais; M06 paginação: teste pgTAP local 10/10 publicado e CI #259 (run 50525732662) passou 4/4 jobs; `DONE`.
+
+
+### Bloqueio técnico encontrado durante a execução
+
+| ID | Estado | Causa / dependências | Responsável | Solução | Impacto |
+|---|---|---|---|---|---|
+| `M05-LOCAL-BROWSER-E2E-001` | BLOCKED (novo) | RLS forçada; papéis API sem policies/privilégios e RPCs de check-in/out sem EXECUTE; pgTAP confirma os fechamentos. | Engenharia/QA após aprovação específica de D-03 e grants da operação. | Manter fechado; após gate aprovado, criar fixture sintética com escopo permitido e executar E2E browser local. Nenhum acesso foi alterado. | Impede comprovação browser→persistência local para M05; não cria nem remove persistência hosted. |
+
+
+## Revalidação de bloqueios e READY — 2026-12-19 19:19 UTC
+
+- Snapshot da fila: 83 itens antes deste incremento; 9 BLOCKED, 63 TECHNICALLY_ACCEPTED, 9 DONE, 1 INTEGRATION e 1 BACKLOG. Os nove BLOCKED atuais correspondem individualmente às linhas da auditoria acima; nenhum é removido por decisão presumida.
+- Causa/solução/impacto: os gates institucionais limitam M08/GATES/M04/READINESS/F01–F08 e a jornada hosted; os bloqueios de CI são históricos sem falha ativa; M05 browser local está fechado pelos privilégios/RLS. Esses itens não impedem correções locais sintéticas independentes.
+- Reclassificações anteriores permanecem: dois diagnósticos CI encerrados e uma causa histórica duplicada em BACKLOG condicional. M23 foi acrescentado como INTEGRATION até o CI; M24 browser keyboard foi colocado READY, independente de backend e hospedagem, com critério de retornar a bloqueio se a rota exigir sessão indisponível.
+- Nenhuma alteração em banco hospedado, credenciais, RBAC/RLS, DEV ou Production.
+
+
+
+## Revalidação do andamento — 2026-12-19 19:25 UTC
+
+- Snapshot atualizado da fila: 86 tarefas; 9 BLOCKED, 0 READY, 11 DONE, 1 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG. Os nove itens BLOCKED seguem individualizados na auditoria anterior; nenhum gate foi removido.
+- A tarefa M23 (abas ARIA/teclado) e o E2E M24 (Enter/Espaço em Chromium) foram concluídos localmente. O Playwright confirmou rota HTTP 200 sem sessão, ativação nativa de botões e zero chamadas /api/ com dados sintéticos.
+- Foi adicionado à CI um passo E2E M24 antes do startup Supabase; a própria execução remota ainda está pendente. Sem alteração de permissões ou persistência; Production e DEV hosted inalterados.
+- A fila não tem hoje outra tarefa READY comprovada; a próxima validação está em INTEGRATION. As atividades operacionais restantes dependem dos gates institucionais já listados ou de nova evidência técnica.
+
+## CI final — 2026-12-19 19:37 UTC
+
+- CI #50530431853 passou nos quatro jobs: aplicação (testes, lint, TypeScript e builds), M24 Playwright, banco (startup Supabase local, migrations/seed, pgTAP, Auth/MFA/recovery, corridas), Gitleaks e preflight DEV local.
+- O CI atual está desbloqueado e o E2E M24 executa antes da etapa Supabase. A causa-raiz da falha histórica intermitente continua desconhecida; sem falha nova não há correção especulativa. Nenhuma escrita em DEV hosted ou Production.
+- Fila: 86 tarefas, 9 BLOCKED, 12 DONE, 1 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG e 0 READY. Sem novo item técnico independente comprovado; gates institucionais permanecem os mesmos.
+
+
+## Regressão CI M24 — 2026-12-19
+
+- Causa: o teste de teclado disparava após DOMContentLoaded, antes de a hidratação React conectar o evento; Chromium mantinha aria-pressed=false.
+- Correção candidata: esperar networkidle. Reprodução manual confirmou falha com DOMContentLoaded e sucesso após networkidle; aguarda CI para aceite.
+- Impacto: bloqueia somente a confirmação do E2E M24. Os demais jobs passaram. CLI ausente no cleanup tratada por guarda de disponibilidade.
+- Responsável: CI. Próxima ação: verificar novo run; não repetir teste local enquanto a dependência Next estiver quebrada pelo junction.
+
+
+## M05 AAL2 denial E2E — 2026-12-19
+
+- Harness verifica que sessão sintética sem AAL2 recebe 403 ao consultar M05 e não dispara escrita; não prova ausência de associação à unidade.
+- Node check, Biome e diff-check passaram. Execução local parou em local-supabase-status; CI do checkpoint deverá validar com stack descartável.
+- Jornada M05 completa permanece bloqueada; RPCs/grants estão fechados e não foi criada fixture de aprovação institucional.
+
+
+## CI #279 — correção de formatação
+
+- E2E M05 de negação por AAL2 passou; falha única foi CR extra no EOF do script do harness. Arquivo normalizado e aguarda novo CI.
+
+
+## Verificação atual — 2026-12-19T23:14:24Z
+
+- CI #284 / run 50552149978 passou integralmente no SHA cf8644c7a28f8f68b588a617db52ba95744088a0, incluindo app, stack Supabase isolada, migrations/pgTAP, Auth/MFA, corridas, preflight local do histórico DEV e Gitleaks.
+- O inventário somente leitura do Supabase DEV ephujmowttoqckmlizpm continua com as mesmas cinco migrations baseline; nenhuma escrita foi realizada.
+- Permanecem bloqueios institucionais D-02 (campos/finalidade/retenção), D-03 (matriz RBAC/RLS) e D-04 (autorização explícita para reconciliar/aplicar M01-M07 em DEV). O endpoint de readiness também depende de configuração administrativa D-08.
+- O teste de negação AAL2 em M05 agora tem CI verde confirmado; isso não comprova acesso atribuído, check-in persistido nem jornada operacional hospedada.

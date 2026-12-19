@@ -56,4 +56,182 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     );
     expect(applyButton?.hasAttribute("disabled")).toBe(true);
   });
+
+  it("limpa busca e situação sem alterar a aba de serviços e setores", () => {
+    clickButton("Serviços e setores");
+    const search = container.querySelector<HTMLInputElement>("#m02-search");
+    const review =
+      container.querySelector<HTMLSelectElement>("#m02-review-filter");
+    if (!search || !review) throw new Error("Filtros não encontrados");
+    act(() => {
+      search.value = "texto inexistente";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      review.value = "Pendente";
+      review.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+    clickButton("Limpar filtros");
+    expect(search.value).toBe("");
+    expect(review.value).toBe("Todos");
+    expect(
+      container.querySelector('[role="tab"][aria-selected="true"]')
+        ?.textContent,
+    ).toBe("Serviços e setores");
+    expect(container.textContent).not.toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+  });
+
+  it("move foco e seleção entre abas pelas setas, inclusive com retorno circular", () => {
+    const tabButtons = [
+      ...container.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    ];
+    expect(tabButtons).toHaveLength(4);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("true");
+    expect(tabButtons[0].tabIndex).toBe(0);
+    expect(tabButtons[1].tabIndex).toBe(-1);
+
+    act(() => {
+      tabButtons[0].focus();
+      tabButtons[0].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[1]);
+    expect(tabButtons[1].getAttribute("aria-selected")).toBe("true");
+    expect(tabButtons[1].tabIndex).toBe(0);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("false");
+
+    act(() => {
+      tabButtons[1].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[0]);
+    expect(tabButtons[0].getAttribute("aria-selected")).toBe("true");
+
+    act(() => {
+      tabButtons[0].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+
+    expect(document.activeElement).toBe(tabButtons[3]);
+    expect(tabButtons[3].getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("adiciona um rascunho sintético somente à demonstração local", () => {
+    clickButton("Criar rascunho demonstrativo");
+    const resource = container.querySelector("#m02-resource");
+    const label = container.querySelector("#m02-label");
+    const form = container.querySelector("form");
+    if (
+      !(resource instanceof HTMLSelectElement) ||
+      !(label instanceof HTMLInputElement) ||
+      !(form instanceof HTMLFormElement)
+    ) {
+      throw new Error("Campos do rascunho demonstrativo não encontrados");
+    }
+
+    act(() => {
+      resource.value = "Categorias";
+      resource.dispatchEvent(new Event("change", { bubbles: true }));
+      label.value = "CATEGORIA-DEMO-01";
+      form.requestSubmit();
+    });
+
+    expect(container.textContent).toContain("CATEGORIA-DEMO-01");
+    expect(container.textContent).toContain(
+      "Rascunho demonstrativo adicionado apenas nesta tela",
+    );
+    expect(container.textContent).toContain("Nada foi enviado ou salvo.");
+  });
+
+  it("explica e foca nome composto somente por espaços, limpando o erro ao editar", () => {
+    clickButton("Criar rascunho demonstrativo");
+    const resource =
+      container.querySelector<HTMLSelectElement>("#m02-resource");
+    const label = container.querySelector<HTMLInputElement>("#m02-label");
+    const form = container.querySelector<HTMLFormElement>("form");
+    if (!resource || !label || !form)
+      throw new Error("Campos do rascunho demonstrativo não encontrados");
+
+    act(() => {
+      resource.value = "Categorias";
+      resource.dispatchEvent(new Event("change", { bubbles: true }));
+      label.value = "   ";
+      form.requestSubmit();
+    });
+
+    expect(label.validationMessage).toBe(
+      "Informe um nome com pelo menos um caractere além de espaços.",
+    );
+    expect(document.activeElement).toBe(label);
+    expect(container.textContent).not.toContain(
+      "Rascunho demonstrativo adicionado",
+    );
+
+    act(() => {
+      label.value = "Categoria sintética";
+      label.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(label.validationMessage).toBe("");
+  });
+
+  it("fecha o formulário demonstrativo ao pressionar Escape", () => {
+    clickButton("Criar rascunho demonstrativo");
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("mantém o foco dentro da janela e o devolve ao acionador ao fechar", () => {
+    const trigger = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Criar rascunho demonstrativo",
+    );
+    if (!trigger) throw new Error("Acionador do formulário não encontrado");
+
+    clickButton("Criar rascunho demonstrativo");
+    const dialog = container.querySelector('[role="dialog"]');
+    const first = dialog?.querySelector<HTMLButtonElement>("button");
+    const last = [...(dialog?.querySelectorAll("button") ?? [])].find(
+      (button) => button.textContent?.trim() === "Adicionar exemplo",
+    );
+    if (!first || !last)
+      throw new Error("Controles do diálogo não encontrados");
+
+    expect(document.activeElement).toBe(first);
+    act(() => {
+      last.focus();
+      last.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+      );
+    });
+    expect(document.activeElement).toBe(first);
+
+    act(() => {
+      first.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          shiftKey: true,
+          bubbles: true,
+        }),
+      );
+    });
+    expect(document.activeElement).toBe(last);
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
 });

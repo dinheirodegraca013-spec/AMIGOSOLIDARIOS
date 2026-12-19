@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(20);
+SELECT plan(28);
 
 SELECT has_table('public','reception_visits','M05 candidate visits exist');
 SELECT has_table('public','reception_visit_events','M05 candidate event history exists');
@@ -24,6 +24,49 @@ INSERT INTO public.units(organization_id,name)
 INSERT INTO public.beneficiaries(full_name,origin_unit_id,created_by)
   SELECT 'M05 synthetic beneficiary',unit.id,'a50eab11-0000-4000-8000-000000000051'
   FROM public.units unit WHERE unit.name='M05 synthetic unit';
+SELECT throws_ok($$INSERT INTO public.reception_visits(unit_id,beneficiary_id,created_by,updated_by)
+  VALUES ((SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+    (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'),
+    'a50eab11-0000-4000-8000-000000000051','a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'visit trigger rejects an AAL2 actor without an active unit assignment');
+SELECT throws_ok($$INSERT INTO public.reception_visit_events(visit_id,unit_id,event_type,actor_id)
+  VALUES ('a50eab11-0000-4000-8000-000000000052',
+    (SELECT id FROM public.units WHERE name='M05 synthetic unit'),'check_in',
+    'a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'event trigger rejects an AAL2 actor without an active unit assignment');
+SELECT throws_ok($$SELECT private.sigs_reception_visit_create(
+  (SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'))$$,
+  '42501',NULL,'visit creation requires assigned and approved reception permission');
+SELECT throws_ok($$SELECT private.sigs_reception_visit_checkout(
+  'a50eab11-0000-4000-8000-000000000052'::uuid,
+  (SELECT id FROM public.units WHERE name='M05 synthetic unit'))$$,
+  '42501',NULL,'checkout requires assigned and approved reception permission');
+INSERT INTO public.user_unit_assignments(auth_user_id,unit_id,assigned_by)
+  SELECT 'a50eab11-0000-4000-8000-000000000051',id,'a50eab11-0000-4000-8000-000000000051'
+  FROM public.units WHERE name='M05 synthetic unit';
+SELECT throws_ok($$INSERT INTO public.reception_visits(unit_id,beneficiary_id,created_by,updated_by)
+  VALUES ((SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+    (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'),
+    'a50eab11-0000-4000-8000-000000000051','a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'visit trigger rejects an assignment without approved reception permission');
+SELECT throws_ok($$INSERT INTO public.reception_visit_events(visit_id,unit_id,event_type,actor_id)
+  VALUES ('a50eab11-0000-4000-8000-000000000052',
+    (SELECT id FROM public.units WHERE name='M05 synthetic unit'),'check_in',
+    'a50eab11-0000-4000-8000-000000000051')$$,
+  '42501',NULL,'event trigger rejects an assignment without approved reception permission');
+SELECT throws_ok($$SELECT private.sigs_reception_visit_create(
+  (SELECT id FROM public.units WHERE name='M05 synthetic unit'),
+  (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary'))$$,
+  '42501',NULL,'an active unit assignment alone does not authorize visit creation');
+INSERT INTO public.user_roles(auth_user_id,role_code,scope_type,unit_id,unit_assignment_id,is_approved,approved_at,approved_by,assigned_by)
+  SELECT 'a50eab11-0000-4000-8000-000000000051','RECEPTIONIST','unit',unit.id,assignment.assignment_id,true,transaction_timestamp(),
+    'a50eab11-0000-4000-8000-000000000051','a50eab11-0000-4000-8000-000000000051'
+  FROM public.units unit JOIN public.user_unit_assignments assignment ON assignment.unit_id=unit.id
+  WHERE unit.name='M05 synthetic unit' AND assignment.auth_user_id='a50eab11-0000-4000-8000-000000000051';
+INSERT INTO public.role_permissions(role_code,permission_code,scope_type,unit_id,is_approved,approved_at,approved_by)
+  SELECT 'RECEPTIONIST','reception.visits.manage','unit',id,true,transaction_timestamp(),
+    'a50eab11-0000-4000-8000-000000000051' FROM public.units WHERE name='M05 synthetic unit';
 SELECT set_config('test.m05_visit_id',private.sigs_reception_visit_create(
   (SELECT id FROM public.units WHERE name='M05 synthetic unit'),
   (SELECT id FROM public.beneficiaries WHERE full_name='M05 synthetic beneficiary')
@@ -36,7 +79,7 @@ SELECT ok((SELECT visit.created_by='a50eab11-0000-4000-8000-000000000051'::uuid
   WHERE visit.id=current_setting('test.m05_visit_id')::uuid),'check-in uses the authenticated actor and transaction time');
 SELECT throws_ok($$SELECT private.sigs_reception_visit_checkout(
   current_setting('test.m05_visit_id')::uuid,'ffffffff-ffff-4fff-8fff-ffffffffffff'::uuid)$$,
-  'P0002',NULL,'checkout cannot escape its unit scope');
+  '42501',NULL,'checkout authorization fails closed outside the assigned unit');
 SELECT is(private.sigs_reception_visit_checkout(
   current_setting('test.m05_visit_id')::uuid,(SELECT id FROM public.units WHERE name='M05 synthetic unit')),
   current_setting('test.m05_visit_id')::uuid,'check-out closes only the scoped visit');
@@ -53,6 +96,7 @@ SELECT ok(EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.reception_visits
 SELECT ok((SELECT count(*)=2 FROM pg_trigger WHERE tgrelid IN ('public.reception_visits'::regclass,'public.reception_visit_events'::regclass) AND tgname LIKE '%block_truncate'),'physical truncation is blocked');
 SELECT ok(NOT has_function_privilege('anon','private.sigs_reception_visit_create(uuid,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_reception_visit_create(uuid,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_reception_visit_create(uuid,uuid)','EXECUTE'),'visit create procedure is not executable by API roles');
 SELECT ok(NOT has_function_privilege('anon','private.sigs_reception_visit_checkout(uuid,uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_reception_visit_checkout(uuid,uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_reception_visit_checkout(uuid,uuid)','EXECUTE'),'checkout procedure is not executable by API roles');
+SELECT ok(NOT has_function_privilege('anon','private.sigs_assert_reception_visit_manager(uuid)','EXECUTE') AND NOT has_function_privilege('authenticated','private.sigs_assert_reception_visit_manager(uuid)','EXECUTE') AND NOT has_function_privilege('service_role','private.sigs_assert_reception_visit_manager(uuid)','EXECUTE'),'authorization helper is not executable by API roles');
 SELECT ok(to_regprocedure('private.sigs_reception_visit_create(uuid,uuid)') IS NOT NULL AND to_regprocedure('private.sigs_reception_visit_checkout(uuid,uuid)') IS NOT NULL,'atomic visit procedures are present');
 
 SELECT * FROM finish();

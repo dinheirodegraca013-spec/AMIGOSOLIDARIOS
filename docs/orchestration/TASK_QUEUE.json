@@ -1,963 +1,21 @@
-{
-  "updated_at": "2026-12-15T03:27:42Z",
-  "statuses": [
-    "BACKLOG",
-    "READY",
-    "IN_PROGRESS",
-    "BLOCKED",
-    "REVIEW",
-    "TESTING",
-    "INTEGRATION",
-    "TECHNICALLY_ACCEPTED",
-    "HOMOLOGATED"
-  ],
-  "tasks": [
-    {
-      "id": "FE-PROTOTYPE-001",
-      "module": "M01-M37",
-      "requirement": "prot√≥tipo frontend dedicado e naveg√°vel por m√≥dulo; dados sint√©ticos; sem backend/persist√™ncia",
-      "priority": "P0",
-      "owner": "orquestrador + respons√°vel individual por m√≥dulo",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/module-screens/m01.tsx ‚Ä¶ m37.tsx",
-        "src/app/prototype/module-screens/index.tsx",
-        "src/app/prototype/[moduleId]/page.tsx",
-        "src/app/prototype/m05-reception-demo.tsx"
-      ],
-      "acceptance": "37 rotas de demonstra√ß√£o; intera√ß√µes locais acess√≠veis; sem dados reais/API/persist√™ncia; build e valida√ß√µes locais aprovados",
-      "evidence": "37 dedicated demo routes are published in PR #2. Latest selected Preview READY; /prototype and /prototype/m05 returned HTTP 200. Demo-only, synthetic and non-persistent; not operational/homologated.",
-      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local: Vitest 1157/1157, Node 33/33, focados 44/44, Biome 40 arquivos, typecheck e build Webpack PASS. CI remoto: app/Gitleaks PASS; DB startup FAILURE; migrations/testes DB n√£o executaram."
-    },
-    {
-      "id": "CI-001",
-      "module": "CI",
-      "requirement": "workflow verifies candidate checkpoint",
-      "priority": "P0",
-      "owner": "ci_race_failure",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [],
-      "acceptance": "fix failures without weakening controls",
-      "evidence": "CI #69 SUCCESS no commit 19866368f22d86760218f6a19daa8ab3b04a9f5a; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
-    },
-    {
-      "id": "GITHUB-001",
-      "module": "governance",
-      "requirement": "sanitized external checkpoint",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "CI-001"
-      ],
-      "files": [
-        "docs/orchestration/**",
-        "scope 2.2",
-        "candidate M05-M08"
-      ],
-      "acceptance": "maintain accurate Draft PR; do not promote main",
-      "evidence": "Draft PR #1 atualizado ao commit 19866368f22d86760218f6a19daa8ab3b04a9f5a; CI #69 SUCCESS; registros publicados em checkpoint documental.",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M06-001",
-      "module": "M06 queue",
-      "requirement": "scoped queue RPCs",
-      "priority": "P0",
-      "owner": "m06_secure_read",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/queue/**",
-        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
-        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql"
-      ],
-      "acceptance": "scoped behavior and SQL tests pass with grants closed",
-      "evidence": "01u‚Äì01w passaram no CI #47/#46 com papel aprovado vinculado √† atribui√ß√£o da unidade ativa; grants fechados, homologa√ß√£o institucional pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096 ; https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292393608"
-    },
-    {
-      "id": "M05-001",
-      "module": "M05 reception",
-      "requirement": "candidate reception flow",
-      "priority": "P1",
-      "owner": "m05_reception_candidate",
-      "status": "IN_PROGRESS",
-      "depends_on": [
-        "M01",
-        "M02",
-        "M03"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/reception/**",
-        "src/app/workspace/units/[unitId]/reception/**",
-        "supabase/migrations/20261214100000_m05_reception_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "Pr√©via F01‚ÄìF08 bloqueia envio at√© homologa√ß√£o; teste parametrizado 20/20 e CI #69 verde; persist√™ncia dos campos continua pendente.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #45 SUCCESS; 159/159 testes focados integrados localmente; crit√©rios completos de homologa√ß√£o pendentes."
-    },
-    {
-      "id": "M07-001",
-      "module": "M07 requests",
-      "requirement": "candidate request/protocol flow",
-      "priority": "P1",
-      "owner": "m07_requests_candidate",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01",
-        "M02",
-        "M03"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/requests/**",
-        "src/app/workspace/units/[unitId]/requests/**",
-        "supabase/migrations/20261214110000_m07_requests_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "CI #45 aprovou app e pgTAP para fluxo candidato at√¥mico; acesso e homologa√ß√£o ainda fechados.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M08-001",
-      "module": "M08 referrals",
-      "requirement": "candidate referral flow",
-      "priority": "P1",
-      "owner": "m08_referrals_endpoint",
-      "status": "BLOCKED",
-      "depends_on": [
-        "M07-001",
-        "M01",
-        "M02"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/referrals/**",
-        "src/app/workspace/units/[unitId]/referrals/**",
-        "supabase/migrations/20261214120000_m08_referrals_candidate.sql"
-      ],
-      "acceptance": "candidate closed pending approval",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
-    },
-    {
-      "id": "GATES-001",
-      "module": "institutional acceptance",
-      "requirement": "M01/M02 and formal tests",
-      "priority": "P0",
-      "owner": null,
-      "status": "BLOCKED",
-      "depends_on": [
-        "D00-14/15/16/18",
-        "homologator",
-        "approved fixtures"
-      ],
-      "files": [
-        "docs/05-qualidade/PLANO_DE_TESTES.md"
-      ],
-      "acceptance": "reproducible tests and institutional sign-off",
-      "evidence": "TC073-TC084 and institutional approval pending",
-      "commit": null,
-      "pr": null,
-      "tests": "blocked by decisions and approver"
-    },
-    {
-      "id": "M03-SEARCH",
-      "module": "M03 CRM",
-      "requirement": "exact search by name, CPF, phone and internal ID",
-      "priority": "P0",
-      "owner": "m03_existing_code",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
-      ],
-      "acceptance": "exact normalized search, unit scope, minimal response, no enumeration",
-      "evidence": "Gate fail-closed para busca por CPF/telefone; CI #45 e testes focados aprovados. Modo requer D00 para libera√ß√£o.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": null,
-      "tests": "CI #45 SUCCESS; local 159/159 na su√≠te integrada."
-    },
-    {
-      "id": "M04-INDICATION",
-      "module": "M04",
-      "requirement": "separate indication/origin events",
-      "priority": "P1",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "D00-02",
-        "D00-03",
-        "D00-16"
-      ],
-      "files": [
-        "docs/00-governanca/REGISTRO_DECISOES_PENDENTES.md",
-        "docs/05-qualidade/PLANO_DE_TESTES.md"
-      ],
-      "acceptance": "approve purpose, event taxonomy, access/retention; TC096 proves scope and no third-party identity",
-      "evidence": "proposal prepared; no code/data writes; access remains closed",
-      "commit": "local only",
-      "pr": null,
-      "tests": "blocked on institutional decisions"
-    },
-    {
-      "id": "M06-READ-RPC",
-      "module": "M06 queue",
-      "requirement": "use private scoped RPCs for queue/service reads",
-      "priority": "P0",
-      "owner": "m06_secure_read",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 gates"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/queue/**",
-        "src/app/api/units/[unitId]/services/**",
-        "supabase/migrations/**",
-        "supabase/tests/**"
-      ],
-      "acceptance": "scoped read RPCs, API/pgTAP pass, grants remain closed",
-      "evidence": "As RPCs exigem papel aprovado ligado √† unidade ativa; 01u‚Äì01w pgTAP passaram em CI #47/#46.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": null,
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M08-ENDPOINT",
-      "module": "M08 referrals",
-      "requirement": "create/list referrals scoped to active unit",
-      "priority": "P1",
-      "owner": "m08_referrals_endpoint",
-      "status": "BLOCKED",
-      "depends_on": [
-        "M07-001",
-        "M01",
-        "M02"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/referrals/**",
-        "supabase/migrations/**",
-        "supabase/tests/**"
-      ],
-      "acceptance": "authenticated, scoped, audited, no grants/policies opened",
-      "evidence": "Endpoint remains fail-closed (403); M01/M02, RBAC, states, M07 contract and institutional approvals are prerequisites.",
-      "commit": "63522577653d1a6afba99738f75372bd687901a9",
-      "pr": null,
-      "tests": "CI #37 validates candidate branch; local structural tests reported, no access granted."
-    },
-    {
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "owner": "fix_audit_snapshot_ci",
-      "evidence": "CI #29 SUCCESS validou migration e teste 01j ap√≥s filtro pelo evento code JSON null; 22 assertions.",
-      "requirement": "fix snapshot constraint regression from migration 01F",
-      "status": "TECHNICALLY_ACCEPTED",
-      "commit": "80b3adb90695c7619cc0e1509327a7fbbd80c0e0",
-      "id": "CI-002",
-      "acceptance": "allow nullable unit code only while restricting snapshots to name/code/status; existing and new pgTAP pass",
-      "priority": "P0",
-      "depends_on": [
-        "CI-001"
-      ],
-      "module": "CI/DB",
-      "files": [
-        "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql",
-        "supabase/tests/01h_sigs_security_audit_draft.test.sql",
-        "supabase/tests/01i_unit_creation_audit_draft.test.sql"
-      ],
-      "tests": "CI #29 SUCCESS: https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49282594685"
-    },
-    {
-      "id": "READINESS-DEV",
-      "module": "M01 / DEV readiness",
-      "requirement": "readiness reports secure DEV Auth configuration",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "Supabase DEV admin: disable public signup"
-      ],
-      "files": [
-        "src/app/api/ready/route.ts"
-      ],
-      "acceptance": "/api/ready returns 200 only after hosted DEV config has signup disabled and other checks pass",
-      "evidence": "Vercel Preview /api/ready HTTP 503 verificado √†s 12:32:41Z; publicSignupPolicy=enabled. Requer admin Supabase DEV.",
-      "commit": null,
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "Preview readiness snapshot 2026-12-14T12:32:41Z"
-    },
-    {
-      "id": "CI-003",
-      "module": "CI/DB",
-      "requirement": "validate complete candidate checkpoint, including pgTAP 01j without weakening audit controls",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "supabase/tests/01j_unit_metadata_update_audit.test.sql",
-        "supabase/migrations/20261214150000_unit_metadata_audit_before_after_candidate.sql"
-      ],
-      "acceptance": "all CI jobs green; before/after snapshots restricted and no grants opened",
-      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP e todas as migrations passaram, incluindo 01j com 22 assertions e controles de auditoria preservados.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "M05-PRIVACY-001",
-      "module": "M05/F01-F08",
-      "requirement": "do not duplicate beneficiary profile fields inside per-request form data; keep profile writes blocked until central audited flow approved",
-      "priority": "P0",
-      "owner": "m05_form_flow",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03 central profile audit/approval"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/requests/route.ts",
-        "src/app/api/units/[unitId]/requests/route.test.ts",
-        "supabase/migrations/20261215030000_m05_request_form_data_candidate.sql",
-        "supabase/tests/01s_m07_requests_candidate.test.sql"
-      ],
-      "acceptance": "strict request-only payload; no profile PII persisted per request; tests reject formData; audit/RLS/grants remain closed",
-      "evidence": "CI #45 validou rejei√ß√£o de campos pessoais por solicita√ß√£o; revis√£o independente confirmou aus√™ncia de duplica√ß√£o, sem grants ou auditoria improvisada.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M03-PII-SEARCH-GATE",
-      "module": "M03",
-      "requirement": "require explicit D00 approval before CPF/phone searches regardless of generic identity.read",
-      "priority": "P0",
-      "owner": "review_m03_persistence",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00-03/16 approval"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/route.test.ts"
-      ],
-      "acceptance": "CPF/phone denied generically before client/auth/data reads until approved; name/ID continue; no enumeration",
-      "evidence": "CPF/telefone em busca bloqueados at√© aprova√ß√£o D00; M03 route tests inclu√≠dos no CI #45.",
-      "commit": "2a2311987fdf6ab9bf5a40d769dfdef0ac6f0591",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49290616611"
-    },
-    {
-      "id": "M07-PROTOCOL",
-      "module": "M07",
-      "requirement": "n√£o exibir c√≥digo de protocolo enquanto formato n√£o for aprovado",
-      "priority": "P1",
-      "owner": "m07_protocol_integration",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "aprova√ß√£o institucional do formato"
-      ],
-      "files": [
-        "src/lib/requests/protocol-code.ts",
-        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
-      ],
-      "acceptance": "formato candidato n√£o aparece antes de homologa√ß√£o",
-      "evidence": "Teste de regress√£o inclu√≠do no commit 7ecc; CI #47/#46 verde. Formatter segue isolado.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M03-IDENTITY-DB",
-      "module": "M03",
-      "requirement": "validar formato can√¥nico de CPF/telefone no schema candidato",
-      "priority": "P1",
-      "owner": "m03_persistence_tests",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00 de coleta e acesso"
-      ],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "constraints e testes pgTAP passam sem grants/RLS abertos; API n√£o coleta campos sem aprova√ß√£o",
-      "evidence": "CPF/telefone can√¥nicos e constraints candidatas; pgTAP/01j passou no CI #69; sem concess√£o de acesso.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "M06-AUTH-GATE",
-      "module": "M06",
-      "requirement": "RPC exige papel aprovado ligado √† unidade ativa",
-      "priority": "P0",
-      "owner": "m06_candidate_tests",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "homologa√ß√£o M01/M02"
-      ],
-      "files": [
-        "supabase/migrations/20261214130000_m06_queue_scoped_read_rpcs.sql",
-        "supabase/migrations/20261215020000_m06_service_department_read_rpc.sql",
-        "supabase/migrations/20261215040000_m06_queue_department_picker_rpc.sql",
-        "supabase/tests/01u_m06_scoped_queue_rpcs.test.sql",
-        "supabase/tests/01v_m06_service_department_read_rpc.test.sql",
-        "supabase/tests/01w_m06_queue_department_picker_rpc.test.sql"
-      ],
-      "acceptance": "papel aprovado e v√≠nculo ativo exato obrigat√≥rios; casos positivos/negativos passam, grants fechados",
-      "evidence": "01u‚Äì01w passaram em CI #47/#46; nenhuma autoriza√ß√£o foi concedida.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49292402096"
-    },
-    {
-      "id": "F01-F08-COLLECTION",
-      "module": "M05",
-      "requirement": "capturar e persistir campos oficiais no benefici√°rio central com autoriza√ß√£o e auditoria",
-      "priority": "P0",
-      "owner": null,
-      "status": "BLOCKED",
-      "depends_on": [
-        "aprova√ß√£o institucional do fluxo cadastral central audit√°vel"
-      ],
-      "files": [
-        "src/lib/reception/**",
-        "src/app/api/units/[unitId]/beneficiaries/**",
-        "src/app/api/units/[unitId]/requests/**"
-      ],
-      "acceptance": "campos por formul√°rio salvos uma √∫nica vez no cadastro central, com autoria, finalidade, permiss√£o, auditoria e testes",
-      "evidence": "Pr√©via din√¢mica e teste de bloqueio F01‚ÄìF08 passaram em CI #69; coleta/persist√™ncia aguarda homologa√ß√£o de finalidade, auditoria, reten√ß√£o e permiss√µes.",
-      "commit": "7eccf351eb69e011b610610be34a375aaa3405a4",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "pendente de decis√£o D00 e implementa√ß√£o ap√≥s aprova√ß√£o"
-    },
-    {
-      "id": "SCOPE-2.2-001",
-      "module": "governance",
-      "requirement": "incorporar proveni√™ncia dos formul√°rios da equipe e propostas de expans√£o ao backlog oficial",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "docs/00-governanca/BACKLOG.md"
-      ],
-      "acceptance": "F01‚ÄìF08, Q251‚ÄìQ280 e RN081‚ÄìRN100 documentados como propostas, gates e homologa√ß√£o pendentes, sem mudan√ßa funcional",
-      "evidence": "Adendo SIGS 2.2 publicado neste checkpoint documental; propostas explicitamente n√£o homologadas.",
-      "commit": "1bcd9203d0075cc9d651f5f85301866ba94f80d0",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "verifica√ß√£o documental de diff sem√¢ntico: apenas adendo de 76 linhas; CI de c√≥digo #47 continua v√°lido."
-    },
-    {
-      "id": "M03-NORM-TEST-002",
-      "module": "M03",
-      "requirement": "validar normaliza√ß√£o CPF/telefone em entradas v√°lidas, checksum inv√°lido, Unicode e formatos malformados",
-      "priority": "P1",
-      "owner": "identity_normalization_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "testes focados e formatador aprovados; CI do commit corrente verde antes de aceite t√©cnico",
-      "evidence": "41/41 testes unit√°rios; Biome/diff-check pass; CI #53 passou integralmente.",
-      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    },
-    {
-      "id": "CI-CURRENT-002",
-      "module": "CI",
-      "requirement": "validar checkpoint de testes M03 no CI remoto integral",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03-NORM-TEST-002"
-      ],
-      "files": [
-        ".github/workflows/ci.yml",
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "todos os jobs aplicacionais, DB/pgTAP/Auth/01B e Gitleaks conclu√≠dos com sucesso no commit f1fe583",
-      "evidence": "CI #53 SUCCESS em todos os jobs; #49 failure de EOF corrigida em c0aac9f.",
-      "commit": "c0aac9fed5034366253ab1bf164fcb3d2261000a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49298446451"
-    },
-    {
-      "id": "M03-SQL-CPF-CHECK",
-      "module": "M03",
-      "requirement": "constraint SQL candidata valida CPF conforme checksum can√¥nico",
-      "priority": "P1",
-      "owner": "cpf_sql_checksum",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "casos SQL v√°lidos e inv√°lidos; grants/RLS permanecem fechados; CI pgTAP verde antes de aceitar",
-      "evidence": "Constraint checksum CPF e ACL fechada; revis√£o independente passou; CI #55 validou 32 assertions 01r.",
-      "commit": "232be5c6aa3fe28410cffefae1d082d4aca3c0a5",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-    },
-    {
-      "id": "CI-CURRENT-003",
-      "module": "CI",
-      "requirement": "validar migration CPF e pgTAP 01r",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M03-SQL-CPF-CHECK"
-      ],
-      "files": [
-        "supabase/migrations/20261214235959_m03_shared_beneficiary_fields_candidate.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql"
-      ],
-      "acceptance": "app/DB pgTAP/secret scan passam no commit 232be5c",
-      "evidence": "CI #61 passou 01r e toda su√≠te pgTAP; corre√ß√£o da fixture CEP validada.",
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49299882751"
-    },
-    {
-      "id": "CI-CURRENT-004",
-      "module": "CI/pgTAP",
-      "requirement": "corrigir e revalidar pgTAP 01h/01i/01r/01x sem enfraquecer auditoria",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "CI #57 failure; quatro causas identificadas"
-      ],
-      "files": [
-        "supabase/tests/01h_sigs_security_audit_draft.test.sql",
-        "supabase/tests/01i_unit_creation_audit_draft.test.sql",
-        "supabase/tests/01r_m03_shared_beneficiary_fields_candidate.test.sql",
-        "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
-      ],
-      "acceptance": "schema exato com 11 campos, fixture CEP can√¥nica, ator sint√©tico autenticado, planos preservados e CI integral verde",
-      "evidence": "Corre√ß√µes 01h/01i/01r/01x publicadas; CI #61 e push CI #60 SUCCESS. pgTAP 691 assertions/32 arquivos; app e Gitleaks PASS.",
-      "commit": "dbccd01a554d761a09e5ee67a980c8a35beb2d52",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "CI #61: 49311826378 SUCCESS; push CI #60: 49311809165 SUCCESS."
-    },
-    {
-      "id": "M05-FORM-GATE-TEST",
-      "module": "M05/F01‚ÄìF08",
-      "requirement": "formul√°rios da recep√ß√£o permanecem em pr√©via sem submiss√£o antes de homologa√ß√£o",
-      "priority": "P0",
-      "owner": "forms_matrix_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "F01-F08-COLLECTION"
-      ],
-      "files": [
-        "src/app/workspace/units/[unitId]/reception/reception-desk.tsx",
-        "src/app/workspace/units/[unitId]/reception/reception-desk.test.ts"
-      ],
-      "acceptance": "bot√£o desabilitado e submiss√£o program√°tica n√£o chama API de solicita√ß√µes para F01‚ÄìF08",
-      "evidence": "Vitest local 20/20, Biome PASS; CI #69 SUCCESS",
-      "commit": "19866368f22d86760218f6a19daa8ab3b04a9f5a",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49318657126"
-    },
-    {
-      "id": "M06-WRITE-RPC",
-      "module": "M06",
-      "requirement": "criar e encerrar associa√ß√£o servi√ßo-setor via RPC transacional e controle de vers√£o",
-      "priority": "P0",
-      "owner": "m06_rpc_sql_review",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "M01/M02 homologa√ß√£o institucional"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/services/[serviceId]/departments/route.ts",
-        "src/app/api/units/[unitId]/services/[serviceId]/departments/[associationId]/route.ts",
-        "supabase/migrations/20261215050000_m06_service_department_write_rpcs.sql",
-        "supabase/tests/01y_m06_service_department_write_rpcs.test.sql"
-      ],
-      "acceptance": "AAL2, permiss√£o expl√≠cita aprovada/vigente, v√≠nculo exato ativo, pais ativos, CAS/version e autoria DB; grants da API continuam revogados",
-      "evidence": "CI #71 SUCCESS no commit 41289d9; pgTAP local 01o/01v/01y 50/50 e concorr√™ncia com duas sess√µes: updated + conflict; revis√£o independente sem achado cr√≠tico. Acesso e homologa√ß√£o continuam bloqueados.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "M03-PROFILE-PATCH-NORMALIZATION",
-      "module": "M03",
-      "requirement": "garantir normaliza√ß√£o CPF/telefone no parser de patch cadastral por formul√°rio",
-      "priority": "P1",
-      "owner": "cpf_phone_normalization",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [
-        "D00 autoriza√ß√£o de coleta/acesso"
-      ],
-      "files": [
-        "src/lib/beneficiaries/profile-patch.test.ts",
-        "src/lib/beneficiaries/identity-input.test.ts"
-      ],
-      "acceptance": "CPF e telefone armazenados como d√≠gitos can√¥nicos no parser permitido para F02; CPF inv√°lido e campos fora do formul√°rio rejeitados; sem habilitar coleta",
-      "evidence": "52 testes focados e CI #71 SUCCESS; nenhum grant ou fluxo de coleta foi habilitado.",
-      "commit": "41289d9e0ca31ba95e2154faf594d4f876b46122",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49322911175"
-    },
-    {
-      "id": "GOV-PUBLICATION-INTEGRITY-001",
-      "module": "GOV",
-      "requirement": "comparar bytes locais e remotos e bloquear ref update em caso de truncamento, corrup√ß√£o, desvio de base ou UTF-8 inv√°lido",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "scripts/ci/verify-git-publication.mjs",
-        "scripts/ci/verify-git-publication.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "OID Git, tamanho e SHA-256 locais; valida UTF-8; compara√ß√£o do remote base; readback de blobs e commit em Base64 byte a byte antes de mover branch; verifica√ß√£o p√≥s-atualiza√ß√£o; sem force push",
-      "evidence": "4 testes de integridade, 975/975 Vitest, 19/19 Node, Biome e diff-check PASS; readback remoto exato; CI #73 SUCCESS",
-      "commit": "070f307ea794b71f7ef8663569b43ee382b88c62",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/1",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49328920523"
-    },
-    {
-      "id": "M03-PROFILE-OPTIMISTIC-CONCURRENCY-001",
-      "module": "M03",
-      "requirement": "prevenir sobrescrita concorrente de dados do perfil central sem duplicar PII nem abrir permiss√µes",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "CI local Supabase start/replay migration"
-      ],
-      "files": [
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/app/workspace/beneficiaries/beneficiaries-client.tsx",
-        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
-        "supabase/migrations/20261215010000_m03_beneficiary_profile_version_candidate.sql",
-        "supabase/tests/01x_m03_beneficiary_profile_update_audit_candidate.test.sql"
-      ],
-      "acceptance": "duas atualiza√ß√µes concorrentes com a mesma vers√£o n√£o sobrescrevem dados; resposta obsoleta 412 e UI atualiz√°vel; profile_version incrementa uma vez; pgTAP 01x plan(27), migrations, corrida CI; grants/RLS sem mudan√ßa",
-      "evidence": "C√≥digo candidato publicado em fba5e72; controles 412/auditoria m√≠nima preservados. Local: 1074 Vitest, 31 Node, lint/typecheck e build webpack passaram; SQL aguarda novo CI.",
-      "commit": "39ecd919b2764a4233a3e54cf9a73cb8989a3e30",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49339373437",
-      "blocker": "CI run 49347560223 falhou no startup Supabase; a causa foi unclassified. Pr√≥ximo CI precisa executar 01x/01B e validar migra√ß√µes.",
-      "next_step": "Recuperar diagn√≥stico sanitizado do job, validar migrations/01x/01B no CI e atualizar o status com o resultado; manter gates fechados."
-    },
-    {
-      "id": "CI-STARTUP-DIAGNOSTIC-002",
-      "module": "CI",
-      "requirement": "diagn√≥stico seguro da falha de inicializa√ß√£o Supabase em CI",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-supabase-start-failure.mjs",
-        "scripts/ci/summarize-supabase-start-failure.test.mjs"
-      ],
-      "acceptance": "em falha publica somente categorias allowlisted, c√≥digo e metadados; nunca log bruto; CI futuro identifica categoria",
-      "evidence": "CI #112/#113: Supabase startup failed; application and Gitleaks passed. Sanitized summary remains unclassified, Docker available; CLI 3.6.0 stack outdated reports stale=0/failed=0. Root cause unknown; no migrations/pgTAP/Auth/races ran.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "CI #112 push and #113 PR fail at Start isolated local Supabase stack; no database tests ran."
-    },
-    {
-      "id": "M03-PROFILE-RACE-001",
-      "module": "M03",
-      "requirement": "provar atualiza√ß√£o otimista simult√¢nea em duas sess√µes com auditoria m√≠nima",
-      "priority": "P0",
-      "owner": "m03_concurrency_test",
-      "status": "INTEGRATION",
-      "depends_on": [
-        "CI-STARTUP-DIAGNOSTIC-002"
-      ],
-      "files": [
-        "scripts/e2e/03-m03-profile-update-race.sh",
-        ".github/workflows/ci.yml"
-      ],
-      "acceptance": "uma escrita v1‚Üív2, uma stale sem sobrescrita, exatamente uma auditoria sem snapshots",
-      "evidence": "Script agora exige SIGS_LOCAL_DB_PASSWORD; workflow extrai apenas do DB_URL do Supabase local depois de validar host/porta e mascara valor. bash -n PASS; SQL race ainda n√£o rodou.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "execu√ß√£o SQL pendente no pr√≥ximo CI"
-    },
-    {
-      "id": "GOV-CHECKPOINT-INTEGRITY-002",
-      "module": "governance",
-      "requirement": "comparar branch/base e bytes locais/remotos antes e depois da publica√ß√£o",
-      "priority": "P0",
-      "owner": "publication_preflight",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "scripts/ci/checkpoint-integrity.mjs",
-        "scripts/ci/checkpoint-integrity.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "abort on branch advance, byte/hash/OID divergence, UTF-8 invalid, truncation, or file mutation; verify remote after update",
-      "evidence": "13/13 integrity tests pass incluindo 4 testes do novo wrapper",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "npm run test:integrity 13/13"
-    },
-    {
-      "id": "SIGS-ACC09-FOLLOWUP-TESTS",
-      "module": "M01-M07",
-      "requirement": "regress√µes locais de gates, conflito M03, formul√°rios, requests, fila, auth e readiness",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TESTING",
-      "depends_on": [],
-      "files": [
-        "src/app/api/auth/mfa/challenge/route.test.ts",
-        "src/app/api/ready/route.test.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/app/api/units/[unitId]/categories/route.test.ts",
-        "src/app/api/units/[unitId]/requests/route.test.ts",
-        "src/app/api/units/[unitId]/queue/fail-closed.test.ts",
-        "src/lib/authz/department-scope.test.ts",
-        "src/app/workspace/beneficiaries/beneficiaries-client.test.ts",
-        "supabase/tests/01b_organization_units.test.sql"
-      ],
-      "acceptance": "local regression passes without opening permissions, duplicate PII, or changing production",
-      "evidence": "Local npm test PASS: Vitest 1074/1074 e Node 31/31; Biome 208 arquivos, typecheck e 16 testes de integridade PASS. pgTAP ainda n√£o rodou.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "npm test; npm run lint; npm run typecheck; npm run test:integrity; build webpack PASS."
-    },
-    {
-      "id": "CI-REPORT-SANITIZER-004",
-      "module": "CI",
-      "requirement": "exibir metadados sanitizados dos achados Gitleaks sem expor Secret/Match/fingerprint",
-      "priority": "P0",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-gitleaks-report.mjs",
-        "scripts/ci/summarize-gitleaks-report.test.mjs",
-        "package.json"
-      ],
-      "acceptance": "scan completo gera relat√≥rio privado tempor√°rio; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
-      "evidence": "CI #99 Gitleaks SUCCESS; arquivo verificado remoto/local SHA a8acca3a3f3ecd5a637056c1bca249c1fb64ae53, LF e sanitiza√ß√£o presente.",
-      "commit": "d69c327e4c639835a1b804f52df211509519399d",
-      "pr": "Draft PR #2",
-      "tests": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115"
-    },
-    {
-      "id": "SIGS-ACC09-MODULE-OWNER-WAVE-37",
-      "module": "M01-M37",
-      "requirement": "um respons√°vel por m√≥dulo deve executar ou registrar bloqueio sem inventar regra institucional",
-      "priority": "P1",
-      "owner": "root",
-      "status": "INTEGRATION",
-      "depends_on": [],
-      "files": [
-        "src/**",
-        "supabase/tests/**",
-        "docs/orchestration/**"
-      ],
-      "acceptance": "37 respons√°veis concluem entrega pequena ou gate espec√≠fico; nenhuma permiss√£o/Production √© liberada; integra√ß√£o e testes consolidados",
-      "evidence": "37 respons√°veis, 37 relat√≥rios; 17 m√≥dulos tiveram candidato local, 20 sem mudan√ßa segura. Revis√£o final: 0 ativos; pico simult√¢neo indispon√≠vel. Testes locais integrados PASS; m√≥dulo n√£o homologado por relat√≥rio.",
-      "commit": null,
-      "pr": "Draft PR #2",
-      "tests": "full npm test 1074 Vitest/31 Node; lint/typecheck PASS; pgTAP aguarda CI."
-    },
-    {
-      "id": "CI-STARTUP-DIAG-005",
-      "module": "CI/Supabase",
-      "requirement": "diagnosticar com seguran√ßa falha no in√≠cio da stack Supabase",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-supabase-containers.mjs",
-        "scripts/ci/summarize-supabase-containers.test.mjs",
-        "scripts/ci/summarize-supabase-start-failure.mjs"
-      ],
-      "acceptance": "CI exp√µe somente categoria sanitizada; boot e migra√ß√µes passam ou a falha raiz fica identificada sem log bruto",
-      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplica√ß√£o e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagn√≥stico sanitizado: exitCode 1, Docker dispon√≠vel, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda n√£o observ√°veis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
-      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
-      "pr": "Draft PR #2",
-      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
-      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
-      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
-    },
-    {
-      "id": "MODULE-WAVE-2026-12-14-FOLLOWUP",
-      "module": "M01/M03/M04/M13/M18",
-      "requirement": "M01-M37 assigned one module agent each; consolidate safe test/correction follow-ups",
-      "priority": "P1",
-      "owner": "root + sigs_m01/sigs_m03/sigs_m04/sigs_m13/sigs_m18",
-      "status": "TESTING",
-      "depends_on": [],
-      "files": [
-        "src/app/api/units/[unitId]/route.test.ts",
-        "src/app/api/units/[unitId]/beneficiaries/[beneficiaryId]/route.test.ts",
-        "src/lib/origins/input.test.ts",
-        "src/lib/clinical/m13-authorization.test.ts",
-        "src/lib/fleet/vehicle-identity.ts",
-        "src/lib/fleet/vehicle-identity.test.ts"
-      ],
-      "acceptance": "Focused Vitest, Biome, typecheck and diff-check pass; publish coherent checkpoint and confirm CI without changing permissions/Production.",
-      "evidence": "37 module reports; code/test checkpoint 6734985, docs 94c1b51, CI diagnostic 84a2d20; 11 blobs module changes and 5 docs confirmed; 3 CI diagnostic blobs confirmed.",
-      "commit": "6734985e67a6b694d798b9af3ff0cca8b82fa42f",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local 88/88 focused Vitest, Biome, typecheck, diff-check PASS; CI #83 app/Gitleaks PASS, DB startup failure. CI #85 is validating new Docker preflight."
-    },
-    {
-      "id": "FE-PROTOTYPE-37",
-      "module": "M01-M37",
-      "requirement": "prot√≥tipo naveg√°vel e interativo para inspe√ß√£o visual dos m√≥dulos com dados sint√©ticos",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/**",
-        "src/lib/prototype/**"
-      ],
-      "acceptance": "37 rotas dispon√≠veis; controles demonstrativos funcionam sem persist√™ncia/API; invent√°rio visual revisado",
-      "evidence": "37/37 telas dedicadas e rotas de demonstra√ß√£o publicadas no PR #2; revis√£o de c√≥digo encontrou intera√ß√µes locais em todas. Build local passou; Preview selecionada READY e /prototype e /prototype/m05 responderam HTTP 200. Nenhum teste clique-a-clique foi executado nesta revis√£o. Sem APIs/persist√™ncia e sem homologa√ß√£o. Pr√≥xima frente: integra√ß√£o progressiva M01-M08.",
-      "commit": "10640451f70670c6f7b0497dfc833165a07dbe30",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Previously recorded 1157/1157 Vitest, 33/33 Node, Biome 40 files; latest local Webpack build and TypeScript PASS (69 routes). No click-by-click E2E."
-    },
-    {
-      "id": "CI-SUPABASE-STARTUP-ROOT-CAUSE",
-      "module": "CI/Supabase",
-      "requirement": "identificar e corrigir causa do startup local antes de migrations/pgTAP",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml",
-        "scripts/ci/summarize-supabase-containers.mjs",
-        "scripts/ci/summarize-supabase-containers.test.mjs",
-        "scripts/ci/summarize-supabase-start-failure.mjs"
-      ],
-      "acceptance": "startup Supabase passa e su√≠te de banco/pgTAP/Auth/MFA/corridas termina ou evid√™ncia sanitizada identifica falha raiz",
-      "evidence": "CI run #119 (49448856756) terminou FAILURE: aplica√ß√£o e Gitleaks SUCCESS; falha em Start isolated local Supabase stack. Diagn√≥stico sanitizado: exitCode 1, Docker dispon√≠vel, categorias [unclassified]; snapshot coletado com 0 containers Supabase reconhecidos (containers ainda n√£o observ√°veis na coleta). Migrations, pgTAP, Auth/MFA e corridas foram pulados. A causa exata permanece desconhecida.",
-      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local: service-snapshot focal 5/5; Biome 296 files, Vitest 1136/1136, Node 39/39, typecheck and Webpack build PASS. Remote CI #119: app/Gitleaks PASS; Supabase start FAILURE, zero recognized containers, root cause still unclassified.",
-      "blocker": "CI #119 fails before database verification. Docker is available, but no Supabase containers were visible at snapshot time; exact startup failure remains unknown. Local host lacks Docker/Supabase CLI.",
-      "next_step": "Recover a safe, bounded stage-level diagnostic for the failure occurring before a recognized container is created; do not print CLI logs. Then rerun CI and proceed to database tests only after stack startup succeeds."
-    },
-    {
-      "id": "FE-M05-F01-F08-INTERACTIVE",
-      "module": "M05 reception",
-      "requirement": "pesquisa de cadastro central sint√©tico, sele√ß√£o, formul√°rio F01-F08, m√∫ltiplas solicita√ß√µes e protocolo de demonstra√ß√£o",
-      "priority": "P1",
-      "owner": "root",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/m05-reception-demo.tsx",
-        "src/app/prototype/m05-reception-demo.test.ts",
-        "src/app/prototype/[moduleId]/page.tsx"
-      ],
-      "acceptance": "passos locais interativos, formul√°rio selecionado, dados exclusivamente fict√≠cios, sens√≠veis e profissionais bloqueados, protocolo ef√™mero, nenhuma API/persist√™ncia",
-      "evidence": "M05 demo flow with F01-F08, synthetic beneficiary selection and ephemeral protocol is published; sensitive fields stay blocked. Local build generated /prototype/m05 and the selected Preview returned HTTP 200 with F01-F08. No API or persistence.",
-      "commit": "checkpoint atual",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Previously recorded 45 focused tests PASS; latest local Webpack build and TypeScript PASS. Institutional collection remains blocked."
-    },
-    {
-      "id": "FE-PROTOTYPE-DIALOG-KEYBOARD-001",
-      "module": "M01-M37 prototype shared UI",
-      "requirement": "di√°logo demonstrativo oper√°vel por teclado e com foco previs√≠vel",
-      "priority": "P1",
-      "owner": "prototype_qa",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/prototype-module-view.tsx",
-        "src/app/prototype/prototype-module-view.test.ts"
-      ],
-      "acceptance": "foco vai ao di√°logo, Tab/Shift+Tab contidos, Escape fecha, foco retorna ao acionador; sem acessar APIs ou dados reais",
-      "evidence": "Altera√ß√£o revisada; testes focados 4/4 e Biome PASS. Integra√ß√£o ao checkpoint ampla ainda pendente.",
-      "commit": null,
-      "pr": "Draft PR #2, checkpoint ainda n√£o publicado",
-      "tests": "Vitest focal 4/4; su√≠te geral Vitest 1136/1136."
-    },
-    {
-      "id": "CHECKPOINT-2026-12-15-CI-UI",
-      "module": "CI + prototype UI",
-      "requirement": "validar localmente e publicar diagn√≥stico seguro e corre√ß√£o de teclado/foco",
-      "priority": "P0",
-      "owner": "root",
-      "status": "BLOCKED",
-      "depends_on": [
-        "CI-STARTUP-DIAG-005"
-      ],
-      "files": [
-        ".github/workflows/ci.yml",
-        "package.json",
-        "scripts/ci/summarize-supabase-containers.mjs",
-        "scripts/ci/summarize-supabase-containers.test.mjs",
-        "src/app/prototype/prototype-module-view.tsx",
-        "src/app/prototype/prototype-module-view.test.ts",
-        "docs/orchestration/**"
-      ],
-      "acceptance": "checks locais passam; arquivos publicados com integridade e CI remoto observado sem alterar main/Production.",
-      "evidence": "Local checks pass: Vitest 1136/1136, Node 39/39, Biome 296 files, typecheck, Webpack build (69 routes) and diff-check. Commit e6efd3d published; all 10 local/remote blobs match. CI #119 app/Gitleaks PASS, database startup FAILURE; Vercel selected Preview READY. See EXECUTION_METRICS.",
-      "commit": "e6efd3d207d71d07f43e1663217a7165609607b7",
-      "pr": "Draft PR #2",
-      "tests": "Local suite PASS; CI #119 database startup blocker."
-    },
-    {
-      "id": "FE-INTERACTION-002",
-      "module": "M01-M37",
-      "requirement": "demonstrar jornadas naveg√°veis/interativas por m√≥dulo com dados sint√©ticos, estado local e avisos claros de gate",
-      "priority": "P0",
-      "owner": "orquestrador + 33 subagentes por m√≥dulo",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        "src/app/prototype/module-screens/m01.tsx ‚Ä¶ m37.tsx",
-        "src/app/prototype/m05-reception-demo.tsx",
-        "src/app/prototype/module-screens/m01.test.ts ‚Ä¶ m37.test.ts"
-      ],
-      "acceptance": "36/37 m√≥dulos com teste focal de intera√ß√£o aprovado; M31 revisado sem teste focal novo; su√≠te integrada e build aprovados; prot√≥tipo segue sem API/persist√™ncia e n√£o homologado",
-      "evidence": "Publicado no Draft PR #2; Preview READY em amigosolidariosofc. Testes locais integrados PASS. CI #125: aplica√ß√£o/Gitleaks SUCCESS; falha de startup Supabase local, logo testes de banco n√£o executaram.",
-      "commit": "1880199820d01f84aac1042941fe87c5a76aea75",
-      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/2",
-      "tests": "Local Vitest 1188/1188, Node 39/39, Biome 331, typecheck/build/diff-check PASS. CI #125 app/Gitleaks SUCCESS, DB startup FAILURE."
-    }
-  ]
-}
+Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌﬂ›˙·:-jZ.∂õ≠ñ)ﬁ≥W∞¢'WFFVEˆB#¢###b”"”ïC#3£C£#E¢"¿¢'7FGW6W2#¢∞¢$$4¥ƒÙr"¿¢%$TEí"¿¢$îÂı$Ùu$U52"¿¢$$ƒÙ4¥TB"¿¢%$UdîUr"¿¢%DU5Dî‰r"¿¢$îÂDTu$DîÙ‚"¿¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢$DÙ‰R"¿¢$ÑÙ‘ÙƒÙtDTB ¢“¿¢'F6∑2#¢∞¢∞¢&ñB#¢$”"‘54Ù4îDîÙ‚‘UDÇ’5DDR"¿¢&÷ˆGV∆R#¢$”"6W'fñ6R6F∆ˆr"¿¢'&WVó&V÷VÁB#¢&6∆V"7F∆R6W'fñ6R÷FW'F÷VÁB76ˆ6ñFñˆ‚FFÊB6ˆÁG&ˆ«2gFW"WFÜ˜&ó¶Fñˆ‚FVÊñ¬"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”%ˆ76ˆ6ñFñˆÂ˜Ví"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢&WÜó7FñÊr66˜VB76ˆ6ñFñˆ‚íı%2"¿¢&7FófR◊VÊóBWFÜ˜&ó¶Fñˆ‚ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2˜6W'fñ6W2÷6F∆ˆrÁG7Ç"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2˜6W'fñ6W2÷6F∆ˆrÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢%ı5BıD4ÇC˜"C26∆V'27F∆R76ˆ6ñFñˆ‚FFÊB7FñˆÁ3≤ÊÚ66W72ó2w&ÁFVBÊBÊÚFFó2W'6ó7FVBgFW"FVÊñ¬"¿¢&WfñFVÊ6R#¢$ñ◊∆V÷VÁFVBñ‚∆ˆ6¬6ˆ÷÷óBñS6Bˆ‚v˜&∑G&VR&6VBˆ‚"3BÜVB#C6SÉc≤Tí6∆V'2ÊV¬FF˜6V∆V7Fñˆ‚ÊB6Ü˜w2FVÊñ¬Ê˜Fñ6R‚"¿¢&6ˆ÷÷óB#¢#ñS6CVSÜ&csSñ#É#sc&Vc#3ìVS#ìÉ"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬ÛB"¿¢'FW7G2#¢%6W'fñ6W46F∆ˆrfˆ7W6VBBÛC≤&ñˆ÷RÊBvóBFñfb“÷6ÜV6≤52‚FF&6RuDÊ˜B&W'V„≤&V÷˜FR7W&6R7F'GW&∆ˆ6∂W"VÊ6ÜÊvVB‚ ¢“¿¢∞¢&ñB#¢$dR’$ıDıEïR”"¿¢&÷ˆGV∆R#¢$”‘”3r"¿¢'&WVó&V÷VÁB#¢'&˜L;7FóÚg&ˆÁFVÊBFVFñ6FÚRÊfV|:fV¬˜"‹;6GV∆Û≤FF˜26ñÁL:óFñ6˜3≤6V“&6∂VÊB˜W'6ó7L:¶Ê6ñ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&˜'VW7G&F˜"≤&W7ˆÁ<:fV¬ñÊFófñGV¬˜"‹;6GV∆Ú"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆ˜&˜F˜GóRˆ÷ˆGV∆R◊67&VVÁ2ˆ”ÁG7Ç(
+b”3rÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRˆ÷ˆGV∆R◊67&VVÁ2ˆñÊFWÇÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRı∂÷ˆGV∆TñE“˜vRÁG7Ç"¿¢'7&2ˆ˜&˜F˜GóRˆ”R◊&V6WFñˆ‚÷FV÷ÚÁG7Ç ¢“¿¢&66WFÊ6R#¢#3r&˜F2FRFV÷ˆÁ7G&:|:6Û≤ñÁFW&:|;VW2∆ˆ6ó26W7<:◊fVó3≤6V“FF˜2&Vó2Ùí˜W'6ó7L:¶Ê6ñ≤'Vñ∆BRf∆ñF:|;VW2∆ˆ6ó2&˜fF˜2"¿¢&WfñFVÊ6R#¢#3rFVFñ6FVBFV÷Ú&˜WFW2&RV&∆ó6ÜVBñ‚"3"‚∆FW7B6V∆V7FVB&WfñWr$TEì≤˜&˜F˜GóRÊB˜&˜F˜GóRˆ”R&WGW&ÊVBÖEE#‚FV÷Ú÷ˆÊ«í¬7ñÁFÜWFñ2ÊBÊˆ‚◊W'6ó7FVÁC≤Ê˜B˜W&FñˆÊ¬ˆÜˆ÷ˆ∆ˆvFVB‚"¿¢&6ˆ÷÷óB#¢#cCCScscs3fcv#CìvFf3É33cVvF&S3"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û""¿¢'FW7G2#¢$∆ˆ6√¢fóFW7BSrÛSr¬ÊˆFR32Û32¬fˆ6F˜2CBÛCB¬&ñˆ÷RC'Vóf˜2¬GóV6ÜV6≤R'Vñ∆BvV'6≤52‚4í&V÷˜FÛ¢ÙvóF∆V∑253≤D"7F'GWdî≈U$S≤÷ñw&FñˆÁ2˜FW7FW2D"Ï:6ÚWÜV7WF&“‚ ¢“¿¢∞¢&ñB#¢$4í”"¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢'v˜&∂f∆˜rfW&ñfñW26ÊFñFFR6ÜV6∑ˆñÁB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&6ï˜&6Uˆfñ«W&R"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢µ“¿¢&66WFÊ6R#¢&fóÇfñ«W&W2vóFÜ˜WBvV∂VÊñÊr6ˆÁG&ˆ«2"¿¢&WfñFVÊ6R#¢$4í3cí5T44U52ÊÚ6ˆ÷÷óBìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV≤áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ÉcSs#b"¿¢&6ˆ÷÷óB#¢#ìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ÉcSs#b ¢“¿¢∞¢&ñB#¢$tïDÖT"”"¿¢&÷ˆGV∆R#¢&v˜fW&ÊÊ6R"¿¢'&WVó&V÷VÁB#¢'6ÊóFó¶VBWáFW&Ê¬6ÜV6∑ˆñÁB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í” ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72ˆ˜&6ÜW7G&Fñˆ‚Ú¢¢"¿¢'66˜R"„""¿¢&6ÊFñFFR”R‘”Ç ¢“¿¢&66WFÊ6R#¢&÷ñÁFñ‚67W&FRG&gB#≤FÚÊ˜B&ˆ÷˜FR÷ñ‚"¿¢&WfñFVÊ6R#¢$G&gB"3GV∆ó¶FÚÚ6ˆ÷÷óBìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV≤4í3cí5T44U53≤&Vvó7G&˜2V&∆ñ6F˜2V“6ÜV6∑ˆñÁBFˆ7V÷VÁF¬‚"¿¢&6ˆ÷÷óB#¢#ìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”b”"¿¢&÷ˆGV∆R#¢$”bVWVR"¿¢'&WVó&V÷VÁB#¢'66˜VBVWVR%72"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”e˜6V7W&U˜&VB"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜VWVRÚ¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C3ˆ”e˜VWVU˜66˜VE˜&VE˜'72Á7¬"¿¢'7W&6R˜FW7G2ÛUˆ”e˜66˜VE˜VWVU˜'72ÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢'66˜VB&VÜfñ˜"ÊB5¬FW7G272vóFÇw&ÁG26∆˜6VB"¿¢&WfñFVÊ6R#¢#^(	3r76&“ÊÚ4í3CrÚ3Cb6ˆ“V¬&˜fFÚfñÊ7V∆FÚ:G&ñ'Vú:|:6ÚFVÊñFFRFóf≤w&ÁG2fV6ÜF˜2¬Üˆ÷ˆ∆ˆv:|:6ÚñÁ7FóGV6ñˆÊ¬VÊFVÁFR‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb≤áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#3ì3cÇ ¢“¿¢∞¢&ñB#¢$”R”"¿¢&÷ˆGV∆R#¢$”R&V6WFñˆ‚"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&V6WFñˆ‚f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”U˜&V6WFñˆÂˆ6ÊFñFFR"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”"¿¢$”""¿¢$”2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Cˆ”U˜&V6WFñˆÂˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢$”R6ÊFñFFR6ÜV6≤÷ñ‚ˆ˜WBˆÜó7F˜'í&V÷ñÁ2vFVBf˜"Ü˜7FVBW6S≤fó6óBÊBWfVÁBG&ñvvW'2ñÊFWVÊFVÁF«í&WVó&R√"¬7FófR6÷R◊VÊóB76ñvÊ÷VÁBÊB&˜fVB&V6WFñˆ‚Áfó6óG2Ê÷ÊvR‚w&ÁG2˜ˆ∆ñ6ñW2&V÷ñ‚6∆˜6VB‚4í3Éb76VBó6ˆ∆FVB÷ñw&FñˆÁ2˜uDÊB∆¬¶ˆ'3≤"3Bf#3cÇ‚"¿¢&6ˆ÷÷óB#¢&f#3cÜ#É&CÉ#CCSìcìC6cFCSFSCÜ&VV2"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬ÛBÜñÁFVw&FVB6ÊFñFFRí"¿¢'FW7G2#¢$4í3Éb5T44U53¢∆ñ6Fñˆ„≤ó6ˆ∆FVB7W&6R÷ñw&FñˆÁ2˜6VVBÊBuDÑ”R∆‚#Ç¬ñÊ6«VFñÊrBG&ñvvW"÷FVÊñ¬76W'FñˆÁ2ì≤WFÇÙ‘d˜&V6˜fW'í¬&6W3≤vóF∆V∑2‚7FFñ26˜VÁB#ÇÛ#ÇÊBFñfb÷6ÜV6≤52‚ ¢“¿¢∞¢&ñB#¢$”r”"¿¢&÷ˆGV∆R#¢$”r&WVW7G2"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&WVW7B˜&˜Fˆ6ˆ¬f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”u˜&WVW7G5ˆ6ÊFñFFR"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”"¿¢$”""¿¢$”2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&WVW7G2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Cˆ”u˜&WVW7G5ˆ6ÊFñFFRÁ7¬"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Ssˆ”u˜&WVW7Eˆ7&VFU˜66˜Uˆ6ÊFñFFRÁ7¬"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#sˆ”u˜&WVW7E˜G&ñvvW%˜66˜UˆwV&BÁ7¬"¿¢'7W&6R˜FW7G2Û5ˆ”u˜&WVW7Eˆ7&VFU˜66˜Uˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢$6∆˜6VB6ÊFñFFR&V÷ñÁ2fñ¬÷6∆˜6VB‚4í3#R76VB÷ñw&FñˆÁ2˜6VVBÊBuDvóFÇ#∆ÊÊVB76W'FñˆÁ3≤4í3#b76VB∆ñ6Fñˆ‚¬÷ñw&FñˆÁ2˜6VVB¬uD¬WFÇ‘d˜&V6˜fW'í¬”Ù”2&6W2¬FÜR”rGvÚ◊6W76ñˆ‚ñÊóFñ¬÷WfVÁB&6R¬ÊBvóF∆V∑2‚&6RñÁf&ñÁC¢ˆÊRñÊóFñ¬WfVÁB6ˆ÷÷óGFVB¬6ˆÊ7W'&VÁBGW∆ñ6FR&V¶V7FVB‚ÊÚÜ˜7FVBw&ÁG2¬ˆ∆ñ6ñW2¬÷ñw&Fñˆ‚¬FF¬˜"&ˆGV7Fñˆ‚6ÜÊvW2‚"¿¢&6ˆ÷÷óB#¢##fS3És6C#3SsScsV#66ìCFCÉÜfSìc&2"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬ÛB"¿¢'FW7G2#¢$4í3#R'V‚Cììì3sSSCìB5T44U53≤4í3#b'V‚CìììCìC3##r5T44U52ñ‚∆¬Fá&VR¶ˆ'2¬ñÊ6«VFñÊrFÜR”rWfVÁB◊&6R67&óB‚ ¢“¿¢∞¢&ñB#¢$”Ç”"¿¢&÷ˆGV∆R#¢$”Ç&VfW'&«2"¿¢'&WVó&V÷VÁB#¢&6ÊFñFFR&VfW'&¬f∆˜r"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”Ö˜&VfW'&«5ˆVÊGˆñÁB"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”r”"¿¢$”"¿¢$”" ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C#ˆ”Ö˜&VfW'&«5ˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ÊFñFFR6∆˜6VBVÊFñÊr&˜f¬"¿¢&WfñFVÊ6R#¢$VÊGˆñÁB6ˆÁFñÁVfñ¬÷6∆˜6VBÉC2ì≤V“##b”"”RñÁFW&:|:6Ú6ñÁL:óFñ6”Ç76˜RfV6Ü"˜"W66R‚6V“í˜W&6ñˆÊ¬¬W67&óF¬w&ÁG2˜RÜˆ÷ˆ∆ˆv:|:6Ú‚"¿¢&6ˆ÷÷óB#¢#c3S##SsscS6Cff&ììs3ÜcsS3s&&CcÉsìí"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢$”Çfˆ6ÚBÛB¬&ñˆ÷R¬GóV6ÜV6≤RFñfb÷6ÜV6≤53≤4í3C2Ú3CC¢∆ñ6:|:6Ú5T44U52¬7W&6R7F'GWdî≈U$RÁFW2FR÷ñw&FñˆÁ2˜uD‚ ¢“¿¢∞¢&ñB#¢$tDU2”"¿¢&÷ˆGV∆R#¢&ñÁ7FóGWFñˆÊ¬66WFÊ6R"¿¢'&WVó&V÷VÁB#¢$”Ù”"ÊBf˜&÷¬FW7G2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢ÁV∆¬¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$C”BÛRÛbÛÇ"¿¢&Üˆ÷ˆ∆ˆvF˜""¿¢&&˜fVBfóáGW&W2 ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72ÛR◊V∆ñFFRıƒ‰ıÙDUıDU5DU2Ê÷B ¢“¿¢&66WFÊ6R#¢'&W&ˆGV6ñ&∆RFW7G2ÊBñÁ7FóGWFñˆÊ¬6ñv‚÷ˆfb"¿¢&WfñFVÊ6R#¢%D3s2’D3ÉBÊBñÁ7FóGWFñˆÊ¬&˜f¬VÊFñÊr"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&&∆ˆ6∂VB'íFV6ó6ñˆÁ2ÊB&˜fW" ¢“¿¢∞¢&ñB#¢$”2’4T$4Ç"¿¢&÷ˆGV∆R#¢$”25$“"¿¢'&WVó&V÷VÁB#¢&WÜ7B6V&6Ç'íÊ÷R¬5b¬ÜˆÊRÊBñÁFW&Ê¬îB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”5ˆWÜó7FñÊuˆ6ˆFR"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢&WÜ7BÊ˜&÷∆ó¶VB6V&6Ç¬VÊóB66˜R¬÷ñÊñ÷¬&W7ˆÁ6R¬ÊÚVÁV÷W&Fñˆ‚"¿¢&WfñFVÊ6R#¢$vFRfñ¬÷6∆˜6VB&'W66˜"5b˜FV∆VfˆÊS≤4í3CRRFW7FW2fˆ6F˜2&˜fF˜2‚÷ˆFÚ&WVW"C&∆ñ&W&:|:6Ú‚"¿¢&6ˆ÷÷óB#¢#&#3ìÉvfFcf#ñ&cVCCscñFfFVc3fcSì"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢$4í3CR5T44U53≤∆ˆ6¬SíÛSíÊ7\:◊FRñÁFVw&F‚ ¢“¿¢∞¢&ñB#¢$”B‘î‰Dî4DîÙ‚"¿¢&÷ˆGV∆R#¢$”B"¿¢'&WVó&V÷VÁB#¢'6W&FRñÊFñ6Fñˆ‚ˆ˜&ñvñ‚WfVÁG2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$C”""¿¢$C”2"¿¢$C”b ¢“¿¢&fñ∆W2#¢∞¢&Fˆ72Û÷v˜fW&ÊÊ6ı$Ttï5E$ıÙDT4ï4ÙU5ıT‰DTÂDU2Ê÷B"¿¢&Fˆ72ÛR◊V∆ñFFRıƒ‰ıÙDUıDU5DU2Ê÷B ¢“¿¢&66WFÊ6R#¢&&˜fRW'˜6R¬WfVÁBFÜˆÊˆ◊í¬66W72˜&WFVÁFñˆ„≤D3ìb&˜fW266˜RÊBÊÚFÜó&B◊'GíñFVÁFóGí"¿¢&WfñFVÊ6R#¢'&˜˜6¬&W&VC≤ÊÚ6ˆFRˆFFw&óFW3≤66W72&V÷ñÁ26∆˜6VB"¿¢&6ˆ÷÷óB#¢&∆ˆ6¬ˆÊ«í"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&&∆ˆ6∂VBˆ‚ñÁ7FóGWFñˆÊ¬FV6ó6ñˆÁ2 ¢“¿¢∞¢&ñB#¢$”b’$TB’%2"¿¢&÷ˆGV∆R#¢$”bVWVR"¿¢'&WVó&V÷VÁB#¢'W6R&ófFR66˜VB%72f˜"VWVR˜6W'fñ6R&VG2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”e˜6V7W&U˜&VB"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"vFW2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜VWVRÚ¢¢"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Ú¢¢"¿¢'7W&6R˜FW7G2Ú¢¢ ¢“¿¢&66WFÊ6R#¢'66˜VB&VB%72¬í˜uD72¬w&ÁG2&V÷ñ‚6∆˜6VB"¿¢&WfñFVÊ6R#¢$2%72WÜñvV“V¬&˜fFÚ∆ñvFÚ:VÊñFFRFóf≤^(	3ruD76&“V“4í3CrÚ3Cb‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”Ç‘T‰EÙîÂB"¿¢&÷ˆGV∆R#¢$”Ç&VfW'&«2"¿¢'&WVó&V÷VÁB#¢&7&VFRˆ∆ó7B&VfW'&«266˜VBFÚ7FófRVÊóB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”Ö˜&VfW'&«5ˆVÊGˆñÁB"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”r”"¿¢$”"¿¢$”" ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&VfW'&«2Ú¢¢"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Ú¢¢"¿¢'7W&6R˜FW7G2Ú¢¢ ¢“¿¢&66WFÊ6R#¢&WFÜVÁFñ6FVB¬66˜VB¬VFóFVB¬ÊÚw&ÁG2˜ˆ∆ñ6ñW2˜VÊVB"¿¢&WfñFVÊ6R#¢$VÊGˆñÁB&V÷ñÁ2fñ¬÷6∆˜6VBÉC2ì≤”Ù”"¬$$2¬7FFW2¬”r6ˆÁG&7BÊBñÁ7FóGWFñˆÊ¬&˜f«2&R&W&WVó6óFW2‚"¿¢&6ˆ÷÷óB#¢#c3S##SsscS6Cff&ììs3ÜcsS3s&&CcÉsìí"¿¢'"#¢ÁV∆¬¿¢'FW7G2#¢$4í33rf∆ñFFW26ÊFñFFR'&Ê6É≤∆ˆ6¬7G'V7GW&¬FW7G2&W˜'FVB¬ÊÚ66W72w&ÁFVB‚ ¢“¿¢∞¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢&˜vÊW"#¢&fóÖˆVFóE˜6Ê6Ü˜Eˆ6í"¿¢&WfñFVÊ6R#¢$4í3#í5T44U52f∆ñF˜R÷ñw&Fñˆ‚RFW7FR¢;72fñ«G&ÚV∆ÚWfVÁFÚ6ˆFR•4Ù‚ÁV∆√≤#"76W'FñˆÁ2‚"¿¢'&WVó&V÷VÁB#¢&fóÇ6Ê6Ü˜B6ˆÁ7G&ñÁB&Vw&W76ñˆ‚g&ˆ“÷ñw&Fñˆ‚b"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&6ˆ÷÷óB#¢#É#6F#ìcìV3scñ63SSì3#vvf&&CÉ3S"¿¢&ñB#¢$4í”""¿¢&66WFÊ6R#¢&∆∆˜rÁV∆∆&∆RVÊóB6ˆFRˆÊ«ívÜñ∆R&W7G&ñ7FñÊr6Ê6Ü˜G2FÚÊ÷Rˆ6ˆFR˜7FGW3≤WÜó7FñÊrÊBÊWruD72"¿¢'&ñ˜&óGí#¢%"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í” ¢“¿¢&÷ˆGV∆R#¢$4íÙD""¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#CS˜VÊóEˆ÷WFFFˆVFóEˆ&Vf˜&UˆgFW%ˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2ÛÖ˜6ñw5˜6V7W&óGïˆVFóEˆG&gBÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Ûï˜VÊóEˆ7&VFñˆÂˆVFóEˆG&gBÁFW7BÁ7¬ ¢“¿¢'FW7G2#¢$4í3#í5T44U53¢áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#É#SìCcÉR ¢“¿¢∞¢&ñB#¢%$TDî‰U52‘DUb"¿¢&÷ˆGV∆R#¢$”ÚDUb&VFñÊW72"¿¢'&WVó&V÷VÁB#¢'&VFñÊW72&W˜'G26V7W&RDUbWFÇ6ˆÊfñwW&Fñˆ‚"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$B”É¢7W&6RDUbF÷ñ‚Fó6&∆W2V&∆ñ26ñvÁWÊBfW&ñfñW27W˜'FVB77v˜&B&˜FV7FñˆÁ2 ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜&VGí˜&˜WFRÁG2 ¢“¿¢&66WFÊ6R#¢"ˆí˜&VGí&WGW&Á2#ˆÊ«ígFW"Ü˜7FVBDUb6ˆÊfñrÜ26ñvÁWFó6&∆VBÊB˜FÜW"6ÜV6∑272"¿¢&WfñFVÊ6R#¢$∆FW7BWFÇ6ˆÊfñwW&Fñˆ‚WfñFVÊ6S¢&VB÷ˆÊ«í&V6ÜV6≤##b”"”r6Ü˜vVBV&∆ñ26ñvÁWVÊ&∆VBÊB∆V∂VB◊77v˜&B&˜FV7Fñˆ‚Fó6&∆VBÜ7W'&VÁB∆‚&W˜'FVBVÁ7W˜'FVBì≤ÊÚWFÇ6WGFñÊrv26ÜÊvVB‚DUbFF&6R&VB÷ˆÊ«í&V6ÜV6≤##b”"”É¢R÷ñw&FñˆÁ2¬˜W&FñˆÊ¬V&∆ñ2F&∆W2¬&ófFR&V6˜fW'íF&∆RvóFÇ&˜w2‚B”Ç&V6˜&G2FÜRF÷ñ‚FV6ó6ñˆ„≤6ˆÊÊV7F˜"FˆW2Ê˜BWá˜6R‚WFÇWFFR˜W&Fñˆ‚‚"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢$6ˆÁ7V«F7W&6R6ˆ÷VÁFR∆VóGW&##b”"”S≤4í3C7W&6R7F'GWf∆Ü˜RÁFW2F2÷ñw&FñˆÁ2‚"¿¢&&∆ˆ6∂W"#¢$6ˆÊWå:6ÚFó7ˆÏ:◊fV¬Ï:6ÚˆfW&V6R˜W&:|:6ÚFR6ˆÊfñwW&:|:6ÚWFÉ≤6ˆÁG&ˆ∆RFWfRW&÷ÊV6W"6V“«FW&:|:6ÚL:ífW'&÷VÁFˆWF˜&ñFFR&˜&ñF‚"¿¢&ÊWáE˜7FW#¢$÷ÁFW"Ú6ÜFÚFˆ7V÷VÁFFÚR&Wf∆ñF";72◊VFÏ:vF÷ñÊó7G&FófWF˜&ó¶F≤Ï:6Ú«FW&"6ˆÊfñwW&:|:6Ú˜"Tí6V“6ˆÊfó&÷:|:6ÚW7V<:÷fñ6‚ ¢“¿¢∞¢&ñB#¢$4í”2"¿¢&÷ˆGV∆R#¢$4íÙD""¿¢'&WVó&V÷VÁB#¢'f∆ñFFR6ˆ◊∆WFR6ÊFñFFR6ÜV6∑ˆñÁB¬ñÊ6«VFñÊruD¢vóFÜ˜WBvV∂VÊñÊrVFóB6ˆÁG&ˆ«2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7W&6R˜FW7G2Û•˜VÊóEˆ÷WFFF˜WFFUˆVFóBÁFW7BÁ7¬"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#CS˜VÊóEˆ÷WFFFˆVFóEˆ&Vf˜&UˆgFW%ˆ6ÊFñFFRÁ7¬ ¢“¿¢&66WFÊ6R#¢&∆¬4í¶ˆ'2w&VV„≤&Vf˜&RˆgFW"6Ê6Ü˜G2&W7G&ñ7FVBÊBÊÚw&ÁG2˜VÊVB"¿¢&WfñFVÊ6R#¢$4í3s5T44U52ÊÚ6ˆ÷÷óBC#ÉñCì≤uDRFˆF22÷ñw&FñˆÁ276&“¬ñÊ6«VñÊFÚ¢6ˆ“#"76W'FñˆÁ2R6ˆÁG&ˆ∆W2FRVFóF˜&ñ&W6W'fF˜2‚"¿¢&6ˆ÷÷óB#¢#C#ÉñCñS63&ìVS#SFfcSìFCFcÉsf#Cc#""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3##ìsR ¢“¿¢∞¢&ñB#¢$”R’$ïd5í”"¿¢&÷ˆGV∆R#¢$”RÙc‘cÇ"¿¢'&WVó&V÷VÁB#¢&FÚÊ˜BGW∆ñ6FR&VÊVfñ6ñ'í&ˆfñ∆RfñV∆G2ñÁ6ñFRW"◊&WVW7Bf˜&“FF≤∂VW&ˆfñ∆Rw&óFW2&∆ˆ6∂VBVÁFñ¬6VÁG&¬VFóFVBf∆˜r&˜fVB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”Uˆf˜&’ˆf∆˜r"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”26VÁG&¬&ˆfñ∆RVFóBˆ&˜f¬ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2˜&˜WFRÁFW7BÁG2"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#S3ˆ”U˜&WVW7Eˆf˜&’ˆFFˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2Û5ˆ”u˜&WVW7G5ˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢'7G&ñ7B&WVW7B÷ˆÊ«íñ∆ˆC≤ÊÚ&ˆfñ∆RîíW'6ó7FVBW"&WVW7C≤FW7G2&V¶V7Bf˜&‘FF≤VFóBı$≈2ˆw&ÁG2&V÷ñ‚6∆˜6VB"¿¢&WfñFVÊ6R#¢$4í3CRf∆ñF˜R&V¶Vú:|:6ÚFR6◊˜2W76ˆó2˜"6ˆ∆ñ6óF:|:6Û≤&Wfó<:6ÚñÊFWVÊFVÁFR6ˆÊfó&÷˜RW<:¶Ê6ñFRGW∆ñ6:|:6Ú¬6V“w&ÁG2˜RVFóF˜&ññ◊&˜fó6F‚"¿¢&6ˆ÷÷óB#¢#&#3ìÉvfFcf#ñ&cVCCscñFfFVc3fcSì"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ìccc ¢“¿¢∞¢&ñB#¢$”2’îí’4T$4Ç‘tDR"¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢'&WVó&RWá∆ñ6óBC&˜f¬&Vf˜&R5b˜ÜˆÊR6V&6ÜW2&Vv&F∆W72ˆbvVÊW&ñ2ñFVÁFóGíÁ&VB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&WfñWuˆ”5˜W'6ó7FVÊ6R"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$C”2Ûb&˜f¬ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2˜&˜WFRÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢$5b˜ÜˆÊRFVÊñVBvVÊW&ñ6∆«í&Vf˜&R6∆ñVÁBˆWFÇˆFF&VG2VÁFñ¬&˜fVC≤Ê÷RÙîB6ˆÁFñÁVS≤ÊÚVÁV÷W&Fñˆ‚"¿¢&WfñFVÊ6R#¢$5b˜FV∆VfˆÊRV“'W66&∆˜VVF˜2L:í&˜f:|:6ÚC≤”2&˜WFRFW7G2ñÊ6«\:÷F˜2ÊÚ4í3CR‚"¿¢&6ˆ÷÷óB#¢#&#3ìÉvfFcf#ñ&cVCCscñFfFVc3fcSì"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ìccc ¢“¿¢∞¢&ñB#¢$”r’$ıDÙ4Ù¬"¿¢&÷ˆGV∆R#¢$”r"¿¢'&WVó&V÷VÁB#¢&Ï:6ÚWÜñ&ó"<;6FñvÚFR&˜Fˆ6ˆ∆ÚVÁVÁFÚf˜&÷FÚÏ:6Úf˜"&˜fFÚ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”u˜&˜Fˆ6ˆ≈ˆñÁFVw&Fñˆ‚"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢&&˜f:|:6ÚñÁ7FóGV6ñˆÊ¬FÚf˜&÷FÚ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆ∆ñ"˜&WVW7G2˜&˜Fˆ6ˆ¬÷6ˆFRÁG2"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚˜&V6WFñˆ‚÷FW6≤ÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢&f˜&÷FÚ6ÊFñFFÚÏ:6Ú&V6RÁFW2FRÜˆ÷ˆ∆ˆv:|:6Ú"¿¢&WfñFVÊ6R#¢%FW7FRFR&Vw&W7<:6ÚñÊ6«\:÷FÚÊÚ6ˆ÷÷óBvV63≤4í3CrÚ3CbfW&FR‚f˜&÷GFW"6VwVRó6ˆ∆FÚ‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”2‘îDTÂDïEí‘D""¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢'f∆ñF"f˜&÷FÚ6Ï;FÊñ6ÚFR5b˜FV∆VfˆÊRÊÚ66ÜV÷6ÊFñFFÚ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”5˜W'6ó7FVÊ6U˜FW7G2"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$CFR6ˆ∆WFR6W76Ú ¢“¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C#3SìSïˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2Û%ˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&6ˆÁ7G&ñÁG2RFW7FW2uD76“6V“w&ÁG2ı$≈2&W'F˜3≤íÏ:6Ú6ˆ∆WF6◊˜26V“&˜f:|:6Ú"¿¢&WfñFVÊ6R#¢$5b˜FV∆VfˆÊR6Ï;FÊñ6˜2R6ˆÁ7G&ñÁG26ÊFñFF3≤uDÛ¢76˜RÊÚ4í3cì≤6V“6ˆÊ6W7<:6ÚFR6W76Ú‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$”b‘UDÇ‘tDR"¿¢&÷ˆGV∆R#¢$”b"¿¢'&WVó&V÷VÁB#¢%%2WÜñvRV¬&˜fFÚ∆ñvFÚ:VÊñFFRFóf"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”eˆ6ÊFñFFU˜FW7G2"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢&Üˆ÷ˆ∆ˆv:|:6Ú”Ù”" ¢“¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C3ˆ”e˜VWVU˜66˜VE˜&VE˜'72Á7¬"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#S#ˆ”e˜6W'fñ6UˆFW'F÷VÁE˜&VE˜'2Á7¬"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#SCˆ”e˜VWVUˆFW'F÷VÁE˜ñ6∂W%˜'2Á7¬"¿¢'7W&6R˜FW7G2ÛUˆ”e˜66˜VE˜VWVU˜'72ÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Ûeˆ”e˜6W'fñ6UˆFW'F÷VÁE˜&VE˜'2ÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Ûuˆ”e˜VWVUˆFW'F÷VÁE˜ñ6∂W%˜'2ÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢'V¬&˜fFÚRl:÷Ê7V∆ÚFófÚWÜFÚˆ'&ñvL;7&ñ˜3≤66˜2˜6óFóf˜2ˆÊVvFóf˜276“¬w&ÁG2fV6ÜF˜2"¿¢&WfñFVÊ6R#¢#^(	3r76&“V“4í3CrÚ3Cc≤ÊVÊáV÷WF˜&ó¶:|:6Úfˆí6ˆÊ6VFñF‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ì#C#ìb ¢“¿¢∞¢&ñB#¢$c‘cÇ‘4ÙƒƒT5DîÙ‚"¿¢&÷ˆGV∆R#¢$”R"¿¢'&WVó&V÷VÁB#¢&6GW&"RW'6ó7Fó"6◊˜2ˆfñ6ñó2ÊÚ&VÊVfñ6ú:&ñÚ6VÁG&¬6ˆ“WF˜&ó¶:|:6ÚRVFóF˜&ñ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢ÁV∆¬¿¢'7FGW2#¢$$ƒÙ4¥TB"¿¢&FWVÊG5ˆˆ‚#¢∞¢&&˜f:|:6ÚñÁ7FóGV6ñˆÊ¬FÚf«WÜÚ6F7G&¬6VÁG&¬VFóL:fV¬ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆ∆ñ"˜&V6WFñˆ‚Ú¢¢"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2Ú¢¢"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2Ú¢¢ ¢“¿¢&66WFÊ6R#¢&6◊˜2˜"f˜&◊VÃ:&ñÚ6«f˜2V÷;¶Êñ6fW¢ÊÚ6F7G&Ú6VÁG&¬¬6ˆ“WF˜&ñ¬fñÊ∆ñFFR¬W&÷ó7<:6Ú¬VFóF˜&ñRFW7FW2"¿¢&WfñFVÊ6R#¢%,:ófñFñÏ:&÷ñ6RFW7FRFR&∆˜VVñÚc(	4cÇ76&“V“4í3cì≤6ˆ∆WF˜W'6ó7L:¶Ê6ñwV&FÜˆ÷ˆ∆ˆv:|:6ÚFRfñÊ∆ñFFR¬VFóF˜&ñ¬&WFVÏ:|:6ÚRW&÷ó7<;VW2‚"¿¢&6ˆ÷÷óB#¢#vV66c3SV#cñS#cc&S3F3sV3CVB"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢'VÊFVÁFRFRFV6ó<:6ÚCRñ◊∆V÷VÁF:|:6Ú;72&˜f:|:6Ú ¢“¿¢∞¢&ñB#¢%44ıR”"„"”"¿¢&÷ˆGV∆R#¢&v˜fW&ÊÊ6R"¿¢'&WVó&V÷VÁB#¢&ñÊ6˜'˜&"&˜fVÊú:¶Ê6ñF˜2f˜&◊VÃ:&ñ˜2FWVóRR&˜˜7F2FRWáÁ<:6ÚÚ&6∂∆ˆrˆfñ6ñ¬"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢&Fˆ72Û÷v˜fW&ÊÊ6Ù$4¥ƒÙrÊ÷B ¢“¿¢&66WFÊ6R#¢$c(	4cÇ¬#S(	5#ÉR$„É(	5$„Fˆ7V÷VÁFF˜26ˆ÷Ú&˜˜7F2¬vFW2RÜˆ÷ˆ∆ˆv:|:6ÚVÊFVÁFW2¬6V“◊VFÏ:vgVÊ6ñˆÊ¬"¿¢&WfñFVÊ6R#¢$FVÊFÚ4îu2"„"V&∆ñ6FÚÊW7FR6ÜV6∑ˆñÁBFˆ7V÷VÁF√≤&˜˜7F2Wá∆ñ6óF÷VÁFRÏ:6ÚÜˆ÷ˆ∆ˆvF2‚"¿¢&6ˆ÷÷óB#¢#&6Cì#6CsV63ñCcScVcÉS3Écf&ìFcÉC"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢'fW&ñfñ6:|:6ÚFˆ7V÷VÁF¬FRFñfb6V‹:&ÁFñ6Û¢VÊ2FVÊFÚFRsb∆ñÊÜ3≤4íFR<;6FñvÚ3Cr6ˆÁFñÁVl:∆ñFÚ‚ ¢“¿¢∞¢&ñB#¢$”2‘‰ı$“’DU5B”""¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢'f∆ñF"Ê˜&÷∆ó¶:|:6Ú5b˜FV∆VfˆÊRV“VÁG&F2l:∆ñF2¬6ÜV6∑7V“ñÁl:∆ñFÚ¬VÊñ6ˆFRRf˜&÷F˜2÷∆f˜&÷F˜2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&ñFVÁFóGïˆÊ˜&÷∆ó¶FñˆÂ˜&WfñWr"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆ∆ñ"ˆ&VÊVfñ6ñ&ñW2ˆñFVÁFóGí÷ñÁWBÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢'FW7FW2fˆ6F˜2Rf˜&÷FF˜"&˜fF˜3≤4íFÚ6ˆ÷÷óB6˜'&VÁFRfW&FRÁFW2FR6VóFRL:ñ6Êñ6Ú"¿¢&WfñFVÊ6R#¢#CÛCFW7FW2VÊóL:&ñ˜3≤&ñˆ÷RˆFñfb÷6ÜV6≤73≤4í3S276˜RñÁFVw&∆÷VÁFR‚"¿¢&6ˆ÷÷óB#¢&33ñfVCS3C3cc#S6#&ccFf6#6C##c"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ìÉCCcCS ¢“¿¢∞¢&ñB#¢$4í‘5U%$TÂB”""¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢'f∆ñF"6ÜV6∑ˆñÁBFRFW7FW2”2ÊÚ4í&V÷˜FÚñÁFVw&¬"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”2‘‰ı$“’DU5B”" ¢“¿¢&fñ∆W2#¢∞¢"ÊvóFáV"˜v˜&∂f∆˜w2ˆ6íÁñ÷¬"¿¢'7&2ˆ∆ñ"ˆ&VÊVfñ6ñ&ñW2ˆñFVÁFóGí÷ñÁWBÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢'FˆF˜2˜2¶ˆ'2∆ñ66ñˆÊó2¬D"˜uDÙWFÇÛ"RvóF∆V∑26ˆÊ6«\:÷F˜26ˆ“7V6W76ÚÊÚ6ˆ÷÷óBcfSSÉ2"¿¢&WfñFVÊ6R#¢$4í3S25T44U52V“FˆF˜2˜2¶ˆ'3≤3Cífñ«W&RFRTÙb6˜'&ñvñFV“33ñb‚"¿¢&6ˆ÷÷óB#¢&33ñfVCS3C3cc#S6#&ccFf6#6C##c"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ìÉCCcCS ¢“¿¢∞¢&ñB#¢$”2’5¬‘5b‘4ÑT4≤"¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢&6ˆÁ7G&ñÁB5¬6ÊFñFFf∆ñF5b6ˆÊf˜&÷R6ÜV6∑7V“6Ï;FÊñ6Ú"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&7e˜7≈ˆ6ÜV6∑7V“"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C#3SìSïˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2Û%ˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&66˜25¬l:∆ñF˜2RñÁl:∆ñF˜3≤w&ÁG2ı$≈2W&÷ÊV6V“fV6ÜF˜3≤4íuDfW&FRÁFW2FR6VóF""¿¢&WfñFVÊ6R#¢$6ˆÁ7G&ñÁB6ÜV6∑7V“5bR4¬fV6ÜF≤&Wfó<:6ÚñÊFWVÊFVÁFR76˜S≤4í3SRf∆ñF˜R3"76W'FñˆÁ2"‚"¿¢&6ˆ÷÷óB#¢##3&&SV3f6fS#ÉC6ffVfSCÉ&CF663R"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ììÉÉ#sS ¢“¿¢∞¢&ñB#¢$4í‘5U%$TÂB”2"¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢'f∆ñF"÷ñw&Fñˆ‚5bRuD""¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”2’5¬‘5b‘4ÑT4≤ ¢“¿¢&fñ∆W2#¢∞¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#C#3SìSïˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2Û%ˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&ÙD"uD˜6V7&WB66‚76“ÊÚ6ˆ÷÷óB#3&&SV2"¿¢&WfñFVÊ6R#¢$4í3c76˜R"RFˆF7\:◊FRuD≤6˜'&\:|:6ÚFfóáGW&R4Uf∆ñFF‚"¿¢&6ˆ÷÷óB#¢&F&66CSSFCscñSVVScvìÉ3Ü3V&V#&CS""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì#ììÉÉ#sS ¢“¿¢∞¢&ñB#¢$4í‘5U%$TÂB”B"¿¢&÷ˆGV∆R#¢$4í˜uD"¿¢'&WVó&V÷VÁB#¢&6˜'&ñvó"R&Wf∆ñF"uDÇÛíÛ"ÛÇ6V“VÊg&VV6W"VFóF˜&ñ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í3Srfñ«W&S≤VG&Ú6W62ñFVÁFñfñ6F2 ¢“¿¢&fñ∆W2#¢∞¢'7W&6R˜FW7G2ÛÖ˜6ñw5˜6V7W&óGïˆVFóEˆG&gBÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Ûï˜VÊóEˆ7&VFñˆÂˆVFóEˆG&gBÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2Û%ˆ”5˜6Ü&VEˆ&VÊVfñ6ñ'ïˆfñV∆G5ˆ6ÊFñFFRÁFW7BÁ7¬"¿¢'7W&6R˜FW7G2ÛÖˆ”5ˆ&VÊVfñ6ñ'ï˜&ˆfñ∆U˜WFFUˆVFóEˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢'66ÜV÷WÜFÚ6ˆ“6◊˜2¬fóáGW&R4U6Ï;FÊñ6¬F˜"6ñÁL:óFñ6ÚWFVÁFñ6FÚ¬∆Ê˜2&W6W'fF˜2R4íñÁFVw&¬fW&FR"¿¢&WfñFVÊ6R#¢$6˜'&\:|;VW2ÇÛíÛ"ÛÇV&∆ñ6F3≤4í3cRW6Ç4í3c5T44U52‚uDcì76W'FñˆÁ2Û3"'Vóf˜3≤RvóF∆V∑252‚"¿¢&6ˆ÷÷óB#¢&F&66CSSFCscñSVVScvìÉ3Ü3V&V#&CS""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢$4í3c¢Cì3É#c3sÇ5T44U53≤W6Ç4í3c¢Cì3ÉìcR5T44U52‚ ¢“¿¢∞¢&ñB#¢$”R‘dı$“‘tDR’DU5B"¿¢&÷ˆGV∆R#¢$”RÙc(	4cÇ"¿¢'&WVó&V÷VÁB#¢&f˜&◊VÃ:&ñ˜2F&V6W:|:6ÚW&÷ÊV6V“V“,:ófñ6V“7V&÷ó7<:6ÚÁFW2FRÜˆ÷ˆ∆ˆv:|:6Ú"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&f˜&◊5ˆ÷G&óÖ˜&WfñWr"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$c‘cÇ‘4ÙƒƒT5DîÙ‚ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚˜&V6WFñˆ‚÷FW6≤ÁG7Ç"¿¢'7&2ˆ˜v˜&∑76R˜VÊóG2ı∑VÊóDñE“˜&V6WFñˆ‚˜&V6WFñˆ‚÷FW6≤ÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢&&˜L:6ÚFW6&ñ∆óFFÚR7V&÷ó7<:6Ú&ˆw&‹:Fñ6Ï:6Ú6Ü÷íFR6ˆ∆ñ6óF:|;VW2&c(	4cÇ"¿¢&WfñFVÊ6R#¢%fóFW7B∆ˆ6¬#Û#¬&ñˆ÷R53≤4í3cí5T44U52"¿¢&6ˆ÷÷óB#¢#ìÉcc3cÜc#&CÉcsc#ÜcfñFÜ#6#FñcV"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ÉcSs#b ¢“¿¢∞¢&ñB#¢$”b’u$ïDR’%2"¿¢&÷ˆGV∆R#¢$”b"¿¢'&WVó&V÷VÁB#¢&7&ñ"RVÊ6W'&"76ˆ6ñ:|:6Ú6W'fú:vÚ◊6WF˜"fñ%2G&Á66ñˆÊ¬R6ˆÁG&ˆ∆RFRfW'<:6Ú"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”e˜'5˜7≈˜&WfñWr"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$”Ù”"Üˆ÷ˆ∆ˆv:|:6ÚñÁ7FóGV6ñˆÊ¬ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2ı∑6W'fñ6TñE“ˆFW'F÷VÁG2˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜6W'fñ6W2ı∑6W'fñ6TñE“ˆFW'F÷VÁG2ı∂76ˆ6ñFñˆ‰ñE“˜&˜WFRÁG2"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#SSˆ”e˜6W'fñ6UˆFW'F÷VÁE˜w&óFU˜'72Á7¬"¿¢'7W&6R˜FW7G2Ûïˆ”e˜6W'fñ6UˆFW'F÷VÁE˜w&óFU˜'72ÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢$√"¬W&÷ó7<:6ÚWáÃ:÷6óF&˜fF˜fñvVÁFR¬l:÷Ê7V∆ÚWÜFÚFófÚ¬ó2Fóf˜2¬42˜fW'6ñˆ‚RWF˜&ñD#≤w&ÁG2Fí6ˆÁFñÁV“&WfˆvF˜2"¿¢&WfñFVÊ6R#¢$4í3s5T44U52ÊÚ6ˆ÷÷óBC#ÉñCì≤uD∆ˆ6¬ÚÛbÛíSÛSR6ˆÊ6˜',:¶Ê6ñ6ˆ“GV26W7<;VW3¢WFFVB≤6ˆÊf∆ñ7C≤&Wfó<:6ÚñÊFWVÊFVÁFR6V“6ÜFÚ7,:◊Fñ6Ú‚6W76ÚRÜˆ÷ˆ∆ˆv:|:6Ú6ˆÁFñÁV“&∆˜VVF˜2‚"¿¢&6ˆ÷÷óB#¢#C#ÉñCñS63&ìVS#SFfcSìFCFcÉsf#Cc#""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3##ìsR ¢“¿¢∞¢&ñB#¢$”2’$ÙdîƒR’D4Ç‘‰ı$‘ƒï§DîÙ‚"¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢&v&ÁFó"Ê˜&÷∆ó¶:|:6Ú5b˜FV∆VfˆÊRÊÚ'6W"FRF6Ç6F7G&¬˜"f˜&◊VÃ:&ñÚ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&7e˜ÜˆÊUˆÊ˜&÷∆ó¶Fñˆ‚"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$CWF˜&ó¶:|:6ÚFR6ˆ∆WFˆ6W76Ú ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆ∆ñ"ˆ&VÊVfñ6ñ&ñW2˜&ˆfñ∆R◊F6ÇÁFW7BÁG2"¿¢'7&2ˆ∆ñ"ˆ&VÊVfñ6ñ&ñW2ˆñFVÁFóGí÷ñÁWBÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢$5bRFV∆VfˆÊR&÷¶VÊF˜26ˆ÷ÚL:÷vóF˜26Ï;FÊñ6˜2ÊÚ'6W"W&÷óFñFÚ&c#≤5bñÁl:∆ñFÚR6◊˜2f˜&FÚf˜&◊VÃ:&ñÚ&V¶VóFF˜3≤6V“Ü&ñ∆óF"6ˆ∆WF"¿¢&WfñFVÊ6R#¢#S"FW7FW2fˆ6F˜2R4í3s5T44U53≤ÊVÊáV“w&ÁB˜Rf«WÜÚFR6ˆ∆WFfˆíÜ&ñ∆óFFÚ‚"¿¢&6ˆ÷÷óB#¢#C#ÉñCñS63&ìVS#SFfcSìFCFcÉsf#Cc#""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3##ìsR ¢“¿¢∞¢&ñB#¢$tıb’T$ƒî4DîÙ‚‘îÂDTu$ïEí”"¿¢&÷ˆGV∆R#¢$tıb"¿¢'&WVó&V÷VÁB#¢&6ˆ◊&"'óFW2∆ˆ6ó2R&V÷˜F˜2R&∆˜VV"&VbWFFRV“66ÚFRG'VÊ6÷VÁFÚ¬6˜''W:|:6Ú¬FW7fñÚFR&6R˜RUDb”ÇñÁl:∆ñFÚ"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'67&óG2ˆ6í˜fW&ñgí÷vóB◊V&∆ñ6Fñˆ‚Ê÷ß2"¿¢'67&óG2ˆ6í˜fW&ñgí÷vóB◊V&∆ñ6Fñˆ‚ÁFW7BÊ÷ß2"¿¢'6∂vRÊß6ˆ‚ ¢“¿¢&66WFÊ6R#¢$ÙîBvóB¬F÷ÊÜÚR4Ñ”#Sb∆ˆ6ó3≤f∆ñFUDb”É≤6ˆ◊&:|:6ÚFÚ&V÷˜FR&6S≤&VF&6≤FR&∆ˆ'2R6ˆ÷÷óBV“&6ScB'óFR'óFRÁFW2FR÷˜fW"'&Ê6É≤fW&ñfñ6:|:6Ú;72÷GV∆ó¶:|:6Û≤6V“f˜&6RW6Ç"¿¢&WfñFVÊ6R#¢#BFW7FW2FRñÁFVw&ñFFR¬ìsRÛìsRfóFW7B¬íÛíÊˆFR¬&ñˆ÷RRFñfb÷6ÜV6≤53≤&VF&6≤&V÷˜FÚWÜFÛ≤4í3s25T44U52"¿¢&6ˆ÷÷óB#¢#sc3vVsìF#scvVcÉcc3Scñ#C6VS3É&#ÉÜ3c""¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û"¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3#Éì#S#2 ¢“¿¢∞¢&ñB#¢$”2’$ÙdîƒR‘ıDî‘ï5Dî2‘4Ù‰5U%$T‰5í”"¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢'&WfVÊó"6ˆ'&W67&óF6ˆÊ6˜'&VÁFRFRFF˜2FÚW&fñ¬6VÁG&¬6V“GW∆ñ6"îíÊV“'&ó"W&÷ó7<;VW2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢∞¢$4í∆ˆ6¬7W&6R7F'B˜&W∆í÷ñw&Fñˆ‚ ¢“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2ı∂&VÊVfñ6ñ'îñE“˜&˜WFRÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2ı∂&VÊVfñ6ñ'îñE“˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆ˜v˜&∑76Rˆ&VÊVfñ6ñ&ñW2ˆ&VÊVfñ6ñ&ñW2÷6∆ñVÁBÁG7Ç"¿¢'7&2ˆ˜v˜&∑76Rˆ&VÊVfñ6ñ&ñW2ˆ&VÊVfñ6ñ&ñW2÷6∆ñVÁBÁFW7BÁG2"¿¢'7W&6Rˆ÷ñw&FñˆÁ2Û##c#Sˆ”5ˆ&VÊVfñ6ñ'ï˜&ˆfñ∆U˜fW'6ñˆÂˆ6ÊFñFFRÁ7¬"¿¢'7W&6R˜FW7G2ÛÖˆ”5ˆ&VÊVfñ6ñ'ï˜&ˆfñ∆U˜WFFUˆVFóEˆ6ÊFñFFRÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&GV2GV∆ó¶:|;VW26ˆÊ6˜'&VÁFW26ˆ“÷W6÷fW'<:6ÚÏ:6Ú6ˆ'&W67&WfV“FF˜3≤&W7˜7Fˆ'6ˆ∆WFC"RTíGV∆ó¨:fV√≤&ˆfñ∆U˜fW'6ñˆ‚ñÊ7&V÷VÁFV÷fW£≤uDÇ∆‚É#rí¬÷ñw&FñˆÁ2¬6˜'&ñF4ì≤w&ÁG2ı$≈26V“◊VFÏ:v"¿¢&WfñFVÊ6R#¢$4í3Sf∆ñF˜R÷ñw&FñˆÁ2˜6VVB¬uD¬WFÇÙ‘d˜&V6˜fW'íS$RR6˜'&ñF”2V“GV26W7<;VW2ÊÚ7F6≤ó6ˆ∆FÛ≤V÷W67&óFc(i'c"¬6ˆÊ6˜'&VÁFRˆ'6ˆ∆WF6V“6ˆ'&W67&óF¬VFóF˜&ñVÊB÷ˆÊ«í‚6ÊFñFFÚ∆ˆ6¬VÊ3≤DUbÜ˜7VFFÚ6ˆÁFñÁV6V“F&V∆2˜W&6ñˆÊó2Rw&ÁG2˜ˆ∆ñ6ñW2fV6ÜF˜2‚"¿¢&6ˆ÷÷óB#¢&c#Cf#v3f3s#SFScc6SVCÜV#3&s&C662"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û""¿¢'FW7G2#¢$4í3S¢áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCìSc3##CB"¿¢&&∆ˆ6∂W"#¢%W'6ó7L:¶Ê6ñÜ˜7VFFRÜ&ñ∆óF:|:6ÚFÚf«WÜÚwV&F“66ÜV÷DUbRÜˆ÷ˆ∆ˆv:|:6ÚñÁ7FóGV6ñˆÊ√≤ÊVÊáV÷«FW&:|:6ÚÜ˜7FVBfˆífVóF‚"¿¢&ÊWáE˜7FW#¢$÷ÁFW"&˜Fˆ6ˆÁG&ˆ∆W2fñ¬÷6∆˜6VC≤fÏ:v"6ˆ÷VÁFR;7266ÜV÷RWF˜&ó¶:|:6ÚñÁ7FóGV6ñˆÊ¬&˜&ñF˜2‚ ¢“¿¢∞¢&ñB#¢$4í’5D%EU‘Dît‰ı5Dî2”""¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢&FñvÏ;77Fñ6Ú6VwW&ÚFf∆ÜFRñÊñ6ñ∆ó¶:|:6Ú7W&6RV“4í"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢"ÊvóFáV"˜v˜&∂f∆˜w2ˆ6íÁñ÷¬"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R◊7W&6R◊7F'B÷fñ«W&RÊ÷ß2"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R◊7W&6R◊7F'B÷fñ«W&RÁFW7BÊ÷ß2 ¢“¿¢&66WFÊ6R#¢&V“f∆ÜV&∆ñ66ˆ÷VÁFR6FVv˜&ñ2∆∆˜v∆ó7FVB¬<;6FñvÚR÷WFFF˜3≤ÁVÊ6∆ˆr''WFÛ≤4ígWGW&ÚñFVÁFñfñ66FVv˜&ñ"¿¢&WfñFVÊ6R#¢%FÜR∆∆˜v∆ó7FVB6ÊóFó¶W"ÊB6FVv˜'í6∆76ñfñW"&R6˜fW&VB'í2Û2fˆ7W6VB∆ˆ6¬FW7G3≤7W'&VÁB4í'V‚S#sC#sìB76VB∆¬f˜W"¶ˆ'2‚Üó7F˜&ñ6¬VÊ6∆76ñfñVB7F'GWfñ«W&W2&V÷ñ‚6W&FV«íG&6∂VBñ‚4í’5U$4R’5D%EU’$ÙıB‘4U4R”‚"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢#2Û2fˆ7W6VB6ÊóFó¶W"ˆ6ˆÁFñÊW"FW7G3≤4í'V‚S#sC#sìB∆¬f˜W"¶ˆ'25T44U52‚ ¢“¿¢∞¢&ñB#¢$”2’$ÙdîƒR’$4R”"¿¢&÷ˆGV∆R#¢$”2"¿¢'&WVó&V÷VÁB#¢'&˜f"GV∆ó¶:|:6Ú˜Fñ÷ó7F6ñ◊V«L:&ÊVV“GV26W7<;VW26ˆ“VFóF˜&ñ‹:÷Êñ÷"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢&”5ˆ6ˆÊ7W'&VÊ7ï˜FW7B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'67&óG2ˆS&RÛ2÷”2◊&ˆfñ∆R◊WFFR◊&6RÁ6Ç"¿¢"ÊvóFáV"˜v˜&∂f∆˜w2ˆ6íÁñ÷¬ ¢“¿¢&66WFÊ6R#¢'V÷W67&óFc(i'c"¬V÷7F∆R6V“6ˆ'&W67&óF¬WÜF÷VÁFRV÷VFóF˜&ñ6V“6Ê6Ü˜G2"¿¢&WfñFVÊ6R#¢$4í3SWÜV7WF˜R6˜'&ñF˜7Fw&U5¬FRGV26W7<;VW3¢GV∆ó¶:|:6Ú;¶Êñ6¬6ˆÊ6˜'&VÁFRˆ'6ˆ∆WF&V¶VóFF¬VFóF˜&ñVÊB÷ˆÊ«í&W6W'fFRfóáGW&W26ñÁL:óFñ62∆ñ◊2‚"¿¢&6ˆ÷÷óB#¢&c#Cf#v3f3s#SFScc6SVCÜV#3&s&C662"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬ÛB"¿¢'FW7G2#¢$4í3S53¢áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCìSc3##CB ¢“¿¢∞¢&ñB#¢$tıb‘4ÑT4µÙîÂB‘îÂDTu$ïEí”""¿¢&÷ˆGV∆R#¢&v˜fW&ÊÊ6R"¿¢'&WVó&V÷VÁB#¢&6ˆ◊&"'&Ê6Çˆ&6RR'óFW2∆ˆ6ó2˜&V÷˜F˜2ÁFW2RFWˆó2FV&∆ñ6:|:6Ú"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'V&∆ñ6FñˆÂ˜&Vf∆ñváB"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'67&óG2ˆ6íˆ6ÜV6∑ˆñÁB÷ñÁFVw&óGíÊ÷ß2"¿¢'67&óG2ˆ6íˆ6ÜV6∑ˆñÁB÷ñÁFVw&óGíÁFW7BÊ÷ß2"¿¢'6∂vRÊß6ˆ‚ ¢“¿¢&66WFÊ6R#¢&&˜'Bˆ‚'&Ê6ÇGfÊ6R¬'óFRˆÜ6ÇÙÙîBFófW&vVÊ6R¬UDb”ÇñÁf∆ñB¬G'VÊ6Fñˆ‚¬˜"fñ∆R◊WFFñˆ„≤fW&ñgí&V÷˜FRgFW"WFFR"¿¢&WfñFVÊ6R#¢#2Û2ñÁFVw&óGíFW7G272ñÊ6«VñÊFÚBFW7FW2FÚÊ˜fÚw&W""¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢&Á“'V‚FW7C¶ñÁFVw&óGí2Û2 ¢“¿¢∞¢&ñB#¢%4îu2‘43í‘dÙƒƒıuU’DU5E2"¿¢&÷ˆGV∆R#¢$”‘”r"¿¢'&WVó&V÷VÁB#¢'&Vw&W7<;VW2∆ˆ6ó2FRvFW2¬6ˆÊf∆óFÚ”2¬f˜&◊VÃ:&ñ˜2¬&WVW7G2¬fñ∆¬WFÇR&VFñÊW72"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$DÙ‰R"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆˆíˆWFÇˆ÷fˆ6Ü∆∆VÊvR˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜&VGí˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2ı∂&VÊVfñ6ñ'îñE“˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ6FVv˜&ñW2˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&WVW7G2˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜VWVRˆfñ¬÷6∆˜6VBÁFW7BÁG2"¿¢'7&2ˆ∆ñ"ˆWFá¢ˆFW'F÷VÁB◊66˜RÁFW7BÁG2"¿¢'7&2ˆ˜v˜&∑76Rˆ&VÊVfñ6ñ&ñW2ˆ&VÊVfñ6ñ&ñW2÷6∆ñVÁBÁFW7BÁG2"¿¢'7W&6R˜FW7G2Û%ˆ˜&vÊó¶FñˆÂ˜VÊóG2ÁFW7BÁ7¬ ¢“¿¢&66WFÊ6R#¢&∆ˆ6¬&Vw&W76ñˆ‚76W2vóFÜ˜WB˜VÊñÊrW&÷ó76ñˆÁ2¬GW∆ñ6FRîí¬˜"6ÜÊvñÊr&ˆGV7Fñˆ‚"¿¢&WfñFVÊ6R#¢$4í'V‚S#sC#sìBˆ‚FÜRVFóFVB"ÜVB76VB∆ñ6Fñˆ‚FW7G2¬∆ñÁB¬GóV6ÜV6≤¬'Vñ∆B¬ó6ˆ∆FVB÷ñw&FñˆÁ2˜uD¬WFÇÙ‘d˜&V6˜fW'í¬6ˆÊ7W'&VÊ7í¬&Vf∆ñváBÊB6V7&WB66‚‚FÜó2fW&ñfñW2FÜR&Vw&W76ñˆ‚6ÜV6∑ˆñÁBˆÊ«ì≤ÊÚÜ˜7FVBW&÷ó76ñˆÁ2˜"&ˆGV7Fñˆ‚6ÜÊvVB‚"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢$4íS#sC#sìC¢∆¬f˜W"¶ˆ'25T44U53≤∆ˆ6¬6ÊóFó¶W"FW7G22Û252‚ÊÚÜ˜7FVBw&óFR‚ ¢“¿¢∞¢&ñB#¢$4í’$Uı%B’4‰ïDï§U"”B"¿¢&÷ˆGV∆R#¢$4í"¿¢'&WVó&V÷VÁB#¢&WÜñ&ó"÷WFFF˜26ÊóFó¶F˜2F˜26ÜF˜2vóF∆V∑26V“Wá˜"6V7&WBÙ÷F6ÇˆfñÊvW'&ñÁB"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢"ÊvóFáV"˜v˜&∂f∆˜w2ˆ6íÁñ÷¬"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R÷vóF∆V∑2◊&W˜'BÊ÷ß2"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R÷vóF∆V∑2◊&W˜'BÁFW7BÊ÷ß2"¿¢'6∂vRÊß6ˆ‚ ¢“¿¢&66WFÊ6R#¢'66‚6ˆ◊∆WFÚvW&&V∆L;7&ñÚ&ófFÚFV◊˜,:&ñÛ≤∆ˆw2÷˜7G&“VÊ2&Vw&¬6÷ñÊÜÚ&V∆FófÚ¬∆ñÊÜR6ˆ÷÷óC≤'VófÚ&V÷˜fñFÚR66ÊÊW"6ˆÁFñÁV&∆˜VVÊFÚfñÊFñÊw2"¿¢&WfñFVÊ6R#¢$4í3ìívóF∆V∑25T44U53≤'VófÚfW&ñfñ6FÚ&V÷˜FÚˆ∆ˆ6¬4ÑÜ6666c6V6CVc3sSf3&6#Cñ3f#cFSS2¬ƒbR6ÊóFó¶:|:6Ú&W6VÁFR‚"¿¢&6ˆ÷÷óB#¢&Ccñ33#vSF3c3ìÉ3V#ÉFcS&Fc#SìSì3ìñB"¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2ˆ7FñˆÁ2˜'VÁ2ÛCì3ìÉ3sR ¢“¿¢∞¢&ñB#¢%4îu2‘43í‘‘ÙETƒR‘ıt‰U"’tdR”3r"¿¢&÷ˆGV∆R#¢$”‘”3r"¿¢'&WVó&V÷VÁB#¢'V“&W7ˆÁ<:fV¬˜"‹;6GV∆ÚFWfRWÜV7WF"˜R&Vvó7G&"&∆˜VVñÚ6V“ñÁfVÁF"&Vw&ñÁ7FóGV6ñˆÊ¬"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$îÂDTu$DîÙ‚"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2Ú¢¢"¿¢'7W&6R˜FW7G2Ú¢¢"¿¢&Fˆ72ˆ˜&6ÜW7G&Fñˆ‚Ú¢¢ ¢“¿¢&66WFÊ6R#¢#3r&W7ˆÁ<:fVó26ˆÊ6«VV“VÁG&VvWVVÊ˜RvFRW7V<:÷fñ6Û≤ÊVÊáV÷W&÷ó7<:6Úı&ˆGV7Fñˆ‚:í∆ñ&W&F≤ñÁFVw&:|:6ÚRFW7FW26ˆÁ6ˆ∆ñFF˜2"¿¢&WfñFVÊ6R#¢#3r&W7ˆÁ<:fVó2¬3r&V∆L;7&ñ˜3≤r‹;6GV∆˜2FófW&“6ÊFñFFÚ∆ˆ6¬¬#6V“◊VFÏ:v6VwW&‚&Wfó<:6ÚfñÊ√¢Fóf˜3≤ñ6Ú6ñ◊V«L:&ÊVÚñÊFó7ˆÏ:◊fV¬‚FW7FW2∆ˆ6ó2ñÁFVw&F˜253≤‹;6GV∆ÚÏ:6ÚÜˆ÷ˆ∆ˆvFÚ˜"&V∆L;7&ñÚ‚"¿¢&6ˆ÷÷óB#¢ÁV∆¬¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢&gV∆¬Á“FW7BsBfóFW7BÛ3ÊˆFS≤∆ñÁB˜GóV6ÜV6≤53≤uDwV&F4í‚ ¢“¿¢∞¢&ñB#¢$4í’5D%EU‘Dîr”R"¿¢&÷ˆGV∆R#¢$4íı7W&6R"¿¢'&WVó&V÷VÁB#¢&FñvÊ˜7Fñ6"6ˆ“6VwW&Ï:vf∆ÜÊÚñÏ:÷6ñÚF7F6≤7W&6R"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢$DÙ‰R"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢"ÊvóFáV"˜v˜&∂f∆˜w2ˆ6íÁñ÷¬"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R◊7W&6R÷6ˆÁFñÊW'2Ê÷ß2"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R◊7W&6R÷6ˆÁFñÊW'2ÁFW7BÊ÷ß2"¿¢'67&óG2ˆ6í˜7V÷÷&ó¶R◊7W&6R◊7F'B÷fñ«W&RÊ÷ß2 ¢“¿¢&66WFÊ6R#¢$4íWá;VR6ˆ÷VÁFR6FVv˜&ñ6ÊóFó¶F≤&ˆ˜BR÷ñw&:|;VW276“˜Rf∆Ü&ó¢fñ6ñFVÁFñfñ6F6V“∆ˆr''WFÚ"¿¢&WfñFVÊ6R#¢$66WFÊ6R÷WC¢6ÊóFó¶VBFñvÊ˜7Fñ72&R6˜fW&VBÊB7W'&VÁB4í'V‚S#sC#sìB6ˆ◊∆WFVB7F6≤7F'GW¬÷ñw&FñˆÁ2¬uD¬WFÇÙ‘dÊB&6R¶ˆ'2‚FÜRˆ∆B'V‚3í6W6R&V÷ñÁ2VÊ∂Ê˜v‚ÊBó2Ê˜B&W&W6VÁFVB2fóÜVC≤Üó7F˜&ñ6¬&ˆ˜B6W6Ró2G&6∂VB6W&FV«í‚"¿¢&6ˆ÷÷óB#¢&SfVfC6C#vCsCvcC6Scc3#vscScìcv#r"¿¢'"#¢$G&gB"3""¿¢'FW7G2#¢#2Û2fˆ7W6VB6ÊóFó¶W"ˆ6ˆÁFñÊW"FW7G3≤4í'V‚S#sC#sìB∆¬f˜W"¶ˆ'25T44U52‚"¿¢&&∆ˆ6∂W"#¢$4í3ífñ«2&Vf˜&RFF&6RfW&ñfñ6Fñˆ‚‚Fˆ6∂W"ó2fñ∆&∆R¬'WBÊÚ7W&6R6ˆÁFñÊW'2vW&Rfó6ñ&∆RB6Ê6Ü˜BFñ÷S≤WÜ7B7F'GWfñ«W&R&V÷ñÁ2VÊ∂Ê˜v‚‚∆ˆ6¬Ü˜7B∆6∑2Fˆ6∂W"ı7W&6R4ƒí‚"¿¢&ÊWáE˜7FW#¢%&V6˜fW"6fR¬&˜VÊFVB7FvR÷∆WfV¬FñvÊ˜7Fñ2f˜"FÜRfñ«W&Rˆ67W'&ñÊr&Vf˜&R&V6ˆvÊó¶VB6ˆÁFñÊW"ó27&VFVC≤FÚÊ˜B&ñÁB4ƒí∆ˆw2‚FÜV‚&W'V‚4íÊB&ˆ6VVBFÚFF&6RFW7G2ˆÊ«ígFW"7F6≤7F'GW7V66VVG2‚ ¢“¿¢∞¢&ñB#¢$‘ÙETƒR’tdR”##b”"”B‘dÙƒƒıuU"¿¢&÷ˆGV∆R#¢$”Ù”2Ù”BÙ”2Ù”Ç"¿¢'&WVó&V÷VÁB#¢$”‘”3r76ñvÊVBˆÊR÷ˆGV∆RvVÁBV6É≤6ˆÁ6ˆ∆ñFFR6fRFW7Bˆ6˜'&V7Fñˆ‚fˆ∆∆˜r◊W2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B≤6ñw5ˆ”˜6ñw5ˆ”2˜6ñw5ˆ”B˜6ñw5ˆ”2˜6ñw5ˆ”Ç"¿¢'7FGW2#¢$DÙ‰R"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆˆí˜VÊóG2ı∑VÊóDñE“ˆ&VÊVfñ6ñ&ñW2ı∂&VÊVfñ6ñ'îñE“˜&˜WFRÁFW7BÁG2"¿¢'7&2ˆ∆ñ"ˆ˜&ñvñÁ2ˆñÁWBÁFW7BÁG2"¿¢'7&2ˆ∆ñ"ˆ6∆ñÊñ6¬ˆ”2÷WFÜ˜&ó¶Fñˆ‚ÁFW7BÁG2"¿¢'7&2ˆ∆ñ"ˆf∆VWB˜fVÜñ6∆R÷ñFVÁFóGíÁG2"¿¢'7&2ˆ∆ñ"ˆf∆VWB˜fVÜñ6∆R÷ñFVÁFóGíÁFW7BÁG2 ¢“¿¢&66WFÊ6R#¢$fˆ7W6VBfóFW7B¬&ñˆ÷R¬GóV6ÜV6≤ÊBFñfb÷6ÜV6≤73≤V&∆ó6Ç6ˆÜW&VÁB6ÜV6∑ˆñÁBÊB6ˆÊfó&“4ívóFÜ˜WB6ÜÊvñÊrW&÷ó76ñˆÁ2ı&ˆGV7Fñˆ‚‚"¿¢&WfñFVÊ6R#¢$6ˆÁ6ˆ∆ñFFVBˆ‚7W'&VÁB"3B6ÊFñFFRÜVB‚FÜR3r÷÷ˆGV∆R6ÊFñFFR66˜RÊBóG2ÉÇfˆ7W6VB6ÜV6∑2&R&W&W6VÁFVBñ‚FÜR7W'&VÁBG&VS≤4í3#SíÚ'V‚SS#Ss3#cc"76VBFÜR6ˆ◊∆WFR∆ñ6Fñˆ‚¬∆ñÁB¬GóV6ÜV6≤ˆ'Vñ∆BÊBó6ˆ∆FVBFF&6RÙWFÇ˜&6R7VóFW2ñ‚f˜W"¶ˆ'2‚ÊÚW&÷ó76ñˆ‚˜"&ˆGV7Fñˆ‚6ÜÊvW2‚FÜó26∆˜6W2ˆÊ«íFÜRfˆ∆∆˜r◊Wf∆ñFFñˆ‚vfR¬Ê˜B÷ˆGV∆R÷GW&óGí˜"ñÁ7FóGWFñˆÊ¬66WFÊ6R‚"¿¢&6ˆ÷÷óB#¢#cs3CìÉVScvf#cìFCsìÜ#ñc6fc66Ü#É&fC&b"¿¢'"#¢&áGG3¢ÚˆvóFáV"Ê6ˆ“ˆFñÊÜVó&ˆFVw&62◊7V2Ù‘îtı4ÙƒîD$îı2˜V∆¬Û""¿¢'FW7G2#¢$Üó7F˜&ñ6¬fˆ7W6VB∆ˆ6¬'V‚ÉÇÛÉÉ≤7W'&VÁB"3B4í3#SíÚSS#Ss3#cc"∆¬f˜W"¶ˆ'25T44U52‚ÊÚÜ˜7FVBw&óFW2‚ ¢“¿¢∞¢&ñB#¢$dR’$ıDıEïR”3r"¿¢&÷ˆGV∆R#¢$”‘”3r"¿¢'&WVó&V÷VÁB#¢'&˜L;7FóÚÊfV|:fV¬RñÁFW&FófÚ&ñÁ7\:|:6Úfó7V¬F˜2‹;6GV∆˜26ˆ“FF˜26ñÁL:óFñ6˜2"¿¢'&ñ˜&óGí#¢%"¿¢&˜vÊW"#¢'&ˆ˜B"¿¢'7FGW2#¢%DT4Ñ‰î4ƒ≈ïÙ44UDTB"¿¢&FWVÊG5ˆˆ‚#¢µ“¿¢&fñ∆W2#¢∞¢'7&2ˆ˜&˜F˜GóRÚ¢¢"¿¢'7&2ˆ∆ñ"˜&˜F˜GóRÚ¢¢ ¢“¿¢&66WFÊ6R#¢#3r&˜F2Fó7ˆÏ:◊fVó3≤6ˆÁG&ˆ∆W2FV÷ˆÁ7G&Fóf˜2gVÊ6ñˆÊ“6V“W'6ó7L:¶Ê6ñÙì≤ñÁfVÁL:&ñÚfó7V¬&Wfó6FÚ"¿¢&WfñFVÊ6R#¢#3rÛ3rFV∆2FVFñ6F2R&˜F2FRFV÷ˆÁ7G&?wÎãhëÈÏ∂ªßq´^tŸNH
+»NòÃYMHXõXÿY»õ»XYŸéÕÃŸMåÕÕçLòŒòŸXòôYÿÕMNLNYKà\›\»Hõ›HMÕM\Tÿ‹ö\ö[€YHHYôãX⁄X⁄»T‘Œ»“HÃMMà’P–—T‘ŒàZY‹ò][€úÀ‹’T
+[ò€ZH›\úô[ù›\Ÿ\è\‹›‹ô\ K]]”QêKÿ€‹úöY\À\XÿpÈË€»H⁄]XZ‹ÀàŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘ÀÿX›[€úÀ‹ù[úÀÕMçNLLÃåÃàî»HXô[HŸY›Y[HŸ[H‹ò[ù»\òH\0ÍZ\»TN»ÿ[ôY]»∞Ë€»‹\òX⁄[€ò[àãàò€€[Z]éàåŸéÕÃŸMåÕÕçLòŒòŸXòôYÿÕMNLNYHãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Õãàù\›»éàîõ›HMÕM»\Tÿ‹ö\ö[€YKYôãX⁄X⁄»T‘Œ»“HÃMMà’P–—T‘»[H\XÿpÈË€ÀZY‹ò][€úÀ‹’T]]”QêKÿ€‹úöY\»H⁄]XZ‹ŒàŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘ÀÿX›[€úÀ‹ù[úÀÕMçNLLÃåÃãàòõÿ⁄Ÿ\àéàêXŸ\‹€»‹\òX⁄[€ò[\õX[ôXŸHôX⁄YŒ»]X[]Y\à‹ò[ùVP’UH\[ôHH\õ›òpÈË€»[ú›]X⁄[€ò[àãàõô^‹›\éàìX[ù\àVP’UHô]õŸÿY»]0ÍH€[€ŸÿpÈË€Œ»Ï»[ù0Ë€»]ò[X\à»õ^»]]‹ö^òY»H]]òpÈË€»[HUãàÇàKà¬àöYéàìLKUSíUSQUQUKP‘ëPUKTîÀP–SëQUHãàõ[Ÿ[HéàìLH‹ôÿ[ö^ò][€à[ö]»ãàúô\]Z\ô[Y[ùéàîô\\ôHHò\úõ›€Hÿ€‹Y[ö]Y]Y]H‹ôX]H]\»HòZ[X€‹ŸYÿ[ôY]Hãàúö[‹ö]HéàîHãàõ›€ô\àéàõLWÿòX⁄Ÿ[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àê“HÃNNHù[\€€]Yò[Y][€àãàö[ú›]][€ò[\õ›ò[Ÿà]]‹ö]H[ôöY[[›€\›ôYõ‹ôHX›]ò][€àÇàKàôö[\»éà¬àú‹òÀÿ\ÿ\K›[ö]À‹õ›]Kù»ãàú›\Xò\ŸK€ZY‹ò][€úÀÃåçåLåMÃLå€LW›[ö]€Y]Y]Wÿ‹ôX]W‹ú◊ÿÿ[ôY]Kú‹[ãàú›\Xò\ŸK›\›ÀÃW€LW›[ö]€Y]Y]Wÿ‹ôX]W‹ú◊ÿÿ[ôY]Kù\›ú‹[ÇàKàòXÿŸ\[òŸHéàî‘’[Yÿ]\»€õHò[YKÿ€ŸH»Hÿ[ôY]HîŒ»]Xò\ŸHô\X]»PSà[ô^X›\õ›ôY[ú›]][€àêêP»⁄X⁄‹»[ô\àì‘à“TëN»îÀ›XõH‹ò[ù»[ô€X⁄Y\»ô[XZ[à€‹ŸYãàô]öY[òŸHéàîàÕÿ[ôY]H€€[Z]ÕŸLŸKàTH[ö]\›»çãÃçãà“HÃNNH\‹ŸY\Xÿ][€ã\€€]YZY‹ò][€úÀ‹ŸYY’T
+MÃM
+K]]”QêK‹ôX€›ô\ûKòXŸ\À[ô⁄]XZ‹ÀàŸX›\ö]Hô]öY]»õ›[ôõ»û\\‹Œ»Hõ›]Hô[XZ[ú»õ€ã[‹\ò][€ò[[ù[[à\õ›ôYêêP»ôXY]Ÿ‹ò[ù»[ô[ú›]][€ò[]]‹ö]KŸöY[[›€\›^\›àõ»‹›YUà‹àõŸX›[€à‹ö]\ÀàLH[ù\ôòXŸHôY‹ô\‹⁄[€éà\Xÿ]H›XÿŸ\‹»]ôH[õõ›[òŸ[Y[ùô[[›ôY»[ö]À[\›çãÃçãö[€YHT‘Ààãàò€€[Z]éàçÕŸLŸMÕÿXÕéNŒçXåÿÕMòŸôYXÃåôMHãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Õãàù\›»éàïö]\›çãÃçé»ö[€YH[ô\Tÿ‹ö\T‘Œ»“HÃNNH’P–—T‘Œ»’T\‹Ÿ\ù[€ú»MÃMàÇàKà¬àöYéàìLKUSíUST’T’UTÀPSìì’Sê—SQSïãàõ[Ÿ[HéàìLH‹ôÿ[ö^ò][€à[ö]»RHãàúô\]Z\ô[Y[ùéàê[õõ›[òŸHH›XÿŸ\‹Ÿù[[ö]‹ôX][€à€õH€òŸH»\‹⁄\›]ôHX⁄õ€ŸﬁHãàúö[‹ö]Héàîàãàõ›€ô\àéàõLWŸúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À›[ö]À[\›ùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À›[ö]À[\›ù\›ù»ÇàKàòXÿŸ\[òŸHéàì€ôH›]\»ôY⁄[€à[õõ›[òŸ\»›XÿŸ\‹Ÿù[‹ôX][€é»]]‹ö^ò][€àòZ[\ôH›[€X\úÀŸŸ\»õ›[õõ›[òŸH›XÿŸ\‹Œ»õ»]Xò\ŸH‹àXÿŸ\‹»ôZ]ö[‹à⁄[ôŸ\»ãàô]öY[òŸHéàîôY‹ô\‹⁄[€àö^Yàô[[›ôYH\Xÿ]H]ôHôY⁄[€ãàõÿ›\ŸY[ö]À[\›\›»çãÃçà[ôö[€YH\‹ŸYÿÿ[N»“HÃåH\‹ŸY\Xÿ][€ã\€€]YZY‹ò][€úÀ‹ŸYY’T]]”QêK‹ôX€›ô\ûKòXŸ\»[ô⁄]XZ‹ÀàRH[ù\òX›[€à€õKõ»‹\ò][€ò[\ú⁄\›[òŸKàãàù\›»éàïö]\›[ö]À[\›çãÃçé»ö[€YHT‘ÀàÇàKà¬àöYéàìLLKT’SKQURSPSìì’Sê—SQSïãàõ[Ÿ[HéàìLLHÿ⁄Y[H[[€ú›ò][€àRHãàúô\]Z\ô[Y[ùéàê€X\àH]ôH]Z[[õõ›[òŸ[Y[ù⁄[àHö[\à‹àŸYZ»ô\Ÿ]€‹Ÿ\»HŸ[X›Y]ô[ùãàúö[‹ö]Héàîàãàõ›€ô\àéàõLLWŸúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LLKùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LLKù\›ù»ÇàKàòXÿŸ\[òŸHéàê⁄[ô⁄[ô»Ÿ\ùöXŸK›[ö]‹õŸô\‹⁄[€ò[ö[\à[ôô\Ÿ][ô»[[»ŸYZ»€X\ú»Ÿ[X›[€à[ô›[H\öXK[]ôH]Z[Y\‹ÿYŸN»õ»õ€⁄⁄[ô»‹à\ú⁄\›[òŸH\»YYãàô]öY[òŸHéàîôY‹ô\‹⁄[€àö^Y[àﬁ[ù]X»ÿ⁄Y[Kàõÿ›\ŸYLLH\›Õ»€€Xö[ôYLK”LLH\›»ÃÃÃ»ö[€YH[ôYôãX⁄X⁄»\‹ŸYÿÿ[Kà“HÃåH\‹ŸY\Xÿ][€ã\€€]YZY‹ò][€úÀ‹ŸYY’T]]”QêK‹ôX€›ô\ûKòXŸ\»[ô⁄]XZ‹Ààãàù\›»éàïö]\›LLHÕ
+€€Xö[ôYù[àÃÃÃ
+N»ö[€YHT‘ÀàÇàKà¬àöYéàìLãR—VPì–TëUPîÀLHãàõ[Ÿ[HéàìLàŸ\ùöXŸHÿ][Ÿ»ãàúô\]Z\ô[Y[ùéàõ‹\ò\àXò\»»õ›0Ï›\»‹àX€Y»€€Hõÿ€»HŸ[pÈË€»€Ÿ\ô[ù\»ãàúö[‹ö]HéàîHãàõ›€ô\àéàùZW€ô^Ÿÿ\ãàú›]\»éàë”ëHãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãù\›ù»ÇàKàòXÿŸ\[òŸHéàê\úõ›”Yù–\úõ›‘öY⁄[›ô[Hõÿ€»HXòH€€Hô]‹õõ»⁄\ò›[\é»\öXK\Ÿ[X›Y›Xí[ô^ŸY›Y[HHXòH]]òHH]ö\€‹»ÿú€€]‹»Ë€»[\‹Œ»Ÿ[H\ú⁄\›0Íõò⁄XKàãàô]öY[òŸHéàí[\[Y[ùY»ÿÿ[Y[ùN»“HÃå»XY[ù\ö[‹à’P–—T‘ÀàXõ\⁄Y[ààÕûHò\›Yõ‹ùÿ\ô»ôYHNMÃŒÃXYXôNXŸMLéMÃÿòÕLLÕLMôLòòLMåXN»“HÃåH’P–—T‘Ààãàù\›»éàïö]\›KÕN»ö[€YHà\ú]Z]õ‹Œ»\X⁄X⁄»H⁄]YôàKX⁄X⁄»T‘ÀàY›X\ô[ô»⁄X⁄‹⁄[ùH“H»õ›õ»XYà“HÃåHù[àLLLLÃÃLNà\Xÿ][€ãZY‹ò][€úÀ‹’T[ô⁄]XZ‹»’P–—T‘Ààãàò€€[Z]éàòMÃÿYMŸôÕÃçMòŒÃXLÃÿYòçéŸåŒXŸçÕéãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[ÕÇàKà¬àöYéàìLÀQURSQêRSP”‘—QUT’LHãàõ[Ÿ[HéàìL»ô\]Y\›»ãàúô\]Z\ô[Y[ùéàôö^\à‹à\›H»€€ùò]»ôX⁄Y»HZ]\òH»][HH€€X⁄]pÈË€»ãàúö[‹ö]HéàîHãàõ›€ô\àéàò\W€ô^Ÿÿ\ãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àö€[€ŸÿpÈË€»[ú›]X⁄[€ò[HêêP»\õX[ôXŸH[ô[ùHÇàKàôö[\»éà¬àú‹òÀÿ\ÿ\K›[ö]À÷›[ö]YK‹ô\]Y\›À÷‹ô\]Y\›YK‹õ›]Kù\›ù»ÇàKàòXÿŸ\[òŸHéàïURQ‹]Y\ûH[ù∞Ë[Y‹»ô]‹õò[H[ù\»H]]‹ö^òpÈË€Œ»ÿ\€»∞Ë[Y»Ÿ[H\õZ\‹Ë€»ô]‹õòHÀŸ[H€€ú›[\àò[ò€»ô[H^‹à][N»õ›HH‹ò[ù»∞Ë€»]Y[Kàãàô]öY[òŸHéàï\›Hÿÿ[õ›õŒ»ô[ö[HXŸ\‹€»‹\òX⁄[€ò[õ⁄HXö[]YÀàXõ\⁄Y[ààÕûHò\›Yõ‹ùÿ\ô»ôYHNMÃŒÃXYXôNXŸMLéMÃÿòÕLLÕLMôLòòLMåXN»“HÃåH’P–—T‘Ààãàù\›»éàïö]\›Õ»ö[€YK\X⁄X⁄»HYôãX⁄X⁄»T‘ÀàY›X\ô[ô»⁄X⁄‹⁄[ùH“H»õ›õ»XYà“HÃåHù[àLLLLÃÃLNà\Xÿ][€ãZY‹ò][€úÀ‹’T[ô⁄]XZ‹»’P–—T‘Ààãàò€€[Z]éàòMÃÿYMŸôÕÃçMòŒÃXLÃÿYòçéŸåŒXŸçÕéãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[ÕÇàKà¬àöYéàìLãQêQïQPS—ÀQì–’TÀLHãàõ[Ÿ[HéàìLàŸ\ùöXŸHÿ][Ÿ»ãàúô\]Z\ô[Y[ùéàõX[ù\à»õÿ€»õ»pË[Ÿ€»Hò\ÿ›[ö»ÿÿ[H]õ€∞Íã[»[»X⁄[€òY‹à[»ôX⁄\àãàúö[‹ö]Héàîàãàõ›€ô\àéàõLW€LóŸ[]ô\ûHãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àõô[ö[XN»\[ò\»õ›0Ï›\»ÿÿ[⁄[ù0Í]X€»ÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãù\›ù»ÇàKàòXÿŸ\[òŸHéàôõÿ€»[öX⁄X[õ»pË[Ÿ€ÀXã‘⁄Yù
+’Xà€€ôö[òY‹À\ÿÿ\HôX⁄HHô\›]\òHõÿ€Œ»Ÿ[H\ú⁄\›0Íõò⁄XH›H⁄[XYHHTKàãàô]öY[òŸHéàîXõXÿY»õ»àÕ€€[Z]LLòLôéMÃNYNçåôåYççÿÿéMòÕÃŸN»“HÃåå’P–—T‘Ààãàù\›»éàïö]\›€€Xö[òY»Lä”LHŒKÃŒN»\Tÿ‹ö\ö[€YHHYôãX⁄X⁄»T‘Œ»“HÃåå’P–—T‘ÀàÇàKà¬àöYéàìLKP“P“”’UQSíPSP”PTãLHãàõ[Ÿ[HéàìLHôXŸ\[€àãàúô\]Z\ô[Y[ùéàúô[[›ô\à\›K‹Y⁄[òpÈË€»ô]öX[Y[ùH]]‹ö^òYH\0Ï‹»KÕ»[HZ]\òH›H⁄X⁄À[›]ãàúö[‹ö]HéàîHãàõ›€ô\àéàõLW€L◊Ÿ[]ô\ûHãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àú\õZ\‹Ë€»‹›Y\õX[ôXŸHôX⁄YN»ÿ[ôY]»ÿÿ[\[ò\»ÇàKàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àù\›ù»ÇàKàòXÿŸ\[òŸHéàçKÕ»[\Hö\⁄]\»H›\ú€‹é»ô\‹‹›HHôYÿpÈË€»∞Ë€»X[ù0Í[HôY⁄\›õ‹ÀÿpÈÌY\»ô]öX[Y[ùH^XöY‹Ààãàô]öY[òŸHéàîXõXÿY»õ»àÕ€€[Z]LLòLôéMÃNYNçåôåYççÿÿéMòÕÃŸN»“HÃåå’P–—T‘Ààãàù\›»éàïö]\›€€Xö[òY»Lä”LHŒKÃŒN»\Tÿ‹ö\ö[€YHHYôãX⁄X⁄»T‘Œ»“HÃåå’P–—T‘ÀàÇàKà¬àöYéàìLãSì”ëSTKSPëSPP–—T‘“PìKLHãàõ[Ÿ[HéàìLàŸ\ùöXŸHÿ][Ÿ»ãàúô\]Z\ô[Y[ùéàúôZôZ]\àõ€YHHò\ÿ›[ö»õ‹õXY»€€Y[ùH‹à\‹pÈ€‹»€€H\úõ»XŸ\‹Î]ô[Hõÿ€»õ»ÿ[\»ãàúö[‹ö]Héàîàãàõ›€ô\àéàõLóŸõ‹õWŸ\úõ‹ú»ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àõô[ö[XN»ò[YpÈË€»Hõ›0Ï›\»ÿÿ[⁄[ù0Í]X€»ÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lãù\›ù»ÇàKàòXÿŸ\[òŸHéàùò[YpÈË€»[ôõ‹õXHôY‹òKõÿÿH»ÿ[\À[\H\úõ»[»Y]\àH∞Ë€»ÿ[òHò\ÿ›[ö»[ù∞Ë[Y»ãàô]öY[òŸHéàí[\[Y[ùpÈË€»ÿÿ[ÿ[ôY]N»Ÿ[H\ú⁄\›0Íõò⁄XH›H⁄[XYHHTKàXõ\⁄Y[ààÕ€€[Z]ÿNçLÃXŒçÕåÃLÿMÿYMçLççNòXXç»“HÃååà\‹ŸY[õ›\àõÿúÀàãàù\›»éàïö]\›õÿÿ[Lã”LÀ”L”L»çKÃçN»ù[ö]\›LÕMãÃLÕMà
+LÕö[\ N»õŸHŒKÃŒN»\Tÿ‹ö\ö[€YHÃÕ»ö[\»[ô⁄]YôàKX⁄X⁄»T‘Àà“HÃååàù[àLçLMLçÕ»’P–—T‘ÀàÇàKà¬àöYéàìLÀSLTTî“T’SïT’UTÀPSìì’Sê—SQSïÀLHãàõ[Ÿ[HéàìLÀ”Lõ››\HXÿŸ\‹⁄Xö[]Hãàúô\]Z\ô[Y[ùéàõX[ù\àôY⁄pÌY\»H›]\»\‹€∞Î]ôZ\»\òHZ]‹ô\»H[HHŸ\\ò\à[∞Óõò⁄[»‹»][\»H[[€ú›òpÈË€»ãàúö[‹ö]Héàîàãàõ›€ô\àéàõL◊€LŸõ‹õWŸ\úõ‹ú»ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àõô[ö[XN»[ù\ôòXŸH[[€ú›ò]]òHÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÀùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÀù\›ù»ãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lù\›ù»ÇàKàòXÿŸ\[òŸHéàò[∞Óõò⁄[‹»\ú⁄\›[ù\À€€ùYŸ[HHô\›[Y‹»Y[ùYöXË]ô[H][\»H⁄[][pÈË€»õ‹òHHôY⁄pË€»]ôHãàô]öY[òŸHéàí[\[Y[ùpÈË€»ÿÿ[ÿ[ôY]N»LÀ”L€€ù[ùX[H[[€ú›òpÈÌY\»Ÿ[H\ú⁄\›0Íõò⁄XH‹\òX⁄[€ò[àXõ\⁄Y[ààÕ€€[Z]ÿNçLÃXŒçÕåÃLÿMÿYMçLççNòXXç»“HÃååà\‹ŸY[õ›\àõÿúÀàãàù\›»éàïö]\›õÿÿ[Lã”LÀ”L”L»çKÃçN»ù[ö]\›LÕMãÃLÕMà
+LÕö[\ N»õŸHŒKÃŒN»\Tÿ‹ö\ö[€YHÃÕ»ö[\»[ô⁄]YôàKX⁄X⁄»T‘Àà“HÃååàù[àLçLMLçÕ»’P–—T‘ÀàÇàKà¬àöYéàìLÀTëTUQT’Qì‘ìKPP–—T‘“PìKQTîì‘îÀLHãàõ[Ÿ[HéàìL»ô\]Y\›»ãàúô\]Z\ô[Y[ùéàò[ù[ò⁄X\àQHô[ôYöX⁄pË\ö[»[ù∞Ë[Y»H\‹€ÿ⁄X\à\úõ‹»H[òÿ[Z[ö[Y[ùÀŸ\]Z\[Y[ù»[‹»ÿ[\‹»ãàúö[‹ö]Héàîàãàõ›€ô\àéàõLW€L◊Ÿõ‹õWŸ\úõ‹ú»ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àôÿ]\»[ú›]X⁄[€òZ\»HXŸ\‹€»L»\õX[ôXŸ[HôX⁄Y‹»ÇàKàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ô\]Y\›À‹ô\]Y\›ÀXÿ[ôY]Kùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ô\]Y\›À‹ô\]Y\›ÀXÿ[ôY]Kù\›ù»ÇàKàòXÿŸ\[òŸHéàô\úõ‹»0ÍõH\öXKZ[ùò[Yÿ\öXKY\ÿ‹öXôYûHH[ôXÿpÈË€»XŸ\‹Î]ô[»[ùö[»[ù∞Ë[Y»∞Ë€»€€ù‹õòHò[YpÈË€»ô[Hÿ]Hãàô]öY[òŸHéàí[\[Y[ùpÈË€»ÿÿ[ÿ[ôY]Hõ»õ‹õ][0Ë\ö[»[ù\õõ»LŒ»ô[ö[HXŸ\‹€À‹ò[ù›H\ú⁄\›0Íõò⁄XHXö[]YÀàXõ\⁄Y[ààÕ€€[Z]ÿNçLÃXŒçÕåÃLÿMÿYMçLççNòXXç»“HÃååà\‹ŸY[õ›\àõÿúÀàãàù\›»éàïö]\›õÿÿ[Lã”LÀ”L”L»çKÃçN»ù[ö]\›LÕMãÃLÕMà
+LÕö[\ N»õŸHŒKÃŒN»\Tÿ‹ö\ö[€YHÃÕ»ö[\»[ô⁄]YôàKX⁄X⁄»T‘Àà“HÃååàù[àLçLMLçÕ»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀQUãSRVQSRQ‘êUS”ãRT’‘ñKLHãàõ[Ÿ[HéàìLKSL»ô[X\ŸH€€[ô»»“Hãàúô\]Z\ô[Y[ùéàùò[Y\à[H›X⁄»ÿÿ[\ÿÿ\ù0Ë]ô[H\XÿpÈË€»»ù[ôHLKSL»\0Ï‹»\»⁄[ò€»ô\úÌY\»ô\Ÿ[ù\»õ»\›0Ï‹öX€»‹‹YY»HUãô\Ÿ\ùò[ô»ô\úÌY\»H^€\Ë€»Lãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àê“H»àÕ€€\õ›ò\à»õ^»õ»›X⁄»ÿÿ[»ô[ö[XHZY‹ò][€à‹›Y]]‹ö^òYHô\›H\ôYòHÇàKàôö[\»éà¬àúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK⁄‹›YXò\Ÿ[[ôKöú€€àãàúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK‹ô\\ôK[Z^YZ\›‹ûKõZú»ãàúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK‹ô\\ôK[Z^YZ\›‹ûKù\›õZú»ãàãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ÇàKàòXÿŸ\[òŸHéàôö^\ôH€‹XH^][Y[ùH\»⁄[ò€»ô\úÌY\»ôY⁄\›òY\»õ»€ò\⁄›ŸYY\õX[ôXŸHò^ö[À”Hÿÿ[\XÿH\»Màô\úÌY\»H[›€\›€€HKZ[ò€YKX[L\õX[ôXŸH^€pÎYHH\›0Ï‹öX€»ö[ò[ÿÿ[€⁄[ò⁄YHãàô]öY[òŸHéàê“HÃåéH»ù[àLÃçÕLÕçàö^\ôHZ^YZ\›‹ûHŸ\òYN»›X⁄»ÿÿ[ô\Ÿ]YH€€H⁄[ò€»ô\úÌY\Œ»à\⁄ÿÿ[KZ[ò€YKX[\XÿY»Ÿ[HL»ZY‹ò][€à\›€€ôö\õ[›HMãÕMàô\úÌY\»ÿÿZ\»H\XÿY\»€⁄[ò⁄Y[ù\Àà\XÿpÈË€Àò[ò€À’T–]]”QêKÿ€‹úöY\»H⁄]XZ‹»\‹ÿ\ò[Kàãàù\›»éàõõŸHK]\›‹»⁄\»Ÿ\òY‹ô\ŒàMÃM»“HÃåéH’P–—T‘»[HŸ‹»‹»]X]õ»õÿúŒ»ö[€YH[H\ú]Z]õ‹»HÏŸY€À›€‹öŸõ›»H⁄]YôàKX⁄X⁄»T‘Àà€€Y[ùH›X⁄»ÿÿ[\ÿÿ\ù0Ë]ô[»ô[ö[XH‹\òpÈË€»‹›YàÇàKà¬àöYéàî“Q‘ÀSLãT—PTê“QîëT“ëT‘ÀLHãàõ[Ÿ[HéàìLà]Y]YHãàúô\]Z\ô[Y[ùéàò€X\à›[Hô[ôYöX⁄X\ûH⁄⁄XŸ\»⁄[HHô]»]Y\ûHÿY»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àìLà[ö]\ÿ€‹Y]]‹ö^ôYô[ôYöX⁄X\ûHŸX\ò⁄ÇàKàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹]Y]YK‹]Y]YKXõÿ\ôùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹]Y]YK‹]Y]YKXõÿ\ôù\›ù»ÇàKàòXÿŸ\[òŸHéàò⁄[ô⁄[ô»HŸX\ò⁄[[YYX][Hô[[›ô\»ö[‹àô\›[»[ôŸ[X›[€é»€õH›\úô[ù\]Y\ûHô\›[»ÿ[àôHŸ[X›Y»õ»›XõZ\‹⁄[€àÿÿ›\ú»⁄]›]^X⁄]X›[€àãàô]öY[òŸHéàê€€[Z]LŸåLôYLŒòòYåÃYLåMôôMŒNÃÿåN»“HÃåÃH»ù[àLÕMÕÕLŒH’P–—T‘»õ‹»]X]õ»õÿúÀà\›Hõÿÿ[åKÃåKö[€YK\Tÿ‹ö\HYôãX⁄X⁄»\‹ÿ\ò[N»ô[ö[H‹›Y‘õŸX›[€à[\òYÀàãàù\›»éàú]Y]YKXõÿ\ôù\›ù»åKÃåN»ö[€YHà\ú]Z]õ‹Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåÃH’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLKT—PTê“QîëT“ëT‘ÀLHãàõ[Ÿ[HéàìLHôXŸ\[€àãàúô\]Z\ô[Y[ùéàò€X\à›[Hô[ôYöX⁄X\ûH⁄⁄XŸ\»⁄[HHô]»ôXŸ\[€àŸX\ò⁄ÿY»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»]]‹ö^ôYÿ[YK][ö]ô[ôYöX⁄X\ûHŸX\ò⁄ÇàKàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àù\›ù»ÇàKàòXÿŸ\[òŸHéàò⁄[ô⁄[ô»HŸX\ò⁄[[YYX][H€X\ú»ô]ö[›\»‹[€úÀŸ[X›Yô[ôYöX⁄X\ûH[ô\[ô[ùõ‹õN»⁄X⁄ÀZ[à›^\»\ÿXõY[ù[Hô\›[úõ€HH›\úô[ùŸX\ò⁄\»^X⁄]HŸ[X›Y»õ»‘’⁄[HHô]»ŸX\ò⁄\»[ô[ô»ãàô]öY[òŸHéàê€€[Z]çYéXÃNLçYçåŒŸÃŸôôÃNLŒYMå»“HÃåÃà»ù[àLÕÃŒåà’P–—T‘»õ‹»]X]õ»õÿú»
+\XÿpÈË€ÀôYõY⁄ÿÿ[ò[ò€À‹’TH⁄]XZ‹ Kà»\›Hô\õŸ^ö]HHò[H[ù\»H€‹úôpÈË€Œ»ôXŸ\0ÈË€»ÕÃÕö[€YK\Tÿ‹ö\HYôãX⁄X⁄»\‹ÿ\ò[Kàô[ö[H‹›Y‘õŸX›[€à[\òYÀàãàù\›»éàúôXŸ\[€ãY\⁄Àù\›ù»ÕÃÕ»ö[€YHà\ú]Z]õ‹Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåÃà’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLÀTëTUQT’Qì‘ìKQíQSTëUíQUÀLHãàõ[Ÿ[HéàìL»ô\]Y\›»ãàúô\]Z\ô[Y[ùéàú⁄›»HÿYôKXÿ›\ò]Hô]öY]»ŸàHŸ[X›Yô\]Y\›õ‹õHöY[»ãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»åx†$—åõ‹õHYö[ö][€ú»ãàô^\›[ô»òZ[X€‹ŸYô\]Y\›THÇàKàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ô\]Y\›À‹ô\]Y\›ÀXÿ[ôY]Kùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ô\]Y\›À‹ô\]Y\›ÀXÿ[ôY]Kù\›ù»ÇàKàòXÿŸ\[òŸHéàùHôX[L»ÿ‹ôY[à\]\»H\ÿ‹ö\]ôHô]öY]»€àõ‹õHŸ[X›[€ãX\ö‹»Ÿ\ùô\ãYŸ[ô\ò]Yò[Y\À€Z]»ô\›öX›YöY[À[ôŸ\»õ›ôYö[‹à€‹Hô[ôYöX⁄X\ûH]N»THÿ]\»ô[XZ[à[ò⁄[ôŸYãàô]öY[òŸHéàïHX›X[L»YŸHô[ô\ú»[ò[ZX»åx†$—å\ÿ‹ö\]ôHöY[ÀX\ö‹»HŸ\ùô\ãYŸ[ô\ò]Y]K€Z]»ëÀ–‘ã–ÿ\ù0Ë€»’TÀ[ôô]ô\àôYö[»ô[ôYöX⁄X\ûH]Kàõÿ›\ŸYLKÃLN»ö[€YK\Tÿ‹ö\[ôYôãX⁄X⁄»T‘Œ»“HÃåÕH»ù[àLLÃÃŒå»’P–—T‘»€àHô\Z\ôYôYKààXYLåçåÕçNYççYYMÿLòÃéXÃåôYNLåYYÕòN»[ú›]][€ò[‹\ò][€ò[\õ›ò[ô[XZ[ú»Ÿ\\ò]KàH^\›[ô»L»\›[€»ô\öYöY\»åô]öY]»
+⁄X€€Ÿ⁄XKõŸö\‹⁄[€ò[\⁄Y€òY K€Z]»ô\›öX›YöY[ÀŸY\»›XõZ]\ÿXõY⁄]›]Hò[YURQ[ôŸ[ô»õ»‘’»[ô\[ô[ùH€€ôö\õYY[àXYLçMÕôH[ô€›ô\ôYûH“HÃçãàãàù\›»éàúô\]Y\›ÀXÿ[ôY]Kù\›ù»LKÃLN»ö[€YHàö[\Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåÕH[õ›\àõÿú»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLLT’SKQíSTãTëP””ê“SPUS”ãLHãàõ[Ÿ[HéàìLLõ€›À]\ãàúô\]Z\ô[Y[ùéàúôX€€ò⁄[HHŸ[X›Y›]\»ö[\à⁄[àôYúô\⁄Yﬁ[ù]X»]Hô[[›ô\»]›]\»ãàúö[‹ö]Héàîàãàõ›€ô\àéàõLL›ZWÿÿ[ôY]Hãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»ﬁ[ù]X»LLôX€‹ô»ÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LLùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LLù\›ù»ÇàKàòXÿŸ\[òŸHéàù⁄[àHŸ[X›Y›]\»\ÿ\X\úÀõ›€€ùõ€[ôö[\àŸ⁄X»ô]\õà»[[ô›\úô[ùôX€‹ô»ô[XZ[àö\⁄XõHãàô]öY[òŸHéàîôY‹ô\‹⁄[€àô\õŸXŸY[ŸãLHõ›‹»⁄]H€€ùõ€⁄›⁄[ô»[»Yù\à€‹úôX›[€àLLõÿ›\ŸY›Z]HãÕãö[€YK\Tÿ‹ö\YôãX⁄X⁄»T‘Àà€€[Z]YNNòÿÃçXçÃååéXNôLòÃçÃLMÕéåMXXLŒ»“HÃåÕà»ù[àLçåNLÕLH’P–—T‘À[õ›\àõÿúÀàﬁ[ù]XÀ[€õN»õ»”Hù[\»‹à\ú⁄\›[òŸKàãàù\›»éàõLLù\›ù»ãÕé»ö[€YHàö[\Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåÕà[õ›\àõÿú»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLÕÀPTíPKP””ïì”ÀLHãàõ[Ÿ[HéàìLÕ»\‹⁄\›]ôKY\]Z\Y[ùÿ[ôY]Hãàúô\]Z\ô[Y[ùéàõ€õH^‹ŸH\öXKX€€ùõ€»⁄[àHX]⁄[ô»Ÿ[X›Y\ôX€‹ô[ô[^\›»ãàúö[‹ö]Héàîàãàõ›€ô\àéàõLLW›ZWÿÿ[ôY]Hãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»ﬁ[ù]X»LÕ»]Z[[ô[ÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÕÀùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÕÀù\›ù»ÇàKàòXÿŸ\[òŸHéàù[úŸ[X›Yõ›‹»»õ›ôYô\ô[òŸHXúŸ[ù‹à[õ›\àõ›»]Z[»Ÿ[X›Yõ›»⁄[ù»»H^\›[ô»[ô[ãàô]öY[òŸHéàîôY‹ô\‹⁄[€àòZ[YôYõ‹ôH€‹úôX›[€à⁄]ôYH›[HôYô\ô[òŸ\Œ»LÕ»õÿ›\ŸY›Z]HKÕKö[€YK\Tÿ‹ö\YôãX⁄X⁄»T‘Œ»“HÃåÕ»»ù[àLÃŒÃMà’P–—T‘À[õ›\àõÿúÀà€€[Z]ôéXÕŸNÕŒLŸçŸççXåLéXMMLéÕôçÿòÃMàLÕ»õ‹‹ÿ[ô[XZ[ú»[ò\õ›ôY»XÿŸ\‹⁄Xö[]K[€õHÿ[ôY]Kàãàù\›»éàõLÕÀù\›ù»KÕN»ö[€YHàö[\Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåÕ»[õ›\àõÿú»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLKT’SKQURST—SP’S”ãLHãàõ[Ÿ[HéàìLH][ô[òŸH[[»ãàúô\]Z\ô[Y[ùéàò€X\àŸ[X›Yﬁ[ù]X»][ô[òŸH]Z[⁄[àŸX\ò⁄‹à›]\»ö[\ú»⁄[ôŸHãàúö[‹ö]Héàîàãàõ›€ô\àéàõLL›ZWÿÿ[ôY]Hãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»LHﬁ[ù]X»ôX€‹ôÀŸ]Z[ÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LKùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LKù\›ù»ÇàKàòXÿŸ\[òŸHéàôö[\ö[ô»HŸ[X›YôX€‹ô›][ô[à€X\ö[ô»Hö[\àŸ\»õ›ô[‹[à]»›[H]Z[‹àX\ö»]»ù]€àŸ[X›Yãàô]öY[òŸHéàîôY‹ô\‹⁄[€àô\õŸXŸY›[H]Z[Yù\àŸX\ò⁄€X\ôY»ö^€X\ú»Ÿ[X›YY€àŸX\ò⁄‹›]\»⁄[ôŸ\ÀàLHÕö[€YK\Tÿ‹ö\YôãX⁄X⁄»T‘Àà“HÃåŒH»ù[àLåçŒåà[õ›\àõÿú»’P–—T‘»€à€ŸH€€[Z]XLMMXÿKàﬁ[ù]X»€õN»õ»À–TK‹ÿ⁄[XK‹\ú⁄\›[òŸKÿù\⁄[ô\‹»ù[H⁄[ôŸ\Ààãàù\›»éàõLKù\›ù»Õ»ö[€YHàö[\Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»“HÃåŒH’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀQUãPïSëKTëQìQ“LHãàõ[Ÿ[HéàìLKSL»UàZY‹ò][€àôXY[ô\‹»ãàúô\]Z\ô[Y[ùéàúô\\ôH^X›]ô\ú⁄[€àÿ⁄[XK[€õHù[ôH[ôô\öYûH]»ò\Ÿ[[ôHYÿZ[ú››\úô[ùôXY[€õHUà[ùô[ù‹ûHãàúö[‹ö]HéàîHãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àúôXY[€õHUàZY‹ò][€à\›‹ûHãàö[ú›]][€ò[\õ›ò[ôYõ‹ôH‹›Y\HÇàKàôö[\»éà¬àúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK‹ô\\ôKXù[ôKõZú»ãàúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK⁄‹›YXò\Ÿ[[ôKöú€€àãàúÿ‹ö\À‹›\Xò\ŸKY]ã\ô[X\ŸK€X[öYô\›öú€€àÇàKàòXÿŸ\[òŸHéàòù[ôH€€ùZ[ú»HMà[›€\›Yô\ú⁄[€ôYLKSL»ZY‹ò][€úÀ[ò€Y\»[H‹›Yò\Ÿ[[ôHZY‹ò][€úÀ^€Y\»ÿ]YL[ô\ôõ‹õ\»õ»à‹\ò][€àãàô]öY[òŸHéàîôXY[€õHUà[ùô[ù‹ûH€àåçãLLãLMŒà^X›Hö]ôHZY‹ò][€àô\ú⁄[€ú»[ôô\õ»XõX»Xõ\Ààÿÿ[ù[ôHô\\ôY[ô\à‘»[\]MãÕMàZY‹ò][€úÀò\Ÿ[[ôHZ\‹⁄[ôÀL^€YY€€ôöYÀ€ÿ⁄»\⁄\»X]⁄]Xò\ŸW€‹\ò][€ó‹\ôõ‹õYYYò[ŸKà“HÃåŒHÿÿ[ò\Ÿ[[ôKZ\›‹ûHôYõY⁄’P–—T‘ÀàŸ\»õ›]]‹ö^ôKÿ\H‹›YZY‹ò][€úÀàãàù\›»éàúô\\ôKXù[ôKõZú»^]»X[öYô\›Ÿö[H€›[ù[ôò\Ÿ[[ôH‹õ‹‹ÀX⁄X⁄Œ»L^€\⁄[€é»€€ôöYÀ€ÿ⁄»“HX]⁄»“HÃåŒHôYõY⁄’P–—T‘Œ»õ»à€€õôX›[€àûHŸ[ô\ò]‹ãàÇàKà¬àöYéàî“Q‘ÀSLåPTíPKP””ïì”ÀLHãàõ[Ÿ[HéàìLåô[ôYö]»[[»ãàúô\]Z\ô[Y[ùéàöŸY\\öXKX€€ùõ€»ﬁ[ò⁄õ€ö^ôY⁄]Hô\Ÿ[òŸHŸàHﬁ[ù]X»õ›»\›ãàúö[‹ö]Héàîàãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àô^\›[ô»ﬁ[ù]X»Låõ›»ŸŸ€HÇàKàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Låùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Låù\›ù»ÇàKàòXÿŸ\[òŸHéàô^[ôY›]H⁄[ù»»H[›[ùY\›»€€\ŸY›]Hô[[›ô\»HôYô\ô[òŸN»ô[‹[ö[ô»ô\›‹ô\»Hò[Y\ôŸ]»õ»‹\ò][€ò[X›[€à‹à\ú⁄\›[òŸH\»[ùõŸXŸYãàô]öY[òŸHéàîôY‹ô\‹⁄[€àô\õŸXŸYôYõ‹ôH€‹úôX›[€ãàö]\›Õö[€YK\Tÿ‹ö\[ôYôãX⁄X⁄»\‹ŸYà[ô\[ô[ùô]öY]»€€ôö\õYY€õHHTíPHô[][€ú⁄\⁄[ôŸYàXõ\⁄Y\»ÕLòMLéÃMŒòLYMåMMçôXÿMXÃÕŒYLçÃMYYN»“HÃçà»ù[àLLçMM’P–—T‘»[à[õ›\àõÿúÀàãàù\›»éàõLåù\›ù»Õ»ö[€YHàö[\Œ»ÿ»K[õ—[Z]»⁄]YôàKX⁄X⁄Œ»[ô\[ô[ù€›\òŸHô]öY]Œ»“HÃçà[õ›\àõÿú»’P–—T‘ÀàÇàKà¬àöYéàìLãTUQUQKTQ“SêUS”ãT’TLHãàõ[Ÿ[HéàìLà]Y]YHãàúô\]Z\ô[Y[ùéàùô\öYûH]\õZ[ö\›X»›\ú€‹àY⁄[ò][€ãX›]ôK][ö]ÿ€‹K€‹ŸYTH‹ò[ù»[ôò]À]XõH[öX[ãàúö[‹ö]HéàîHãàõ›€ô\àéàõLó‹]Y]YW‹Y⁄[ò][€àãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àô^\›[ô»ÿ€‹Y]Y]YHî‹»ãàê“HXõXÿ][€àŸà\»ÿ[ôY]H\›ÇàKàôö[\»éà¬àú›\Xò\ŸK›\›ÀÃ€Ló‹]Y]YW€\›‹YŸKù\›ú‹[ÇàKàòXÿŸ\[òŸHéàõô]»’T›Z]H€›ô\ú»õ›[ôYö\ú›YŸK›\ú€‹à€€ù[ùX][€à⁄]›]›ô\õ\]\õZ[ö\›X»‹ô\ö[ôÀX[õ‹õYY€Z\‹⁄[ô»X›‹à[öX[õ‹ôZY€ã][ö]ÿ€‹H[öX[€‹ŸYTHVP’UH[ôò]À]XõHö]ö[YŸH[öX[ãàô]öY[òŸHéàîXõ\⁄Y[ààÕ⁄X⁄‹⁄[ùçXNMYNéYMòXòÃÃŸéYLéLôéLYÕMXMôåŸéN»“HÃçNH»ù[àLLçMÃÃççåà\‹ŸY[õ›\àõÿúÀ[ò€Y[ô»ZY‹ò][€úÀ‹’Tà]»ÿÿ[\‹‹ÿXõH›X⁄»[€»\‹ŸYLÃL\‹Ÿ\ù[€úÀàõ»‹›Yà‹\ò][€é»TH‹ò[ù»ô[XZ[à€‹ŸYàãàò€€[Z]éàù[àúàéàù[àù\›»éàë\‹‹ÿXõHÿÿ[›\Xò\ŸNàLÃL’TT‘Œ»“HÃçNH»ù[àLLçMÃÃççåà[õ›\àõÿú»’P–—T‘Àà‹›YUà[ôõŸX›[€à[ù›X⁄YàÇàKà¬àöYéàìLKS––SPîì’‘—TãQLëKLHãàõ[Ÿ[HéàìLÀ”LHôXŸ\[€àãàúô\]Z\ô[Y[ùéàúõ›ôHﬁ[ù]X»ô[ôYöX⁄X\ûHŸ[X›[€à[ôLH⁄X⁄ÀZ[ãÿ⁄X⁄À[›]õ›\õô^H[à\‹‹ÿXõHÿÿ[úõ›‹Ÿ\ã‘›\Xò\ŸH›X⁄À[ò€Y[ô»[öYY[ò\‹⁄Y€ôYXÿŸ\‹»ãàúö[‹ö]HéàîHãàõ›€ô\àéàõLW€ÿÿ[ÿúõ›‹Ÿ\óŸLôHãàú›]\»éàêì–“—Qãàô\[ô◊€€àéà¬àô^\›[ô»ÿÿ[›\Xò\ŸK–]]”QêH\õô\‹»ãàúﬁ[ù]X»ö^\ô\»€€\]XõH⁄]^\›[ô»ì»ÇàKàôö[\»éà¬àô^\›[ô»ÿÿ[]]”QêHúõ›‹Ÿ\à\õô\‹»ãàõô]»õÿ›\ŸYLHúõ›‹Ÿ\àLëH\›ÇàKàòXÿŸ\[òŸHéàúﬁ[ù]X»\Ÿ\à⁄]QêH\Ÿ\»[à^X⁄]H]]‹ö^ôYÿÿ[[ö]\‹⁄Y€õY[ù»Ÿ[X›Hÿÿ[[€õHô[ôYöX⁄X\ûH[ô\ôõ‹õHLH⁄X⁄ÀZ[ãÿ⁄X⁄À[›]»Ÿ[X›[€à[€ôHÿ]\Ÿ\»õ»‹ö]N»[ò\‹⁄Y€ôYŸ\‹⁄[€à\»[öYY»õ»‹ò[ùÀ‘ìÀ‹€X⁄Y\»\ôHŸXZŸ[ôY»õ»‹›Y‹àõŸX›[€àXÿŸ\‹»ãàô]öY[òŸHéàëôX\⁄Xö[]Hô]öY]»õ›[ôõ‹òŸYìÀõ»€X⁄Y\À‹ö]ö[YŸ\»õ‹àTHõ€\À[ôõ»VP’UH‹ò[ù»€àLH⁄X⁄ÀZ[ãÿ⁄X⁄À[›]î‹Àà^\›[ô»’T€€ôö\õ\»\ŸH€€ùõ€Ààúõ›‹Ÿ\à\ú⁄\›[òŸHLëH€›[ô\]Z\ôH‹[ö[ô»H[öYYXÿŸ\‹»]»õ»€ŸH‹à[ùö\õ€õY[ùÿ\»⁄[ôŸYàô]ö\⁄]€õHYù\àL»[ô‹X⁄YöX»‹\ò][€à‹ò[ù»\ôH\õ›ôYàãàò€€[Z]éàù[àúàéàù[àù\›»éàîôXY[€õH€›\òŸK€ZY‹ò][€àô]öY]Œ»^\›[ô»’T]öY[òŸH€€ôö\õ\»òZ[X€‹ŸY\õZ\‹⁄[€úÀàõ»úõ›‹Ÿ\à\›ù[ãàÇàKà¬àöYéàî“Q‘ÀSLåÀPP–—T‘“PìKUPîÀLHãàõ[Ÿ[HéàìLå»ãàúô\]Z\ô[Y[ùéàúŸ[pËõùXÿHTíPH€‹úô]H\òHXò\ÀZ[∞ÍZ\»ô[X⁄[€òY‹»õ»”HHò]ôYÿpÈË€»‹àŸ]\À“€YK—[ôãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàë”ëHãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LåÀùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LåÀù\›ù»ÇàKàòXÿŸ\[òŸHéàùXõ\››Xã›Xú[ô[H\öXK\Ÿ[X›Yÿ€€ùõ€À€Xô[YûH€Ÿ\ô[ù\Œ»Z[∞ÍZ\»[ò]]õ‹»Y[é»Ÿ]\À“€YK—[ô[›ô[Hõÿ€»HŸ[pÈË€Œ»\›Hõÿÿ[Hö[€YH\‹ÿ[Hãàô]öY[òŸHéàîXõXÿY»õ»àÕ»ö]\›õÿÿ[KÕKö[€YHHYôãX⁄X⁄»T‘Àà“HŸ\ò[»àô\öYöXÿH»⁄X⁄‹⁄[ùàãàò€€[Z]éàéNLòåXNòçåÃÃŒNNMLLòLòÃéLÿNXÕLÿYNMHãàúàéàöŒãÀŸ⁄]Xãò€€KŸ[öZ\õŸY‹òXÿLLÀ\‹XÀ–SRQ”‘””QTíS‘À‹[Õãàù\›»éàïö]\›Lå»KÕN»ö[€YHT‘Œ»“H[ô[ùKàÇàKà¬àöYéàî“Q‘ÀSLçR—VPì–TëPîì’‘—TãLHãàõ[Ÿ[HéàìLçãàúô\]Z\ô[Y[ùéàò€€\õ›ò\à[Hò]ôYÿY‹àôX[]YH[ù\ã—\‹pÈ€»[\õò[H‹»[Ÿ‹»\›K—‹òYHãàúö[‹ö]Héàîàãàõ›€ô\àéàùZW€Lçãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àî^]‹öY⁄H⁄õ€Z][H\‹€∞Î]ôZ\Œ»€€ôö\õX\àXŸ\‹€»0Ëõ›HHõ›0Ï›\»Ÿ[HòX⁄Ÿ[ôÇàKàôö[\»éà¬àúX⁄ÿYŸKöú€€àãàù\›ÀŸLôK‹õ››\KZŸ^Xõÿ\ôú‹XÀù»ãàò€€ôöY›\òpÈË€»^]‹öY⁄ŸHôXŸ\‹Ë\öXHÇàKàòXÿŸ\[òŸHéàù\›H⁄õ€Z][H\ÿHõÿ€»ôX[H]]òH\›K—‹òYH€€H[ù\ã—\‹pÈ€Œ»€€ôö\õXH[Ÿ»Ÿ[X⁄[€òY»Ÿ[HTK—é»ŸHõ›H^Y⁄\àŸ\‹Ë€»[ô\‹€∞Î]ô[ôY⁄\›ò\àÿ]\ÿHHôX€\‹⁄YöXÿ\àŸ[H€€ù‹õò\à]][ùXÿpÈË€»ãàô]öY[òŸHéàî^]‹öY⁄⁄õ€Z][H€€\õ›õ›H\›H€€H[ù\àHÿ[[ô0Ë\ö[»€€H\‹pÈ€Œ»õ›HåŸ[HŸ\‹Ë€»Hô[ö[XH⁄[XYHÿ\KÀà\›H]]‹‹›YöX⁄Y[ùH[öX⁄XKŸ[òŸ\úòH»Ÿ\ùöY‹àô^ÿÿ[àãàù\›»éàõúHù[à\›ôLôNúõ››\KZŸ^Xõÿ\ôT‘Œ»ö]\›LåÀ”LçLÃL»ö[€YHHYôãX⁄X⁄»T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLçPîì’‘—TãP“KLHãàõ[Ÿ[Héàê“K”Lçãàúô\]Z\ô[Y[ùéàùò[Y\à»LëHLç[H⁄õ€Z][Hõ»“H[ù\»»›\ù\›\Xò\ŸHãàúö[‹ö]Héàîàãàõ›€ô\àéàê“Hãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àîàÕ“H\0Ï‹»‹»€€[Z]»»\›Kÿúõ›‹Ÿ\à€‹öŸõ›»ÇàKàôö[\»éà¬àãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ãàúX⁄ÿYŸKöú€€àãàúÿ‹ö\ÀŸLôK‹õ››\KZŸ^Xõÿ\ôõZú»ÇàKàòXÿŸ\[òŸHéàô]\HLçúõ›‹Ÿ\àT‘»ÿ€‹úôH[ù\»»ÿ]HH›\Xò\ŸN»“Hô[]HŸ\\òY[Y[ùH]ô[ùX[ò[HHò[ò€»ãàô]öY[òŸHéàê“HÕLLÃÃNL»\‹€›H‹»]X]õ»õÿúŒ»LëHLç\‹€›H[ù\»»›\ù\›\Xò\ŸKàãàù\›»éàî^]‹öY⁄LçT‘Œ»“H€€\]»T‘»[H\XÿpÈË€Àò[ò€À‹’T–]]”QêK‹òXŸ\À⁄]XZ‹»HôYõY⁄Uàÿÿ[àÇàKà¬àöYéàî“Q‘ÀSLçãQURSU——”KLHãàõ[Ÿ[HéàìLçàãàúô\]Z\ô[Y[ùéàú\õZ]\àôXXúö\àHôX⁄\à][\»HY\€XH[öH[[€ú›ò]]òHãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàë”ëHãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lçãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Lçãù\›ù»ÇàKàòXÿŸ\[òŸHéàúö[YZ\õ»€\]YHXúôN»ŸY›[ô»€\]YHôX⁄N»\öXK\ô\‹ŸYX€€\[öH»\›YŒ»ô[ö[XHTH›H\ú⁄\›0Íõò⁄XH0ÍH\ÿYHãàô]öY[òŸHéàí[\[Y[ùY»H[ùY‹òYŒ»“HÕLLÃMMéçà\õ›òY»
+õÿúŒà\ò[ò€»ÿÿ[›\Xò\ŸKŸX‹ô]ÿÿ[àHôYõY⁄UäKàãàù\›»éàïö]\›LçàÕ»ö[€YHT‘Œ»“HÕLLÃMMéçà’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLéPTíPKP””T—QQURSLHãàõ[Ÿ[HéàìLéãàúô\]Z\ô[Y[ùéàõX[ù\à»\›[õ»H\öXKX€€ùõ€»[€ùY»Hÿ›[»[ú]X[ù»‹»][\»\›0Ë€»ôX⁄Y‹»ãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Léùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€Léù\›ù»ÇàKàòXÿŸ\[òŸHéàò\öXKX€€ùõ€»\€ùH\òH[õ»^\›[ùN»\öXKY^[ôYYò[ŸHX[ù0Í[HZ[ô[Y[é»Xúö\ãŸôX⁄\àHö[õ‹»X[ù0ÍõH\›Y»€€ú⁄\›[ùN»Ÿ[HTH›H\ú⁄\›0Íõò⁄XKàãàô]öY[òŸHéàê€‹úôpÈË€»[ùY‹òYHõ»àÕ»ö]\›LéÕö[€YKŸYôãX⁄X⁄»T‘Œ»“HÕLLÃçLL’P–—T‘»[HõÿúÀàãàù\›»éàïö]\›LéÕ»ö[€YHHYôãX⁄X⁄»T‘Œ»“HÕLLÃçLL’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLéKQíSTëQQURST’SKLHãàõ[Ÿ[HéàìLéHãàúô\]Z\ô[Y[ùéàôôX⁄\àY]YY‹»Ÿ[X⁄[€òY‹»]X[ô»[HôY⁄\›õ»]X[^òY»Z^HH][ô\à[‹»ö[õ‹»]]õ‹»ãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LéKùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LéKù\›ù»ÇàKàòXÿŸ\[òŸHéàô][HH]ö\€»Ë€»[\‹»ŸHH]X[^òpÈË€»»ÿ]0Ë[Ÿ€»ô[[›ôH»ôY⁄\›õ»»ô\›[Y»ö[òYŒ»ô[ö[H\ú]Z]õ»›HY»\‹€ÿ[0ÍH^‹›Ààãàô]öY[òŸHéàìLéHXõXÿYŒ»ö]\›ãÕãö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÃŒLLŒ»’P–—T‘»[HõÿúÀàãàù\›»éàïö]\›LéHãÕé»ö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÃŒLLŒ»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLÃPTíPKQ–UTÀUTë—ULHãàõ[Ÿ[HéàìLÃãàúô\]Z\ô[Y[ùéàõX[ù\à\öXKX€€ùõ€»\€ù[ô»\òHZ[ô[^\›[ùHHÿ›[»[ú]X[ù»ôX⁄Y»ãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÃùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÃù\›ù»ÇàKàòXÿŸ\[òŸHéàò[õ»\ú⁄\›Hõ»”H€€HY[à⁄[ò‹õ€ö^òY»H\öXKY^[ôY[»Xúö\ãŸôX⁄\é»ô[ö[XHù[∞ÈË€»‹\òX⁄[€ò[0ÍHXö[]YKàãàô]öY[òŸHéàìLÃXõXÿYŒ»ö]\›ãÃãö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÃŒLLŒ»’P–—T‘»[HõÿúÀàãàù\›»éàïö]\›LÃãÃé»ö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÃŒLLŒ»’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLÃãT–‘ëQSãP–US—ÀQêSêP“ÀLHãàõ[Ÿ[HéàìLÃàãàúô\]Z\ô[Y[ùéàúô\Ÿ\ùò\àŸ[pÈË€»∞Ë[YHHZ[ô[€Ÿ\ô[ùH]X[ô»»ÿ]0Ë[Ÿ€»H[\»0ÍH]X[^òY»ãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÃãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÃãù\›ù»ÇàKàòXÿŸ\[òŸHéàúŸpÈË€»]]òH\ÿH][HŸ[X⁄[€òY»ŸHZ[ôH\‹€∞Î]ô[›Hô]‹õòH0Ëö[YZ\òHŸpÈË€Œ»\öXK\ô\‹ŸYôX[ŸHö\›X[HZ[ô[€⁄[ò⁄Y[N»∞Í]öXH∞Ë€»[ùöXYH0ÍH[\H€€ôõ‹õYHŸpÈË€Ààãàô]öY[òŸHéàê⁄X⁄‹⁄[ùÿŒNNXÿHò[YY»‹à“HÕLLÕŒLLLéH
+ù[àçÕã]X]õ»õÿú»’P–—T‘ N»\›\»õÿÿY‹»H\X⁄X⁄»T‘Ààãàù\›»éàïö]\›õÿÿY»T‘Œ»ö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÕŒLLLéH’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLÕT–‘ëQSãP–US—ÀQêSêP“ÀLHãàõ[Ÿ[HéàìLÕãàúô\]Z\ô[Y[ùéàõX[ù\à[KZ[ô[Hò]ôYÿpÈË€»€Ÿ\ô[ù\»]X[ô»»ÿ]0Ë[Ÿ€»H[\»]YHãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÕùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LÕù\›ù»ÇàKàòXÿŸ\[òŸHéàúŸ[pÈË€»]]òH[ù∞Ë[YHô]‹õòH0Ëö[YZ\òH[N»\öXKX›\úô[ùôX[ŸHö\›X[HZ[ô[Ÿ‹ù\»õ‹]YXY»ôYõ][HHY\€XH[N»Ÿ[H€€ú›[\àY‹»[ú›]X⁄[€òZ\Ààãàô]öY[òŸHéàê⁄X⁄‹⁄[ùÿŒNNXÿHò[YY»‹à“HÕLLÕŒLLLéH
+ù[àçÕã]X]õ»õÿú»’P–—T‘ N»\›\»õÿÿY‹»H\X⁄X⁄»T‘Ààãàù\›»éàïö]\›õÿÿY»T‘Œ»ö[€YK›\X⁄X⁄ÀŸYôãX⁄X⁄»T‘Œ»“HÕLLÕŒLLLéH’P–—T‘ÀàÇàKà¬àöYéàî“Q‘ÀSLMKQì’ÀT’TTëP””ê“SKLHãàõ[Ÿ[HéàìLMHãàúô\]Z\ô[Y[ùéàúôX€€ò⁄[X\à]\H]]òH[»›Xú›]Z\à»õ^»‹à[XH\›HXZ\»›\ùHãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LMKùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LMKù\›ù»ÇàKàòXÿŸ\[òŸHéàò[»ôY^ö\à»õ^»XòZ^»H]\H]]òK^][Y[ùH[XH]\H∞Ë[YH\õX[ôXŸH]]òHH]ò[∞Èÿ\àô\‹Z]H»õ›õ»[Z]N»Ÿ[H\ú⁄\›0Íõò⁄XK–TKàãàô]öY[òŸHéàê“HÃçŒ
+LLÕçMMÕJH\‹€›H‹»]X]õ»õÿú»õ»⁄X⁄‹⁄[ùYéLMåŒ»ö]\›õÿÿ[Hò[YpÈÌY\»ÿÿZ\»∞ËHôY⁄\›òY‹Ààãàù\›»éàê“HÃçŒ’P–—T‘Œ»ö]\›õÿÿ[LMHKÕHHLMàKÕHôY⁄\›òY‹ÀàÇàKà¬àöYéàî“Q‘ÀSLMãQURSU——”KLHãàõ[Ÿ[HéàìLMàãàúô\]Z\ô[Y[ùéàò[\õò\à][\»»Y\€[»ôY⁄\›õ»HX[ù\à\öXKX€€ùõ€»€€Y[ùH]X[ô»»[õ»^\›Hãàúö[‹ö]Héàîàãàõ›€ô\àéàôúõ€ù[ôãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LMãùﬁãàú‹òÀÿ\‹õ››\K€[Ÿ[K\ÿ‹ôY[úÀ€LMãù\›ù»ÇàKàòXÿŸ\[òŸHéàúö[YZ\õ»€\]YHXúôKŸY›[ô»ôX⁄K\òŸZ\õ»ôXXúôN»\öXKY^[ôY⁄[ò‹õ€ö^òYŒ»\öXKX€€ùõ€»]\Ÿ[ùH]X[ô»Z[ô[∞Ë€»^\›HH\‹€ÿ⁄XY»[»[õ»]X[ô»Xô\ùÀàãàô]öY[òŸHéàê“HÃçŒ
+LLÕçMMÕJH\‹€›H‹»]X]õ»õÿú»õ»⁄X⁄‹⁄[ùYéLMåŒ»ö]\›õÿÿ[Hò[YpÈÌY\»ÿÿZ\»∞ËHôY⁄\›òY‹Ààãàù\›»éàê“HÃçŒ’P–—T‘Œ»ö]\›õÿÿ[LMHKÕHHLMàKÕHôY⁄\›òY‹ÀàÇàKà¬àöYéàî“Q‘ÀSLçRQêUS”ãP“KLàãàõ[Ÿ[Héàê“K”Lçãàúô\]Z\ô[Y[ùéàô\›Xö[^ò\àH[ù\òpÈË€»‹àX€Y»»LëHLçY›X\ô[ô»Yò]pÈË€»»ô^[ù\»‹»]ô[ù‹»ãàúö[‹ö]HéàîHãàõ›€ô\àéàê“Hãàú›]\»éàë”ëHãàô\[ô◊€€àéà¬àîàÕ“H\0Ï‹»€‹úôpÈË€»»[\»HYò]pÈË€»ÇàKàôö[\»éà¬àúÿ‹ö\ÀŸLôK‹õ››\KZŸ^Xõÿ\ôõZú»ãàãô⁄]Xã›€‹öŸõ›‹Àÿ⁄Kû[[ÇàKàòXÿŸ\[òŸHéàëLëHLç\‹ÿH[H⁄õ€Z][HH“H€€\]H‹»]X]õ»õÿú»ãàô]öY[òŸHéàê“HÃçŒ
+LLÕçMMÕJH\‹€›N»LëHLç⁄õ€Z][HH‹»]X]õ»õÿú»€€\]\ò[H€€H›XŸ\‹€Ààãàò€€[Z]éàåYéLMåŒNXMMXMôLôôYŸLNôNçÃYŒNãàúàéààù\›»éàëLëHLçT‘Œ»\XÿpÈË€Àã‹’T–]]ÿ€‹úöY\À⁄]XZ‹»HôYõY⁄UàT‘ÀàÇàKà¬àöYéàî“Q‘ÀSLKPPSãQSíPSQLëKLHãàõ[Ÿ[HéàìLHôXŸ\[€ã–]]ãàúô\]Z\ô[Y[ùéàúõ›ò\àõ»úõ›‹Ÿ\àÿÿ[]YHŸ\‹Ë€»⁄[ù0Í]XÿHŸ[HPSàôXŸXôH»[HLHH∞Ë€»[öX⁄XH\ÿ‹ö]Hãàúö[‹ö]HéàîHãàõ›€ô\àéàõLW€ÿÿ[ÿúõ›‹Ÿ\óŸLôHãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà¬àê“H»⁄X⁄‹⁄[ù\›H\›HÇàKàôö[\»éà¬àúÿ‹ö\ÀŸLôK€ÿÿ[X]][YòKõZú»ÇàKàòXÿŸ\[òŸHéàò\0Ï‹»ÿ[òŸ[\à[úõ€Y[ù—ULH[HURQ∞Ë[Y»[X]0Ï‹ö[»ô]‹õòH»Hô\õ»ô\]Y\›»H\ÿ‹ö]N»]öY[ò⁄XH€€Y[ùHH›X\ôHPSãŸ[H[Yÿ\à\›HH]öXùZpÈË€»0Ë[öYYHãàô]öY[òŸHéàì»LëHúõ›‹Ÿ\àLHPSàõ⁄H€€ôö\õXY»õ›ò[Y[ùHõ»“HÃé»ù[àLMLåMNMŒ’P–—T‘Œ»»ÿ‹ö\ôXŸXô]H»\0Ï‹»ÿ[òŸ[[Y[ù»»ò]‹àHô\öYöX€›Hô\õ»ô\]Z\⁄pÈÌY\»H\ÿ‹ö]Kà]öY0Íõò⁄XH[Z]YH0Ë›X\ôHPSé»]öXùZpÈË€»H\ú⁄\›0Íõò⁄XH\õX[ôXŸ[Hõ‹]YXY\Ààãàò€€[Z]éàåYéLMåŒNXMMXMôLôôYŸLNôNçÃYŒNãàúàéààù\›»éàê“HÃé’P–—T‘»
+\XÿpÈË€À›\Xò\ŸHÿÿ[’T]]”QêK€‹úöY\ÀôYõY⁄H⁄]XZ‹ N»ÿ‹ö\ÀŸLôK€ÿÿ[X]][YòKõZú»€€ù0Í[H\‹Ÿ\∞ÈÌY\»^0ÎX⁄]\»»Hô\õ»‹ö]\ÀàÇàKà¬àöYéàî“Q‘ÀSLKT—PTê“P”PTãLHãàõ[Ÿ[HéàìLHôXŸ\[€àãàúô\]Z\ô[Y[ùéàú\õZ]\à[\\àH\‹]Z\ÿHHô[ôYöX⁄pË\ö[»Ÿ[H[öX⁄X\à⁄X⁄ÀZ[àãàúö[‹ö]Héàîàãàõ›€ô\àéàúõ€›ãàú›]\»éàïP“íP–SW–P–—TQãàô\[ô◊€€àéà◊Kàôö[\»éà¬àú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àùﬁãàú‹òÀÿ\›€‹ö‹‹XŸK›[ö]À÷›[ö]YK‹ôXŸ\[€ã‹ôXŸ\[€ãY\⁄Àù\›ù»ÇàKàòXÿŸ\[òŸHéàõ[\\à€€ú›[HHŸ[pÈË€»[ô[ùN»X[ù\à⁄X⁄ÀZ[à\ÿXö[]YŒ»∞Ë€»[ùöX\à‘’ãàô]öY[òŸHéàê€€[Z]ŸéçÕÿLééçéçNMåMŸçLòòNMMÕLXõXÿY»òHàÕ»“HÃé’P–—T‘Àà∞Ë€»[\òH\ú⁄\›0Íõò⁄XHô[HX]\öYYH»pÏŸ[Ààãàò€€[Z]éàòŸéçÕÿLééçéçNMåMŸçLòòNMMÕLãàúàéààù\›»éàïö]\›õÿÿ[ÕãÃÕé»ö[€YHHYôãX⁄X⁄»T‘Œ»“HÃé€€H›pÎ]HH\XÿpÈË€»Hõÿú»€€\]‹»’P–—T‘ÀàÇàBàKàõ]\›Ÿù[ò›[€ò[⁄[ò‹ô[Y[ùÃåçóÃLóÃM◊ÃÃåéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLM’ŒåÃŒçLVàãàú›]Héàë”ëN»Xõ\⁄Y[ô“K]ô\öYöYYãàù\⁄◊⁄Y»éà¬àìLãR—VPì–TëUPîÀLHãàìLÀQURSQêRSP”‘—QUT’LHÇàKàõõ◊⁄‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàùYKàò€€[Z]éàòMÃÿYMŸôÕÃçMòŒÃXLÃÿYòçéŸåŒXŸçÕéãàùôYHéàéNMÃŒÃXYXôNXŸMLéMÃÿòÕLLÕLMôLòòLMåXHãàò⁄WÃåHéàî’P–—T‘»ÇàKàõ]\›Ÿù[ò›[€ò[⁄[ò‹ô[Y[ùÃåçóÃLóÃM◊ÃLLŒéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLM’LNåŒåLVàãàú›]Héàë”ëN»€ŸH⁄X⁄‹⁄[ùXõ\⁄Y[ô“K]ô\öYöYYãàù\⁄◊⁄Y»éà¬àî“Q‘ÀSLÀTëTUQT’Qì‘ìKQíQSTëUíQUÀLHãàî“Q‘ÀSLLT’SKQíSTãTëP””ê“SPUS”ãLHãàî“Q‘ÀSLÕÀPTíPKP””ïì”ÀLHÇàKàò€€[Z]éàéôéXÕŸNÕŒLŸçŸççXåLéXMMLéÕôçÿòÃMãàùôYHéàåÿÿçÕôMòòMòòŸXMLŸçÕLéXXåLÿçMŸNLéYNãàò⁄Héà¬àìL»éàåÕKàìLLéàåÕãàìLÕ»éàåÕ¬àKàö‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàò[ŸBàKàõ]\›Ÿù[ò›[€ò[⁄[ò‹ô[Y[ùÃåçóÃLóÃM◊ÃLMMàéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLM’LNçMéåNVàãàú›]Héàë”ëN»€ŸH⁄X⁄‹⁄[ùXõ\⁄Y[ô“K]ô\öYöYYÿÿ[Uàù[ôHôYõY⁄ô\\ôYãàù\⁄◊⁄Y»éà¬àî“Q‘ÀSLÀTëTUQT’Qì‘ìKQíQSTëUíQUÀLHãàî“Q‘ÀSLLT’SKQíSTãTëP””ê“SPUS”ãLHãàî“Q‘ÀSLÕÀPTíPKP””ïì”ÀLHãàî“Q‘ÀSLKT’SKQURST—SP’S”ãLHãàî“Q‘ÀQUãPïSëKTëQìQ“LHÇàKàò€€[Z]éàåXLMMXÿYYÕXŸNÃLÿéLŒÿLÕÕçéNÿçååçãàùôYHéàåLÕŒNMMÿÕòÿNŸôÃŸÿŸçŒôLÿYXXYYHãàò⁄Héà¬àìLLéàåÕãàìLÕ»éàåÕÀàìL»éàåÕKàìLHéàåŒBàKàö‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàò[ŸBàKàõ]\›Ÿù[ò›[€ò[⁄[ò‹ô[Y[ùÃåçóÃLóÃM◊ÃLåMàéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLM’LéåNå÷àãàú›]Héàë”ëN»Låﬁ[ù]X»XÿŸ\‹⁄Xö[]Hö^Xõ\⁄Y[ô“K]ô\öYöYY»LM“Hô\öYöXÿ][€à€€\]Yãàù\⁄◊⁄Y»éà¬àî“Q‘ÀSLåPTíPKP””ïì”ÀLHÇàKàò€€[Z]éàåÕLòMLéÃMŒòLYMåMMçôXÿMXÃÕŒYLçÃMYYHãàùôYHéàòŸåYòåôòçôòŸôôXMMNççåYYçÕÃÃåÃHãàò⁄Héà¬àìLMéàçKàìLåéàçÇàKàö‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàò[ŸBàKàõ]\›Ÿù[ò›[€ò[⁄[ò‹ô[Y[ùÃåçóÃLóÃM◊ÃLåå»éà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNåNåçVàãàú›]Héàê“HÃç»ô\öYöYYH‹ò⁄\›ò][€à⁄X⁄‹⁄[ù»åL»ô]öY]»ÿ\ÿ\»€€ôö\õYY[ôXYH€›ô\ôYõ»\Xÿ]H€ŸH⁄[ôŸHãàù\⁄◊⁄Y»éà¬àî“Q‘ÀSLÀTëTUQT’Qì‘ìKQíQSTëUíQUÀLHÇàKàò€€[Z]éàôLçMÕôYMòåÿÿXòåÃLåòŒYòLÃòçŒçMMôãàùôYHéàåŸYôåÕÕòÕÕôéYéMÿŸLLòÃÕŸåÕòåMŒYåYçNãàò⁄Héà¬àôÿ‹»éàçÀàìLåéàçãàìLMéàçBàKàö‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃNLàéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUNçLéåàãàú›]Héàë”ëN»LàY⁄[ò][€à’TXõ\⁄Y[ô“K]ô\öYöYYãàù\⁄◊⁄Y»éà¬àìLãTUQUQKTQ“SêUS”ãT’TLHÇàKàò€€[Z]éàòçXNMYNéYMòXòÃÃŸéYLéLôéLYÕMXMôåŸéHãàò⁄Héà¬àúù[àéàçNKàúù[ó⁄YéàLLçMÃÃççåãàú›]\»éàî’P–—T‘»ãàöõÿú»éààKàö‹›Y€‹ó‹õŸX›[€óÿ⁄[ôŸ\»éàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃNLNHéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUNNåNNåÕàãàú]Y]YWÿ€›[ùéàKàòõÿ⁄ŸYÿ€›[ùéàKàúôXYWÿ€›[ùéàKàò€€\]Yéà¬àöYéàî“Q‘ÀSLåÀPP–—T‘“PìKUPîÀLHãàõÿÿ[›\›»éàçKÕHãàòö[€YHéàîT‘»ãàò⁄HéàîSëSë»ÇàKàõô^‹ôXYHéàî“Q‘ÀSLçR—VPì–TëPîì’‘—TãLHÇàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃNLçHéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUNNåçNåÃñàãàú]Y]YWÿ€›[ùéàãàòõÿ⁄ŸYÿ€›[ùéàKàúôXYWÿ€›[ùéààô€ôHéà¬àî“Q‘ÀSLåÀPP–—T‘“PìKUPîÀLHãàî“Q‘ÀSLçR—VPì–TëPîì’‘—TãLHÇàKàö[ùY‹ò][€àéà¬àî“Q‘ÀSLçPîì’‘—TãP“KLHÇàKàò⁄W‹›]HéàîSëSë»ãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃNLÕ»éà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUNNåÕŒåÃàãàú]Y]YWÿ€›[ùéàãàòõÿ⁄ŸYÿ€›[ùéàKàúôXYWÿ€›[ùéààô€ôHéà¬àî“Q‘ÀSLåÀPP–—T‘“PìKUPîÀLHãàî“Q‘ÀSLçR—VPì–TëPîì’‘—TãLHãàî“Q‘ÀSLçPîì’‘—TãP“KLHÇàKàò⁄W‹ù[àéàLLÃÃNLÀàò⁄W‹›]Héàî’P–—T‘»ãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃNMéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUNNçŒçNVàãàú]Y]YWÿ€›[ùéàÀàòõÿ⁄ŸYÿ€›[ùéàKàúôXYWÿ€›[ùéààô€ôHéà¬àî“Q‘ÀSLåÀPP–—T‘“PìKUPîÀLHãàî“Q‘ÀSLçR—VPì–TëPîì’‘—TãLHãàî“Q‘ÀSLçPîì’‘—TãP“KLHÇàKàö[ùY‹ò][€àéà¬àî“Q‘ÀSLçãQURSU——”KLHÇàKàò⁄W‹ù[óÿôYõ‹ôHéàçLLÃMÕLMMHãàò⁄W‹›]WÿôYõ‹ôHéàî’P–—T‘»ãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃåéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUåçåÕVàãàú]Y]YWÿ€›[ùéàMãàú›]\◊ÿ€›[ù»éà¬àïP“íP–SW–P–—TQéàÃàêì–“—QéàKàë”ëHéàMàíSïQ‘êUS”àéàãàêêP“”—»éàBàKàúôXYWÿ€›[ùéààò€€\]Yéà¬àî“Q‘ÀSLçRQêUS”ãP“KLàÇàKàùX⁄öXÿ[WÿXÿŸ\Yéà¬àî“Q‘ÀSLMKQì’ÀT’TTëP””ê“SKLHãàî“Q‘ÀSLMãQURSU——”KLHÇàKàö[ùY‹ò][€àéà¬àî“Q‘ÀPP–ÃKSS—SKS’”ëTãU–UëKLÕ»ãàî“Q‘ÀSLKPPSãQSíPSQLëKLHÇàKàò⁄W‹ù[àéàLLÕçMMÕKàò⁄W‹›]Héàî’P–—T‘»ãàõô]◊ÿ⁄X⁄‹⁄[ùÿ⁄HéàîSëSë»ãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸKàú›XòYŸ[ù»éà¬àù\ŸYéàãàòX›]ôHéààúXZ◊‹⁄[][[ô[›\»éàãàúXZ◊⁄[ò€Y[ô◊€‹ò⁄\›ò]‹àéà¬àBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃåLàéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUåçLéçL÷àãàú]Y]YWÿ€›[ùéàMãàú›]\◊ÿ€›[ù»éà¬àïP“íP–SW–P–—TQéàÃàêì–“—QéàKàë”ëHéàMàíSïQ‘êUS”àéàãàêêP“”—»éàBàKàúôXYWÿ€›[ùéààò€€\]Yéà¬àî“Q‘ÀSLçRQêUS”ãP“KLàÇàKàùX⁄öXÿ[WÿXÿŸ\Yéà¬àî“Q‘ÀSLMKQì’ÀT’TTëP””ê“SKLHãàî“Q‘ÀSLMãQURSU——”KLHÇàKàö[ùY‹ò][€àéà¬àî“Q‘ÀPP–ÃKSS—SKS’”ëTãU–UëKLÕ»ãàî“Q‘ÀSLKPPSãQSíPSQLëKLHÇàKàò⁄W‹ù[àéàLLŒNMMçãàò⁄W‹›]HéàëêRSTëW”Sï””ìHãàôòZ[\ôHéàêö[€YHô\‹ù»€ôH‘à]S—àŸàÿ‹ö\ÀŸLôK€ÿÿ[X]][YòKõZúŒ»€›\òŸHõ‹õX[^ôY»›\àôYHõÿú»\‹»[ô\Xÿ][€à\›»[ò€Y[ô»LHLëH\‹Ààãàõô]◊ÿ⁄X⁄‹⁄[ùÿ⁄HéàîSëSë»ãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸBàKàõ]\›⁄[ò‹ô[Y[ùÃåçóÃLóÃNWÃåÃMéà¬àõÿúŸ\ùôYÿ]éàååçãLLãLNUåŒåMåçàãàú]Y]YWÿ€›[ùéàMÀàú›]\◊ÿ€›[ù»éà¬àïP“íP–SW–P–—TQéàÃãàêì–“—QéàKàë”ëHéàMàíSïQ‘êUS”àéàKàêêP“”—»éàBàKàúôXYWÿ€›[ùéààùX⁄öXÿ[WÿXÿŸ\Yéà¬àî“Q‘ÀSLKPPSãQSíPSQLëKLHãàî“Q‘ÀSLKT—PTê“P”PTãLHÇàKàò⁄W‹ù[àéàLMLåMNMŒàò⁄W‹›]Héàî’P–—T‘»ãàöXYéàòŸéçÕÿLééçéçNMåMŸçLòòNMMÕLãàõX]\ö]Wÿ⁄[ôŸYéàò[ŸKàö‹›YŸ]Xò\ŸW›‹ö]\»éàò[ŸKàúõŸX›[€óÿ⁄[ôŸYéàò[ŸBàBüB

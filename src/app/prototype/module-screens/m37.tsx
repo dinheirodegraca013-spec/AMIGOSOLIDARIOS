@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 function statusOf(record: PrototypeModule["records"][number]) {
@@ -15,6 +15,17 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedRecordId) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setSelectedRecordId(null);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedRecordId]);
 
   const statuses = useMemo(
     () => [...new Set(module.records.map(statusOf))],
@@ -114,6 +125,19 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={query}
               />
             </label>
+            {(query || statusFilter !== "all") && (
+              <button
+                className="min-h-10 self-end rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                onClick={() => {
+                  setQuery("");
+                  setStatusFilter("all");
+                  setSelectedRecordId(null);
+                }}
+                type="button"
+              >
+                Limpar filtros
+              </button>
+            )}
             <label className="text-sm font-medium" htmlFor="m37-status-filter">
               Filtrar por estado demonstrativo
               <select
@@ -158,10 +182,18 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                     <td className="px-4 py-4" key={column.id}>
                       {column.id === "record" ? (
                         <button
-                          aria-controls="m37-selected-record"
+                          aria-controls={
+                            selectedRecordId === record.id
+                              ? "m37-selected-record"
+                              : undefined
+                          }
                           aria-expanded={selectedRecordId === record.id}
                           className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-                          onClick={() => setSelectedRecordId(record.id)}
+                          onClick={() =>
+                            setSelectedRecordId((current) =>
+                              current === record.id ? null : record.id,
+                            )
+                          }
                           type="button"
                         >
                           {record.values[column.id] ?? "Abrir exemplo"}
@@ -216,6 +248,10 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
               <p className="mt-3 text-sm text-slate-600">
                 Nenhuma movimentação ou disponibilidade real foi consultada.
+              </p>
+              <p className="mt-2 text-sm text-slate-700">
+                <span className="font-medium">Próxima etapa candidata: </span>
+                {record.values.nextStep ?? "Aguardando definição institucional"}
               </p>
             </aside>
           ))}

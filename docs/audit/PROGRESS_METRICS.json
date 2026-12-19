@@ -1,0 +1,312 @@
+{
+  "audit": {
+    "date_utc": "2026-12-19",
+    "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
+    "branch": "codex/sigs-progress-refresh-2026-12-18",
+    "commit": "8f211e0e71b24802dd52524f3f7c053e525660ea",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "confidence_scale": "high|medium|low|unknown, per indicator",
+    "limitations": [
+      "Frontend/backend and global database/integration denominators are not mapped to acceptance criteria.",
+      "A full content review of all dirty worktrees, business-rule crosswalks and formal milestone acceptance records was not completed.",
+      "Hosted DEV was freshly queried read-only on 2026-12-19; no hosted write or operational persistence was verified.",
+      "Blocked-task triage used per-item records and current available evidence; historical causes remain unknown where logs were not retained."
+    ]
+  },
+  "scope": {
+    "sigs_2_1": {
+      "status": "approved_baseline",
+      "modules": 35,
+      "questions": 250,
+      "business_rules": 80,
+      "milestones": 18
+    },
+    "sigs_2_2": {
+      "status": "proposed_not_homologated",
+      "modules": 37,
+      "questions": 280,
+      "business_rules": 100,
+      "milestones": 18
+    },
+    "mvp": {
+      "parts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "mapped_modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "mapping_confidence": "medium"
+    }
+  },
+  "maturity_scale_percent": [
+    0,
+    10,
+    35,
+    60,
+    80,
+    100
+  ],
+  "module_maturity": {
+    "method": "equal_weight_arithmetic_mean; stage determined from evidence; unknown excluded and reported separately",
+    "sigs_2_1": {
+      "percent": 35,
+      "known_modules": 35,
+      "unknown_modules": 0,
+      "coverage_percent": 100,
+      "confidence": "medium"
+    },
+    "sigs_2_2": {
+      "percent": 35,
+      "known_modules": 37,
+      "unknown_modules": 0,
+      "coverage_percent": 100,
+      "confidence": "medium",
+      "scope_warning": "M36-M37 are proposals and not part of approved SIGS 2.1."
+    },
+    "mvp_parts_01_08": {
+      "percent": 35,
+      "known_modules": 8,
+      "unknown_modules": 0,
+      "coverage_percent": 100,
+      "confidence": "medium",
+      "mapping": "Parts 01-08 aligned by order to M01-M08 for this roll-up."
+    },
+    "stage_counts": {
+      "sigs_2_1": {
+        "0": 0,
+        "10": 0,
+        "35": 35,
+        "60": 0,
+        "80": 0,
+        "100": 0,
+        "unknown": 0
+      },
+      "sigs_2_2": {
+        "0": 0,
+        "10": 0,
+        "35": 37,
+        "60": 0,
+        "80": 0,
+        "100": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "indicators": {
+    "frontend": {
+      "percent": null,
+      "status": "unknown",
+      "confidence": "unknown",
+      "evidence": "37/37 demonstration routes exist; no complete accepted interface-requirement denominator."
+    },
+    "frontend_route_presence": {
+      "numerator": 37,
+      "denominator": 37,
+      "percent": 100,
+      "confidence": "high",
+      "scope": "demo-route presence only"
+    },
+    "backend": {
+      "percent": null,
+      "status": "unknown",
+      "confidence": "unknown",
+      "evidence": "API/test candidates exist; no complete module acceptance crosswalk."
+    },
+    "database_core_hosted_persistence": {
+      "numerator": 0,
+      "denominator": 11,
+      "percent": 0,
+      "confidence": "medium",
+      "scope": "M01-M11 core scorecard; fresh read-only DEV inventory on 2026-12-18 found zero operational public tables"
+    },
+    "database_global": {
+      "percent": null,
+      "status": "unknown",
+      "confidence": "unknown"
+    },
+    "integrations_hosted_operational_journey": {
+      "numerator": 0,
+      "denominator": 1,
+      "percent": 0,
+      "confidence": "medium",
+      "scope": "accepted hosted journey; fresh read-only DEV inventory on 2026-12-18 found zero operational public tables"
+    },
+    "integrations_global": {
+      "percent": null,
+      "status": "unknown",
+      "confidence": "unknown"
+    },
+    "accepted_functional_requirements_sigs_2_1": {
+      "numerator": 0,
+      "denominator": 250,
+      "percent": 0,
+      "confidence": "high",
+      "basis": "Q001-Q250 all TODO/pending in master matrix"
+    },
+    "accepted_functional_requirements_sigs_2_2": {
+      "numerator": 0,
+      "denominator": 280,
+      "percent": 0,
+      "confidence": "high",
+      "basis": "Q001-Q280 all TODO/pending in master matrix; includes proposed Q251-Q280"
+    },
+    "validated_business_rules": {
+      "numerator": null,
+      "denominator": 80,
+      "percent": null,
+      "status": "unknown",
+      "confidence": "unknown",
+      "proposed_scope_denominator": 100,
+      "reason": "No complete item-level evidence crosswalk establishing validated-rule numerator."
+    },
+    "homologated_milestones": {
+      "numerator": 0,
+      "denominator": 18,
+      "percent": 0,
+      "confidence": "medium",
+      "basis": "Formal acceptance is required; no milestone acceptance evidence located and Etapa 00 remains gated."
+    },
+    "audit_module_inventory_coverage": {
+      "numerator": 37,
+      "denominator": 37,
+      "percent": 100,
+      "confidence": "high",
+      "scope": "module inventory/stage evidence exists; not full acceptance-criteria audit"
+    }
+  },
+  "tasks": {
+    "ledger_total": 83,
+    "by_status": {
+      "TECHNICALLY_ACCEPTED": 63,
+      "DONE": 9,
+      "TESTING": 0,
+      "INTEGRATION": 1,
+      "BLOCKED": 9,
+      "BACKLOG": 1,
+      "IN_PROGRESS": 0,
+      "READY": 0
+    },
+    "warning": "Snapshot updated_at 2026-12-19T19:02:28Z. Task states are not module maturity or functional acceptance."
+  },
+  "repository_and_operations": {
+    "active_worktree_unpublished_commits": 0,
+    "active_worktree_preexisting_dirty_files": [
+      "docs/00-governanca/BACKLOG.md"
+    ],
+    "observed_worktrees": 61,
+    "dirty_worktrees": 7,
+    "dirty_worktree_diffs_reviewed": false,
+    "clean_worktrees_with_unmerged_commits": 52,
+    "candidate_unpublished_work": "present; 52 clean worktrees have non-ancestral commits and seven worktrees are dirty; diffs are not fully reviewed for safe integration",
+    "ci_latest_confirmed_green": {
+      "run": 259,
+      "run_id": 50525732662,
+      "commit": "b45a95e829e6abc33f9e2906f909dc55a6f3d4b9",
+      "jobs": 4,
+      "status": "success"
+    },
+    "ci_245": {
+      "run": 245,
+      "status": "success",
+      "jobs": 4
+    },
+    "hosted_dev_last_documented": {
+      "observed_at": "2026-12-19T18:21:00Z",
+      "migrations": 5,
+      "public_operational_tables": 0,
+      "private_tables": 1,
+      "private_recovery_table_rows": 0,
+      "fresh_read_this_audit": true,
+      "access": "read_only"
+    },
+    "production_modified": false,
+    "hosted_database_modified": false,
+    "local_m06_pagination_test": {
+      "file": "supabase/tests/04_m06_queue_list_page.test.sql",
+      "result": "10/10 pgTAP PASS",
+      "environment": "temporary isolated local Supabase stack, stopped after test",
+      "hosted_write": false
+    }
+  },
+  "orchestration": {
+    "audit_wave_subagents_started": 4,
+    "audit_wave_peak_simultaneous_subagents": 4,
+    "peak_including_primary": 5,
+    "refresh_wave_additional_subagent_tasks": 2,
+    "refresh_wave_peak_simultaneous_subagents": 2,
+    "refresh_wave_peak_including_primary": 3,
+    "active_at_close": 0,
+    "capacity_slots_configured_max": 100,
+    "interpretation": "Actual used capacity, not configured maximum; four initial audit workstreams completed. A later refresh used two concurrent tasks; the reviewed M02 candidate was already integrated. A separate 11-item blocked-task audit was delegated; exact simultaneous peak was not independently measured, so it is null rather than inferred.",
+    "parallelizable": [
+      "review dirty worktrees",
+      "frontend interaction work",
+      "requirement/rule crosswalk",
+      "security review of isolated migrations and policies"
+    ],
+    "critical_path": [
+      "institutional baseline/acceptance decisions",
+      "authorized isolated DEV migration",
+      "RBAC/RLS",
+      "synthetic end-to-end core journey",
+      "technical and institutional acceptance"
+    ],
+    "development_velocity": null,
+    "remaining_hours": null,
+    "reason_unknown": "No verified throughput series or effort estimates tied to accepted functional deliveries.",
+    "blocked_task_audit": {
+      "snapshot_blocked": 11,
+      "still_blocked": 9,
+      "reclassified_technically_accepted": 1,
+      "done": 1,
+      "moved_to_backlog_conditionally": 1,
+      "active_question_decisions": [
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-08",
+        "D00-14",
+        "D00-15",
+        "D00-16",
+        "D00-18",
+        "F01-F08"
+      ],
+      "newly_blocked_during_execution": 1
+    },
+    "blocked_audit_subagents_started": 11,
+    "blocked_audit_peak_simultaneous_subagents": null,
+    "blocked_audit_active_at_close": 0,
+    "ready_queue": {
+      "count": 0,
+      "reason": "No independent task is both safe under current policies and unassigned. The proposed M03→M05 browser E2E was blocked by forced RLS and absent API-role policies/EXECUTE; M06 pgTAP awaits CI."
+    }
+  },
+  "sources": [
+    "docs/00-governanca/ESCOPO_BASELINE.md",
+    "docs/00-governanca/REGISTRO_DECISOES_PENDENTES.md",
+    "docs/00-governanca/ROADMAP.md",
+    "docs/01-requisitos/matriz-rastreabilidade-Q001-Q250.csv",
+    "docs/orchestration/MODULE_STATUS.json",
+    "docs/orchestration/TASK_QUEUE.json",
+    "docs/orchestration/BLOCKERS.md",
+    "docs/orchestration/DECISIONS.md",
+    "docs/orchestration/EXECUTION_STATE.json",
+    "Git worktree/branch/PR inspection and read-only audit subagent findings"
+  ]
+}
+

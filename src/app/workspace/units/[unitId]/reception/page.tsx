@@ -8,11 +8,18 @@ const uuidPattern =
 
 export default async function UnitReceptionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ unitId: string }>;
+  searchParams: Promise<{ beneficiaryId?: string | string[] }>;
 }) {
   await connection();
-  const { unitId } = await params;
+  const [{ unitId }, query] = await Promise.all([params, searchParams]);
   if (!uuidPattern.test(unitId)) redirect("/workspace/units");
-  return <ReceptionDesk unitId={unitId} />;
+  const beneficiaryId =
+    typeof query.beneficiaryId === "string" &&
+    uuidPattern.test(query.beneficiaryId)
+      ? query.beneficiaryId.toLowerCase()
+      : undefined;
+  return <ReceptionDesk unitId={unitId} initialBeneficiaryId={beneficiaryId} />;
 }

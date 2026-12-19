@@ -43,6 +43,7 @@ COMMENT ON COLUMN public.beneficiaries.created_at IS
   'Database-assigned creation timestamp; client-provided timestamps are not accepted by application flows.';
 
 ALTER TABLE public.beneficiaries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.beneficiaries FORCE ROW LEVEL SECURITY;
 
 REVOKE ALL PRIVILEGES ON TABLE public.beneficiaries
   FROM PUBLIC, anon, authenticated, service_role;

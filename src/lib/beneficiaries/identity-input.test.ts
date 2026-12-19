@@ -69,6 +69,21 @@ describe("parseBeneficiaryIdentityInput", () => {
     ).toEqual({ fullName: "Pessoa", socialName: null });
   });
 
+  it("accepts names up to 200 characters and rejects longer values", () => {
+    expect(
+      parseBeneficiaryIdentityInput({ fullName: "N".repeat(200) }),
+    ).not.toBeNull();
+    expect(
+      parseBeneficiaryIdentityInput({ fullName: "N".repeat(201) }),
+    ).toBeNull();
+    expect(
+      parseBeneficiaryIdentityInput({
+        fullName: "Pessoa",
+        socialName: "N".repeat(201),
+      }),
+    ).toBeNull();
+  });
+
   it.each([
     null,
     undefined,

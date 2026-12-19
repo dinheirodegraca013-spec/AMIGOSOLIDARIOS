@@ -35,6 +35,7 @@ describe("protótipo M13 — formulários de Psicologia", () => {
     });
 
     expect(container.textContent).toContain("F06 · Psicologia Home Care");
+    expect(container.textContent).toContain("Modalidade: Domiciliar");
     expect(container.textContent).toContain(
       "Cartão SUS — restrito e não coletado",
     );

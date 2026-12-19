@@ -82,6 +82,17 @@ function formatWeek(date: Date) {
   }).format(date);
 }
 
+function formatWeekRange(start: Date) {
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  const formatter = new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  return `${formatter.format(start)} a ${formatter.format(end)}`;
+}
+
 export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [weekStart, setWeekStart] = useState(() =>
     getMonday(new Date(2026, 11, 14)),
@@ -89,6 +100,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [layout, setLayout] = useState<"calendar" | "list">("calendar");
   const [serviceFilter, setServiceFilter] = useState("all");
   const [unitFilter, setUnitFilter] = useState("all");
+  const [professionalFilter, setProfessionalFilter] = useState("all");
   const [selectedEvent, setSelectedEvent] = useState<DemoEvent | null>(null);
   const [notice, setNotice] = useState("");
 
@@ -100,14 +112,20 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
     () => [...new Set(demoEvents.map((event) => event.unit))],
     [],
   );
+  const professionals = useMemo(
+    () => [...new Set(demoEvents.map((event) => event.professional))],
+    [],
+  );
   const filteredEvents = useMemo(
     () =>
       demoEvents.filter(
         (event) =>
           (serviceFilter === "all" || event.service === serviceFilter) &&
-          (unitFilter === "all" || event.unit === unitFilter),
+          (unitFilter === "all" || event.unit === unitFilter) &&
+          (professionalFilter === "all" ||
+            event.professional === professionalFilter),
       ),
-    [serviceFilter, unitFilter],
+    [serviceFilter, unitFilter, professionalFilter],
   );
   const weekDays = useMemo(
     () =>
@@ -169,6 +187,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
             onChange={(event) => {
               setServiceFilter(event.target.value);
               setSelectedEvent(null);
+              setNotice("");
             }}
             value={serviceFilter}
           >
@@ -188,6 +207,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
             onChange={(event) => {
               setUnitFilter(event.target.value);
               setSelectedEvent(null);
+              setNotice("");
             }}
             value={unitFilter}
           >
@@ -201,13 +221,42 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
         </label>
       </section>
 
+      <section
+        aria-label="Filtro demonstrativo de profissional"
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+      >
+        <label
+          className="text-sm font-medium"
+          htmlFor="m11-professional-filter"
+        >
+          Profissional fictício
+          <select
+            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+            id="m11-professional-filter"
+            onChange={(event) => {
+              setProfessionalFilter(event.target.value);
+              setSelectedEvent(null);
+              setNotice("");
+            }}
+            value={professionalFilter}
+          >
+            <option value="all">Todos os profissionais demonstrativos</option>
+            {professionals.map((professional) => (
+              <option key={professional} value={professional}>
+                {professional}
+              </option>
+            ))}
+          </select>
+        </label>
+      </section>
+
       <section className="rounded-2xl border border-slate-200 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 p-4 sm:p-5">
           <div>
             <h2 className="text-lg font-semibold">Agenda demonstrativa</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Semana iniciada em {formatWeek(weekStart)} ·{" "}
-              {visibleEvents.length} exemplos
+            <p aria-live="polite" className="mt-1 text-sm text-slate-600">
+              Semana {formatWeekRange(weekStart)} · {visibleEvents.length}{" "}
+              exemplos
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -223,6 +272,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
               onClick={() => {
                 setWeekStart(getMonday(new Date(2026, 11, 14)));
                 setSelectedEvent(null);
+                setNotice("");
               }}
               type="button"
             >
@@ -300,6 +350,9 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
         ) : (
           <div className="overflow-x-auto p-4 sm:p-5">
             <table className="w-full text-left text-sm">
+              <caption className="sr-only">
+                Exemplos fictícios na semana selecionada
+              </caption>
               <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-3 py-3">Data e hora</th>

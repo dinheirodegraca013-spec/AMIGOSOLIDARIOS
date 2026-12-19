@@ -34,13 +34,14 @@ export function parseBeneficiaryOriginCandidateInput(
     Object.keys(row).some((key) => !KEYS.includes(key as (typeof KEYS)[number]))
   )
     return null;
-  if (!UUID.test(String(row.beneficiaryId ?? ""))) return null;
-  if (!UUID.test(String(row.originId ?? ""))) return null;
+  if (typeof row.beneficiaryId !== "string" || !UUID.test(row.beneficiaryId))
+    return null;
+  if (typeof row.originId !== "string" || !UUID.test(row.originId)) return null;
   if (!optionalUuid(row.serviceId)) return null;
 
   return {
-    beneficiaryId: (row.beneficiaryId as string).toLowerCase(),
-    originId: (row.originId as string).toLowerCase(),
+    beneficiaryId: row.beneficiaryId.toLowerCase(),
+    originId: row.originId.toLowerCase(),
     ...(row.serviceId !== undefined
       ? {
           serviceId:

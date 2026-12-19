@@ -1,15 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type AuthorizedUnit,
   type BeneficiaryIdentity,
+  type BeneficiarySearchMode,
   buildBeneficiaryListPath,
+  buildReceptionRegistrationPath,
   parseAuthorizedUnits,
   parseBeneficiaryList,
 } from "./data-contract";
 
 type LoadState = "loading" | "ready" | "denied" | "unavailable";
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function parseCreatedBeneficiaryId(value: unknown): string | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const payload = value as { ok?: unknown; id?: unknown };
+  return payload.ok === true &&
+    typeof payload.id === "string" &&
+    uuidPattern.test(payload.id)
+    ? payload.id.toLowerCase()
+    : null;
+}
 
 async function readJson(response: Response): Promise<unknown> {
   try {
@@ -38,15 +53,26 @@ export function BeneficiariesClient() {
   const [fullName, setFullName] = useState("");
   const [socialName, setSocialName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [createdBeneficiaryId, setCreatedBeneficiaryId] = useState("");
   const [notice, setNotice] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
+  const [searchMode, setSearchMode] = useState<BeneficiarySearchMode>("name");
+  const [activeSearchMode, setActiveSearchMode] =
+    useState<BeneficiarySearchMode>("name");
   const [searchNotice, setSearchNotice] = useState("");
   const listRequestId = useRef(0);
+  const createSavingRef = useRef(false);
   const editSavingRef = useRef(false);
 
   const loadPeople = useCallback(
-    async (selectedUnitId: string, page = 1, append = false, query = "") => {
+    async (
+      selectedUnitId: string,
+      page = 1,
+      append = false,
+      query = "",
+      mode: BeneficiarySearchMode = "name",
+    ) => {
       const requestId = ++listRequestId.current;
       setListState("loading");
       if (!append) {
@@ -57,7 +83,7 @@ export function BeneficiariesClient() {
       }
       try {
         const response = await fetch(
-          buildBeneficiaryListPath(selectedUnitId, page, query),
+          buildBeneficiaryListPath(selectedUnitId, page, query, mode),
           { method: "GET", cache: "no-store", credentials: "same-origin" },
         );
         if (response.status === 401 || response.status === 403) {
@@ -164,8 +190,11 @@ export function BeneficiariesClient() {
     setUnitId(nextUnitId);
     setSearchInput("");
     setActiveSearch("");
+    setSearchMode("name");
+    setActiveSearchMode("name");
     setSearchNotice("");
     setNotice("");
+    setCreatedBeneficiaryId("");
     setEditingId(null);
     setCanUpdate(false);
     await loadPeople(nextUnitId, 1, false, "");
@@ -257,7 +286,7 @@ export function BeneficiariesClient() {
       setEditSocialName("");
       setEditConflict(false);
       setNotice("Dados atualizados.");
-      await loadPeople(unitId, 1, false, activeSearch);
+      await loadPeople(unitId, 1, false, activeSearch, activeSearchMode);
     } catch {
       setNotice("Não foi possível atualizar. Tente novamente.");
     } finally {
@@ -268,29 +297,44 @@ export function BeneficiariesClient() {
 
   async function loadMore() {
     if (!unitId || nextPage === null || listState !== "ready") return;
-    await loadPeople(unitId, nextPage, true, activeSearch);
+    await loadPeople(unitId, nextPage, true, activeSearch, activeSearchMode);
   }
 
   async function submitSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = searchInput.trim();
-    const queryLength = Array.from(query).length;
-    if (queryLength < 3 || queryLength > 100) {
-      setSearchNotice("A pesquisa deve ter entre 3 e 100 caracteres.");
-      return;
+    if (searchMode === "id") {
+      if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+          query,
+        )
+      ) {
+        setSearchNotice("Informe o número interno completo do cadastro.");
+        return;
+      }
+    } else {
+      const queryLength = Array.from(query).length;
+      if (queryLength < 3 || queryLength > 100) {
+        setSearchNotice(
+          "A pesquisa por nome deve ter entre 3 e 100 caracteres.",
+        );
+        return;
+      }
     }
     if (!unitId || unitState !== "ready") return;
     setActiveSearch(query);
+    setActiveSearchMode(searchMode);
     setSearchNotice("");
-    await loadPeople(unitId, 1, false, query);
+    await loadPeople(unitId, 1, false, query, searchMode);
   }
 
   async function clearSearch() {
     if (!unitId || unitState !== "ready") return;
     setSearchInput("");
     setActiveSearch("");
+    setActiveSearchMode("name");
     setSearchNotice("");
-    await loadPeople(unitId, 1, false, "");
+    await loadPeople(unitId, 1, false, "", "name");
   }
 
   async function createBeneficiary(event: React.FormEvent<HTMLFormElement>) {
@@ -299,12 +343,15 @@ export function BeneficiariesClient() {
       !units.some((unit) => unit.id === unitId) ||
       unitState !== "ready" ||
       listState !== "ready" ||
-      saving
+      saving ||
+      createSavingRef.current
     )
       return;
 
+    createSavingRef.current = true;
     setSaving(true);
     setNotice("");
+    setCreatedBeneficiaryId("");
     try {
       const response = await fetch(
         `/api/units/${encodeURIComponent(unitId)}/beneficiaries`,
@@ -333,16 +380,28 @@ export function BeneficiariesClient() {
         );
         return;
       }
+      setCreatedBeneficiaryId(
+        parseCreatedBeneficiaryId(await readJson(response)) ?? "",
+      );
       setFullName("");
       setSocialName("");
+      setSearchInput("");
+      setActiveSearch("");
+      setSearchMode("name");
+      setActiveSearchMode("name");
       setNotice("Cadastro enviado.");
-      await loadPeople(unitId, 1, false, activeSearch);
+      await loadPeople(unitId, 1, false, "", "name");
     } catch {
       setNotice("Não foi possível salvar. Tente novamente.");
     } finally {
+      createSavingRef.current = false;
       setSaving(false);
     }
   }
+
+  const createdReceptionPath = createdBeneficiaryId
+    ? buildReceptionRegistrationPath(unitId, createdBeneficiaryId)
+    : null;
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -392,7 +451,7 @@ export function BeneficiariesClient() {
                 className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
                 value={unitId}
                 onChange={(event) => void changeUnit(event.target.value)}
-                disabled={unitState !== "ready" || saving}
+                disabled={unitState !== "ready" || saving || editSaving}
               >
                 {units.map((unit) => (
                   <option key={unit.id} value={unit.id}>
@@ -435,6 +494,15 @@ export function BeneficiariesClient() {
               <p role="status" aria-live="polite">
                 {notice}
               </p>
+              {createdReceptionPath ? (
+                <Link
+                  className="inline-flex min-h-11 items-center rounded-lg border border-emerald-800 px-4 py-2 font-medium text-emerald-900 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                  href={createdReceptionPath}
+                  prefetch={false}
+                >
+                  Prosseguir para recepção
+                </Link>
+              ) : null}
             </form>
           </section>
 
@@ -447,11 +515,47 @@ export function BeneficiariesClient() {
               aria-label="Pesquisar beneficiários"
               onSubmit={submitSearch}
             >
+              <label className="block text-sm font-medium text-slate-800 sm:w-48">
+                Buscar por
+                <select
+                  aria-label="Buscar beneficiário por"
+                  className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+                  value={searchMode}
+                  onChange={(event) => {
+                    const nextMode = event.target
+                      .value as BeneficiarySearchMode;
+                    setSearchMode(nextMode);
+                    setSearchInput("");
+                    setActiveSearch("");
+                    setActiveSearchMode("name");
+                    setSearchNotice("");
+                    if (unitState === "ready")
+                      void loadPeople(unitId, 1, false, "", "name");
+                  }}
+                  disabled={listState === "loading" || listState === "denied"}
+                >
+                  <option value="name">Nome</option>
+                  <option value="id">Número interno</option>
+                </select>
+              </label>
               <label className="min-w-0 flex-1 text-sm font-medium text-slate-800">
-                Pesquisar por nome
+                {searchMode === "id"
+                  ? "Pesquisar por número interno"
+                  : "Pesquisar por nome"}
                 <input
                   className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
                   type="search"
+                  inputMode={searchMode === "id" ? "text" : undefined}
+                  placeholder={
+                    searchMode === "id"
+                      ? "UUID completo do cadastro"
+                      : "Nome completo ou parte do nome"
+                  }
+                  aria-label={
+                    searchMode === "id"
+                      ? "Número interno do beneficiário"
+                      : "Nome do beneficiário"
+                  }
                   value={searchInput}
                   onChange={(event) => {
                     setSearchInput(event.target.value);
@@ -566,6 +670,7 @@ export function BeneficiariesClient() {
                                   1,
                                   false,
                                   query,
+                                  activeSearchMode,
                                 );
                               }}
                               disabled={editSaving}
@@ -612,6 +717,15 @@ export function BeneficiariesClient() {
                             Editar {person.fullName}
                           </button>
                         ) : null}
+                        <Link
+                          className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                          href={
+                            buildReceptionRegistrationPath(unitId, person.id) ??
+                            "/workspace/units"
+                          }
+                        >
+                          Registrar entrada
+                        </Link>
                       </>
                     )}
                   </li>

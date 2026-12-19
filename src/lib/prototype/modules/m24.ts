@@ -31,11 +31,6 @@ export const m24: PrototypeModule = {
       note: "Exemplos fictícios; não são atividades agendadas",
     },
     {
-      label: "Inscrições e presença",
-      value: "Desativadas",
-      note: "Não há coleta nem check-in neste protótipo",
-    },
-    {
       label: "Integração institucional",
       value: "Desativada",
       note: "Sem API, agenda, equipe ou local conectado",

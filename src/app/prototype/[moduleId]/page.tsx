@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPrototypeModule, prototypeModules } from "@/lib/prototype/modules";
@@ -7,6 +8,21 @@ import { PrototypeModuleView } from "../prototype-module-view";
 
 export function generateStaticParams() {
   return prototypeModules.map(({ id }) => ({ moduleId: id.toLowerCase() }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ moduleId: string }>;
+}): Promise<Metadata> {
+  const { moduleId } = await params;
+  const module = getPrototypeModule(moduleId);
+  if (!module) notFound();
+
+  return {
+    title: `${module.id} · ${module.name} | SIGS Amigos Solidários`,
+    description: `Demonstração sintética de ${module.name}. Sem operação institucional.`,
+  };
 }
 
 export default async function PrototypeModulePage({

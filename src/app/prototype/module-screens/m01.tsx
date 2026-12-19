@@ -178,11 +178,13 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
         .includes(normalizedQuery),
     );
   }, [activeTab, query, unitAStatus, unitALinkStatus]);
+  const expandedRow = visibleRows.find((row) => row.id === expandedId);
 
   function selectTab(tab: M01Tab) {
     setActiveTab(tab);
     setExpandedId(null);
     setQuery("");
+    setLifecycleNotice("");
   }
 
   function simulateUnitLifecycle() {
@@ -284,7 +286,10 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
               <input
                 className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 id="m01-search"
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setLifecycleNotice("");
+                }}
                 placeholder="Unidade, perfil ou situação"
                 type="search"
                 value={query}
@@ -329,11 +334,16 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <td className="px-5 py-4 text-right">
                     <button
                       aria-expanded={expandedId === row.id}
-                      aria-controls={`m01-detail-${row.id}`}
-                      className="rounded-md px-2 py-1 font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
-                      onClick={() =>
-                        setExpandedId(expandedId === row.id ? null : row.id)
+                      aria-controls={
+                        expandedId === row.id
+                          ? `m01-detail-${row.id}`
+                          : undefined
                       }
+                      className="rounded-md px-2 py-1 font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                      onClick={() => {
+                        setExpandedId(expandedId === row.id ? null : row.id);
+                        setLifecycleNotice("");
+                      }}
                       type="button"
                     >
                       {expandedId === row.id ? "Ocultar" : "Detalhes"}
@@ -355,14 +365,12 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
           </table>
         </div>
 
-        {expandedId && (
+        {expandedId && expandedRow && (
           <div
             className="border-t border-slate-100 bg-slate-50 px-5 py-4"
             id={`m01-detail-${expandedId}`}
           >
-            <p className="text-sm text-slate-700">
-              {visibleRows.find((row) => row.id === expandedId)?.detail}
-            </p>
+            <p className="text-sm text-slate-700">{expandedRow.detail}</p>
             {activeTab === "organization" && expandedId === "unit-a" && (
               <div className="mt-4 flex flex-wrap gap-2">
                 <button

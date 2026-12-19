@@ -30,6 +30,30 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function setStatusFilter(value: string) {
+  const select = container.querySelector<HTMLSelectElement>("select");
+  if (!select) throw new Error("Status filter not found");
+  act(() => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+function setSearch(value: string) {
+  const input = container.querySelector<HTMLInputElement>(
+    "input[type='search']",
+  );
+  if (!input) throw new Error("Search input not found");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
 describe("M17 local demonstration", () => {
   it("opens and closes synthetic trip details without creating an operation", () => {
     clickButton("Deslocamentos");
@@ -43,5 +67,42 @@ describe("M17 local demonstration", () => {
     clickButton("Fechar");
     expect(container.querySelector("#m17-record-detail")).toBeNull();
     expect(container.textContent).toContain("Novo deslocamento (desativado)");
+  });
+
+  it("does not reopen details when search hides and then restores an example", () => {
+    clickButton("Deslocamentos");
+    clickButton("Ver detalhes");
+    expect(container.querySelector("#m17-record-detail")).not.toBeNull();
+
+    setStatusFilter("sem-horarios");
+    expect(container.querySelector("#m17-record-detail")).toBeNull();
+
+    setStatusFilter("todos");
+    expect(container.querySelector("#m17-record-detail")).toBeNull();
+  });
+
+  it("filters missing synthetic readings from the times and odometer fields", () => {
+    clickButton("Deslocamentos");
+
+    setStatusFilter("sem-horarios");
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-02");
+    expect(container.textContent).not.toContain("ATIVIDADE-DEMO-01");
+
+    setStatusFilter("com-exemplo");
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
+    expect(container.textContent).not.toContain("ATIVIDADE-DEMO-02");
+  });
+
+  it("clears search and status filters from the empty state", () => {
+    clickButton("Deslocamentos");
+    setSearch("sem-correspondencia");
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+
+    clickButton("Limpar filtros");
+
+    expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
+    expect(container.textContent).toContain("Filtros da demonstração limpos.");
   });
 });

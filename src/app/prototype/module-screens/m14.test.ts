@@ -51,4 +51,80 @@ describe("protótipo M14 — agenda demonstrativa", () => {
     );
     expect(container.textContent).toContain("acesso clínico bloqueado");
   });
+
+  it("abre e fecha a explicação de um cartão fictício", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+
+    expect(container.textContent).toContain(
+      "Não é um horário, reserva ou compromisso disponível.",
+    );
+    expect(
+      container.querySelector('button[aria-expanded="true"]'),
+    ).not.toBeNull();
+
+    clickButton("Ocultar explicação");
+    expect(container.textContent).not.toContain(
+      "Não é um horário, reserva ou compromisso disponível.",
+    );
+  });
+
+  it("mantém aria-controls válido ao abrir e fechar uma explicação", () => {
+    clickButton("Agenda fictícia");
+    const toggle = container.querySelector<HTMLButtonElement>(
+      "button[aria-expanded]",
+    );
+    if (!toggle) throw new Error("Explanation toggle not found");
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-controls")).toBeNull();
+
+    clickButton("Ver explicação");
+    const detailsId = toggle.getAttribute("aria-controls");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(detailsId).not.toBeNull();
+    expect(
+      detailsId ? document.getElementById(detailsId) : null,
+    ).not.toBeNull();
+
+    clickButton("Ocultar explicação");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-controls")).toBeNull();
+    expect(detailsId ? document.getElementById(detailsId) : null).toBeNull();
+  });
+
+  it("limpa os detalhes abertos quando o filtro oculta o exemplo", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+
+    const filter = container.querySelector<HTMLSelectElement>(
+      "#m14-modality-filter",
+    );
+    if (!filter) throw new Error("Modality filter not found");
+
+    act(() => {
+      filter.value = "Domiciliar";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("Bloco demonstrativo 02");
+    expect(container.textContent).not.toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+  });
+
+  it("não reabre detalhes ao retornar para a agenda após trocar de seção", () => {
+    clickButton("Agenda fictícia");
+    clickButton("Ver explicação");
+    expect(container.textContent).toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+
+    clickButton("Campos candidatos");
+    clickButton("Agenda fictícia");
+
+    expect(container.textContent).not.toContain(
+      "Este cartão existe apenas para demonstrar a interface.",
+    );
+  });
 });

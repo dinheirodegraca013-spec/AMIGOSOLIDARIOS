@@ -56,6 +56,9 @@ describe("protótipo M06 — fila local", () => {
     expect(container.textContent).toContain("etapa atualizada somente");
     expect(container.textContent).toContain("Nenhuma chamada foi enviada");
 
+    select("m06-unit-filter", "Unidade exemplo B");
+    expect(container.querySelectorAll("article")).toHaveLength(1);
+
     act(() =>
       [...container.querySelectorAll("button")]
         .find(
@@ -70,6 +73,10 @@ describe("protótipo M06 — fila local", () => {
     expect(container.textContent).toContain(
       "fila voltou aos exemplos iniciais",
     );
+    expect(container.querySelectorAll("article")).toHaveLength(3);
+    expect(
+      container.querySelector<HTMLSelectElement>("#m06-unit-filter")?.value,
+    ).toBe("Todas");
     expect(container.querySelector("article span")?.textContent).not.toContain(
       "Chamado",
     );
@@ -93,5 +100,25 @@ describe("protótipo M06 — fila local", () => {
 
     expect(container.querySelectorAll("article")).toHaveLength(0);
     expect(container.textContent).toContain("Nenhum registro demonstrativo");
+  });
+
+  it("mostra a quantidade filtrada e permite limpar os filtros", () => {
+    select("m06-unit-filter", "Unidade exemplo B");
+    expect(container.textContent).toContain("Exibindo 1 de 3 registros");
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    expect(clearButton).toBeDefined();
+    act(() =>
+      clearButton?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(container.querySelectorAll("article")).toHaveLength(3);
+    expect(container.textContent).toContain("Exibindo 3 de 3 registros");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m06-unit-filter")?.value,
+    ).toBe("Todas");
+    expect(container.textContent).not.toContain("Limpar filtros");
   });
 });

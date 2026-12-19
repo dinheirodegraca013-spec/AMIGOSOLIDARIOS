@@ -72,4 +72,80 @@ describe("protótipo M26 — quadro demonstrativo", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
     expect(container.querySelector("[role='status']")).toBeNull();
   });
+
+  it("permite limpar filtros mesmo quando ainda há resultados", () => {
+    const search = container.querySelector<HTMLInputElement>("#m26-search");
+    if (!search) throw new Error("Campo de busca não encontrado");
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("Setter do campo de busca não encontrado");
+
+    act(() => {
+      setter.call(search, "Recepção");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clearButton)
+      throw new Error("Ação para limpar filtros não encontrada");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent?.trim() === "Limpar filtros",
+      ),
+    ).toBe(false);
+  });
+
+  it("fecha os detalhes ao ativar novamente o exemplo selecionado", () => {
+    const viewButton =
+      container.querySelector<HTMLButtonElement>("tbody button");
+    if (!viewButton) throw new Error("Ação de detalhe não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(viewButton.getAttribute("aria-pressed")).toBe("true");
+    expect(container.textContent).toContain("Detalhes demonstrativos");
+
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(viewButton.getAttribute("aria-pressed")).toBe("false");
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+  });
+
+  it("does not reopen a detail if its record disappears and later returns", () => {
+    const viewButton =
+      container.querySelector<HTMLButtonElement>("tbody button");
+    if (!viewButton) throw new Error("Ação de detalhe não encontrada");
+    act(() =>
+      viewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes demonstrativos");
+
+    const selectedId = m26.records[0]?.id;
+    if (!selectedId) throw new Error("Registro sintético não encontrado");
+    const withoutSelected = {
+      ...m26,
+      records: m26.records.filter(({ id }) => id !== selectedId),
+    };
+    act(() =>
+      root.render(
+        createElement(M26PrototypeScreen, { module: withoutSelected }),
+      ),
+    );
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+
+    act(() => root.render(createElement(M26PrototypeScreen, { module: m26 })));
+    expect(container.textContent).not.toContain("Detalhes demonstrativos");
+  });
 });

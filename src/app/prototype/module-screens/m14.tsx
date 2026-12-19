@@ -34,6 +34,9 @@ const agendaExamples = [
 export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [view, setView] = useState<View>("overview");
   const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("Todas");
+  const [expandedAgendaExampleId, setExpandedAgendaExampleId] = useState<
+    string | null
+  >(null);
   const visibleAgendaExamples = agendaExamples.filter(
     (item) => modalityFilter === "Todas" || item.modality === modalityFilter,
   );
@@ -98,7 +101,10 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
             aria-pressed={view === item.id}
             className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
             key={item.id}
-            onClick={() => setView(item.id)}
+            onClick={() => {
+              setView(item.id);
+              setExpandedAgendaExampleId(null);
+            }}
             type="button"
           >
             {item.label}
@@ -124,9 +130,10 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
                 id="m14-modality-filter"
-                onChange={(event) =>
-                  setModalityFilter(event.target.value as ModalityFilter)
-                }
+                onChange={(event) => {
+                  setModalityFilter(event.target.value as ModalityFilter);
+                  setExpandedAgendaExampleId(null);
+                }}
                 value={modalityFilter}
               >
                 <option value="Todas">Todas</option>
@@ -157,6 +164,34 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <p className="mt-4 border-t border-slate-100 pt-3 text-sm text-slate-600">
                   Nenhuma pessoa, profissional ou sessão está vinculada.
                 </p>
+                <button
+                  aria-expanded={expandedAgendaExampleId === item.id}
+                  aria-controls={
+                    expandedAgendaExampleId === item.id
+                      ? `m14-example-details-${item.id}`
+                      : undefined
+                  }
+                  className="mt-4 rounded-lg border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  onClick={() =>
+                    setExpandedAgendaExampleId((current) =>
+                      current === item.id ? null : item.id,
+                    )
+                  }
+                  type="button"
+                >
+                  {expandedAgendaExampleId === item.id
+                    ? "Ocultar explicação"
+                    : "Ver explicação"}
+                </button>
+                {expandedAgendaExampleId === item.id && (
+                  <p
+                    className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm leading-5 text-emerald-950"
+                    id={`m14-example-details-${item.id}`}
+                  >
+                    Este cartão existe apenas para demonstrar a interface. Não é
+                    um horário, reserva ou compromisso disponível.
+                  </p>
+                )}
               </li>
             ))}
           </ul>

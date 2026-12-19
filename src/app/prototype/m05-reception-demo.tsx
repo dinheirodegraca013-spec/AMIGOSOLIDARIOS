@@ -300,8 +300,11 @@ export function M05ReceptionDemo() {
                   className={`w-full rounded-xl border p-3 text-left ${personId === person.id ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                   onClick={() => {
                     setPersonId(person.id);
+                    setFormId("");
+                    setIndication("");
+                    setEquipment("");
                     setNotice(
-                      `${person.name} selecionada; o exemplo representa um cadastro central já existente.`,
+                      `${person.name} selecionada; escolha novamente o formulário e a indicação para este cadastro demonstrativo.`,
                     );
                   }}
                   type="button"
@@ -355,6 +358,7 @@ export function M05ReceptionDemo() {
                     key={form.id}
                     onClick={() => {
                       setFormId(form.id);
+                      setIndication("");
                       setEquipment("");
                       setNotice("");
                     }}

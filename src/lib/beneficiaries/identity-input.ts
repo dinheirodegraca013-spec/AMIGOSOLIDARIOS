@@ -54,7 +54,7 @@ function isDataProperty(
 function normalizedName(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const normalized = value.trim();
-  return normalized.length > 0 ? normalized : null;
+  return normalized.length > 0 && normalized.length <= 200 ? normalized : null;
 }
 
 /**

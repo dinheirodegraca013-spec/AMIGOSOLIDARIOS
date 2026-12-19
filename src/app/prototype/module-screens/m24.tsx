@@ -65,6 +65,10 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     [events, monthIndex, year],
   );
+  const availableStages = useMemo(
+    () => [...new Set(events.map((event) => event.stage))],
+    [events],
+  );
   const filteredEvents = useMemo(
     () =>
       monthEvents.filter((event) => {
@@ -214,15 +218,26 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={stageFilter}
               >
                 <option value="all">Todas</option>
-                {[...new Set(monthEvents.map((event) => event.stage))].map(
-                  (stage) => (
-                    <option key={stage} value={stage}>
-                      {stage}
-                    </option>
-                  ),
-                )}
+                {availableStages.map((stage) => (
+                  <option key={stage} value={stage}>
+                    {stage}
+                  </option>
+                ))}
               </select>
             </div>
+            {(stageFilter !== "all" || selectedDate) && (
+              <button
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
+                onClick={() => {
+                  setStageFilter("all");
+                  setSelectedDate(null);
+                  setSelectedEvent(null);
+                }}
+                type="button"
+              >
+                Limpar filtros
+              </button>
+            )}
             <fieldset className="flex rounded-lg border border-slate-300 p-1">
               <legend className="sr-only">Modo de visualização</legend>
               {(["calendar", "list"] as const).map((view) => (
@@ -259,7 +274,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                   ? dateKey(year, monthIndex, day)
                   : `blank-${index}`;
                 const dayEvents = day
-                  ? monthEvents.filter((event) => event.date === key)
+                  ? monthEvents.filter(
+                      (event) =>
+                        event.date === key &&
+                        (stageFilter === "all" || event.stage === stageFilter),
+                    )
                   : [];
                 const activeDay = selectedDate === key;
                 return (

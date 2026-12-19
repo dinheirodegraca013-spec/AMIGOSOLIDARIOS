@@ -42,4 +42,30 @@ describe("protótipo M33 — histórico de prévias em sessão", () => {
     expect(container.textContent).toContain("Prévia local · não enviada");
     expect(container.textContent).toContain("não representa envio ou entrega");
   });
+
+  it("permite limpar o histórico local da sessão", () => {
+    const previewButton = [...container.querySelectorAll("button")].find(
+      (item) => item.textContent?.includes("Exibir prévia local"),
+    );
+    const clearButton = [...container.querySelectorAll("button")].find((item) =>
+      item.textContent?.includes("Limpar histórico desta sessão"),
+    );
+    if (!previewButton || !clearButton)
+      throw new Error("Ações de prévia/histórico não encontradas");
+
+    expect(clearButton.disabled).toBe(true);
+    act(() =>
+      previewButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(clearButton.disabled).toBe(false);
+    expect(container.textContent).toContain("Prévia local · não enviada");
+
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain(
+      "Nenhuma prévia foi aberta nesta sessão.",
+    );
+    expect(clearButton.disabled).toBe(true);
+  });
 });

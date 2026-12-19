@@ -11,15 +11,18 @@ export const QUEUE_STATUSES = [
 
 export type QueueStatus = (typeof QUEUE_STATUSES)[number];
 
-export type QueueAction =
-  | "call"
-  | "recall"
-  | "start_service"
-  | "complete"
-  | "withdraw"
-  | "cancel"
-  | "no_show"
-  | "transfer";
+export const QUEUE_ACTIONS = [
+  "call",
+  "recall",
+  "start_service",
+  "complete",
+  "withdraw",
+  "cancel",
+  "no_show",
+  "transfer",
+] as const;
+
+export type QueueAction = (typeof QUEUE_ACTIONS)[number];
 
 export type QueueEventType =
   | "called"
@@ -122,15 +125,6 @@ export function isQueueStatus(value: unknown): value is QueueStatus {
 export function isQueueAction(value: unknown): value is QueueAction {
   return (
     typeof value === "string" &&
-    [
-      "call",
-      "recall",
-      "start_service",
-      "complete",
-      "withdraw",
-      "cancel",
-      "no_show",
-      "transfer",
-    ].includes(value)
+    (QUEUE_ACTIONS as readonly string[]).includes(value)
   );
 }

@@ -2,6 +2,32 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { parseBeneficiaryOriginCandidateInput } from "../../../lib/origins/input";
+
+const syntheticIds = {
+  beneficiaries: {
+    "BEN-DEMO-001": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "BEN-DEMO-002": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+  },
+  origins: {
+    "Procura espontânea": "10000000-0000-4000-8000-000000000001",
+    "Divulgação institucional": "10000000-0000-4000-8000-000000000002",
+    "Redes sociais do projeto": "10000000-0000-4000-8000-000000000003",
+    "Evento comunitário": "10000000-0000-4000-8000-000000000004",
+    "Não informado": "10000000-0000-4000-8000-000000000005",
+    "Outra origem": "10000000-0000-4000-8000-000000000006",
+  },
+  services: {
+    "Atendimento institucional": "20000000-0000-4000-8000-000000000001",
+    Psicologia: "20000000-0000-4000-8000-000000000002",
+    Fisioterapia: "20000000-0000-4000-8000-000000000003",
+    "Currículos e empregabilidade (proposta)":
+      "20000000-0000-4000-8000-000000000004",
+    "Equipamentos (proposta)": "20000000-0000-4000-8000-000000000005",
+    "Outro serviço": "20000000-0000-4000-8000-000000000006",
+    "Ainda não definido": "20000000-0000-4000-8000-000000000007",
+  },
+} as const;
 
 type CategoryDimension = "origin" | "referral" | "service" | "channel";
 
@@ -123,8 +149,11 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [dimension, setDimension] = useState<CategoryDimension | "all">("all");
   const [query, setQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
+  const [beneficiaryId, setBeneficiaryId] = useState("BEN-DEMO-001");
   const [initialOrigin, setInitialOrigin] = useState("Procura espontânea");
   const [referralType, setReferralType] = useState("Sem indicação");
+  const [referralInstitution, setReferralInstitution] = useState("");
+  const [referralReference, setReferralReference] = useState("");
   const [requestedService, setRequestedService] = useState(
     "Atendimento institucional",
   );
@@ -241,7 +270,10 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
           </div>
           <button
             className="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
-            onClick={() => setFormOpen((open) => !open)}
+            onClick={() => {
+              if (!formOpen) setSimulatedEntry([]);
+              setFormOpen((open) => !open);
+            }}
             type="button"
           >
             {formOpen ? "Fechar simulação" : "Nova simulação"}
@@ -253,11 +285,36 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-4 grid gap-4 border-t border-slate-200 pt-4 md:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
+              const contract = parseBeneficiaryOriginCandidateInput({
+                beneficiaryId:
+                  syntheticIds.beneficiaries[
+                    beneficiaryId as keyof typeof syntheticIds.beneficiaries
+                  ],
+                originId:
+                  syntheticIds.origins[
+                    initialOrigin as keyof typeof syntheticIds.origins
+                  ],
+                serviceId:
+                  syntheticIds.services[
+                    requestedService as keyof typeof syntheticIds.services
+                  ],
+              });
+              if (!contract) return;
               const lines = [
+                `Cadastro central: ${beneficiaryId}`,
                 `Origem inicial: ${initialOrigin}`,
                 `Indicação: ${referralType}`,
+                ...(referralType === "Instituição parceira"
+                  ? [
+                      `Instituição de origem: ${referralInstitution || "Não informada"}`,
+                      ...(referralReference.trim()
+                        ? [`Referência: ${referralReference.trim()}`]
+                        : []),
+                    ]
+                  : []),
                 `Serviço procurado: ${requestedService}`,
                 `Canal de contato: ${contactChannel}`,
+                "Contrato M04 validado estruturalmente com identificadores sintéticos.",
               ];
               setSimulatedEntry(lines);
               setFormOpen(false);
@@ -267,9 +324,10 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
               Cadastro central fictício
               <select
                 className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
-                defaultValue="BEN-DEMO-001"
                 id="m04-beneficiary-select"
                 name="beneficiary"
+                onChange={(event) => setBeneficiaryId(event.target.value)}
+                value={beneficiaryId}
               >
                 <option>BEN-DEMO-001</option>
                 <option>BEN-DEMO-002</option>
@@ -296,7 +354,13 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
               <select
                 className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m04-referral-select"
-                onChange={(event) => setReferralType(event.target.value)}
+                onChange={(event) => {
+                  setReferralType(event.target.value);
+                  if (event.target.value !== "Instituição parceira") {
+                    setReferralInstitution("");
+                    setReferralReference("");
+                  }
+                }}
                 value={referralType}
               >
                 <option>Sem indicação</option>
@@ -306,6 +370,42 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <option>Outra indicação</option>
               </select>
             </label>
+            {referralType === "Instituição parceira" && (
+              <>
+                <label className="text-sm font-medium text-slate-800">
+                  Instituição de origem (exemplo)
+                  <select
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                    id="m04-referral-institution"
+                    onChange={(event) =>
+                      setReferralInstitution(event.target.value)
+                    }
+                    value={referralInstitution}
+                  >
+                    <option value="">Não informada</option>
+                    <option>INSTITUIÇÃO-DEMO-01</option>
+                    <option>INSTITUIÇÃO-DEMO-02</option>
+                  </select>
+                </label>
+                <label className="text-sm font-medium text-slate-800">
+                  Referência do encaminhamento (opcional)
+                  <input
+                    autoComplete="off"
+                    className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                    id="m04-referral-reference"
+                    maxLength={40}
+                    onChange={(event) =>
+                      setReferralReference(event.target.value)
+                    }
+                    placeholder="Ex.: REF-DEMO-001"
+                    value={referralReference}
+                  />
+                  <span className="mt-1 block text-xs font-normal text-slate-500">
+                    Use apenas um código fictício; não insira dados pessoais.
+                  </span>
+                </label>
+              </>
+            )}
             <label className="text-sm font-medium text-slate-800">
               Serviço procurado
               <select
@@ -350,11 +450,21 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
           </form>
         )}
 
+        <p
+          id="m04-simulated-entry-live"
+          aria-atomic="true"
+          aria-live="polite"
+          className="sr-only"
+          role="status"
+        >
+          {simulatedEntry.length > 0
+            ? "Exemplo criado somente nesta tela."
+            : ""}
+        </p>
         {simulatedEntry.length > 0 && (
           <div
-            aria-live="polite"
+            id="m04-simulated-entry"
             className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950"
-            role="status"
           >
             <p className="font-semibold">Exemplo criado somente nesta tela</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -362,6 +472,23 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <li key={line}>{line}</li>
               ))}
             </ul>
+            <button
+              className="mt-3 rounded-lg border border-blue-300 px-3 py-2 text-sm font-medium text-blue-950 hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
+              onClick={() => {
+                setSimulatedEntry([]);
+                setBeneficiaryId("BEN-DEMO-001");
+                setInitialOrigin("Procura espontânea");
+                setReferralType("Sem indicação");
+                setReferralInstitution("");
+                setReferralReference("");
+                setRequestedService("Atendimento institucional");
+                setContactChannel("Não informado");
+                setFormOpen(false);
+              }}
+              type="button"
+            >
+              Limpar exemplo e reiniciar
+            </button>
           </div>
         )}
       </div>

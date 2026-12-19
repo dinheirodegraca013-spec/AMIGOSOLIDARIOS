@@ -1,35 +1,34 @@
 {
-  "updated_at": "2026-12-15T03:27:42Z",
+  "updated_at": "2026-12-19T20:52:53Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
     "github": {
-      "pr": 2,
+      "pr": 4,
       "state": "open_draft",
-      "head_branch": "codex/sigs-acceleration-09-2026-12-14",
-      "head_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-      "base_sha": "9c9dbf97f8697b712f8923d2898bfefb8e21ec4a",
-      "changed_files": 64,
-      "observed_at": "2026-12-15T02:09:00Z",
-      "latest_code_sha": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-      "note": "PR #2 atualizado via conexão GitHub com commit de diagnóstico; git push da sessão local retornou 403. main permaneceu intacta.",
-      "code_files": 9,
-      "documentation_files": 6
+      "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
+      "head_sha": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+      "base_branch": "codex/sigs-acceleration-09-2026-12-14",
+      "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
+      "changed_files": 176,
+      "observed_at": "2026-12-19T20:52:53Z",
+      "note": "PR #4 Draft, head 6209041. CI #279: M05 browser E2E and application tests passed; lint failed only on stray CR at EOF. Corrected in current checkpoint; CI pending."
     },
     "ci": {
       "current": {
-        "run": 116,
-        "run_id": 49443180694,
-        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "711e6c62b1afd77eb8c8a439f0ce39c7bd70ed07",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49443180694",
-        "observed_at": "2026-12-15T02:09:00Z",
+        "run": 279,
+        "run_id": 50538059566,
+        "state": "FAILURE_LINT_ONLY",
+        "commit": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50538059566",
+        "observed_at": "2026-12-19T20:52:53Z",
         "jobs": {
-          "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
-          "gitleaks": "SUCCESS"
+          "application": "FAILURE_LINT_ONLY; tests including M05 E2E SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+          "gitleaks": "SUCCESS",
+          "dev_migration_preflight": "SUCCESS"
         },
-        "summary": "Aplicação (testes, lint, typecheck, auditoria e builds) e Gitleaks passaram. Supabase local falhou no startup; resumo sanitizado unclassified, Docker disponível, 4.271 bytes. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
+        "summary": "Uma falha de Biome: CR extra no fim de local-auth-mfa.mjs. Correção normaliza EOF neste checkpoint; os outros jobs passaram."
       },
       "historical": [
         {
@@ -159,12 +158,26 @@
           "commit": "52b303f40efc9466cbc0754dc0e9f054c9e0ebe6",
           "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49317019172",
           "note": "same transfer/EOF issue; corrected in later commit."
+        },
+        {
+          "run": 131,
+          "run_id": 49462730756,
+          "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
+          "commit": "871f562299bbbc40f412529cc9f022934cbb0ecf",
+          "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49462730756",
+          "observed_at": "2026-12-15T04:29:22Z",
+          "jobs": {
+            "application": "SUCCESS",
+            "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
+            "gitleaks": "SUCCESS"
+          },
+          "summary": "Aplicação e Gitleaks passaram. Supabase local falhou em Start isolated local Supabase stack; resumo remoto unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
         }
       ],
       "pending": {
-        "state": "WAITING_TRIGGER",
-        "observed_at": "2026-12-15T00:34:20Z",
-        "summary": "Aguardando run para a revisão final F01–F08."
+        "state": "NO_PENDING_RUN_FOR_HEAD",
+        "observed_at": "2026-12-15T05:33:19Z",
+        "summary": "CI #137 terminou para 90dfe599; nenhuma execução pendente observada."
       },
       "repeated_same_head": {
         "run": 46,
@@ -176,18 +189,18 @@
       },
       "pending_checkpoint": null,
       "latest_completed": {
-        "run": 99,
-        "run_id": 49390837115,
-        "commit": "d69c327e4c639835a1b804f52df211509519399d",
+        "run": 137,
+        "run_id": 49471096225,
         "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49390837115",
-        "observed_at": "2026-12-14T20:59:00Z",
+        "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
+        "observed_at": "2026-12-15T05:33:19Z",
         "jobs": {
           "application": "SUCCESS",
           "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
           "gitleaks": "SUCCESS"
         },
-        "summary": "Aplicação e Gitleaks passaram. Supabase local falhou ao iniciar; diagnóstico sanitizado: exit 1, Docker disponível, categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas não executaram."
+        "summary": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
       },
       "duplicate_push_run": {
         "run": 60,
@@ -218,7 +231,14 @@
         "state": "SUCCESS",
         "commit": "070f307ea794b71f7ef8663569b43ee382b88c62"
       },
-      "observed_at": "2026-12-15T01:10:00Z"
+      "observed_at": "2026-12-15T05:33:19Z",
+      "deduplicated_workflow": {
+        "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+        "run_count": 1,
+        "run_id": 49471096225,
+        "policy": "push apenas main; pull_request para PRs",
+        "evidence": "github_fetch_commit_workflow_runs"
+      }
     },
     "preview": {
       "project": "amigosolidariosofc",
@@ -322,16 +342,32 @@
       "summary": "Duas tentativas falharam ao iniciar a stack Supabase local. Aplicação e Gitleaks passaram; migrations, pgTAP, Auth/MFA e corrida 01B foram pulados. A workflow oculta o log de CLI, portanto a causa exata segue indisponível."
     },
     "vercel_preview": {
-      "deployment_id": "dpl_5m52T2CuTAhYZu58KsJYNe5Qd9sP",
-      "url": "https://amigosolidariosofc-4m0vfm8k9-dinheirodegraca013-specs-projects.vercel.app",
-      "state": "READY",
-      "target": "preview",
-      "observed_at": "2026-12-15T02:09:00Z",
-      "production_changed": false,
-      "smoke": {
-        "prototype": 200,
-        "m05": 200
-      }
+      "latest_ready": {
+        "deployment_id": "dpl_FeXMYE5KBD3PNCk9HRifS4mu2Ph8",
+        "code_sha": "7297cdb68f5a7f7b837f53f7e3b0800c4a4eac82",
+        "state": "READY",
+        "target": null,
+        "preview_alias": "https://amigosolidariosofc-git-ac10d7-dinheirodegraca013-specs-projects.vercel.app",
+        "observed_at": "2026-12-15T05:21:21Z",
+        "smoke": {
+          "m01": {
+            "status": 200,
+            "title": "M01 · Fundação, autenticação e segurança | SIGS Amigos Solidários"
+          },
+          "m05": {
+            "status": 200,
+            "title": "M05 · Recepção | SIGS Amigos Solidários"
+          },
+          "synthetic_warning": true
+        }
+      },
+      "current_head": {
+        "code_sha": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+        "state": "RATE_LIMITED",
+        "observed_at": "2026-12-15T05:27:10Z",
+        "reason": "Vercel respondeu api-deployments-free-per-day: mais de 100 deployments no dia; tentativa poderá ser feita após 1 dia."
+      },
+      "production_changed": false
     },
     "acceleration_09_followup": {
       "delegated_tasks": 20,
@@ -374,6 +410,48 @@
       "typecheck": "PASS",
       "lint": "PASS — 256 files",
       "build": "PASS — webpack"
+    },
+    "local_frontend_validation": {
+      "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+      "observed_at": "2026-12-15T05:03:30Z",
+      "reviewed_modules": 37,
+      "changed_modules": 24,
+      "changed_screens": 18,
+      "test_only_modules": 6,
+      "modules_without_change": 13,
+      "vitest": "PASS 1219/1219, 131 files",
+      "node": "PASS 39/39",
+      "biome": "PASS 332 files",
+      "typecheck": "PASS",
+      "build": "PASS, 69 app/prototype paths",
+      "ci_remote": "CI #133: application and Gitleaks PASS; database startup FAIL; migrations/pgTAP/Auth/MFA/race tests skipped",
+      "prototype_mode": "synthetic data and in-memory only",
+      "runtime_smoke": {
+        "observed_at": "2026-12-15T05:15:59Z",
+        "commit": "b3dc0d74a0e2fa84427afa667893028a9730bf5b",
+        "prototype_routes_http_200": "37/37",
+        "synthetic_warning": "37/37",
+        "note": "Smoke HTTP via conector Vercel; não verifica interações de navegador."
+      },
+      "metadata": {
+        "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
+        "build": "PASS 69 routes; per-module metadata generated for 37/37",
+        "previous_ready_preview": "7297cdb",
+        "live_spot_check": "M01 and M05 titles correct, HTTP 200"
+      }
+    },
+    "ci_current": {
+      "run": 206,
+      "run_id": 49994943227,
+      "state": "SUCCESS",
+      "commit": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49994943227",
+      "jobs": {
+        "application": "SUCCESS",
+        "isolated_database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      },
+      "scope": "M07 initial request-event serialization and two-session race; one immutable event persisted; duplicate rejected."
     }
   },
   "unavailable": [
@@ -448,6 +526,307 @@
     "schedule": "Metas de 24h e 24-72h são planejamento; throughput não medido."
   },
   "latest_checkpoint": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "code_checkpoint": "c22933966f791657e3c75927af39ded0875a2c63",
+    "documentation_checkpoint": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
+    "draft_pr": 4,
+    "pr_state": "open_draft",
+    "code_ci": {
+      "run": 201,
+      "run_id": 49984800952,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49984800952"
+    },
+    "documentation_ci": {
+      "run": 202,
+      "run_id": 49985377790,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49985377790"
+    },
+    "local_tests": {
+      "M01_route": "26/26",
+      "M01_units_list": "26/26",
+      "M11": "4/4",
+      "combined_M01_M11": "30/30",
+      "biome": "PASS",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "subagents": {
+      "distinct": 4,
+      "completed": 4,
+      "active": 0,
+      "peak_simultaneous": 3,
+      "peak_including_orchestrator": 4
+    },
+    "usage_telemetry": "five-hour and weekly current balance unavailable",
+    "hosted_persistence": "0/37 verified",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false,
+    "queue": {
+      "tasks": 65,
+      "ready": 0,
+      "blocked": 10
+    },
+    "scope_note": "No hosted migrations, grants, policies, real data, Production, or deployment changed."
+  },
+  "latest_ui_delivery_checkpoint": {
+    "observed_at": "2026-12-15T21:21:31Z",
+    "pr": 4,
+    "local_commit": "980cd8175e534dfbdc77577f6bdaf6d2b3724bbe",
+    "scope": "M05 check-in → M06 queue manual handoff; M06 validates unit-scoped GET prefill, no automatic queue POST",
+    "local_validation": {
+      "focused_m05_m06": "41/41",
+      "full_vitest": "1283/1283",
+      "node": "39/39",
+      "biome": "PASS, 5 changed files",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "remote_ci": "pending publication",
+    "subagents": {
+      "spawned": 1,
+      "completed": 1,
+      "active": 0,
+      "peak_simultaneous": 1
+    },
+    "limits": {
+      "five_hour_used_percent": 4,
+      "five_hour_remaining_percent": 96,
+      "weekly_used_percent": 26,
+      "weekly_remaining_percent": 74,
+      "observed_at": "2026-12-15T21:21:31Z",
+      "note": "usage-limit snapshot; reset schedule tracked separately; productive wave sized conservatively"
+    },
+    "scope_limits": "Sem hosted DEV, Production, dados reais, grants, migrations ou políticas alterados. Persistência operacional hosted continua sem evidência."
+  },
+  "latest_local_checkpoint": {
+    "observed_at": "2026-12-15T21:33:28Z",
+    "branch": "codex/sigs-migration-unique-version",
+    "local_head": "99c656cbe26947702688362efdc74beab011ce36",
+    "local_tree": "f6eaf919896cdab5dfeac5c77c17feb236b645cd",
+    "scope": "M03 create→M05 manual reception link; M06 invalid/duplicate-link notice and delayed-GET selection race fix",
+    "local_validation": {
+      "focused_m03_m05_m06": "65/65",
+      "full_vitest": "1288/1288, 132 files",
+      "node": "39/39 on unchanged node tests",
+      "biome": "PASS, 7 changed files",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "remote_status": {
+      "published_base_commit": "a7946aebdf68282045d4623f63ce84f4bc038316",
+      "ci": "#154 SUCCESS on prior handoff checkpoint; new local changes not yet published",
+      "draft_pr": 4
+    },
+    "agents": {
+      "spawned": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 2
+    },
+    "usage": {
+      "observed_at": "2026-12-15T21:33:28Z",
+      "five_hour_used_percent": 7,
+      "five_hour_remaining_percent": 93,
+      "five_hour_reset": "2026-12-16T02:00:08Z",
+      "five_hour_hours_to_reset": 4.444,
+      "weekly_used_percent": 26,
+      "weekly_remaining_percent": 74,
+      "weekly_reset": "2026-12-22T00:33:26Z",
+      "weekly_hours_to_reset": 147,
+      "observed_rate": "unavailable",
+      "budget_calculator": "reserve 12; conservative wave; 18.226823 pp/h short window, 0.421769 pp/h weekly"
+    },
+    "scope_limit": "No hosted DEV, Production, migrations, grants, policies or real data altered. No hosted persistence claim."
+  },
+  "latest_backend_checkpoint": {
+    "observed_at": "2026-12-15T22:16:21Z",
+    "branch": "codex/sigs-migration-unique-version",
+    "local_head": "e3d3d86",
+    "scope": "M03 beneficiary creation direct table insert replaced by candidate atomic RPC with independent DB auth checks; function execution stays revoked",
+    "local_validation": {
+      "focused_route": "54/54",
+      "typecheck": "PASS",
+      "biome": "PASS, 2 route files",
+      "diff_check": "PASS",
+      "pgtap": "not run locally: Supabase CLI/Docker unavailable"
+    },
+    "remote_status": {
+      "head": "3f84c73d80563764012c806cebbedcc5499019d5",
+      "ci": "#156 SUCCESS: application, migrations/pgTAP, Auth/MFA/races and Gitleaks (https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49659130230)",
+      "draft_pr": 4
+    },
+    "agents": {
+      "spawned": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 2
+    },
+    "usage": {
+      "observed_at": "2026-12-15T22:03:19Z",
+      "five_hour_used_percent": 12,
+      "five_hour_remaining_percent": 88,
+      "five_hour_reset": "2026-12-16T02:00:08Z",
+      "five_hour_hours_to_reset": 3.9423,
+      "weekly_used_percent": 27,
+      "weekly_remaining_percent": 73,
+      "weekly_reset": "2026-12-22T00:33:26Z",
+      "weekly_hours_to_reset": 146.4973,
+      "observed_rate": "unavailable",
+      "calculator": "reserve 12; conservative wave; 19.278086 pp/h short window, 0.416390 pp/h weekly"
+    },
+    "scope_limit": "No hosted DEV or Production changes, no grants/policies/RLS opened, no real data; authenticated PostgREST persistence remains intentionally disabled pending institutional approval.",
+    "hosted_dev_and_production": "unchanged; table/RPC privileges remain closed; no hosted persistence claim"
+  },
+  "latest_m07_checkpoint": {
+    "observed_at": "2026-12-15T23:00:01Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "remote_head": "47708c1404da51641ecd610ee2dda7f2f4f8ecda",
+    "scope": "M07 closed request submission candidate plus manual M06→M07 UUID handoff; no hosted permission or Production change",
+    "local_validation": {
+      "focused_tests": "52/52 across five files",
+      "typecheck": "PASS",
+      "biome": "PASS, five affected TS/TSX files",
+      "diff_check": "PASS",
+      "pgtap_local": "not available; CI exercised migrations and pgTAP"
+    },
+    "remote_ci": {
+      "run": 160,
+      "run_id": 49670442704,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "migrations_seed_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      },
+      "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49670442704",
+      "draft_pr": 4
+    },
+    "agents": {
+      "subagents_started": 3,
+      "subagents_completed": 3,
+      "active_subagents": 0,
+      "peak_simultaneous_subagents": 1,
+      "peak_simultaneous_including_orchestrator": 3
+    },
+    "usage_telemetry": {
+      "fresh_five_hour_and_weekly_limits": "unavailable",
+      "last_known_snapshot": "2026-12-15T22:03:19Z; stale, not used as current",
+      "observed_rate": "unavailable"
+    },
+    "external_scope": "No hosted DEV or Production writes, no grants/policies/RLS changes, no real data; persistence remains disabled pending institutional approval."
+  },
+  "latest_autonomous_checkpoint": {
+    "observed_at": "2026-12-17T04:06:20Z",
+    "local_head": "23766a1",
+    "remote_head": "fa21c68b82d8012014041596943f4ad54e48beec",
+    "ci_run": 186,
+    "ci_run_id": 49972362070,
+    "ci_state": "SUCCESS",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "modules_touched": [
+      "M05"
+    ],
+    "verification": {
+      "M05_pgtap": "28 assertions passed in CI #186, including 4 authorization-denial trigger cases",
+      "M05_static_plan": "28/28 assertion calls match pgTAP plan",
+      "diff_check": "PASS"
+    },
+    "peak_simultaneous_subagents": 1,
+    "effective_peak_including_orchestrator": 2,
+    "hosted_persistence_verified": "0/37",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false,
+    "usage_telemetry": "Current five-hour/weekly readings unavailable; prior snapshot remains historical only.",
+    "remote_tree": "f3dc375a211fb78dcb9660def0f8f681d27924df",
+    "ci_jobs": {
+      "application": "SUCCESS",
+      "isolated_supabase_migrations_pgtap_auth_mfa_races": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    },
+    "ci_url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49972362070",
+    "tree_match": "M05 trigger RBAC tree f3dc375 matches local and remote; CI #186 SUCCESS across application, isolated database and Gitleaks.",
+    "active_subagents": 0,
+    "agents_spawned_this_turn": 2,
+    "agents_completed_this_turn": 2,
+    "peak_simultaneous_subagents_this_turn": 1,
+    "peak_including_orchestrator": 2,
+    "budget_telemetry": "five-hour and weekly readings unavailable; conservative wave"
+  },
+  "previous_execution_wave_20261217": {
+    "observed_at": "2026-12-17T02:37:31Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "sigs-migration-version",
+    "remote_pr": 4,
+    "remote_head": "5136445ab3c8da689936099dbef4764409d1ddec",
+    "active_subagents": 0,
+    "agents_spawned_this_wave": 2,
+    "unique_reused_subagents": 1,
+    "follow_up_tasks": 1,
+    "peak_simultaneous_subagents_this_wave": 2,
+    "usage": {
+      "five_hour_used_percent": 1,
+      "five_hour_remaining_percent": 99,
+      "five_hour_reset": "2026-12-16T02:00:08Z",
+      "five_hour_hours_to_reset": 4.93,
+      "weekly_used_percent": 25,
+      "weekly_remaining_percent": 75,
+      "weekly_reset": "2026-12-22T00:33:26Z",
+      "weekly_hours_to_reset": 147.48,
+      "observed_consumption_rate": "unavailable",
+      "reserve_percent": 12,
+      "token_budget_remaining": "unavailable",
+      "observed_at": "2026-12-15T21:04:15Z"
+    },
+    "budget_calculator": {
+      "advice": "telemetry without consumption rate; conservative wave; weekly window limits sustainable pace",
+      "five_hour_sustainable_pp_h": 17.647059,
+      "weekly_sustainable_pp_h": 0.427177
+    },
+    "local_validation": {
+      "M02": "ServicesCatalog focused 14/14; Biome and diff-check PASS",
+      "M03": "static cleanup review; bash -n and diff-check PASS; database race not executed",
+      "M01": "39/39 focused; no gap found",
+      "M07": "focused 4/4; prior full suite 1274/1274 in 132 files",
+      "M08": "focused 4/4; Biome/typecheck/diff-check PASS",
+      "M05": "ReceptionDesk 26/26; Biome 2 files, TypeScript and diff-check PASS; npm ci from lockfile, audit 0 vulnerabilities"
+    },
+    "remote_ci_146": {
+      "application": "SUCCESS",
+      "security": "SUCCESS",
+      "database": "FAILURE at Start isolated local Supabase stack",
+      "migrations_pgtap_auth_mfa_races": "NOT RUN"
+    },
+    "scope": {
+      "prototype_routes": "37/37; demonstrations only",
+      "hosted_dev_operational_persistence": "0/37 verified",
+      "core_e2e": "local candidate CI #151 passed; hosted journey 0/1",
+      "production_changed": false,
+      "hosted_dev_changed": false,
+      "M05": "CPF/phone search hidden until D00 approval; API gate unchanged"
+    },
+    "dev": {
+      "project": "ephujmowttoqckmlizpm",
+      "state": "ACTIVE_HEALTHY",
+      "hosted_migrations": 5,
+      "public_tables": 0,
+      "public_signup": "enabled",
+      "changed_this_wave": false
+    },
+    "next": "Continue M01–M37 functional UI/API candidate work with synthetic data; hosted schema/access remain gated, and Production stays untouched.",
+    "remote_ci_151": {
+      "application": "SUCCESS",
+      "security": "SUCCESS",
+      "stack_migrations_pgtap_auth_mfa_races": "SUCCESS"
+    },
+    "local_working_head": "f525a6517d1c35a2d1d948eb7350829751f9dc14"
+  },
+  "previous_checkpoint_20261217_0406": {
     "observed_at": "2026-12-15T03:27:42Z",
     "branch": "codex/sigs-ci-observability-2026-12-15",
     "local_validation": {
@@ -516,5 +895,719 @@
       "completed": 33,
       "active": 0
     }
+  },
+  "previous_execution_wave_20261217_0542": {
+    "observed_at": "2026-12-17T05:42:30Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "sigs-migration-version",
+    "remote_pr": 4,
+    "remote_head": "cc3c259e459e0a1193d73b675ec8c5b792ae6f59",
+    "active_subagents": 0,
+    "distinct_subagents": 4,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M01 create RPC candidate: CI #199 SUCCESS, pgTAP 14/14",
+      "M01 UI status announcement: 26/26 focused tests",
+      "M11 stale detail notice: 4/4 focused tests",
+      "M04 review: no edit, 1/1 test"
+    ],
+    "ci_201": "SUCCESS code, migration/pgTAP/Auth/MFA/races, Gitleaks",
+    "ci_202": "SUCCESS documentation checkpoint",
+    "task_queue": {
+      "count": 65,
+      "ready": 0,
+      "blocked": 10
+    },
+    "usage": {
+      "five_hour_used_percent": null,
+      "five_hour_remaining_percent": null,
+      "weekly_used_percent": null,
+      "weekly_remaining_percent": null,
+      "observed_consumption_rate": "unavailable",
+      "reserve_percent": "not measurable",
+      "observed_at": "2026-12-17T05:42:30Z",
+      "advice": "Conservative wave; do not infer usage or spend limits."
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "next": "Await approved RBAC read/EXECUTE path and institutional authority/field allowlist; continue only newly READY independent tasks."
+  },
+  "current_execution_wave": {
+    "observed_at": "2026-12-17T07:33:51Z",
+    "branch": "codex/sigs-pr4-ci209-docs-2026-12-17",
+    "remote_pr": 4,
+    "remote_head": "a73ae43fd0c7256c8c1a33ad402b687d239cf768",
+    "tree": "9970c8071aebe9ce52973bc513514be2ba08961a",
+    "pr_state": "open_draft",
+    "ci_209": {
+      "run_id": 50001113311,
+      "state": "SUCCESS",
+      "application": "SUCCESS",
+      "database_migrations_pgtap": "SUCCESS",
+      "gitleaks": "SUCCESS"
+    },
+    "verified_deliveries": [
+      "M02 keyboard tabs; 5 tests",
+      "M07 detail fail-closed contract test; 4 tests"
+    ],
+    "local_verification": {
+      "vitest": "9/9",
+      "typecheck": "PASS",
+      "biome": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "active_subagents": 0,
+    "completed_subagents": 3,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "budget": {
+      "five_hour": "unavailable",
+      "weekly": "unavailable",
+      "strategy": "conservative"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "next": "publish CI #209 outcome and preserve next checkpoint"
+  },
+  "previous_ui_followup_2026_12_17": {
+    "observed_at": "2026-12-17T06:20:42Z",
+    "branch": "codex/sigs-pr4-ui-followup-2026-12-17",
+    "remote_head_at_observation": "e838cde0c02f088618a8b1e26bed7d27bc7985c6",
+    "verified_deliveries": [
+      "M08 accessible detail focus/return",
+      "M17 empty-state clear-filters action",
+      "direct devDependency @supabase/auth-js 2.120.1 in package.json/package-lock.json"
+    ],
+    "verification": {
+      "vitest": "1337/1337 in 133 files",
+      "typecheck": "PASS",
+      "biome": "PASS on five files",
+      "diff_check": "PASS"
+    },
+    "ci_at_observation": "pending; subsequent CI #204 passed for that candidate"
+  },
+  "previous_execution_wave_2026_12_17_0706": {
+    "observed_at": "2026-12-17T07:06:00Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "local_worktree": "sigs-pr4-m07-race (detached, clean)",
+    "remote_pr": 4,
+    "remote_head": "2e67658d76a9e3e0b73f5f09331ef896a0cb1e38",
+    "pr_state": "open_draft; CI #207 SUCCESS",
+    "active_subagents": 0,
+    "distinct_subagents": 3,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M01 pending route/test blobs already match PR",
+      "M08/M11/M17 and units-list worktree blobs already match PR",
+      "older M07 worktree variant is less complete; preserved and not ported",
+      "DEV inventory and security advisories read-only rechecked"
+    ],
+    "verification": {
+      "ci_205_206_207": "all SUCCESS",
+      "supabase_dev": "ACTIVE_HEALTHY; 5 migrations; 0 public tables; 1 private table",
+      "critical_advisories": "0",
+      "auth_warning": "leaked password protection disabled",
+      "local_worktrees": "old dirty worktrees preserved"
+    },
+    "usage": {
+      "five_hour_remaining_percent": null,
+      "weekly_remaining_percent": null,
+      "observed_consumption_rate": "unavailable",
+      "observed_at": "2026-12-17T07:06:00Z",
+      "advice": "conservar recursos; cotas não reportadas"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "hosted_persistence_verified": "0/37",
+    "next": "Continue local candidate development; hosted migrations require specific approval and version-preserving plan; no Auth UI change without specific confirmation."
+  },
+  "previous_execution_wave_2026_12_17_0720": {
+    "observed_at": "2026-12-17T07:20:00Z",
+    "local_worktree": "sigs-pr4-m07-race (detached)",
+    "remote_pr": 4,
+    "remote_head_at_start": "a10c28731c59a77d9164136befda899f426d6a1d",
+    "ci_208": "SUCCESS",
+    "active_subagents": 0,
+    "completed_subagents": 3,
+    "peak_simultaneous_subagents": 3,
+    "peak_including_orchestrator": 4,
+    "max_subagents": 100,
+    "verified_deliveries": [
+      "M02 keyboard tabs accessible; 5 focused tests",
+      "M07 detail route fail-closed contract covered; 4 focused tests"
+    ],
+    "local_verification": {
+      "Vitest": "9/9",
+      "typecheck": "PASS",
+      "Biome": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "budget": {
+      "five_hour": "unavailable",
+      "weekly": "unavailable",
+      "strategy": "conservative wave; no inferred balance"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "publication": "pending fast-forward-safe integration and CI"
+  },
+  "latest_accessibility_wave_2026_12_17": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "pr": 4,
+    "head": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "tree": "67fcc48babfab5386851ad3bcf514098105540e9",
+    "state": "open_draft",
+    "scope": [
+      "M01",
+      "M03",
+      "M08",
+      "M18",
+      "M19",
+      "M34 keyboard/ARIA and modal focus behavior"
+    ],
+    "verified": {
+      "focused_vitest": "26/26 across 6 files",
+      "typecheck": "PASS",
+      "biome": "PASS on 12 files",
+      "diff_check": "PASS"
+    },
+    "subagents": {
+      "started": 7,
+      "completed": 7,
+      "active": 0,
+      "peak_simultaneous": 4,
+      "peak_including_orchestrator": 5,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "ci": {
+      "code_run": 211,
+      "code_run_id": 50004078263,
+      "code_state": "CANCELLED_SUPERSEDED",
+      "documentation_run": 212,
+      "documentation_run_id": 50004587399,
+      "documentation_state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399"
+    },
+    "scope_limits": "synthetic UI only; no hosted DEV, Production, data, grants/RLS, or deployment changes",
+    "final_checkpoint": "b5bb5317973bece268470f9b08757182dd0dbb5e"
+  },
+  "latest_accessibility_checkpoint": {
+    "observed_at": "2026-12-17T07:49:51Z",
+    "code_commit": "e4010eedf30c6cb67462cfa4466faf43f3be9ea6",
+    "documentation_commit": "b5bb5317973bece268470f9b08757182dd0dbb5e",
+    "tree": "0f702f50a097a7cb456765115b014e329567983e",
+    "ci": {
+      "number": 212,
+      "run_id": 50004587399,
+      "state": "SUCCESS",
+      "url": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50004587399",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_recovery_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "pr": 4,
+    "pr_state": "open_draft",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0824": {
+    "observed_at": "2026-12-17T08:24:24Z",
+    "published_base_head": "c6736de4c4638d0a0e4e8f0cc6c0a8b88924e45c",
+    "remote_ci_215": {
+      "run_id": 50008702434,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "local_m12_commit": "cb1ea295ecce33083ae7cdf5aeb865e95c70d5fa",
+    "local_m12_validation": {
+      "focused_vitest": "4/4",
+      "biome": "PASS",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "local_m21_m25_review": {
+      "focused_tests": "20/20",
+      "biome_typecheck_diff_check": "PASS",
+      "new_issue": false
+    },
+    "subagents": {
+      "started_this_wave": 6,
+      "completed": 6,
+      "active": 0,
+      "peak_simultaneous_subagents": 4,
+      "peak_including_orchestrator": 5,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "manual_deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0846": {
+    "observed_at": "2026-12-17T08:46:06Z",
+    "base_head": "90bada6a987e1284d0de7650b74074c283d80216",
+    "local_commits": [
+      "4c00c62",
+      "1f7db71"
+    ],
+    "changes": [
+      "comment-only seed in generated schema-only preflight bundle",
+      "isolated local Supabase CI validation of 56 M01-M07 migrations; M08 excluded"
+    ],
+    "validation": {
+      "bundle_tests": "8/8",
+      "biome": "PASS",
+      "yaml_parse": "PASS",
+      "diff_check": "PASS",
+      "ci_execution": "PENDING"
+    },
+    "subagents": {
+      "started": 2,
+      "completed": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_including_orchestrator": 3,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
+  },
+  "latest_execution_wave_2026_12_17_0853": {
+    "observed_at": "2026-12-17T08:53:34Z",
+    "prior_published_head": "1d18cc3586ddf086b140cf7ff5712408f3c2a9d3",
+    "ci_217": {
+      "run_id": 50013751158,
+      "state": "FAILURE",
+      "jobs": {
+        "dev_preflight_bundle": "FAILURE: frozen Supabase CLI requires supabase/supabase.lock; generator fix prepared",
+        "application": "FAILURE: pinned-checkout expectation still expected 3 after CI added a fourth pinned checkout; test fixed",
+        "database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "local_fixes": {
+      "bundle_tests": "9/9",
+      "requirements_test": "49/49",
+      "biome": "PASS",
+      "diff_check": "PASS",
+      "yaml_parse": "PASS"
+    },
+    "next_checkpoint_ci": "PENDING",
+    "subagents": {
+      "distinct_agents": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_including_orchestrator": 3,
+      "usage_telemetry": "five-hour and weekly balances unavailable; conservative sizing"
+    },
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "deployment_created": false
+  },
+  "latest_ci_validation_2026_12_17_0858": {
+    "observed_at": "2026-12-17T08:58:12Z",
+    "pr": 4,
+    "head": "f2ee205a0148d490fc8a0d4d8e0ed0fc131b9777",
+    "tree": "46bfba82d28441a9c7774524c079a82d677ad06f",
+    "ci_218": {
+      "run_id": 50014860668,
+      "state": "SUCCESS",
+      "jobs": {
+        "application": "SUCCESS",
+        "local_database_migrations_pgtap_auth_mfa_races": "SUCCESS",
+        "dev_preflight_bundle_56_migrations_m01_m07_m08_excluded": "SUCCESS",
+        "gitleaks": "SUCCESS"
+      }
+    },
+    "vercel_preview_checks": "BLOCKED by daily build rate limit; no manual deployment created",
+    "hosted_dev_changed": false,
+    "production_changed": false,
+    "grants_or_rls_changed": false,
+    "manual_deployment_created": false
+  },
+  "latest_local_functional_wave_2026_12_17_0917": {
+    "observed_at": "2026-12-17T09:17:41Z",
+    "scope": [
+      "M02 draft dialog focus",
+      "M05 denied visit read/check-out stale data clearing"
+    ],
+    "subagents": {
+      "started": 3,
+      "completed": 3,
+      "active": 0,
+      "peak_simultaneous": 3,
+      "peak_including_orchestrator": 4,
+      "max_subagents": 100,
+      "budget_telemetry": "five-hour and weekly windows unavailable; conservative sizing"
+    },
+    "verified": {
+      "vitest": "39/39 combined focal",
+      "typecheck": "PASS",
+      "biome": "PASS on 4 changed files",
+      "diff_check": "PASS"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS changes, no Production changes, no manual deployment",
+    "checkpoint": "local candidate only; not yet committed or published"
+  },
+  "latest_ci220_checkpoint": {
+    "observed_at": "2026-12-17T09:28:25Z",
+    "commit": "8849052a046f897189e8b606f0edb67cb96c70ce",
+    "run_id": 50020131359,
+    "state": "SUCCESS",
+    "jobs": [
+      "application",
+      "local M01-M07 bundle",
+      "database migrations/pgTAP/Auth/MFA/races",
+      "Gitleaks"
+    ],
+    "hosted_dev_changed": false,
+    "production_changed": false
+  },
+  "latest_local_verification_2026_12_17": {
+    "observed_at": "2026-12-17T09:47:25Z",
+    "focused_vitest": "25/25",
+    "full_vitest": "1356/1356 in 134 files",
+    "node_tests": "39/39",
+    "typecheck": "PASS",
+    "biome": "PASS; 337 files",
+    "diff_check": "PASS",
+    "agents_active_at_peak": 1,
+    "agents_including_orchestrator_at_peak": 2,
+    "usage_api": {
+      "five_hour_used_percent": 47,
+      "weekly_used_percent": 47
+    },
+    "budget_calculator": {
+      "five_hour": "UNAVAILABLE",
+      "weekly": "UNAVAILABLE"
+    },
+    "scope": "local isolated worktree only; no hosted or Production writes",
+    "ci_222": {
+      "commit": "7a8b4d131c84f760704e3a7ada644126582aab4d",
+      "run_id": 50025152477,
+      "state": "SUCCESS",
+      "jobs": [
+        "application",
+        "M01-M07 bundle",
+        "database migrations/pgTAP/Auth/MFA/races",
+        "Gitleaks"
+      ],
+      "hosted_dev_changed": false,
+      "production_changed": false
+    }
+  },
+  "latest_goal_wave_2026_12_17_1059": {
+    "observed_at": "2026-12-17T11:05:45Z",
+    "tasks": [
+      "SIGS-M05-SEARCH-FRESHNESS-001",
+      "SIGS-M06-SEARCH-FRESHNESS-001"
+    ],
+    "agents": {
+      "started": 2,
+      "completed": 2,
+      "active": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_including_orchestrator": 3
+    },
+    "usage_api": {
+      "five_hour_used_percent": 5,
+      "weekly_used_percent": 49,
+      "credits_balance": "0"
+    },
+    "verification": {
+      "M05": "34/34; Biome; TypeScript; diff-check; CI #232 SUCCESS",
+      "M06": "21/21; Biome; TypeScript; diff-check; CI #231 SUCCESS"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
+    "next": "choose an independently authorized local functional slice; institutional gates remain closed"
+  },
+  "latest_goal_wave_2026_12_17_1118": {
+    "observed_at": "2026-12-17T11:18:31Z",
+    "tasks": [
+      "read-only review of pending M07 detail, M07 UI, prototypes, and M01 departments changes",
+      "SIGS-M07-REQUEST-FORM-FIELD-PREVIEW-001"
+    ],
+    "agents": {
+      "started": 4,
+      "completed": 4,
+      "active": 0,
+      "peak_simultaneous_subagents": 3,
+      "peak_including_orchestrator": 4
+    },
+    "usage_api": {
+      "five_hour_used_percent": 9,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 50,
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "credits_balance": "0"
+    },
+    "verification": {
+      "M07": "requests-candidate.test.ts 11/11; Biome; tsc; diff-check PASS; CI pending"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
+    "next": "verify candidate preview on CI; continue only unblocked scope"
+  },
+  "latest_goal_wave_2026_12_17_1138": {
+    "observed_at": "2026-12-17T11:38:11Z",
+    "tasks": [
+      "M07 selected-form field preview and integrity repair",
+      "M10 stale status-filter reconciliation",
+      "M37 aria-controls accessibility correction",
+      "M11 review without new reproducible gap"
+    ],
+    "agents": {
+      "peak_including_orchestrator": 3,
+      "active": 0,
+      "peak_simultaneous_subagents": 2,
+      "started": 2,
+      "completed": 2,
+      "configured_maximum": 100
+    },
+    "usage_api": {
+      "weekly_used_percent": 50,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "five_hour_used_percent": 12,
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "five_hour_hours_to_reset": 3.954,
+      "five_hour_sustainable_pp_h": 19.221042,
+      "weekly_hours_to_reset": 108.96,
+      "advice": "telemetry rate unavailable; conservative wave; weekly window constrains pace",
+      "reserve_pp": 12,
+      "weekly_sustainable_pp_h": 0.348752,
+      "five_hour_usable_pp": 76,
+      "weekly_usable_pp": 38
+    },
+    "verification": {
+      "M10": "6/6; Biome; TypeScript; diff-check; CI #236 SUCCESS",
+      "M07": "11/11; Biome; TypeScript; diff-check; CI #235 SUCCESS",
+      "M11": "reviewed; no new reproducible issue",
+      "M37": "5/5; Biome; TypeScript; diff-check; CI #237 SUCCESS"
+    },
+    "external_state": "no hosted Supabase/Auth/RBAC/RLS or Production changes; no manual deployment",
+    "next": "continue with the next independently authorized functional slice; preserve institutional gates"
+  },
+  "latest_goal_wave_2026_12_17_1156": {
+    "observed_at": "2026-12-17T11:56:19Z",
+    "tasks": [
+      "M09 stale synthetic detail selection correction",
+      "read-only Supabase DEV migration/table inventory",
+      "prepare and verify exact-version local M01-M07 bundle",
+      "verify CI #239"
+    ],
+    "agents": {
+      "configured_maximum": 100,
+      "active": 0,
+      "completed": 1,
+      "started": 1,
+      "peak_simultaneous_subagents": 1,
+      "peak_including_orchestrator": 2
+    },
+    "usage_api": {
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "five_hour_used_percent": 14,
+      "weekly_used_percent": 51,
+      "weekly_resets_at": "2026-12-22T00:33:27Z",
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "weekly_sustainable_pp_h": 0.34064,
+      "weekly_usable_pp": 37,
+      "weekly_hours_to_reset": 108.619,
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 74,
+      "five_hour_hours_to_reset": 3.615,
+      "advice": "telemetry rate unavailable; conservative wave; weekly window constrains pace",
+      "five_hour_sustainable_pp_h": 20.470263
+    },
+    "verification": {
+      "bundle": "56 versioned local migrations; five baseline included; M08 excluded; config and lock SHA match; no database operation",
+      "CI238": "CANCELLED after branch advanced; superseded by #239",
+      "M09": "4/4; Biome; TypeScript; diff-check; CI #239 SUCCESS",
+      "DEV": "read-only: five migrations, zero public tables"
+    },
+    "external_state": "no hosted database, Auth, grants/RLS, Production or manual deployment changes",
+    "next": "preserve institution approval gate and continue remaining authorized work"
+  },
+  "latest_goal_wave_2026_12_17_1216": {
+    "observed_at": "2026-12-17T12:18:07Z",
+    "tasks": [
+      "M14 CI #241 verification",
+      "M20 aria-controls regression fix",
+      "M20 CI #242 verification"
+    ],
+    "agents": {
+      "configured_maximum": 100,
+      "active": 0,
+      "completed": 2,
+      "started": 2,
+      "peak_simultaneous_subagents": 1,
+      "peak_including_orchestrator": 2
+    },
+    "usage_api": {
+      "five_hour_used_percent": 17,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 51,
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 71,
+      "five_hour_sustainable_pp_h": 21.384353,
+      "weekly_usable_pp": 37,
+      "weekly_sustainable_pp_h": 0.341568,
+      "advice": "conservative waves; weekly limit is more restrictive"
+    },
+    "verification": {
+      "M14": "CI #241 / run 50048876168 SUCCESS, all four jobs",
+      "M20": "Vitest 4/4; Biome; TypeScript; diff-check; independent review; CI #242 / run 50050006554 SUCCESS, all four jobs"
+    },
+    "external_state": "No hosted Supabase/Auth/RBAC/RLS, institutional permissions, real data, Production or manual deployment changes.",
+    "next": "continue safe synthetic UI work; preserve institutional gates"
+  },
+  "latest_goal_wave_2026_12_17_1223": {
+    "observed_at": "2026-12-18T08:01:25Z",
+    "tasks": [
+      "CI #243 documentation checkpoint verification",
+      "verify existing M07 F04 preview coverage"
+    ],
+    "agents": {
+      "configured_maximum": 100,
+      "active": 0,
+      "completed": 3,
+      "started": 3,
+      "peak_simultaneous_subagents": 1,
+      "peak_including_orchestrator": 2
+    },
+    "usage_api": {
+      "five_hour_used_percent": 19,
+      "five_hour_resets_at": "2026-12-17T15:33:12Z",
+      "weekly_used_percent": 52,
+      "weekly_resets_at": "2026-12-22T00:33:26Z",
+      "credits_balance": "0"
+    },
+    "budget_calculator": {
+      "observed_rate_available": false,
+      "reserve_pp": 12,
+      "five_hour_usable_pp": 69,
+      "five_hour_sustainable_pp_h": 21.852807,
+      "weekly_usable_pp": 36,
+      "weekly_sustainable_pp_h": 0.332836,
+      "advice": "conservative waves; weekly limit constrains pace"
+    },
+    "verification": {
+      "CI243": "SUCCESS all four jobs",
+      "M07_F04": "already covered by M07 test; CI #242 verifies; no duplicate edit"
+    },
+    "external_state": "No hosted Supabase, RBAC/RLS, institutional access or Production changes.",
+    "next": "continue independently authorized SIGS work; preserve institutional gates"
+  },
+  "latest_goal_wave_2026_12_18_0838": {
+    "observed_at": "2026-12-18T08:38:24Z",
+    "agents": {
+      "new_subagents_started": 7,
+      "active_at_close": 0,
+      "peak_simultaneous_subagents": 4,
+      "peak_including_orchestrator": 5,
+      "functional_code_changes": 0,
+      "note": "Reviewed candidate worktrees; the apparent M01-M03/M02 route changes were already present in the active tree. Other candidates were demo-only or divergent."
+    },
+    "resource_snapshot": {
+      "five_hour_used_percent": 36,
+      "five_hour_resets_at": "2026-12-18T09:08:11Z",
+      "weekly_used_percent": 7,
+      "weekly_resets_at": "2026-12-24T22:10:48Z",
+      "credits_balance": "0",
+      "reserve_pp": 12,
+      "five_hour_sustainable_pp_h": 104.757,
+      "weekly_sustainable_pp_h": 0.514,
+      "limiting_window": "weekly",
+      "observed_rate_available": false
+    },
+    "verification": {
+      "audit_commit": "95039f798e105eedafa4d234638ded6f4090b675",
+      "ci_run_id": 50254759805,
+      "ci": "SUCCESS; application, migrations/pgTAP, DEV migration preflight, Gitleaks",
+      "local_pgtap": "38 files, 798 tests, PASS; isolated temporary WSL project stopped after test",
+      "hosted_dev_read_only": "5 migrations through 20261211211621; 0 public tables; 1 private table, 0 rows"
+    },
+    "external_state": "No hosted database or permissions changed; Production unchanged.",
+    "next": "Continue only on independent authorized module work; M01-M11 hosted persistence remains blocked by the institutional migration/RBAC/EXECUTE gate."
+  },
+  "latest_ui_execution_wave_2026_12_19": {
+    "observed_at": "2026-12-19T20:19:10Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "head_observed": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "subagents": {
+      "distinct_agents_used": 2,
+      "agents_started": 2,
+      "agents_completed": 2,
+      "active_subagents": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_including_orchestrator": 3
+    },
+    "task_groups": [
+      "M30 aria-controls target",
+      "M32/M34 selected-screen fallback after module catalog update",
+      "M15 flow-step reconciliation",
+      "M16 details open/close and aria-controls",
+      "M31/M19/M33 reviews with no reproducible issue"
+    ],
+    "deliveries": [
+      "M15",
+      "M16",
+      "M30",
+      "M32",
+      "M34"
+    ],
+    "local_validation": {
+      "focused_tests": "33/33 across M15/M16/M28/M29/M30/M32/M34",
+      "biome": "PASS (14 files)",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "current_commit_status": "M15/M16 local candidate awaiting publication/CI; M29/M30/M32/M34 included in head_observed and CI #276 SUCCESS.",
+    "usage_telemetry": "five-hour and weekly balance unavailable; do not infer."
+  },
+  "latest_ci_recovery_2026_12_19": {
+    "observed_at": "2026-12-19T20:52:53Z",
+    "commit": "6209041dd9c054bb370c89b04902c1a98a1ac578",
+    "ci_run": 50538059566,
+    "ci_state": "FAILURE_LINT_ONLY",
+    "m05_browser_e2e": "PASS; AAL1 GET M05 403, zero writes",
+    "failure_cause": "stray CR at EOF of local-auth-mfa.mjs introduced by blob assembly; normalized to one LF",
+    "db_job": "SUCCESS",
+    "other_jobs": "secret scan and DEV preflight SUCCESS",
+    "subagents": {
+      "distinct_used": 2,
+      "completed": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_including_orchestrator": 3
+    },
+    "next": "publish LF-only fix, rerun CI"
   }
 }
