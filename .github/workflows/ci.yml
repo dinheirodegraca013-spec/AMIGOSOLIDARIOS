@@ -161,6 +161,12 @@ jobs:
       - name: Install application dependencies
         run: npx --yes npm@11.6.2 ci
 
+      - name: Install Chromium for local browser E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify M24 prototype keyboard interaction
+        run: npm run test:e2e:prototype-keyboard
+
       - name: Set up Supabase CLI 3.5.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
         with:
@@ -235,9 +241,6 @@ jobs:
 
       - name: Run database tests
         run: supabase test db
-
-      - name: Install Chromium for local browser E2E
-        run: npx playwright install --with-deps chromium
 
       - name: Run local Auth MFA and recovery E2E
         shell: bash
@@ -537,3 +540,4 @@ jobs:
           if [[ -d "$bundle_dir/supabase" ]]; then
             supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
           fi
+
