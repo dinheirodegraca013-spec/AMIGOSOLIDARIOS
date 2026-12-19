@@ -212,6 +212,18 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="search"
               value={query}
             />
+            {query && (
+              <button
+                className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedId(null);
+                }}
+                type="button"
+              >
+                Limpar busca
+              </button>
+            )}
             <label
               className="mt-3 block text-sm font-medium text-slate-800"
               htmlFor="m09-demo-status-filter"

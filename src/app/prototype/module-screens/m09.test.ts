@@ -69,6 +69,33 @@ describe("protótipo M09 — registro local de atendimento", () => {
     ).toBe("false");
   });
 
+  it("limpa a busca e restaura somente os exemplos fictícios", () => {
+    const search =
+      container.querySelector<HTMLInputElement>("#m09-demo-search");
+    if (!search) throw new Error("Busca demonstrativa não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "sem-correspondencia");
+      search.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    });
+    expect(container.textContent).toContain("0 exemplo(s) visível(is)");
+
+    const clearButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Limpar busca",
+    );
+    if (!clearButton) throw new Error("Ação para limpar busca não encontrada");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain("2 exemplo(s) visível(is)");
+    expect(container.textContent).toContain("somente nesta tela");
+  });
+
   it("filtra a fila pela situação e fecha detalhes que saem do resultado", () => {
     const viewButton = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent?.includes("Ver exemplo"),

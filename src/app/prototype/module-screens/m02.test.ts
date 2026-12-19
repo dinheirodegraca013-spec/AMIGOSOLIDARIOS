@@ -57,6 +57,33 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
     expect(applyButton?.hasAttribute("disabled")).toBe(true);
   });
 
+  it("limpa busca e situação sem alterar a aba de serviços e setores", () => {
+    clickButton("Serviços e setores");
+    const search = container.querySelector<HTMLInputElement>("#m02-search");
+    const review =
+      container.querySelector<HTMLSelectElement>("#m02-review-filter");
+    if (!search || !review) throw new Error("Filtros não encontrados");
+    act(() => {
+      search.value = "texto inexistente";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      review.value = "Pendente";
+      review.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+    clickButton("Limpar filtros");
+    expect(search.value).toBe("");
+    expect(review.value).toBe("Todos");
+    expect(
+      container.querySelector('[role="tab"][aria-selected="true"]')
+        ?.textContent,
+    ).toBe("Serviços e setores");
+    expect(container.textContent).not.toContain(
+      "Nenhum exemplo corresponde aos filtros.",
+    );
+  });
+
   it("move foco e seleção entre abas pelas setas, inclusive com retorno circular", () => {
     const tabButtons = [
       ...container.querySelectorAll<HTMLButtonElement>('[role="tab"]'),

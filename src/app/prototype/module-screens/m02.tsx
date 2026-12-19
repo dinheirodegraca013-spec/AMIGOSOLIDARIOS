@@ -383,6 +383,16 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                     ),
                   )}
                 </select>
+                <button
+                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  onClick={() => {
+                    setQuery("");
+                    setReviewFilter("Todos");
+                  }}
+                  type="button"
+                >
+                  Limpar filtros
+                </button>
               </div>
             </div>
 
