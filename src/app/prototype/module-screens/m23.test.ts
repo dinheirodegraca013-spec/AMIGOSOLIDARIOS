@@ -127,6 +127,29 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     expect(container.textContent).toContain("não cria ou publica um curso");
   });
 
+  it("oferece limpar a pesquisa e restaura os exemplos do catálogo", () => {
+    const search = container.querySelector<HTMLInputElement>("#m23-search");
+    if (!search) throw new Error("Pesquisa do catálogo não encontrada");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "Preparação profissional");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(container.textContent).toContain("1 exemplos de catálogo visíveis");
+
+    clickButton("Limpar pesquisa");
+
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain("2 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain(
+      "Introdução digital — exemplo fictício",
+    );
+  });
+
   it("mostra os gates locais ao pré-visualizar o planejamento da turma", () => {
     clickButton("Planejamento de turmas");
     clickButton("Pré-visualizar planejamento");

@@ -224,6 +224,19 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
               </label>
             </div>
 
+            {query && (
+              <button
+                className="mt-3 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedId(null);
+                }}
+                type="button"
+              >
+                Limpar pesquisa
+              </button>
+            )}
+
             <p aria-live="polite" className="mt-4 text-sm text-slate-600">
               {visibleCourses.length} exemplos de catálogo visíveis · sem cursos
               reais
