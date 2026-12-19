@@ -62,7 +62,7 @@ try {
       apiRequests.push(request.url());
     }
   });
-  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await page.goto(url, { waitUntil: "networkidle" });
   assert.equal(
     await page.title(),
     "M24 · Eventos e ações sociais | SIGS Amigos Solidários",

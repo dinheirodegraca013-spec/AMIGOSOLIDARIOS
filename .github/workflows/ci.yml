@@ -386,7 +386,12 @@ jobs:
 
       - name: Stop local Supabase stack
         if: always()
-        run: supabase stop
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop
+          else
+            echo "::notice::Supabase CLI was not installed; no local stack to stop."
+          fi
 
   dev-preflight-bundle:
     name: Verify M01-M07 against hosted DEV migration history locally

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:19:10Z",
+  "updated_at": "2026-12-19T21:05:00Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,28 +7,28 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
+      "head_sha": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
       "changed_files": 176,
-      "observed_at": "2026-12-19T20:19:10Z",
-      "note": "Head 3c999ca verificado, PR #4 Draft; CI #276 passou. Próximo patch M15/M16 preparado em checkpoint separado, ainda sem publicação neste snapshot. Nenhuma alteração em hosted DEV ou Production."
+      "observed_at": "2026-12-19T21:05:00Z",
+      "note": "PR #4 Draft, head d5a5332; CI #277 falhou no E2E M24 por teclas antes da hidratação. Correção candidata em integração; nenhum ambiente hospedado ou Production alterado."
     },
     "ci": {
       "current": {
-        "run": 276,
-        "run_id": 50534391129,
-        "state": "SUCCESS",
-        "commit": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50534391129",
-        "observed_at": "2026-12-19T20:19:10Z",
+        "run": 277,
+        "run_id": 50535221233,
+        "state": "FAILURE_M24_HYDRATION",
+        "commit": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50535221233",
+        "observed_at": "2026-12-19T21:05:00Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_M24_KEYBOARD",
           "gitleaks": "SUCCESS",
           "dev_migration_preflight": "SUCCESS"
         },
-        "summary": "Quatro jobs aprovados no checkpoint 3c999ca: aplicação, banco local/migrations/pgTAP/Auth/MFA, secret scan e preflight DEV."
+        "summary": "Aplicação, secret scan e preflight passaram; E2E M24 falhou porque o teste enviou teclas antes de hidratar o Next. Cleanup teve falha secundária porque a CLI Supabase não estava instalada."
       },
       "historical": [
         {
@@ -1591,5 +1591,20 @@
     },
     "current_commit_status": "M15/M16 local candidate awaiting publication/CI; M29/M30/M32/M34 included in head_observed and CI #276 SUCCESS.",
     "usage_telemetry": "five-hour and weekly balance unavailable; do not infer."
+  },
+  "latest_ci_recovery_2026_12_19": {
+    "observed_at": "2026-12-19T21:05:00Z",
+    "parent": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
+    "task": "SIGS-M24-HYDRATION-CI-002",
+    "status": "INTEGRATION",
+    "local_evidence": "node --check, Biome e diff-check PASS; Playwright manual em webpack confirmou hidratação como causa. E2E via Next/Turbopack não iniciou por junction node_modules neste checkout.",
+    "subagents": {
+      "started": 2,
+      "completed": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_including_orchestrator": 3
+    },
+    "external_state": "sem escrita em hosted DEV/Production; sem alteração de permissões"
   }
 }

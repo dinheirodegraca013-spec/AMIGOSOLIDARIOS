@@ -422,3 +422,12 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M15 corrige etapa fora dos limites quando o fluxo muda; M16 corrige alternância de detalhes e referência ARIA. Vitest focado total 33/33 em M15/M16/M28/M29/M30/M32/M34; Biome 14 arquivos, typecheck e diff-check PASS.
 - Onda com dois subagentes efetivos, pico simultâneo 2 (3 incluindo orquestrador); cinco correções de código entre M15/M16/M30/M32/M34. M19/M31/M33 sem falha reproduzível e sem alterações.
 - Checkpoint atual inclui M15/M16 com CI pendente; fila 94 tarefas. Persistência DEV aguarda D-02/D-03/D-04; nenhuma escrita hosted/Production.
+
+
+## Correção do CI M24 — 2026-12-19 21:05 UTC
+
+- CI #50535221233 falhou no E2E M24: Enter foi enviado antes da hidratação do Next; os demais jobs passaram e o cleanup teve falha secundária porque a CLI Supabase não estava instalada.
+- Patch: o E2E aguarda `networkidle`; cleanup verifica se a CLI existe antes de parar o stack.
+- Evidência local: node check, Biome e diff-check PASS; Playwright manual com webpack reproduziu falha em DOMContentLoaded e sucesso após networkidle. O E2E autônomo com Turbopack segue impedido pelo junction de node_modules neste checkout.
+- Correção em INTEGRATION até novo CI. Dois subagentes revisaram patch e esquema da fila; pico simultâneo 2 (3 contando o orquestrador).
+- Sem mudanças em DEV hosted, Production, permissões ou dados reais.

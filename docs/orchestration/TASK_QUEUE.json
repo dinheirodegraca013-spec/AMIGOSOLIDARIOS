@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:19:10Z",
+  "updated_at": "2026-12-19T21:05:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1879,6 +1879,26 @@
       "acceptance": "primeiro clique abre, segundo fecha, terceiro reabre; aria-expanded sincronizado; aria-controls ausente quando painel não existe e associado ao alvo quando aberto.",
       "evidence": "Corrigido; Vitest M16 5/5, Biome/typecheck/diff-check PASS. CI remoto pendente.",
       "tests": "Vitest M16 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+    },
+    {
+      "id": "SIGS-M24-HYDRATION-CI-002",
+      "module": "CI/M24",
+      "requirement": "estabilizar a interação por teclado do E2E M24 aguardando hidratação do Next antes dos eventos",
+      "priority": "P1",
+      "owner": "CI",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "PR #4 CI após correção do tempo de hidratação"
+      ],
+      "files": [
+        "scripts/e2e/prototype-keyboard.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance": "E2E M24 passa em Chromium e CI completa os quatro jobs",
+      "evidence": "CI #277 (50535221233) falhou porque aria-pressed permaneceu false após DOMContentLoaded. Reprodução local: Enter imediato falha; networkidle ativa Lista e Calendário. Patch candidato aguarda CI.",
+      "commit": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
+      "pr": 4,
+      "tests": "node --check, Biome no script e git diff --check PASS; E2E integrado local indisponível por HTTP 500 no Next/Turbopack via junction node_modules. Reprodução manual via webpack confirmou causa."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2032,5 +2052,26 @@
     "ci_run_before": "50530975155",
     "ci_state_before": "SUCCESS",
     "maturity_changed": false
+  },
+  "latest_increment_2026_12_19_2105": {
+    "observed_at": "2026-12-19T21:05:00Z",
+    "queue_count": 95,
+    "blocked_count": 9,
+    "ready_count": 0,
+    "done": [
+      "SIGS-M24-BROWSER-CI-001"
+    ],
+    "integration": [
+      "SIGS-M24-HYDRATION-CI-002"
+    ],
+    "ci_run": 50535221233,
+    "ci_state": "FAILURE_M24_HYDRATION",
+    "maturity_changed": false,
+    "subagents": {
+      "used": 2,
+      "active_at_close": 0,
+      "peak_simultaneous": 2,
+      "peak_including_orchestrator": 3
+    }
   }
 }

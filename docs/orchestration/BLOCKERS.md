@@ -239,3 +239,11 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - CI #50530431853 passou nos quatro jobs: aplicação (testes, lint, TypeScript e builds), M24 Playwright, banco (startup Supabase local, migrations/seed, pgTAP, Auth/MFA/recovery, corridas), Gitleaks e preflight DEV local.
 - O CI atual está desbloqueado e o E2E M24 executa antes da etapa Supabase. A causa-raiz da falha histórica intermitente continua desconhecida; sem falha nova não há correção especulativa. Nenhuma escrita em DEV hosted ou Production.
 - Fila: 86 tarefas, 9 BLOCKED, 12 DONE, 1 INTEGRATION, 63 TECHNICALLY_ACCEPTED, 1 BACKLOG e 0 READY. Sem novo item técnico independente comprovado; gates institucionais permanecem os mesmos.
+
+
+## Regressão CI M24 — 2026-12-19
+
+- Causa: o teste de teclado disparava após DOMContentLoaded, antes de a hidratação React conectar o evento; Chromium mantinha aria-pressed=false.
+- Correção candidata: esperar networkidle. Reprodução manual confirmou falha com DOMContentLoaded e sucesso após networkidle; aguarda CI para aceite.
+- Impacto: bloqueia somente a confirmação do E2E M24. Os demais jobs passaram. CLI ausente no cleanup tratada por guarda de disponibilidade.
+- Responsável: CI. Próxima ação: verificar novo run; não repetir teste local enquanto a dependência Next estiver quebrada pelo junction.
