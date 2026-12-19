@@ -193,15 +193,15 @@
     "ledger_total": 83,
     "by_status": {
       "TECHNICALLY_ACCEPTED": 63,
-      "DONE": 7,
+      "DONE": 8,
       "TESTING": 1,
-      "INTEGRATION": 2,
+      "INTEGRATION": 1,
       "BLOCKED": 9,
       "BACKLOG": 1,
       "IN_PROGRESS": 0,
       "READY": 0
     },
-    "warning": "Snapshot updated_at 2026-12-19T18:45:34Z. Task states are not module maturity or functional acceptance."
+    "warning": "Snapshot updated_at 2026-12-19T18:52:04Z. Task states are not module maturity or functional acceptance."
   },
   "repository_and_operations": {
     "active_worktree_unpublished_commits": 0,
@@ -214,8 +214,9 @@
     "clean_worktrees_with_unmerged_commits": 52,
     "candidate_unpublished_work": "present; 52 clean worktrees have non-ancestral commits and seven worktrees are dirty; diffs are not fully reviewed for safe integration",
     "ci_latest_confirmed_green": {
-      "run": "50274271904",
-      "commit": "8f211e0e71b24802dd52524f3f7c053e525660ea",
+      "run": 259,
+      "run_id": 50525732662,
+      "commit": "b45a95e829e6abc33f9e2906f909dc55a6f3d4b9",
       "jobs": 4,
       "status": "success"
     },

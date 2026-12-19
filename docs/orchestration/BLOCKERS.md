@@ -208,7 +208,7 @@ Escopo: 11 itens que estavam marcados `BLOCKED` no snapshot auditado. Estados ab
 3. **D-08:** administrador pode desabilitar signup público e confirmar os controles Auth suportados? Alternativas: configurar e revalidar; manter DEV indisponível; ou avaliar plano compatível com proteção contra senha vazada. **Recomendação:** fechar signup e manter readiness 503 até controles comprovados. **Impacto:** bloqueia a prontidão hospedada, não o desenvolvimento local.
 4. **D00-14/15/16/18 e F01–F08:** quem é o homologador/dono de dados e qual matriz de campos, responsabilidades e aceite? Alternativas: designar titulares e aprovar por item; aceitar subconjunto já aprovado; ou manter os fluxos bloqueados. **Recomendação:** designar donos e começar pelo subconjunto mínimo aprovado. **Impacto:** sem responsável e aceite, não há homologação nem coleta/uso real.
 
-Enquanto essas decisões aguardam resposta, permanecem em andamento apenas tarefas locais sintéticas e isoladas. A jornada M05 browser foi adicionada como execução técnica condicionada a fixtures compatíveis com as políticas atuais; M06 tem teste pgTAP local aguardando checkpoint/CI.
+Enquanto essas decisões aguardam resposta, permanecem em andamento apenas tarefas locais sintéticas e isoladas. A jornada M05 browser foi adicionada como execução técnica condicionada a fixtures compatíveis com as políticas atuais; M06 paginação: teste pgTAP local 10/10 publicado e CI #259 (run 50525732662) passou 4/4 jobs; `DONE`.
 
 
 ### Bloqueio técnico encontrado durante a execução

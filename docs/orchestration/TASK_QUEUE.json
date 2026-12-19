@@ -1,8 +1,8 @@
-Warning: truncated output (original token count: 25290)
-Total output lines: 1778
+Warning: truncated output (original token count: 25425)
+Total output lines: 1793
 
 {
-  "updated_at": "2026-12-19T18:45:34Z",
+  "updated_at": "2026-12-19T18:52:04Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -798,20 +798,7 @@ Total output lines: 1778
         "package.json"
       ],
       "acceptance": "scan completo gera relatório privado temporário; logs mostram apenas regra, caminho relativo, linha e commit; arquivo removido e scanner continua bloqueando findings",
-      "eviden…5290 tokens truncated…t build PASS (69 paths); CI #133 application/Gitleaks PASS, database startup FAILURE."
-    },
-    {
-      "id": "CI-DEDUPLICATION-001",
-      "module": "CI",
-      "requirement": "evitar executar duas vezes os mesmos jobs em push de branch e pull_request",
-      "priority": "P1",
-      "owner": "orquestrador",
-      "status": "TECHNICALLY_ACCEPTED",
-      "depends_on": [],
-      "files": [
-        ".github/workflows/ci.yml"
-      ],
-      "acceptance": "branches de trabalho verificadas uma vez por pull_request; pushes em main continuam validados",
+      "eviden…5425 tokens truncated…m validados",
       "evidence": "Workflow 90dfe restringe push a main e mantém pull_request. Uma execução #137 foi observada no commit.",
       "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
@@ -1339,7 +1326,7 @@ Total output lines: 1778
       "requirement": "verify deterministic cursor pagination, active-unit scope, closed API grants and raw-table denial",
       "priority": "P1",
       "owner": "m06_queue_pagination",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [
         "existing scoped queue RPCs",
         "CI publication of this candidate test"
@@ -1348,10 +1335,10 @@ Total output lines: 1778
         "supabase/tests/04_m06_queue_list_page.test.sql"
       ],
       "acceptance": "new pgTAP suite covers bounded first page, cursor continuation without overlap, deterministic ordering, malformed/missing actor denial, foreign-unit scope denial, closed API EXECUTE and raw-table privilege denial",
-      "evidence": "Implemented new local pgTAP coverage; disposable local Supabase stack passed all 10 assertions. No hosted DB operation; candidate awaits CI publication/checkpoint.",
+      "evidence": "Published in PR #4 checkpoint b45a95e829e6abc33f9e2906f909dc55a6f3d4b9; CI #259 / run 50525732662 passed all four jobs, including migrations/pgTAP. Its local disposable stack also passed 10/10 assertions. No hosted DB operation; API grants remain closed.",
       "commit": null,
       "pr": null,
-      "tests": "Temporary isolated Supabase stack: 10/10 pgTAP PASS; stack stopped; hosted DEV and Production untouched."
+      "tests": "Disposable local Supabase: 10/10 pgTAP PASS; CI #259 / run 50525732662 all four jobs SUCCESS. Hosted DEV and Production untouched."
     },
     {
       "id": "M05-LOCAL-BROWSER-E2E-001",
@@ -1450,6 +1437,21 @@ Total output lines: 1778
       "docs": 243,
       "M20": 242,
       "M14": 241
+    },
+    "hosted_or_production_changes": false
+  },
+  "latest_increment_2026_12_19_1852": {
+    "observed_at": "2026-12-19T18:52:04Z",
+    "state": "DONE; M06 pagination pgTAP published and CI-verified",
+    "task_ids": [
+      "M06-QUEUE-PAGINATION-PGTAP-001"
+    ],
+    "commit": "b45a95e829e6abc33f9e2906f909dc55a6f3d4b9",
+    "ci": {
+      "run": 259,
+      "run_id": 50525732662,
+      "status": "SUCCESS",
+      "jobs": 4
     },
     "hosted_or_production_changes": false
   }
