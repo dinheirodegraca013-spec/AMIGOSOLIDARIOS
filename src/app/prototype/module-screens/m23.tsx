@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type CourseExample = {
@@ -60,6 +60,11 @@ const tabs: ReadonlyArray<{ id: M23Tab; label: string }> = [
 
 export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [activeTab, setActiveTab] = useState<M23Tab>("catalog");
+  const tabRefs = useRef<Record<M23Tab, HTMLButtonElement | null>>({
+    catalog: null,
+    classes: null,
+    gates: null,
+  });
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("Todas as áreas");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -86,6 +91,24 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
     setActiveTab(tab);
     setSelectedId(null);
     setPlanningPreview(false);
+  }
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const currentIndex = tabs.findIndex((tab) => tab.id === activeTab);
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight")
+      nextIndex = (currentIndex + 1) % tabs.length;
+    if (event.key === "ArrowLeft")
+      nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = tabs.length - 1;
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    const nextTab = tabs[nextIndex].id;
+    changeTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
   }
 
   return (
@@ -133,25 +156,38 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white">
-        <nav
+        <div
+          role="tablist"
           aria-label="Seções de cursos e educação"
           className="flex gap-2 overflow-x-auto border-b border-slate-200 p-3"
         >
           {tabs.map((tab) => (
             <button
-              aria-current={activeTab === tab.id ? "page" : undefined}
+              aria-selected={activeTab === tab.id}
               className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeTab === tab.id ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+              id={`m23-tab-${tab.id}`}
               key={tab.id}
               onClick={() => changeTab(tab.id)}
+              onKeyDown={handleTabKeyDown}
+              ref={(element) => {
+                tabRefs.current[tab.id] = element;
+              }}
+              role="tab"
+              tabIndex={activeTab === tab.id ? 0 : -1}
               type="button"
             >
               {tab.label}
             </button>
           ))}
-        </nav>
+        </div>
 
         {activeTab === "catalog" && (
-          <div className="p-4 sm:p-5">
+          <div
+            aria-labelledby="m23-tab-catalog"
+            className="p-4 sm:p-5"
+            id="m23-panel-catalog"
+            role="tabpanel"
+          >
             <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.65fr)] md:items-end">
               <label className="block text-sm font-medium" htmlFor="m23-search">
                 Pesquisar exemplos fictícios
@@ -278,7 +314,12 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
         )}
 
         {activeTab === "classes" && (
-          <div className="p-4 sm:p-5">
+          <div
+            aria-labelledby="m23-tab-classes"
+            className="p-4 sm:p-5"
+            id="m23-panel-classes"
+            role="tabpanel"
+          >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-semibold">Planejamento de turma</h2>
@@ -367,7 +408,12 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
         )}
 
         {activeTab === "gates" && (
-          <div className="p-4 sm:p-5">
+          <div
+            aria-labelledby="m23-tab-gates"
+            className="p-4 sm:p-5"
+            id="m23-panel-gates"
+            role="tabpanel"
+          >
             <h2 className="text-lg font-semibold">
               Decisões que antecedem uso institucional
             </h2>
@@ -412,3 +458,4 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
     </section>
   );
 }
+
