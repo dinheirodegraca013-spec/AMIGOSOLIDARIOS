@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:02:28Z",
+  "updated_at": "2026-12-19T19:19:34Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1695,6 +1695,43 @@
       "commit": null,
       "pr": null,
       "tests": "Read-only source/migration review; existing pgTAP evidence confirms fail-closed permissions. No browser test run."
+    },
+    {
+      "id": "SIGS-M23-ACCESSIBLE-TABS-001",
+      "module": "M23",
+      "requirement": "semântica ARIA correta para abas, painéis relacionados no DOM e navegação por setas/Home/End",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m23.tsx",
+        "src/app/prototype/module-screens/m23.test.ts"
+      ],
+      "acceptance": "tablist/tab/tabpanel e aria-selected/controls/labelledby coerentes; painéis inativos hidden; setas/Home/End movem foco e seleção; teste focal e Biome passam",
+      "evidence": "Publicado no PR #4. Vitest M23 5/5, Biome e git diff --check PASS em worktree local; CI pendente.",
+      "commit": "9850d2b1a82b633389994512a2c293a9c53ae941",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/4",
+      "tests": "Vitest M23 5/5; Biome PASS; CI em andamento."
+    },
+    {
+      "id": "SIGS-M24-KEYBOARD-BROWSER-001",
+      "module": "M24",
+      "requirement": "comprovar em navegador real que Enter/Espaço alternam os modos Lista/Grade",
+      "priority": "P2",
+      "owner": "ui_m24",
+      "status": "READY",
+      "depends_on": [
+        "Playwright e Chromium disponíveis; confirmar acesso à rota de protótipo sem backend"
+      ],
+      "files": [
+        "package.json",
+        "tests/e2e/prototype-keyboard.spec.ts",
+        "configuração Playwright, se necessária"
+      ],
+      "acceptance": "teste Chromium usa foco real e ativa Lista/Grade com Enter/Espaço; confirma modo selecionado sem API/DB; se rota exigir sessão indisponível, registrar causa e reclassificar sem contornar autenticação",
+      "evidence": "happy-dom não simula a ativação padrão nativa; Playwright/Chromium disponíveis, mas não há suíte geral de navegador no projeto.",
+      "tests": "Pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -1789,6 +1826,18 @@
       "jobs": 4
     },
     "hosted_or_production_changes": false
+  },
+  "latest_increment_2026_12_19_1919": {
+    "observed_at": "2026-12-19T19:19:34Z",
+    "queue_count": 85,
+    "blocked_count": 9,
+    "ready_count": 1,
+    "completed": {
+      "id": "SIGS-M23-ACCESSIBLE-TABS-001",
+      "local_tests": "5/5",
+      "biome": "PASS",
+      "ci": "PENDING"
+    },
+    "next_ready": "SIGS-M24-KEYBOARD-BROWSER-001"
   }
 }
-
