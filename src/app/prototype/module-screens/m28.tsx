@@ -199,33 +199,32 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
                   ? "Ocultar controles"
                   : "Ver controles deste exemplo"}
               </button>
-              {expandedRecordId === record.id && (
-                <dl
-                  className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm"
-                  id={`m28-details-${record.id}`}
-                >
-                  <div>
-                    <dt className="font-medium text-slate-700">
-                      Período de exemplo
-                    </dt>
-                    <dd className="mt-1 text-slate-600">
-                      {record.values.period}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-slate-700">
-                      Controle a homologar
-                    </dt>
-                    <dd className="mt-1 text-slate-600">
-                      {record.values.control}
-                    </dd>
-                  </div>
-                  <p className="rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-950">
-                    Demonstração somente informativa. Nenhum lançamento,
-                    pagamento ou saldo é criado.
-                  </p>
-                </dl>
-              )}
+              <dl
+                hidden={expandedRecordId !== record.id}
+                className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm"
+                id={`m28-details-${record.id}`}
+              >
+                <div>
+                  <dt className="font-medium text-slate-700">
+                    Período de exemplo
+                  </dt>
+                  <dd className="mt-1 text-slate-600">
+                    {record.values.period}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-slate-700">
+                    Controle a homologar
+                  </dt>
+                  <dd className="mt-1 text-slate-600">
+                    {record.values.control}
+                  </dd>
+                </div>
+                <p className="rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-950">
+                  Demonstração somente informativa. Nenhum lançamento, pagamento
+                  ou saldo é criado.
+                </p>
+              </dl>
             </article>
           ))}
           {visibleRecords.length === 0 && (
