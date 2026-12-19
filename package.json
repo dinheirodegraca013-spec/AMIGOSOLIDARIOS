@@ -6,7 +6,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.mjs scripts/ci/checkpoint-integrity.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs next.config.ts vitest.config.mts package.json biome.json",
+    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.mjs scripts/ci/checkpoint-integrity.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs scripts/e2e/prototype-keyboard.mjs next.config.ts vitest.config.mts package.json biome.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run && node --test scripts/e2e/local-auth-origin-guard.test.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.test.mjs",
     "test:e2e:local-auth": "node scripts/e2e/local-auth-mfa.mjs",
@@ -41,4 +41,3 @@
     "@emnapi/runtime": "1.11.3"
   }
 }
-
