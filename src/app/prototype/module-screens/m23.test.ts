@@ -43,9 +43,13 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       "Seções de cursos e educação",
     );
     expect(catalogTab.getAttribute("aria-selected")).toBe("true");
-    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
-      "m23-panel-catalog",
-    );
+    expect(catalogTab.getAttribute("aria-controls")).toBe("m23-panel-catalog");
+    expect(
+      container.querySelector("#m23-panel-catalog")?.hasAttribute("hidden"),
+    ).toBe(false);
+    expect(
+      container.querySelector("#m23-panel-classes")?.hasAttribute("hidden"),
+    ).toBe(true);
 
     act(() => {
       catalogTab.dispatchEvent(
@@ -57,9 +61,13 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     );
     expect(classesTab?.getAttribute("aria-selected")).toBe("true");
     expect(document.activeElement).toBe(classesTab);
-    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
-      "m23-panel-classes",
-    );
+    expect(classesTab?.getAttribute("aria-controls")).toBe("m23-panel-classes");
+    expect(
+      container.querySelector("#m23-panel-classes")?.hasAttribute("hidden"),
+    ).toBe(false);
+    expect(
+      container.querySelector("#m23-panel-catalog")?.hasAttribute("hidden"),
+    ).toBe(true);
 
     act(() => {
       classesTab?.dispatchEvent(
@@ -71,9 +79,10 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     );
     expect(gatesTab?.getAttribute("aria-selected")).toBe("true");
     expect(document.activeElement).toBe(gatesTab);
-    expect(container.querySelector('[role="tabpanel"]')?.id).toBe(
-      "m23-panel-gates",
-    );
+    expect(gatesTab?.getAttribute("aria-controls")).toBe("m23-panel-gates");
+    expect(
+      container.querySelector("#m23-panel-gates")?.hasAttribute("hidden"),
+    ).toBe(false);
 
     act(() => {
       gatesTab?.dispatchEvent(
