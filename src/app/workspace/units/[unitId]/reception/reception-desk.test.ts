@@ -396,6 +396,39 @@ it("searches an existing beneficiary and posts only the selected id for check-in
   ).toBe(false);
 });
 
+it("limpa pesquisa e seleção da recepção sem registrar check-in", async () => {
+  await render();
+  await selectBeneficiary();
+
+  const search = container.querySelector(
+    "#beneficiary-search",
+  ) as HTMLInputElement;
+  const choice = container.querySelector(
+    "#beneficiary-choice",
+  ) as HTMLSelectElement;
+  expect(choice.value).toBe(beneficiaryId);
+
+  const clear = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent?.trim() === "Limpar pesquisa",
+  );
+  if (!clear) throw new Error("Ação para limpar pesquisa não encontrada");
+  await act(async () =>
+    clear.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+  );
+  await settle();
+
+  expect(search.value).toBe("");
+  expect(choice.value).toBe("");
+  expect(
+    [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Registrar check-in",
+    )?.disabled,
+  ).toBe(true);
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+});
+
 it("does not create a duplicate visit on repeated check-in submission", async () => {
   await render();
   await selectBeneficiary();
