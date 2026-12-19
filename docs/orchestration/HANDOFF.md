@@ -375,3 +375,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Maturidade SIGS 2.1/2.2 proposta/MVP permanece 35%; consulta DEV somente leitura: 5 migrations, 0 tabelas operacionais públicas, 1 privada vazia. Sem mudanças em DEV ou Production.
 - Próximas decisões: D-02/D-03 (campos e RBAC), D-04 (lote e aplicação no DEV), D-08 (Auth/readiness) e designação de homologador/dono de dados. Até resposta, continuar somente execução local sintética e fail-closed.
 
+
+
+## Handoff — 2026-12-19 19:19 UTC
+
+- PR #4 permanece Draft. M23 recebeu navegação de abas acessível; Vitest focal 5/5, Biome e diff-check PASS; CI do checkpoint ainda pendente.
+- Fila: nove bloqueios atuais detalhados individualmente; M23 está em INTEGRATION. M24 keyboard browser ficou READY como trabalho sintético independente.
+- Maturidade não alterada: melhoria de acessibilidade não acrescenta API, persistência nem aceite operacional. Nenhuma escrita hosted, grant/RLS, DEV ou Production.
