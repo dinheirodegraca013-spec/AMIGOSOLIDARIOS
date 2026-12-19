@@ -100,6 +100,32 @@ describe("protótipo M27 — busca local de patrimônio", () => {
     );
   });
 
+  it("limpa a busca e restaura todos os exemplos", () => {
+    const search =
+      container.querySelector<HTMLInputElement>("#m27-asset-filter");
+    if (!search) throw new Error("Campo de busca demonstrativo não encontrado");
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "visual B");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const clear = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Limpar busca"),
+    );
+    if (!clear) throw new Error("Ação de limpar busca não encontrada");
+    act(() => clear.click());
+    expect(search.value).toBe("");
+    expect(container.textContent).toContain("Exemplo visual A");
+    expect(container.textContent).toContain("Exemplo visual B");
+    expect(
+      container.querySelector("#m27-filter-results")?.textContent,
+    ).toContain("2 de 2");
+  });
+
   it("does not restore a ficha selected before filtering it out", () => {
     const open = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Ver ficha demonstrativa"),

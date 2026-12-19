@@ -103,7 +103,38 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
     });
 
     expect(container.querySelector("#m37-selected-record")).toBeNull();
-    expect(container.textContent).toContain("Ativo patrimonial candidato");
+    expect(container.textContent).toContain("1 de 3 itens fictícios");
+  });
+
+  it("limpa busca e estado e restaura a lista", () => {
+    const search = container.querySelector<HTMLInputElement>("#m37-search");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m37-status-filter");
+    if (!search || !filter)
+      throw new Error("Controles de filtro não encontrados");
+
+    act(() => {
+      search.value = "Cadeira de rodas";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+      filter.value = "Solicitação demonstrativa; análise pendente";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    selectExample("F08 de exemplo");
+    expect(container.querySelector("#m37-selected-record")).not.toBeNull();
+
+    const clear = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clear) throw new Error("Ação de limpar filtros não encontrada");
+    act(() => clear.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(search.value).toBe("");
+    expect(filter.value).toBe("all");
+    expect(container.querySelector("#m37-selected-record")).toBeNull();
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(
+      m37.records.length,
+    );
   });
 
   it("fecha os detalhes com Escape", () => {

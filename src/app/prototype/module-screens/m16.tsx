@@ -118,11 +118,12 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 Exemplos sintéticos; nenhum serviço externo será acionado.
               </p>
             </div>
-            <label className="w-full sm:max-w-xs">
-              <span className="sr-only">
+            <div className="w-full sm:max-w-xs">
+              <label className="sr-only" htmlFor="m16-example-filter">
                 Filtrar equipes e atividades de exemplo
-              </span>
+              </label>
               <input
+                id="m16-example-filter"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 type="search"
                 value={query}
@@ -146,7 +147,19 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 }}
                 placeholder="Filtrar exemplos"
               />
-            </label>
+              {query && (
+                <button
+                  className="mt-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedId(null);
+                  }}
+                  type="button"
+                >
+                  Limpar busca
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="overflow-x-auto">

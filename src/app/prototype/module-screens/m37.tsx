@@ -125,6 +125,19 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={query}
               />
             </label>
+            {(query || statusFilter !== "all") && (
+              <button
+                className="min-h-10 self-end rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                onClick={() => {
+                  setQuery("");
+                  setStatusFilter("all");
+                  setSelectedRecordId(null);
+                }}
+                type="button"
+              >
+                Limpar filtros
+              </button>
+            )}
             <label className="text-sm font-medium" htmlFor="m37-status-filter">
               Filtrar por estado demonstrativo
               <select

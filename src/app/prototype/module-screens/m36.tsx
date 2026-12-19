@@ -293,6 +293,18 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 placeholder="Filtrar exemplos"
               />
             </label>
+            {query && (
+              <button
+                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedRequestId(null);
+                }}
+                type="button"
+              >
+                Limpar busca
+              </button>
+            )}
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">

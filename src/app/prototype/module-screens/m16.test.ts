@@ -83,6 +83,49 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
     );
   });
 
+  it("limpa a busca e restaura a lista completa", () => {
+    const search = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    if (!search) throw new Error("Filtro de exemplos não encontrado");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(search, "Equipe demonstrativa A");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      search.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const openButton = firstRow?.querySelector("button");
+    if (!openButton) throw new Error("Botão do exemplo A não encontrado");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+
+    const clearButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar busca",
+    );
+    if (!clearButton)
+      throw new Error("Botão para limpar a busca não encontrado");
+    act(() =>
+      clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    expect(search.value).toBe("");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(
+      m16.records.length,
+    );
+    expect(container.textContent).not.toContain(
+      "Detalhes do exemplo selecionado",
+    );
+  });
+
   it("fecha e reabre os detalhes ao ativar novamente o mesmo registro", () => {
     const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
       row.textContent?.includes("Equipe demonstrativa A"),

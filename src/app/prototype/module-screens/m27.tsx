@@ -141,6 +141,18 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-describedby="m27-filter-help m27-filter-results"
               placeholder="Descrição, classe ou condição"
             />
+            {query && (
+              <button
+                className="mt-2 rounded-md px-2 py-1 text-sm font-medium text-emerald-900 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedAssetId(null);
+                }}
+                type="button"
+              >
+                Limpar busca
+              </button>
+            )}
             <p className="mt-1 text-xs text-slate-500" id="m27-filter-help">
               Busca somente nos exemplos desta tela; não consulta o inventário.
             </p>
