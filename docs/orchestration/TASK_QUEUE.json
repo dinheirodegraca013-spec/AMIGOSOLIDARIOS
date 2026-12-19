@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:43:59Z",
+  "updated_at": "2026-12-19T16:52:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1758,15 +1758,31 @@
       "requirement": "permitir reabrir e fechar detalhes da mesma linha demonstrativa",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m26.tsx",
         "src/app/prototype/module-screens/m26.test.ts"
       ],
       "acceptance": "primeiro clique abre; segundo clique fecha; aria-pressed acompanha o estado; nenhuma API ou persistência é usada",
-      "evidence": "Implementado em worktree isolada; Vitest M26 4/4 e Biome PASS. CI aguardando.",
-      "tests": "Vitest M26 4/4; Biome PASS; CI pendente."
+      "evidence": "Implementado e integrado; CI #50531568642 aprovado (4 jobs: app, banco local Supabase, secret scan e preflight DEV).",
+      "tests": "Vitest M26 4/4; Biome PASS; CI #50531568642 SUCCESS."
+    },
+    {
+      "id": "SIGS-M28-ARIA-COLLAPSED-DETAIL-001",
+      "module": "M28",
+      "requirement": "manter o destino de aria-controls montado e oculto enquanto os detalhes estão fechados",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m28.tsx",
+        "src/app/prototype/module-screens/m28.test.ts"
+      ],
+      "acceptance": "aria-controls aponta para alvo existente; aria-expanded=false mantém painel hidden; abrir/fechar e filtros mantêm estado consistente; sem API ou persistência.",
+      "evidence": "Corrigido e publicado no PR #4; commits e1d34f8 e c4e49ad. Vitest focado 4/4, Biome e diff-check PASS. CI #50532439851 em fila.",
+      "tests": "Vitest M28 4/4; Biome PASS; git diff --check PASS; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
