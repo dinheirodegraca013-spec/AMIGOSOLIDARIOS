@@ -216,3 +216,13 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 | ID | Estado | Causa / dependências | Responsável | Solução | Impacto |
 |---|---|---|---|---|---|
 | `M05-LOCAL-BROWSER-E2E-001` | BLOCKED (novo) | RLS forçada; papéis API sem policies/privilégios e RPCs de check-in/out sem EXECUTE; pgTAP confirma os fechamentos. | Engenharia/QA após aprovação específica de D-03 e grants da operação. | Manter fechado; após gate aprovado, criar fixture sintética com escopo permitido e executar E2E browser local. Nenhum acesso foi alterado. | Impede comprovação browser→persistência local para M05; não cria nem remove persistência hosted. |
+
+
+## Revalidação de bloqueios e READY — 2026-12-19 19:19 UTC
+
+- Snapshot da fila: 83 itens antes deste incremento; 9 BLOCKED, 63 TECHNICALLY_ACCEPTED, 9 DONE, 1 INTEGRATION e 1 BACKLOG. Os nove BLOCKED atuais correspondem individualmente às linhas da auditoria acima; nenhum é removido por decisão presumida.
+- Causa/solução/impacto: os gates institucionais limitam M08/GATES/M04/READINESS/F01–F08 e a jornada hosted; os bloqueios de CI são históricos sem falha ativa; M05 browser local está fechado pelos privilégios/RLS. Esses itens não impedem correções locais sintéticas independentes.
+- Reclassificações anteriores permanecem: dois diagnósticos CI encerrados e uma causa histórica duplicada em BACKLOG condicional. M23 foi acrescentado como INTEGRATION até o CI; M24 browser keyboard foi colocado READY, independente de backend e hospedagem, com critério de retornar a bloqueio se a rota exigir sessão indisponível.
+- Nenhuma alteração em banco hospedado, credenciais, RBAC/RLS, DEV ou Production.
+
+
