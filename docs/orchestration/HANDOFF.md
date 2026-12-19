@@ -424,10 +424,20 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Checkpoint atual inclui M15/M16 com CI pendente; fila 94 tarefas. Persistência DEV aguarda D-02/D-03/D-04; nenhuma escrita hosted/Production.
 
 
-## Correção do CI M24 — 2026-12-19 21:05 UTC
+## Correção do CI M24 — 2026-12-19 20:44 UTC
 
 - CI #50535221233 falhou no E2E M24: Enter foi enviado antes da hidratação do Next; os demais jobs passaram e o cleanup teve falha secundária porque a CLI Supabase não estava instalada.
 - Patch: o E2E aguarda `networkidle`; cleanup verifica se a CLI existe antes de parar o stack.
 - Evidência local: node check, Biome e diff-check PASS; Playwright manual com webpack reproduziu falha em DOMContentLoaded e sucesso após networkidle. O E2E autônomo com Turbopack segue impedido pelo junction de node_modules neste checkout.
 - Correção em INTEGRATION até novo CI. Dois subagentes revisaram patch e esquema da fila; pico simultâneo 2 (3 contando o orquestrador).
 - Sem mudanças em DEV hosted, Production, permissões ou dados reais.
+
+
+## Checkpoint — 2026-12-19 20:48 UTC
+
+- CI #278 (50536544975) passou em 4/4 jobs; E2E M24, aplicação, migrations/pgTAP, Auth/MFA, concorrência, secret scan e preflight DEV local passaram. M24 marcado DONE; M15/M16 tecnicamente aceitos pelo mesmo CI.
+- Harness recebeu E2E de segurança: sessão AAL1 após cancelamento MFA recebe 403 no GET M05 e não gera escrita. Verifica somente a guarda AAL2, não atribuição de unidade. Node check, Biome e diff-check passaram.
+- E2E local parou antes do browser porque o Supabase local não está ativo neste worktree; aguarda CI do checkpoint.
+- Dois subagentes efetivos, pico 2 (3 incluindo orquestrador); revisão M03 sem regressão nova.
+- Fila 96: 70 tecnicamente aceitas, 14 DONE, 9 BLOCKED, 2 INTEGRATION, 1 BACKLOG, 0 READY. Jornada DEV segue condicionada a D-02/D-03/D-04.
+- Sem escrita em DEV hospedado/Production e sem mudanças a grants, policies ou migrations.

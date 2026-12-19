@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:05:00Z",
+  "updated_at": "2026-12-19T20:48:35Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1854,15 +1854,15 @@
       "requirement": "reconciliar etapa ativa ao substituir o fluxo por uma lista mais curta",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m15.tsx",
         "src/app/prototype/module-screens/m15.test.ts"
       ],
       "acceptance": "ao reduzir o fluxo abaixo da etapa ativa, exatamente uma etapa válida permanece ativa e Avançar respeita o novo limite; sem persistência/API.",
-      "evidence": "Corrigido; Vitest M15 5/5, Biome/typecheck/diff-check PASS. CI remoto pendente.",
-      "tests": "Vitest M15 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+      "evidence": "CI #278 (50536544975) passou os quatro jobs no checkpoint 1f90963; Vitest focal e validações locais já registrados.",
+      "tests": "CI #278 SUCCESS; Vitest focal M15 5/5 e M16 5/5 registrados."
     },
     {
       "id": "SIGS-M16-DETAIL-TOGGLE-001",
@@ -1870,15 +1870,15 @@
       "requirement": "alternar detalhes do mesmo registro e manter aria-controls somente quando o alvo existe",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m16.tsx",
         "src/app/prototype/module-screens/m16.test.ts"
       ],
       "acceptance": "primeiro clique abre, segundo fecha, terceiro reabre; aria-expanded sincronizado; aria-controls ausente quando painel não existe e associado ao alvo quando aberto.",
-      "evidence": "Corrigido; Vitest M16 5/5, Biome/typecheck/diff-check PASS. CI remoto pendente.",
-      "tests": "Vitest M16 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+      "evidence": "CI #278 (50536544975) passou os quatro jobs no checkpoint 1f90963; Vitest focal e validações locais já registrados.",
+      "tests": "CI #278 SUCCESS; Vitest focal M15 5/5 e M16 5/5 registrados."
     },
     {
       "id": "SIGS-M24-HYDRATION-CI-002",
@@ -1886,7 +1886,7 @@
       "requirement": "estabilizar a interação por teclado do E2E M24 aguardando hidratação do Next antes dos eventos",
       "priority": "P1",
       "owner": "CI",
-      "status": "INTEGRATION",
+      "status": "DONE",
       "depends_on": [
         "PR #4 CI após correção do tempo de hidratação"
       ],
@@ -1895,10 +1895,29 @@
         ".github/workflows/ci.yml"
       ],
       "acceptance": "E2E M24 passa em Chromium e CI completa os quatro jobs",
-      "evidence": "CI #277 (50535221233) falhou porque aria-pressed permaneceu false após DOMContentLoaded. Reprodução local: Enter imediato falha; networkidle ativa Lista e Calendário. Patch candidato aguarda CI.",
-      "commit": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
+      "evidence": "CI #278 (50536544975) passou; E2E M24 Chromium e os quatro jobs completaram com sucesso.",
+      "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
       "pr": 4,
-      "tests": "node --check, Biome no script e git diff --check PASS; E2E integrado local indisponível por HTTP 500 no Next/Turbopack via junction node_modules. Reprodução manual via webpack confirmou causa."
+      "tests": "E2E M24 PASS; aplicação, DB/pgTAP/Auth/corridas, Gitleaks e preflight DEV PASS."
+    },
+    {
+      "id": "SIGS-M05-AAL2-DENIAL-E2E-001",
+      "module": "M05 reception/Auth",
+      "requirement": "provar no browser local que sessão sintética sem AAL2 recebe 403 em M05 e não inicia escrita",
+      "priority": "P1",
+      "owner": "m05_local_browser_e2e",
+      "status": "INTEGRATION",
+      "depends_on": [
+        "CI do checkpoint deste teste"
+      ],
+      "files": [
+        "scripts/e2e/local-auth-mfa.mjs"
+      ],
+      "acceptance": "após cancelar enrollment, GET M05 em UUID válido aleatório retorna 403 e zero requests de escrita; evidencia somente a guarda AAL2, sem alegar teste de atribuição à unidade",
+      "evidence": "Teste adicionado. node --check, Biome e diff-check PASS. Execução local parou em local-supabase-status antes do browser; CI pendente.",
+      "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
+      "pr": 4,
+      "tests": "Validação estática PASS; E2E local bloqueado por Supabase indisponível; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2053,23 +2072,35 @@
     "ci_state_before": "SUCCESS",
     "maturity_changed": false
   },
-  "latest_increment_2026_12_19_2105": {
-    "observed_at": "2026-12-19T21:05:00Z",
-    "queue_count": 95,
-    "blocked_count": 9,
+  "latest_increment_2026_12_19_2048": {
+    "observed_at": "2026-12-19T20:48:35Z",
+    "queue_count": 96,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 70,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 2,
+      "BACKLOG": 1
+    },
     "ready_count": 0,
-    "done": [
-      "SIGS-M24-BROWSER-CI-001"
-    ],
-    "integration": [
+    "completed": [
       "SIGS-M24-HYDRATION-CI-002"
     ],
-    "ci_run": 50535221233,
-    "ci_state": "FAILURE_M24_HYDRATION",
+    "technically_accepted": [
+      "SIGS-M15-FLOW-STEP-RECONCILE-001",
+      "SIGS-M16-DETAIL-TOGGLE-001"
+    ],
+    "integration": [
+      "SIGS-ACC09-MODULE-OWNER-WAVE-37",
+      "SIGS-M05-AAL2-DENIAL-E2E-001"
+    ],
+    "ci_run": 50536544975,
+    "ci_state": "SUCCESS",
+    "new_checkpoint_ci": "PENDING",
     "maturity_changed": false,
     "subagents": {
       "used": 2,
-      "active_at_close": 0,
+      "active": 0,
       "peak_simultaneous": 2,
       "peak_including_orchestrator": 3
     }

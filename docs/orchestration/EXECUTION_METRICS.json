@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:05:00Z",
+  "updated_at": "2026-12-19T20:48:35Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,28 +7,28 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
+      "head_sha": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
       "changed_files": 176,
-      "observed_at": "2026-12-19T21:05:00Z",
-      "note": "PR #4 Draft, head d5a5332; CI #277 falhou no E2E M24 por teclas antes da hidratação. Correção candidata em integração; nenhum ambiente hospedado ou Production alterado."
+      "observed_at": "2026-12-19T20:48:35Z",
+      "note": "PR #4 Draft; CI #278 aprovou os quatro jobs. Novo teste browser da guarda AAL2 M05 em integração; CI deste checkpoint pendente."
     },
     "ci": {
       "current": {
-        "run": 277,
-        "run_id": 50535221233,
-        "state": "FAILURE_M24_HYDRATION",
-        "commit": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50535221233",
-        "observed_at": "2026-12-19T21:05:00Z",
+        "run": 278,
+        "run_id": 50536544975,
+        "state": "SUCCESS",
+        "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50536544975",
+        "observed_at": "2026-12-19T20:48:35Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_M24_KEYBOARD",
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
           "gitleaks": "SUCCESS",
           "dev_migration_preflight": "SUCCESS"
         },
-        "summary": "Aplicação, secret scan e preflight passaram; E2E M24 falhou porque o teste enviou teclas antes de hidratar o Next. Cleanup teve falha secundária porque a CLI Supabase não estava instalada."
+        "summary": "Aplicação/E2E M24, migrations/seed/pgTAP, Auth/MFA e corridas, secret scan e preflight passaram."
       },
       "historical": [
         {
@@ -1593,18 +1593,26 @@
     "usage_telemetry": "five-hour and weekly balance unavailable; do not infer."
   },
   "latest_ci_recovery_2026_12_19": {
-    "observed_at": "2026-12-19T21:05:00Z",
-    "parent": "d5a533223daad661bfa00ce4ec29e64b9fa0005c",
-    "task": "SIGS-M24-HYDRATION-CI-002",
-    "status": "INTEGRATION",
-    "local_evidence": "node --check, Biome e diff-check PASS; Playwright manual em webpack confirmou hidratação como causa. E2E via Next/Turbopack não iniciou por junction node_modules neste checkout.",
+    "observed_at": "2026-12-19T20:48:35Z",
+    "commit": "1f9096399a55a6e2fedd7e0186e88b40871d7980",
+    "ci_run": 50536544975,
+    "ci_state": "SUCCESS",
+    "ci_jobs": "4/4",
+    "completed_tasks": [
+      "SIGS-M24-HYDRATION-CI-002",
+      "SIGS-M15-FLOW-STEP-RECONCILE-001",
+      "SIGS-M16-DETAIL-TOGGLE-001"
+    ],
+    "new_task": "SIGS-M05-AAL2-DENIAL-E2E-001",
+    "new_task_status": "INTEGRATION",
+    "new_task_validation": "node --check, Biome, diff-check PASS; local Supabase unavailable before browser; CI pending",
     "subagents": {
-      "started": 2,
+      "distinct_used": 2,
       "completed": 2,
       "active": 0,
       "peak_simultaneous": 2,
       "peak_including_orchestrator": 3
     },
-    "external_state": "sem escrita em hosted DEV/Production; sem alteração de permissões"
+    "external_state": "sem escrita DEV hospedado/Production; sem mudanças RBAC/RLS/grants/migrations"
   }
 }

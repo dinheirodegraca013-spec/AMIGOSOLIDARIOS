@@ -381,9 +381,25 @@
       "result": "Diálogos sem foco/Escape comprovados; sem teste de teclado/leitor de tela; não executou suítes.",
       "specialty": "qa",
       "observed_at": "2026-12-15T02:13:00Z"
+    },
+    {
+      "id": "m05_aal2_denial_e2e_2026_12_19",
+      "task": "add M05 browser check for denied AAL1 session",
+      "status": "COMPLETED",
+      "result": "Synthetic session after MFA cancellation gets 403 on M05 GET; no write requests; static checks pass; local Supabase unavailable; CI pending.",
+      "specialty": "qa/security",
+      "observed_at": "2026-12-19T20:48:35Z"
+    },
+    {
+      "id": "m03_m05_security_edge_2026_12_19",
+      "task": "check beneficiary endpoint privacy and unit scope for new regression",
+      "status": "COMPLETED",
+      "result": "Existing API and tests already deny CPF/phone searches before reads and enforce unit scope; no code change.",
+      "specialty": "backend/security",
+      "observed_at": "2026-12-19T20:48:35Z"
     }
   ],
-  "updated_at": "2026-12-19T20:19:10Z",
+  "updated_at": "2026-12-19T20:48:35Z",
   "agents": [
     {
       "id": "root",
@@ -1740,5 +1756,24 @@
       "M31/M19/M33 no reproducible issue"
     ],
     "notes": "Two subagents ran concurrently and were reused across independent module ownership. Five code fixes delivered; three targeted reviews produced no code change. No database, grants, auth, hosted DEV or Production changes."
+  },
+  "latest_wave_2026_12_19_2048": {
+    "observed_at": "2026-12-19T20:48:35Z",
+    "subagents": {
+      "max_available": 100,
+      "used": 2,
+      "active": 0,
+      "peak_simultaneous": 2,
+      "peak_with_orchestrator": 3
+    },
+    "tasks": [
+      "M05 AAL2 denial browser E2E",
+      "M03 beneficiary privacy/unit-scope regression check"
+    ],
+    "outcomes": [
+      "M05 test added; static checks pass; local Supabase unavailable; CI pending",
+      "M03 existing tests cover denied CPF/phone search and unit scope; no code change"
+    ],
+    "resource_telemetry": "windows, balances and throughput unavailable; no capacity inferred"
   }
 }

@@ -247,3 +247,10 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - Correção candidata: esperar networkidle. Reprodução manual confirmou falha com DOMContentLoaded e sucesso após networkidle; aguarda CI para aceite.
 - Impacto: bloqueia somente a confirmação do E2E M24. Os demais jobs passaram. CLI ausente no cleanup tratada por guarda de disponibilidade.
 - Responsável: CI. Próxima ação: verificar novo run; não repetir teste local enquanto a dependência Next estiver quebrada pelo junction.
+
+
+## M05 AAL2 denial E2E — 2026-12-19
+
+- Harness verifica que sessão sintética sem AAL2 recebe 403 ao consultar M05 e não dispara escrita; não prova ausência de associação à unidade.
+- Node check, Biome e diff-check passaram. Execução local parou em local-supabase-status; CI do checkpoint deverá validar com stack descartável.
+- Jornada M05 completa permanece bloqueada; RPCs/grants estão fechados e não foi criada fixture de aprovação institucional.
