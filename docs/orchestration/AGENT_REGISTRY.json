@@ -383,7 +383,7 @@
       "observed_at": "2026-12-15T02:13:00Z"
     }
   ],
-  "updated_at": "2026-12-17T11:56:19Z",
+  "updated_at": "2026-12-19T20:19:10Z",
   "agents": [
     {
       "id": "root",
@@ -565,17 +565,35 @@
       "branch": "PR #4 Draft",
       "specialty": "M11 frontend",
       "result": "Focused tests 4/4; Biome PASS."
+    },
+    {
+      "id": "m30_ui",
+      "status": "COMPLETED",
+      "task": "M30/M15 UI state corrections, M33 no reproducing issue",
+      "branch": "isolated worktrees; PR #4 checkpoint",
+      "specialty": "frontend/accessibility",
+      "result": "M15 5/5, M30 2/2; Biome/typecheck/diff-check pass. M15 pending CI.",
+      "started_at": "not exposed"
+    },
+    {
+      "id": "m31_ui",
+      "status": "COMPLETED",
+      "task": "M32/M34/M16 UI corrections, M31/M19 no reproducing issue",
+      "branch": "isolated worktrees; PR #4 checkpoint",
+      "specialty": "frontend/accessibility",
+      "result": "M16 5/5, M32 5/5, M34 6/6; Biome/typecheck/diff-check pass. M16 pending CI.",
+      "started_at": "not exposed"
     }
   ],
   "snapshot": {
-    "observed_at": "2026-12-17T04:06:20Z",
+    "observed_at": "2026-12-19T20:19:10Z",
     "active_subagents": 0,
     "root_included": true,
     "capacity_available": 100,
     "total_slots": 101,
-    "peak_concurrent_subagents_this_wave": 1,
-    "capacity_source": "100 é capacidade anunciada do runtime; não significa agentes ativos.",
-    "note": "Nesta etapa: 2 subagentes concluídos em sequência, pico 1 subagente simultâneo (2 contando o orquestrador)."
+    "peak_concurrent_subagents_this_wave": 2,
+    "capacity_source": "Runtime capacity reports 100 subagent slots; measured active/peak are observed separately.",
+    "note": "Dois subagentes efetivos usados em paralelo; pico 2, ou 3 incluindo orquestrador. Saldo de cinco horas/semanal não exposto."
   },
   "latest_wave_acceleration_09_review": {
     "observed_at": "2026-12-14T16:53:55Z",
@@ -1706,5 +1724,21 @@
       "read-only check of M07 F04 preview test"
     ],
     "notes": "Three distinct subagents completed sequentially, one active at peak. M07 F04 test already existed and was covered by CI #242; no duplicate change. No hosted or Production access."
+  },
+  "latest_wave_2026_12_19_2019": {
+    "observed_at": "2026-12-19T20:19:10Z",
+    "agents_started": 2,
+    "agents_completed": 2,
+    "agents_active": 0,
+    "peak_simultaneous_subagents": 2,
+    "peak_including_orchestrator": 3,
+    "task_groups": [
+      "M30 aria-controls stability",
+      "M32/M34 catalog selection fallback",
+      "M15 active-flow reconciliation",
+      "M16 disclosure toggle",
+      "M31/M19/M33 no reproducible issue"
+    ],
+    "notes": "Two subagents ran concurrently and were reused across independent module ownership. Five code fixes delivered; three targeted reviews produced no code change. No database, grants, auth, hosted DEV or Production changes."
   }
 }

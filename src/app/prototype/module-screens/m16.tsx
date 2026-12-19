@@ -188,9 +188,16 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
+                          aria-controls={
+                            expanded
+                              ? "m16-selected-example-details"
+                              : undefined
+                          }
                           aria-label={`${expanded ? "Fechar" : "Ver detalhes de"} ${record.values.team ?? "equipe demonstrativa"}`}
                           onClick={() =>
-                            setSelectedId(expanded ? null : record.id)
+                            setSelectedId((currentId) =>
+                              currentId === record.id ? null : record.id,
+                            )
                           }
                         >
                           {expanded ? "Fechar" : "Ver exemplo"}
@@ -256,6 +263,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       {selectedRecord && (
         <aside
+          id="m16-selected-example-details"
           className="rounded-xl border border-emerald-200 bg-emerald-50 p-4"
           aria-live="polite"
         >

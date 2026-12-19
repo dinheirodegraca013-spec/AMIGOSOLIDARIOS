@@ -39,9 +39,17 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
     }
   }, [selectedId, visits]);
 
-  const flow = module.flow.length
-    ? module.flow
-    : ["Solicitação demonstrativa", "Revisão dos gates", "Encerrar prévia"];
+  const flow = useMemo(
+    () =>
+      module.flow.length
+        ? module.flow
+        : ["Solicitação demonstrativa", "Revisão dos gates", "Encerrar prévia"],
+    [module.flow],
+  );
+
+  useEffect(() => {
+    if (step >= flow.length) setStep(Math.max(0, flow.length - 1));
+  }, [flow.length, step]);
 
   function chooseScreen(name: string) {
     setScreen(name);

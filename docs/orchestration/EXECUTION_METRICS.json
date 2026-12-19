@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T08:38:24Z",
+  "updated_at": "2026-12-19T20:19:10Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -7,27 +7,28 @@
       "pr": 4,
       "state": "open_draft",
       "head_branch": "codex/sigs-login-demo-navigation-2026-12-15",
-      "head_sha": "20fe310873d23575675b3ca1940dd0088fe91f2c",
+      "head_sha": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
       "base_branch": "codex/sigs-acceleration-09-2026-12-14",
       "base_sha": "2ae3660430b44a80a462fc9ed145330e8a9882e3",
-      "changed_files": 161,
-      "observed_at": "2026-12-17T06:51:00Z",
-      "note": "PR #4 permanece em Draft; tree do head publicado confere com o candidato local; nenhum merge, deployment manual, hosted DB ou Production alterado."
+      "changed_files": 176,
+      "observed_at": "2026-12-19T20:19:10Z",
+      "note": "Head 3c999ca verificado, PR #4 Draft; CI #276 passou. Próximo patch M15/M16 preparado em checkpoint separado, ainda sem publicação neste snapshot. Nenhuma alteração em hosted DEV ou Production."
     },
     "ci": {
       "current": {
-        "run": 137,
-        "run_id": 49471096225,
-        "state": "FAILURE_DATABASE_STARTUP_UNCLASSIFIED",
-        "commit": "90dfe5994a1e547a6672e9cec6051693f20f4f96",
-        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/49471096225",
-        "observed_at": "2026-12-15T05:33:19Z",
+        "run": 276,
+        "run_id": 50534391129,
+        "state": "SUCCESS",
+        "commit": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
+        "evidence": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50534391129",
+        "observed_at": "2026-12-19T20:19:10Z",
         "jobs": {
           "application": "SUCCESS",
-          "database_migrations_pgtap_auth_mfa_recovery_01b": "FAILURE_STARTUP",
-          "gitleaks": "SUCCESS"
+          "database_migrations_pgtap_auth_mfa_recovery_01b": "SUCCESS",
+          "gitleaks": "SUCCESS",
+          "dev_migration_preflight": "SUCCESS"
         },
-        "summary": "Aplicação e Gitleaks passaram. Supabase CLI retornou exit 1; daemon Docker disponível, log local de 4.271 bytes oculto, sem serviços Supabase reconhecidos; categoria unclassified. Migrations, pgTAP, Auth/MFA e corridas foram ignorados."
+        "summary": "Quatro jobs aprovados no checkpoint 3c999ca: aplicação, banco local/migrations/pgTAP/Auth/MFA, secret scan e preflight DEV."
       },
       "historical": [
         {
@@ -1553,5 +1554,42 @@
     },
     "external_state": "No hosted database or permissions changed; Production unchanged.",
     "next": "Continue only on independent authorized module work; M01-M11 hosted persistence remains blocked by the institutional migration/RBAC/EXECUTE gate."
+  },
+  "latest_ui_execution_wave_2026_12_19": {
+    "observed_at": "2026-12-19T20:19:10Z",
+    "branch": "codex/sigs-login-demo-navigation-2026-12-15",
+    "head_observed": "3c999ca1b220499c8e7000196acb0a8454edc8c9",
+    "pr": 4,
+    "pr_state": "open_draft",
+    "subagents": {
+      "distinct_agents_used": 2,
+      "agents_started": 2,
+      "agents_completed": 2,
+      "active_subagents": 0,
+      "peak_simultaneous_subagents": 2,
+      "peak_including_orchestrator": 3
+    },
+    "task_groups": [
+      "M30 aria-controls target",
+      "M32/M34 selected-screen fallback after module catalog update",
+      "M15 flow-step reconciliation",
+      "M16 details open/close and aria-controls",
+      "M31/M19/M33 reviews with no reproducible issue"
+    ],
+    "deliveries": [
+      "M15",
+      "M16",
+      "M30",
+      "M32",
+      "M34"
+    ],
+    "local_validation": {
+      "focused_tests": "33/33 across M15/M16/M28/M29/M30/M32/M34",
+      "biome": "PASS (14 files)",
+      "typecheck": "PASS",
+      "diff_check": "PASS"
+    },
+    "current_commit_status": "M15/M16 local candidate awaiting publication/CI; M29/M30/M32/M34 included in head_observed and CI #276 SUCCESS.",
+    "usage_telemetry": "five-hour and weekly balance unavailable; do not infer."
   }
 }

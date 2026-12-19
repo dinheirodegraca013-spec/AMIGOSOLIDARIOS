@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:11:46Z",
+  "updated_at": "2026-12-19T20:19:10Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1822,15 +1822,15 @@
       "requirement": "preservar seleção válida e painel coerente quando o catálogo de telas é atualizado",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m32.tsx",
         "src/app/prototype/module-screens/m32.test.ts"
       ],
       "acceptance": "seção ativa usa item selecionado se ainda disponível ou retorna à primeira seção; aria-pressed, realce visual e painel coincidem; prévia não enviada é limpa conforme seção.",
-      "evidence": "Fallback, destaque visual, aria-pressed e painéis agora usam a mesma tela efetiva; Vitest 5/5, Biome/typecheck/diff-check PASS. Ajuste final aguarda CI do próximo checkpoint.",
-      "tests": "Vitest M32 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+      "evidence": "Checkpoint 3c999ca validado por CI #50534391129 (run 276, quatro jobs SUCCESS); testes focados e typecheck PASS.",
+      "tests": "Vitest focado PASS; Biome/typecheck/diff-check PASS; CI #50534391129 SUCCESS."
     },
     {
       "id": "SIGS-M34-SCREEN-CATALOG-FALLBACK-001",
@@ -1838,15 +1838,47 @@
       "requirement": "manter tela, painel e navegação coerentes quando o catálogo de telas muda",
       "priority": "P2",
       "owner": "frontend",
-      "status": "INTEGRATION",
+      "status": "TECHNICALLY_ACCEPTED",
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m34.tsx",
         "src/app/prototype/module-screens/m34.test.ts"
       ],
       "acceptance": "seleção ativa inválida retorna à primeira tela; aria-current, realce visual e painel/grupo bloqueado refletem a mesma tela; sem consultar dados institucionais.",
-      "evidence": "Corrigido; Vitest M34 6/6, Biome e diff-check PASS. Typecheck geral com o lote M28–M34 PASS; aguarda CI remoto.",
-      "tests": "Vitest M34 6/6; Biome/typecheck/diff-check PASS; CI pendente."
+      "evidence": "Checkpoint 3c999ca validado por CI #50534391129 (run 276, quatro jobs SUCCESS); testes focados e typecheck PASS.",
+      "tests": "Vitest focado PASS; Biome/typecheck/diff-check PASS; CI #50534391129 SUCCESS."
+    },
+    {
+      "id": "SIGS-M15-FLOW-STEP-RECONCILE-001",
+      "module": "M15",
+      "requirement": "reconciliar etapa ativa ao substituir o fluxo por uma lista mais curta",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m15.tsx",
+        "src/app/prototype/module-screens/m15.test.ts"
+      ],
+      "acceptance": "ao reduzir o fluxo abaixo da etapa ativa, exatamente uma etapa válida permanece ativa e Avançar respeita o novo limite; sem persistência/API.",
+      "evidence": "Corrigido; Vitest M15 5/5, Biome/typecheck/diff-check PASS. CI remoto pendente.",
+      "tests": "Vitest M15 5/5; Biome/typecheck/diff-check PASS; CI pendente."
+    },
+    {
+      "id": "SIGS-M16-DETAIL-TOGGLE-001",
+      "module": "M16",
+      "requirement": "alternar detalhes do mesmo registro e manter aria-controls somente quando o alvo existe",
+      "priority": "P2",
+      "owner": "frontend",
+      "status": "INTEGRATION",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m16.tsx",
+        "src/app/prototype/module-screens/m16.test.ts"
+      ],
+      "acceptance": "primeiro clique abre, segundo fecha, terceiro reabre; aria-expanded sincronizado; aria-controls ausente quando painel não existe e associado ao alvo quando aberto.",
+      "evidence": "Corrigido; Vitest M16 5/5, Biome/typecheck/diff-check PASS. CI remoto pendente.",
+      "tests": "Vitest M16 5/5; Biome/typecheck/diff-check PASS; CI pendente."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {

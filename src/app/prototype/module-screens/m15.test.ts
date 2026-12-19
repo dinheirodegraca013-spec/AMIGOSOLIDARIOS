@@ -131,4 +131,41 @@ describe("protótipo M15 — fila domiciliar local", () => {
       "HC-DEMO-02 · Psicologia domiciliar",
     );
   });
+
+  it("reconciles the active step when the supplied flow gets shorter", () => {
+    const otherScreen = [...container.querySelectorAll("nav button")].find(
+      (button) => button.textContent?.trim() !== m15.screens[0],
+    );
+    if (!otherScreen) throw new Error("Outra tela demonstrativa ausente");
+    act(() =>
+      otherScreen.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    const advance = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Avançar etapa demonstrativa",
+    );
+    if (!advance) throw new Error("Ação para avançar não encontrada");
+    act(() =>
+      advance.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    act(() =>
+      advance.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(
+      container.querySelector("[aria-current='step']")?.textContent,
+    ).toContain("ETAPA 3");
+
+    const shorterModule = { ...m15, flow: ["Etapa mantida"] };
+    act(() =>
+      root.render(createElement(M15PrototypeScreen, { module: shorterModule })),
+    );
+
+    expect([
+      ...container.querySelectorAll("[aria-current='step']"),
+    ]).toHaveLength(1);
+    expect(
+      container.querySelector("[aria-current='step']")?.textContent,
+    ).toContain("Etapa mantida");
+    expect(advance.disabled).toBe(true);
+  });
 });

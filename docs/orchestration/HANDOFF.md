@@ -416,3 +416,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M34 corrige o mesmo tipo de seleção inválida no recorte gerencial; seleção, ARIA e conteúdo continuam alinhados.
 - Verificação local do lote: 23 testes focados PASS, Biome em 10 arquivos PASS, typecheck geral PASS, diff-check PASS. CI do checkpoint final pendente.
 - Nenhuma alteração em persistência, permissões, Auth, DEV hospedado ou Production; D-02/D-03/D-04 seguem gate institucional pendente.
+
+## 2026-12-19 20:19 UTC — Fluxos M15/M16 e onda paralela
+- CI #50534391129 (run 276) passou nos quatro jobs para M29/M30/M32/M34; estes itens agora tecnicamente aceitos.
+- M15 corrige etapa fora dos limites quando o fluxo muda; M16 corrige alternância de detalhes e referência ARIA. Vitest focado total 33/33 em M15/M16/M28/M29/M30/M32/M34; Biome 14 arquivos, typecheck e diff-check PASS.
+- Onda com dois subagentes efetivos, pico simultâneo 2 (3 incluindo orquestrador); cinco correções de código entre M15/M16/M30/M32/M34. M19/M31/M33 sem falha reproduzível e sem alterações.
+- Checkpoint atual inclui M15/M16 com CI pendente; fila 94 tarefas. Persistência DEV aguarda D-02/D-03/D-04; nenhuma escrita hosted/Production.

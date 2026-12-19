@@ -32,6 +32,7 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
       "Ver detalhes de Equipe demonstrativa A",
     );
     expect(openButton?.getAttribute("aria-expanded")).toBe("false");
+    expect(openButton?.hasAttribute("aria-controls")).toBe(false);
 
     act(() =>
       openButton?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
@@ -40,6 +41,9 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
     expect(openButton?.getAttribute("aria-expanded")).toBe("true");
     expect(openButton?.getAttribute("aria-label")).toBe(
       "Fechar Equipe demonstrativa A",
+    );
+    expect(openButton?.getAttribute("aria-controls")).toBe(
+      "m16-selected-example-details",
     );
   });
 
@@ -77,6 +81,29 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
     expect(container.textContent).not.toContain(
       "Detalhes do exemplo selecionado",
     );
+  });
+
+  it("fecha e reabre os detalhes ao ativar novamente o mesmo registro", () => {
+    const firstRow = [...container.querySelectorAll("tbody tr")].find((row) =>
+      row.textContent?.includes("Equipe demonstrativa A"),
+    );
+    const toggle = firstRow?.querySelector<HTMLButtonElement>("button");
+    if (!toggle) throw new Error("Botão do primeiro exemplo não encontrado");
+
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(
+      container.querySelector("#m16-selected-example-details"),
+    ).not.toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(container.querySelector("#m16-selected-example-details")).toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+
+    act(() => toggle.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(
+      container.querySelector("#m16-selected-example-details"),
+    ).not.toBeNull();
   });
 
   it("fecha os detalhes ao trocar para outra seção do módulo", () => {
