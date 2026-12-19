@@ -233,5 +233,3 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - A tarefa M23 (abas ARIA/teclado) e o E2E M24 (Enter/Espaço em Chromium) foram concluídos localmente. O Playwright confirmou rota HTTP 200 sem sessão, ativação nativa de botões e zero chamadas /api/ com dados sintéticos.
 - Foi adicionado à CI um passo E2E M24 antes do startup Supabase; a própria execução remota ainda está pendente. Sem alteração de permissões ou persistência; Production e DEV hosted inalterados.
 - A fila não tem hoje outra tarefa READY comprovada; a próxima validação está em INTEGRATION. As atividades operacionais restantes dependem dos gates institucionais já listados ou de nova evidência técnica.
-
-
