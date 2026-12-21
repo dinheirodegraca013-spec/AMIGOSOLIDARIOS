@@ -221,6 +221,18 @@ describe("M05 reception API candidate", () => {
     });
   });
 
+  it("denies check-in before database access when the session lacks AAL2", async () => {
+    mocks.aal2.mockResolvedValueOnce(false);
+    const response = await POST(
+      request(`/api/units/${unitId}/reception`, "POST", { beneficiaryId }),
+      { params: Promise.resolve({ unitId }) },
+    );
+
+    expect(response.status).toBe(403);
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
   it("fails closed when the public check-in RPC is unavailable", async () => {
     mocks.rpc.mockResolvedValueOnce({
       data: null,
@@ -286,3 +298,4 @@ describe("M05 reception API candidate", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 });
+
