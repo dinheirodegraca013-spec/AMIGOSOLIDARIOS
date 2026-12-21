@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -26,9 +26,9 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [module.records, query, statusFilter]);
   const selectedRecord = module.records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) setSelectedId(null);
+  }, [selectedId, selectedRecord]);
 
   return (
     <main className="space-y-6" aria-labelledby="m26-title">
@@ -286,3 +286,4 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     </main>
   );
 }
+
