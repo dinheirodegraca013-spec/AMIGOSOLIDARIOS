@@ -312,3 +312,10 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - M07: candidata local de GET lista/histórico implementada com DTO de metadados, validação AAL2 e grants aprovados por unidade; 49/49 testes focados, TypeScript e diff-check passaram. Migration pgTAP (18 assertions) está escrita, mas sem execução local; não aplicada em DEV.
 - `/api/ready` exige Auth seguro e signup desligado; 15/15 testes focados aprovados. Alteração de signup no DEV aguarda confirmação específica do solicitante.
 - Squads deste checkpoint: 3 frentes delegadas/realizadas (M03, M07 API, M07 contrato SQL), zero agentes ativos ao fechar; implementação integrada pelo agente principal. Não houve alteração em Production ou deployment.
+
+## Checkpoint SIGS — M07/M09 local candidates — 2026-12-21
+- GitHub development branch `codex/sigs-pr4-ui-integration-20261221` advanced to `b0965ab06d905b31626b3ef567a8027781caae1c` (`fed106f` M07 + `b0965ab` M09). Direct Git push returned 403, then the connected GitHub API published the exact reviewed trees; remote compare shows only the intended 12 M07 and 3 M09/status files changed.
+- M07 list/history API + UI + metadata-only candidate migration: 49/49 focused tests, TypeScript and diff-check PASS. pgTAP 18 assertions authored but not run; CI did not start from branch push, and nothing was applied to DEV/Production.
+- M09 candidate rejects malformed/non-UTC timestamps and requires end > start: 13/13 focused tests, TypeScript, Biome and diff-check PASS. No API/persistence added; approved model and transitions remain gates.
+- M08 remains gated by canonical handoff fields/states and permissions; no speculative contract added. Two other delegated module reviews found no independent safe change; zero active agents at checkpoint closure.
+- GitHub Actions query returned no push-triggered run. Next: obtain isolated CI evidence for M07 pgTAP, then continue one independently executable vertical slice; keep hosted access closed pending institutional gates.
