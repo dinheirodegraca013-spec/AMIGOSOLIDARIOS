@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:13:07Z",
+  "updated_at": "2026-12-21T06:14:00Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1992,10 +1992,10 @@
         "scripts/e2e/local-auth-mfa.mjs"
       ],
       "acceptance": "teste unitário confirma 403 e nenhuma query/RPC; E2E browser envia POST sintético sem AAL2 e confirma 403 antes do banco",
-      "evidence": "CI #293 / run 50740660456 SUCCESS: aplicação, lint Linux, typecheck, builds, migrations/pgTAP, browser MFA, corridas, preflight e secret scan passaram. Não comprova atribuição de unidade, persistência autorizada nem grants hospedados.",
-      "commit": "103b5de99b7693e15bb636c2c1dfe79828fa5c17",
+      "evidence": "CI #295 / run 50741498626 SUCCESS no commit 30814e24cb76138179258911ccfac200d24ac99e: aplicação, lint Linux, typecheck, builds, migrations/pgTAP, browser MFA, corridas, preflight e secret scan passaram. Não comprova atribuição de unidade, persistência autorizada nem grants hospedados.",
+      "commit": "30814e24cb76138179258911ccfac200d24ac99e",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
-      "tests": "route.test.ts 13/13 focado; CI #293 SUCCESS; nenhum hosted write ou Production"
+      "tests": "route.test.ts 13/13 focado; CI #295 SUCCESS; nenhum hosted write ou Production"
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2278,7 +2278,7 @@
     "production_changed": false
   },
   "latest_increment_2026_12_21_0613": {
-    "observed_at": "2026-12-21T06:13:07Z",
+    "observed_at": "2026-12-21T06:14:00Z",
     "queue_count": 100,
     "status_counts": {
       "INTEGRATION": 1,
@@ -2291,10 +2291,10 @@
     "technically_accepted": [
       "SIGS-M05-AAL2-WRITE-DENIAL-001"
     ],
-    "ci_run": "50740660456",
-    "ci_run_number": 293,
+    "ci_run": "50741498626",
+    "ci_run_number": 295,
     "ci_state": "SUCCESS",
-    "head": "103b5de99b7693e15bb636c2c1dfe79828fa5c17",
+    "head": "30814e24cb76138179258911ccfac200d24ac99e",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false
