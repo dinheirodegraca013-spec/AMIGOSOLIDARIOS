@@ -298,4 +298,3 @@ describe("M05 reception API candidate", () => {
     expect(mocks.createClient).not.toHaveBeenCalled();
   });
 });
-
