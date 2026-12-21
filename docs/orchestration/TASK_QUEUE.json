@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T05:21:20Z",
+  "updated_at": "2026-12-21T05:51:54Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1958,6 +1958,26 @@
       "commit": "a60cf5e6c74c9ac057e5f31c99a2d76bd9e40f7d",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
       "tests": "CI #50732733956 SUCCESS; M07 focused 49/49; TypeScript PASS; git diff --check PASS"
+    },
+    {
+      "id": "SIGS-M05-PUBLIC-RPC-WRAPPERS-001",
+      "module": "M05 reception",
+      "requirement": "expor os RPCs de check-in/check-out como entry points PostgREST, mantendo validações privadas e acesso fechado por padrão",
+      "priority": "P1",
+      "owner": "m05_reception_backend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "M05 private RPC candidate"
+      ],
+      "files": [
+        "supabase/migrations/20261221100000_m05_public_rpc_entrypoints_candidate.sql",
+        "supabase/tests/01s_m05_public_rpc_entrypoints_candidate.test.sql"
+      ],
+      "acceptance": "wrappers públicos SECURITY DEFINER com search_path fixo e EXECUTE negado a PUBLIC, anon, authenticated e service_role até autorização",
+      "evidence": "CI #289 / run 50737972101 SUCCESS em app, banco/pgTAP, preflight local de 58 migrations (M08 excluído), scan e previews. PgTAP inclui 6 assertions dos wrappers. Nenhum grant hospedado ou alteração de Production.",
+      "commit": "f429da70808f4f07ee831c810f9ab9166a5fe147",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
+      "tests": "CI run 50737972101 SUCCESS; 6 assertions pgTAP incluídas; local Supabase CLI não disponível fora do CI"
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2216,5 +2236,28 @@
     "hosted_database_writes": false,
     "production_changed": false,
     "queue_recovery": "restored from preserved valid worktree copy; source worktree left untouched"
+  },
+  "latest_increment_2026_12_21_0551": {
+    "observed_at": "2026-12-21T05:51:54Z",
+    "queue_count": 99,
+    "status_counts": {
+      "INTEGRATION": 1,
+      "DONE": 14,
+      "BLOCKED": 9,
+      "BACKLOG": 1,
+      "TECHNICALLY_ACCEPTED": 74
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M05-PUBLIC-RPC-WRAPPERS-001"
+    ],
+    "ci_run": "50737972101",
+    "ci_run_number": 289,
+    "ci_state": "SUCCESS",
+    "head": "f429da70808f4f07ee831c810f9ab9166a5fe147",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
   }
 }
+
