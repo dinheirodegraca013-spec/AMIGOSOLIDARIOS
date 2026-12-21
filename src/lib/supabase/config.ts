@@ -1,8 +1,8 @@
 import type { CspDeploymentTarget } from "../security/csp";
 
-// No production project has been confirmed. Keep the production host closed
-// until a separate production Supabase project is approved.
-const CONFIRMED_PRODUCTION_PROJECT_HOST: string | null = null;
+// The known Production host remains closed until application traffic is approved.
+const APPROVED_PRODUCTION_PROJECT_HOST: string | null = null;
+const KNOWN_PRODUCTION_PROJECT_HOST = "ephujmowttoqckmlizpm.supabase.co";
 
 export type SupabaseProjectHosts = {
   development: string | null;
@@ -16,10 +16,10 @@ function readApprovedProjectHosts(): SupabaseProjectHosts {
     development:
       process.env.NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST?.trim() || null,
     production:
-      CONFIRMED_PRODUCTION_PROJECT_HOST &&
+      APPROVED_PRODUCTION_PROJECT_HOST &&
       process.env.NEXT_PUBLIC_SIGS_SUPABASE_PRODUCTION_HOST?.trim() ===
-        CONFIRMED_PRODUCTION_PROJECT_HOST
-        ? CONFIRMED_PRODUCTION_PROJECT_HOST
+        APPROVED_PRODUCTION_PROJECT_HOST
+        ? APPROVED_PRODUCTION_PROJECT_HOST
         : null,
   };
 }
@@ -150,6 +150,15 @@ export function readSupabasePublicConfig(
 
   if (isLocalNativeStack) {
     return { url: parsedUrl.origin, publishableKey };
+  }
+
+  if (
+    target !== "production" &&
+    parsedUrl.hostname === KNOWN_PRODUCTION_PROJECT_HOST
+  ) {
+    throw new Error(
+      "O projeto Supabase Production não pode ser usado em desenvolvimento",
+    );
   }
 
   if (
