@@ -78,12 +78,75 @@ describe("M07 candidate API", () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
-  it("keeps GET inaccessible after authentication and read capabilities", async () => {
+  it("returns only scoped request metadata after authentication and read capabilities", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: [
+        {
+          id: requestId,
+          status: "open",
+          form_id: "F01",
+          form_version: 1,
+          created_at: "2026-12-21T04:00:00.000Z",
+          referral: "must not be returned",
+          equipment_requested: "must not be returned",
+        },
+      ],
+      error: null,
+    });
+    const response = await GET(readRequest(), {
+      params: Promise.resolve({ unitId }),
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      ok: true,
+      page: 1,
+      pageSize: 25,
+      requests: [
+        {
+          id: requestId,
+          status: "open",
+          formId: "F01",
+          formVersion: 1,
+          createdAt: "2026-12-21T04:00:00.000Z",
+        },
+      ],
+    });
+    expect(mocks.authorize).toHaveBeenCalledTimes(2);
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("sigs_requests_list", {
+      p_unit_id: unitId,
+      p_beneficiary_id: null,
+      p_request_id: null,
+      p_page: 1,
+      p_page_size: 25,
+    });
+  });
+
+  it("rejects invalid pagination and beneficiary filters before authorization", async () => {
+    for (const path of [
+      `/api/units/${unitId}/requests?page=0`,
+      `/api/units/${unitId}/requests?pageSize=51`,
+      `/api/units/${unitId}/requests?beneficiaryId=bad`,
+      `/api/units/${unitId}/requests?page=1&page=2`,
+    ]) {
+      const response = await GET(readRequest(path), {
+        params: Promise.resolve({ unitId }),
+      });
+      expect(response.status).toBe(400);
+    }
+    expect(mocks.authorize).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("keeps a denied RPC read fail-closed", async () => {
+    mocks.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: "42501" },
+    });
     const response = await GET(readRequest(), {
       params: Promise.resolve({ unitId }),
     });
     expect(response.status).toBe(403);
-    expect(mocks.authorize).toHaveBeenCalledTimes(2);
+    expect(await response.json()).toEqual({ ok: false });
   });
 
   it("creates a minimal request through the scoped atomic RPC", async () => {

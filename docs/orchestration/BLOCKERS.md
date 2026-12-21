@@ -267,3 +267,11 @@ Enquanto essas decisões aguardam resposta, permanecem em andamento apenas taref
 - O inventário somente leitura do Supabase DEV ephujmowttoqckmlizpm continua com as mesmas cinco migrations baseline; nenhuma escrita foi realizada.
 - Permanecem bloqueios institucionais D-02 (campos/finalidade/retenção), D-03 (matriz RBAC/RLS) e D-04 (autorização explícita para reconciliar/aplicar M01-M07 em DEV). O endpoint de readiness também depende de configuração administrativa D-08.
 - O teste de negação AAL2 em M05 agora tem CI verde confirmado; isso não comprova acesso atribuído, check-in persistido nem jornada operacional hospedada.
+
+## M07 completeness gap — 2026-12-21
+
+- **Revalidation:** the apparent migration mismatch was a false alarm. `20261215010100_m07_form_request_atomic_create.sql` adds `form_id`, `form_version`, `referral`, and `equipment_requested` and relaxes `description` to support the form RPC. No migration failure was established.
+- **Actual gap:** the current M07 UI/API models F01–F08 form submission, while the approved catalog also requires category, service, entry channel, administrative description, unit/sector/responsible, priority, due date, pending documentation, history, result, and closure. This checkpoint implements a metadata-only list/history read candidate; it does not close those remaining fields or the end-to-end MVP journey.
+- **Candidate evidence:** `20261221043129_m07_request_read_history_candidate.sql` and pgTAP plan 18 define AAL2, active unit assignment, approved unit-scoped request + beneficiary identity read gates, and metadata-only outputs. Four focused Vitest files pass (49/49); TypeScript and diff-check pass. pgTAP is authored but unrun locally because Docker/psql are unavailable.
+- **Owner:** requirements/schema/API. **Next action:** run candidate database suite in isolated CI, then review remaining catalog fields and permission matrix. Keep this migration out of hosted DEV until D-03/D-04 gates are satisfied. Do not treat a form ID as a category/service substitute or open hosted access.
+- **Impact:** M07 remains a candidate and cannot satisfy the full request/protocol requirement; no Production/DEV write was made.

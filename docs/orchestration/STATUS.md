@@ -305,3 +305,10 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - CI #222 (run 50025152477) concluiu SUCCESS nos quatro jobs: aplicação; bundle M01–M07; migrations/pgTAP/Auth/MFA/corridas; Gitleaks. [Execução #222](https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/actions/runs/50025152477).
 - O checkpoint `7a8b4d1` valida as correções M02/M03/M04/M07 e a sincronização dos registros de execução. Validação local completa: Vitest 1.356/1.356, Node 39/39, TypeScript, Biome (337 arquivos) e diff-check PASS.
 - CI isolado; sem escrita hosted, mudança em Production, grants/RLS/Auth ou deployment manual. PR #4 continua Draft; o Preview da Vercel está limitado por quota.
+## Checkpoint operacional — 2026-12-21
+- Estado observado em `codex/sigs-pr4-ui-integration-20261221` / `38cfffcfdb7ffafc01f02a0b3247ebc17df2e2a2`: working tree sem alterações funcionais pendentes após revisão M03.
+- DEV Supabase `ephujmowttoqckmlizpm`: Auth e REST respondem; `disable_signup=false`; zero tabelas públicas de negócio e cinco migrations remotas. Advisor reporta proteção contra senhas vazadas desabilitada. Nenhum dado de negócio consultado/escrito.
+- `db push --dry-run` continua sem conseguir inicializar login de banco (403); nenhuma migration aplicada. Ambiente local sem Docker, Supabase CLI ou psql detectáveis, portanto validação de stack depende de CI ou ferramenta instalada.
+- M07: candidata local de GET lista/histórico implementada com DTO de metadados, validação AAL2 e grants aprovados por unidade; 49/49 testes focados, TypeScript e diff-check passaram. Migration pgTAP (18 assertions) está escrita, mas sem execução local; não aplicada em DEV.
+- `/api/ready` exige Auth seguro e signup desligado; 15/15 testes focados aprovados. Alteração de signup no DEV aguarda confirmação específica do solicitante.
+- Squads deste checkpoint: 3 frentes delegadas/realizadas (M03, M07 API, M07 contrato SQL), zero agentes ativos ao fechar; implementação integrada pelo agente principal. Não houve alteração em Production ou deployment.
