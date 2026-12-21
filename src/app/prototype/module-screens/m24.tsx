@@ -285,7 +285,7 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <li className="min-h-24 min-w-0" key={key}>
                     {day ? (
                       <button
-                        aria-label={`${day} de ${monthLabel}, ${dayEvents.length} exemplo(s) fictício(s)`}
+                        aria-label={`${day} de ${monthLabel}, ${dayEvents.length} ${dayEvents.length === 1 ? "exemplo fictício" : "exemplos fictícios"}`}
                         aria-pressed={activeDay}
                         className={`h-full min-h-24 w-full rounded-lg border p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800 ${activeDay ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                         onClick={() => {
@@ -322,8 +322,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               })}
             </ol>
             <p aria-live="polite" className="mt-3 text-sm text-slate-600">
-              {filteredEvents.length} exemplo(s) fictício(s) visíveis em{" "}
-              {monthLabel}
+              {filteredEvents.length}{" "}
+              {filteredEvents.length === 1
+                ? "exemplo fictício visível"
+                : "exemplos fictícios visíveis"}{" "}
+              em {monthLabel}
               {selectedDate ? " na data selecionada" : ""}.
             </p>
           </div>

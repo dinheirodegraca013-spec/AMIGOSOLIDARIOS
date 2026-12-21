@@ -110,4 +110,44 @@ describe("protótipo M03 — identidade central reutilizada", () => {
     expect(container.textContent).toContain("já está vinculado");
     expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
   });
+
+  it("valida e cria uma ficha fictícia somente no estado local", () => {
+    clickButton("Novo rascunho fictício");
+    const input =
+      container.querySelector<HTMLInputElement>("#m03-new-reference");
+    const form = container.querySelector<HTMLFormElement>("#m03-create-form");
+    if (!input || !form)
+      throw new Error("Formulário de rascunho não encontrado");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "FICTÍCIO-001");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "já existe",
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "FICTÍCIO-004");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
+    expect(container.textContent).toContain("FICTÍCIO-004");
+    expect(container.textContent).toContain("nada foi enviado ou salvo");
+  });
 });

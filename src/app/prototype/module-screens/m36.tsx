@@ -105,6 +105,39 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
     (request) => request.id === selectedRequestId,
   );
 
+  function exportSyntheticExamples() {
+    const rows = [
+      ["Referência demonstrativa", "Área fictícia", "Situação", "Etapa"],
+      ...filteredRequests.map((request) => [
+        request.id,
+        request.area,
+        request.status,
+        request.stage,
+      ]),
+    ];
+    const csv = rows
+      .map((row) =>
+        row.map((value) => `"${value.replaceAll('"', '""')}"`).join(","),
+      )
+      .join("\r\n");
+    const objectUrl = URL.createObjectURL(
+      new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "sigs-m36-exemplos-sinteticos.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1_000);
+    const count = filteredRequests.length;
+    const exportedLabel =
+      count === 1
+        ? "exemplo sintético exportado"
+        : "exemplos sintéticos exportados";
+    setNotice(
+      `${count} ${exportedLabel} neste dispositivo. Nenhum dado real foi incluído.`,
+    );
+  }
+
   return (
     <section className="space-y-6" aria-labelledby="m36-title">
       <div
@@ -277,6 +310,13 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-1 text-sm text-slate-600">
                 Linhas construídas para demonstração; não representam pessoas.
               </p>
+              <button
+                className="mt-3 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                onClick={exportSyntheticExamples}
+                type="button"
+              >
+                Exportar exemplos CSV
+              </button>
             </div>
             <label className="w-full sm:max-w-xs">
               <span className="sr-only">

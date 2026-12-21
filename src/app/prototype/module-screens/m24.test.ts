@@ -40,7 +40,7 @@ describe("protótipo M24 — seleção de eventos", () => {
     const day22 = [...container.querySelectorAll("button")].find((button) =>
       button.getAttribute("aria-label")?.startsWith("22 de dezembro"),
     );
-    expect(day22?.getAttribute("aria-label")).toContain("1 exemplo(s)");
+    expect(day22?.getAttribute("aria-label")).toContain("1 exemplo fictício");
 
     const filter =
       container.querySelector<HTMLSelectElement>("#m24-stage-filter");
@@ -54,10 +54,10 @@ describe("protótipo M24 — seleção de eventos", () => {
       (button) =>
         button.getAttribute("aria-label")?.startsWith("22 de dezembro"),
     );
-    expect(filteredDay22?.getAttribute("aria-label")).toContain("0 exemplo(s)");
-    expect(container.textContent).toContain(
-      "1 exemplo(s) fictício(s) visíveis",
+    expect(filteredDay22?.getAttribute("aria-label")).toContain(
+      "0 exemplos fictícios",
     );
+    expect(container.textContent).toContain("1 exemplo fictício visível");
   });
 
   it("preserva a etapa selecionada ao navegar para um mês sem exemplos", () => {
@@ -75,9 +75,7 @@ describe("protótipo M24 — seleção de eventos", () => {
     expect(
       [...filter.options].some((option) => option.value === "Preparação"),
     ).toBe(true);
-    expect(container.textContent).toContain(
-      "0 exemplo(s) fictício(s) visíveis",
-    );
+    expect(container.textContent).toContain("0 exemplos fictícios visíveis");
   });
 
   it("limpa os detalhes quando o filtro oculta o evento selecionado", () => {
@@ -129,8 +127,6 @@ describe("protótipo M24 — seleção de eventos", () => {
 
     expect(filter.value).toBe("all");
     expect(day18.getAttribute("aria-pressed")).toBe("false");
-    expect(container.textContent).toContain(
-      "2 exemplo(s) fictício(s) visíveis",
-    );
+    expect(container.textContent).toContain("2 exemplos fictícios visíveis");
   });
 });

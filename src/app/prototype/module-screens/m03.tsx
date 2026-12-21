@@ -47,6 +47,9 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
   const [selectedService, setSelectedService] = useState(demoServices[0]);
   const [notice, setNotice] = useState("");
+  const [newReference, setNewReference] = useState("");
+  const [formError, setFormError] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -93,6 +96,36 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
     );
   }
 
+  function addDemoBeneficiary(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const reference = newReference.trim().toLocaleUpperCase("pt-BR");
+    if (!/^FICTÍCIO-\d{3}$/.test(reference)) {
+      setFormError("Use uma referência no formato FICTÍCIO-004.");
+      return;
+    }
+    if (records.some((record) => record.reference === reference)) {
+      setFormError("Esta referência fictícia já existe nesta demonstração.");
+      return;
+    }
+    setRecords((current) => [
+      ...current,
+      {
+        reference,
+        status: "Novo rascunho demonstrativo",
+        requests: "Nenhuma solicitação vinculada",
+        version: "rascunho local — não salvo",
+      },
+    ]);
+    setSelectedReference(reference);
+    setQuery("");
+    setFormError("");
+    setNewReference("");
+    setFormOpen(false);
+    setNotice(
+      `Ficha ${reference} criada somente nesta tela. Ela desaparecerá ao sair; nada foi enviado ou salvo.`,
+    );
+  }
+
   return (
     <section className="space-y-6" aria-labelledby="m03-title">
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -115,6 +148,18 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           </p>
         </div>
         <div className="flex min-w-0 max-w-full flex-wrap items-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setFormOpen((open) => !open);
+              setFormError("");
+            }}
+            aria-expanded={formOpen}
+            aria-controls="m03-create-form"
+            className="rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            {formOpen ? "Cancelar novo rascunho" : "Novo rascunho fictício"}
+          </button>
           <label
             className="text-sm font-medium text-slate-800"
             htmlFor="m03-request-service"
@@ -143,6 +188,60 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           </button>
         </div>
       </header>
+
+      {formOpen && (
+        <form
+          id="m03-create-form"
+          onSubmit={addDemoBeneficiary}
+          className="space-y-3 rounded-2xl border border-emerald-200 bg-white p-5"
+          aria-labelledby="m03-create-title"
+        >
+          <h2 id="m03-create-title" className="font-semibold text-slate-900">
+            Criar ficha demonstrativa
+          </h2>
+          <p className="text-sm text-slate-600">
+            Informe apenas uma referência sintética. Não use nomes, documentos,
+            contatos ou outros dados pessoais.
+          </p>
+          <label
+            htmlFor="m03-new-reference"
+            className="block text-sm font-medium text-slate-800"
+          >
+            Referência fictícia
+          </label>
+          <input
+            id="m03-new-reference"
+            value={newReference}
+            onChange={(event) => {
+              setNewReference(event.target.value);
+              setFormError("");
+            }}
+            placeholder="FICTÍCIO-004"
+            autoComplete="off"
+            pattern="FICTÍCIO-[0-9]{3}"
+            maxLength={12}
+            required
+            aria-invalid={formError ? true : undefined}
+            aria-describedby={formError ? "m03-create-error" : undefined}
+            className="block min-h-11 w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          />
+          {formError && (
+            <p
+              id="m03-create-error"
+              role="alert"
+              className="text-sm text-red-700"
+            >
+              {formError}
+            </p>
+          )}
+          <button
+            type="submit"
+            className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            Criar rascunho nesta tela
+          </button>
+        </form>
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <label
