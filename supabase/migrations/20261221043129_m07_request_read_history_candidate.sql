@@ -170,12 +170,7 @@ REVOKE ALL PRIVILEGES ON FUNCTION public.sigs_requests_list(uuid, uuid, uuid, in
   FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL PRIVILEGES ON FUNCTION public.sigs_request_events(uuid, uuid)
   FROM PUBLIC, anon, authenticated, service_role;
-GRANT EXECUTE ON FUNCTION public.sigs_requests_list(uuid, uuid, uuid, integer, integer)
-  TO authenticated;
-GRANT EXECUTE ON FUNCTION public.sigs_request_events(uuid, uuid)
-  TO authenticated;
-
 COMMENT ON FUNCTION public.sigs_requests_list(uuid, uuid, uuid, integer, integer) IS
-  'M07 local candidate metadata read only; requires AAL2 and approved unit-scoped request + beneficiary identity read grants.';
+  'M07 local candidate metadata read only; Data API EXECUTE remains withheld pending approval; internal checks require AAL2 and approved unit-scoped read permissions.';
 COMMENT ON FUNCTION public.sigs_request_events(uuid, uuid) IS
-  'M07 local candidate history metadata only; comments, actors and request narratives remain private.';
+  'M07 local candidate history metadata only; Data API EXECUTE remains withheld pending approval; comments, actors and request narratives remain private.';

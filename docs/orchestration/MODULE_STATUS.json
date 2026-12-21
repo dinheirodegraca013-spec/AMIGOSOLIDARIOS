@@ -262,6 +262,14 @@
         "change": "Cobertura da leitura do detalhe fail-closed; inválidos retornam 400 antes de autorização e IDs válidos não leem/exibem detalhe sem acesso.",
         "verification": "Vitest 4/4, Biome, typecheck e diff-check PASS; rota e permissões inalteradas."
       },
+      "latest_request_read_candidate": {
+        "observed_at": "2026-12-21",
+        "change": "metadata-only list and status-history UI/API candidate with strict unit/RBAC/AAL2 checks",
+        "verification": "Four focused Vitest files 49/49; TypeScript and diff-check PASS. Initial CI #50731412369 caught EXECUTE grants violating public_default_privileges; grant removed and pgTAP now asserts Data API execution stays closed. Corrected CI pending.",
+        "maturity": "local candidate only; no Data API execute grant, DEV migration, hosted persistence, or institutional acceptance",
+        "no_hosted_database_change": true,
+        "no_production_change": true
+      },
       "latest_request_form_preview": {
         "observed_at": "2026-12-17T11:38:11Z",
         "change": "actual M07 request page renders selected-form safe field preview",

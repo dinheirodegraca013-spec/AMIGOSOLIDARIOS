@@ -12,11 +12,13 @@ SELECT ok((SELECT prosecdef AND proconfig @> ARRAY['search_path=""']::text[]
 SELECT ok((SELECT prosecdef AND proconfig @> ARRAY['search_path=""']::text[]
   FROM pg_proc WHERE oid='public.sigs_request_events(uuid,uuid)'::regprocedure),
   'event RPC is SECURITY DEFINER with an empty search_path');
-SELECT ok(has_function_privilege('authenticated','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE')
-  AND has_function_privilege('authenticated','public.sigs_request_events(uuid,uuid)','EXECUTE')
-  AND NOT has_function_privilege('anon','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE')
-  AND NOT has_function_privilege('service_role','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE'),
-  'only authenticated can invoke the self-authorizing read RPCs');
+SELECT ok(NOT has_function_privilege('anon','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE')
+  AND NOT has_function_privilege('authenticated','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE')
+  AND NOT has_function_privilege('service_role','public.sigs_requests_list(uuid,uuid,uuid,integer,integer)','EXECUTE')
+  AND NOT has_function_privilege('anon','public.sigs_request_events(uuid,uuid)','EXECUTE')
+  AND NOT has_function_privilege('authenticated','public.sigs_request_events(uuid,uuid)','EXECUTE')
+  AND NOT has_function_privilege('service_role','public.sigs_request_events(uuid,uuid)','EXECUTE'),
+  'Data API EXECUTE remains closed pending explicit approval');
 SELECT ok(NOT has_table_privilege('authenticated','public.requests','SELECT')
   AND NOT has_table_privilege('authenticated','public.request_events','SELECT'),
   'direct request and event table reads remain revoked');
