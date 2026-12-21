@@ -431,9 +431,9 @@ jobs:
           );
           const migrationDir = path.join(bundleDir, "supabase", "migrations");
           const copied = fs.readdirSync(migrationDir).filter((name) => name.endsWith(".sql")).sort();
-          assert.equal(manifest.included.length, 56);
-          assert.equal(manifest.copied.length, 56);
-          assert.equal(copied.length, 56);
+          assert.equal(manifest.included.length, 57);
+          assert.equal(manifest.copied.length, 57);
+          assert.equal(copied.length, 57);
           assert.deepEqual(copied, [...manifest.included].sort());
           assert.ok(
             manifest.excluded.some((entry) => entry.filename === "20261214120000_m08_referrals_candidate.sql"),
@@ -441,7 +441,7 @@ jobs:
           assert.ok(!copied.includes("20261214120000_m08_referrals_candidate.sql"));
           assert.equal(manifest.database_operation_performed, false);
           assert.ok(fs.existsSync(path.join(bundleDir, "supabase", "seed.sql")));
-          console.log("Verified 56 versioned migrations; M08 excluded; no seed data.");
+          console.log("Verified 57 versioned migrations; M08 excluded; no seed data.");
           NODE
 
       - name: Verify mixed-history fixture builder
@@ -531,7 +531,7 @@ jobs:
             const versions = [...line.matchAll(/\b\d{14}\b/g)].map((match) => match[0]);
             return versions.length >= 2 ? [[versions[0], versions[1]]] : [];
           });
-          assert.equal(rows.length, 56, `Expected 56 migration history rows, found ${rows.length}.`);
+          assert.equal(rows.length, 57, `Expected 57 migration history rows, found ${rows.length}.`);
           assert.ok(rows.every(([local, applied]) => local === applied), "Local migrations and applied history differ.");
           console.log(`Verified ${rows.length} matching local migration history entries.`);
           NODE

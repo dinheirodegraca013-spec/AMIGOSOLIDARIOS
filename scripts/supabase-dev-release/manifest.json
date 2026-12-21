@@ -57,7 +57,8 @@
     "20261216090000_m06_queue_pagination_candidate.sql",
     "20261217100000_m06_queue_trigger_scope_guard.sql",
     "20261217110000_m07_request_trigger_scope_guard.sql",
-    "20261217120000_m01_unit_metadata_create_rpc_candidate.sql"
+    "20261217120000_m01_unit_metadata_create_rpc_candidate.sql",
+    "20261221043129_m07_request_read_history_candidate.sql"
   ],
   "excluded": [
     {

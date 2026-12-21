@@ -319,3 +319,8 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 - M09 candidate rejects malformed/non-UTC timestamps and requires end > start: 13/13 focused tests, TypeScript, Biome and diff-check PASS. No API/persistence added; approved model and transitions remain gates.
 - M08 remains gated by canonical handoff fields/states and permissions; no speculative contract added. Two other delegated module reviews found no independent safe change; zero active agents at checkpoint closure.
 - GitHub Actions query returned no push-triggered run. Next: obtain isolated CI evidence for M07 pgTAP, then continue one independently executable vertical slice; keep hosted access closed pending institutional gates.
+
+## CI M07/M09 — 2026-12-21
+- PR #5 (draft) CI #50731412369 identified that the authenticated EXECUTE grant on the M07 RPCs violated `public_default_privileges.test.sql`; the grant was removed.
+- CI #50731856653 passed the isolated database suite: 39 files / 814 assertions, including M07 read-history pgTAP. Overall CI failed only because the local preflight bundle rejected the new migration as unlisted.
+- The M07 candidate migration is now included in the explicitly versioned local preflight manifest (57 migrations; M08 remains excluded). This validates only the disposable local fixture, not a hosted DEV/Production change.
