@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:14:00Z",
+  "updated_at": "2026-12-21T06:32:30Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -1996,6 +1996,28 @@
       "commit": "30814e24cb76138179258911ccfac200d24ac99e",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
       "tests": "route.test.ts 13/13 focado; CI #295 SUCCESS; nenhum hosted write ou Production"
+    },
+    {
+      "id": "SIGS-DEV-PRODUCTION-TARGET-GUARD-001",
+      "module": "DEV release safety",
+      "requirement": "impedir que o bundle de migrations candidato seja vinculado ao projeto conhecido como Production e exigir correspondência com um ref DEV previamente aprovado",
+      "priority": "P1",
+      "owner": "root",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [
+        "aprovação e identificação de projeto DEV separado antes de qualquer link hospedado"
+      ],
+      "files": [
+        "scripts/supabase-dev-release/verify-dev-target.mjs",
+        "scripts/supabase-dev-release/verify-dev-target.test.mjs",
+        "scripts/supabase-dev-release/README.md",
+        "package.json"
+      ],
+      "acceptance": "verificador rejeita o ref ephujmowttoqckmlizpm, recusa ausência/mismatch de ref aprovado, aceita só correspondência exata; instrução local documenta gate; sem operação Supabase",
+      "evidence": "CI #296 / run 50743261980 SUCCESS: teste, lint, typecheck, builds, migrations/pgTAP, E2E Auth/MFA, corridas, preflight e secret scan. Integração hosted continua sem alvo DEV autorizado.",
+      "commit": "70d5eea32e60d055ca7f9bcbbc80ca1fd885a644",
+      "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
+      "tests": "verify-dev-target.test.mjs 4/4; test:integrity 28/28; lint PASS; CI #296 SUCCESS; nenhuma mudança hosted/Production"
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2295,6 +2317,28 @@
     "ci_run_number": 295,
     "ci_state": "SUCCESS",
     "head": "30814e24cb76138179258911ccfac200d24ac99e",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_21_0632": {
+    "observed_at": "2026-12-21T06:32:30Z",
+    "queue_count": 101,
+    "status_counts": {
+      "INTEGRATION": 1,
+      "DONE": 14,
+      "BLOCKED": 9,
+      "BACKLOG": 1,
+      "TECHNICALLY_ACCEPTED": 76
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-DEV-PRODUCTION-TARGET-GUARD-001"
+    ],
+    "ci_run": "50743261980",
+    "ci_run_number": 296,
+    "ci_state": "SUCCESS",
+    "head": "70d5eea32e60d055ca7f9bcbbc80ca1fd885a644",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false
