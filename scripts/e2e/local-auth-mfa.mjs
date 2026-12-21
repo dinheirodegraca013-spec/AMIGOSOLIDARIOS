@@ -1021,4 +1021,3 @@ try {
 }
 
 if (result.status !== "PASS") process.exitCode = 1;
-
