@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "../../../lib/prototype/types";
 
 type M01Tab = "organization" | "accounts" | "roles" | "security";
@@ -146,10 +146,22 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
     "Vínculo ativo — exemplo",
   );
   const [lifecycleNotice, setLifecycleNotice] = useState("");
+  const [unitDrafts, setUnitDrafts] = useState<DemoRow[]>([]);
+  const [unitFormOpen, setUnitFormOpen] = useState(false);
+  const [unitName, setUnitName] = useState("");
+  const [unitCode, setUnitCode] = useState("");
+  const [unitFormError, setUnitFormError] = useState("");
+  const unitNameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (unitFormOpen) unitNameRef.current?.focus();
+  }, [unitFormOpen]);
 
   const visibleRows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    const rows = demoRows[activeTab].map((row) => {
+    const rows = [
+      ...demoRows[activeTab],
+      ...(activeTab === "organization" ? unitDrafts : []),
+    ].map((row) => {
       if (row.id === "unit-a") {
         return {
           ...row,
@@ -177,7 +189,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
         .toLocaleLowerCase("pt-BR")
         .includes(normalizedQuery),
     );
-  }, [activeTab, query, unitAStatus, unitALinkStatus]);
+  }, [activeTab, query, unitAStatus, unitALinkStatus, unitDrafts]);
   const expandedRow = visibleRows.find((row) => row.id === expandedId);
 
   function selectTab(tab: M01Tab) {
@@ -208,6 +220,39 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
     setUnitALinkStatus("Novo vínculo — simulação local");
     setLifecycleNotice(
       "Simulação local: vínculo novo criado no exemplo. Isso não cria conta nem concede permissões.",
+    );
+  }
+
+  function addUnitDraft(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = unitName.trim();
+    const code = unitCode.trim().toLocaleUpperCase("pt-BR");
+    if (!name || !/^DEMO-[A-Z0-9-]{2,12}$/.test(code)) {
+      setUnitFormError("Informe um nome e um código no formato DEMO-NORTE-01.");
+      return;
+    }
+    if (
+      demoRows.organization.some((row) => row.scope === code) ||
+      unitDrafts.some((row) => row.scope === code)
+    ) {
+      setUnitFormError("Esse código sintético já existe nesta demonstração.");
+      return;
+    }
+    const draft: DemoRow = {
+      id: `unit-draft-${code.toLowerCase()}`,
+      title: name,
+      scope: code,
+      status: "Rascunho local — não cadastrado",
+      detail:
+        "Rascunho sintético temporário. Nada foi cadastrado ou persistido institucionalmente.",
+    };
+    setUnitDrafts((current) => [...current, draft]);
+    setUnitName("");
+    setUnitCode("");
+    setUnitFormError("");
+    setUnitFormOpen(false);
+    setLifecycleNotice(
+      `Rascunho de unidade ${code} criado nesta tela. Nada foi cadastrado ou persistido institucionalmente.`,
     );
   }
 
@@ -295,8 +340,96 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={query}
               />
             </label>
+            {activeTab === "organization" && (
+              <button
+                type="button"
+                aria-expanded={unitFormOpen}
+                aria-controls="m01-unit-form"
+                onClick={() => {
+                  setUnitFormOpen((open) => !open);
+                  setUnitFormError("");
+                }}
+                className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-800"
+              >
+                {unitFormOpen
+                  ? "Cancelar rascunho"
+                  : "Nova unidade demonstrativa"}
+              </button>
+            )}
           </div>
         </div>
+
+        {activeTab === "organization" && unitFormOpen && (
+          <form
+            id="m01-unit-form"
+            onSubmit={addUnitDraft}
+            className="space-y-3 border-b border-slate-200 bg-emerald-50/40 p-4"
+            aria-labelledby="m01-unit-form-title"
+          >
+            <h3 id="m01-unit-form-title" className="font-semibold">
+              Rascunho de unidade
+            </h3>
+            <p className="text-sm text-slate-600">
+              Estado temporário nesta tela; nenhum cadastro institucional será
+              criado ou persistido.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-sm font-medium" htmlFor="m01-unit-name">
+                Nome da unidade
+                <input
+                  ref={unitNameRef}
+                  id="m01-unit-name"
+                  required
+                  maxLength={80}
+                  value={unitName}
+                  onChange={(event) => {
+                    setUnitName(event.target.value);
+                    setUnitFormError("");
+                  }}
+                  aria-invalid={unitFormError ? true : undefined}
+                  aria-describedby={
+                    unitFormError ? "m01-unit-form-error" : undefined
+                  }
+                  className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 px-3"
+                />
+              </label>
+              <label className="text-sm font-medium" htmlFor="m01-unit-code">
+                Código sintético
+                <input
+                  id="m01-unit-code"
+                  required
+                  pattern="DEMO-[A-Z0-9-]{2,12}"
+                  placeholder="DEMO-NORTE-01"
+                  value={unitCode}
+                  onChange={(event) => {
+                    setUnitCode(event.target.value);
+                    setUnitFormError("");
+                  }}
+                  aria-invalid={unitFormError ? true : undefined}
+                  aria-describedby={
+                    unitFormError ? "m01-unit-form-error" : undefined
+                  }
+                  className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 px-3"
+                />
+              </label>
+            </div>
+            {unitFormError && (
+              <p
+                id="m01-unit-form-error"
+                role="alert"
+                className="text-sm text-red-700"
+              >
+                {unitFormError}
+              </p>
+            )}
+            <button
+              type="submit"
+              className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white"
+            >
+              Criar rascunho local
+            </button>
+          </form>
+        )}
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">

@@ -115,4 +115,50 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
     expect(container.textContent).toContain("Novo vínculo — simulação local");
     expect(container.textContent).toContain("nenhum registro institucional");
   });
+
+  it("validates synthetic unit code and duplicate before local draft creation", () => {
+    clickButton("Nova unidade demonstrativa");
+    const setInput = (input: HTMLInputElement, value: string) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const name = container.querySelector<HTMLInputElement>("#m01-unit-name");
+    const code = container.querySelector<HTMLInputElement>("#m01-unit-code");
+    const form = container.querySelector<HTMLFormElement>("#m01-unit-form");
+    if (!name || !code || !form) throw new Error("Unit form missing");
+    act(() => {
+      setInput(name, "Unidade sintética");
+      setInput(code, "DEMO-NORTE-01");
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.textContent).toContain("Unidade sintética");
+    expect(container.textContent).toContain("não cadastrado");
+
+    clickButton("Nova unidade demonstrativa");
+    const duplicateName =
+      container.querySelector<HTMLInputElement>("#m01-unit-name");
+    const duplicateCode =
+      container.querySelector<HTMLInputElement>("#m01-unit-code");
+    const duplicateForm =
+      container.querySelector<HTMLFormElement>("#m01-unit-form");
+    if (!duplicateName || !duplicateCode || !duplicateForm)
+      throw new Error("Unit form missing");
+    act(() => {
+      setInput(duplicateName, "Outra unidade");
+      setInput(duplicateCode, "DEMO-NORTE-01");
+      duplicateForm.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "já existe",
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
+  });
 });
