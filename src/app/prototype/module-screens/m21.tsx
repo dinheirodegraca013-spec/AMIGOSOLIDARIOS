@@ -102,9 +102,15 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
   function handleMovementPreview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const item = selectedItem;
-    if (!item || !movementType || !quantity || Number(quantity) <= 0) {
+    if (
+      !item ||
+      !movementType ||
+      !quantity ||
+      !Number.isInteger(Number(quantity)) ||
+      Number(quantity) <= 0
+    ) {
       setMovementPreview(
-        "Selecione um item, o tipo e uma quantidade de exemplo maior que zero.",
+        "Selecione um item e um tipo, e informe uma quantidade inteira maior que zero.",
       );
       return;
     }
@@ -427,6 +433,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 id="m21-quantity"
                 inputMode="numeric"
                 min="1"
+                step="1"
                 onChange={(event) => {
                   setQuantity(event.target.value);
                   setMovementPreview("");

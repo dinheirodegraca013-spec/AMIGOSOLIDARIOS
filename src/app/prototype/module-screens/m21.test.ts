@@ -24,6 +24,47 @@ afterEach(() => {
 });
 
 describe("protótipo M21 — contagem física local", () => {
+  it("recusa quantidade fracionária na prévia de estoque unitário", () => {
+    const tab = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.includes("Prévia de movimentação"),
+    );
+    if (!tab) throw new Error("Aba de movimentação não encontrada");
+    act(() => tab.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    const item = container.querySelector<HTMLSelectElement>("#m21-item-select");
+    const type =
+      container.querySelector<HTMLSelectElement>("#m21-movement-type");
+    const quantity = container.querySelector<HTMLInputElement>("#m21-quantity");
+    const form = container.querySelector("form");
+    if (!item || !type || !quantity || !form) {
+      throw new Error("Campos de prévia de movimentação não encontrados");
+    }
+
+    act(() => {
+      const setSelectValue = Object.getOwnPropertyDescriptor(
+        HTMLSelectElement.prototype,
+        "value",
+      )?.set;
+      setSelectValue?.call(item, "DEMO-EST-001");
+      item.dispatchEvent(new Event("change", { bubbles: true }));
+      setSelectValue?.call(type, "Entrada — exemplo");
+      type.dispatchEvent(new Event("change", { bubbles: true }));
+      const setInputValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setInputValue?.call(quantity, "2.5");
+      quantity.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => form.dispatchEvent(new Event("submit", { bubbles: true })));
+
+    expect(container.textContent).toContain(
+      "quantidade inteira maior que zero",
+    );
+    expect(container.textContent).not.toContain("Prévia local:");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("gera apenas uma prévia local de movimentação, sem persistir", () => {
     const tab = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Prévia de movimentação"),
