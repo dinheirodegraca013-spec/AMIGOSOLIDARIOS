@@ -265,7 +265,7 @@
       "latest_request_read_candidate": {
         "observed_at": "2026-12-21",
         "change": "metadata-only list and status-history UI/API candidate with strict unit/RBAC/AAL2 checks",
-        "verification": "Four focused Vitest files 49/49; TypeScript and diff-check PASS. CI #50731856653 passed full isolated database tests (39 files/814 assertions, including M07 pgTAP) after EXECUTE grants were removed. Overall run's preflight failed on unlisted migration; bundle manifest and count are updated for rerun.",
+        "verification": "Four focused Vitest files 49/49; TypeScript and diff-check PASS. CI #50732733956 passed all checks: application, isolated DB suite (39 files/814 assertions including M07 pgTAP), 57-migration local mixed-history preflight with M08 excluded, secret scan, and Vercel previews.",
         "maturity": "local candidate only; no Data API execute grant, DEV migration, hosted persistence, or institutional acceptance",
         "no_hosted_database_change": true,
         "no_production_change": true

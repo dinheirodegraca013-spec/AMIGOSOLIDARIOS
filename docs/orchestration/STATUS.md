@@ -323,4 +323,4 @@ Sem migration hospedada, grants/RLS abertos, acesso institucional, alteração d
 ## CI M07/M09 — 2026-12-21
 - PR #5 (draft) CI #50731412369 identified that the authenticated EXECUTE grant on the M07 RPCs violated `public_default_privileges.test.sql`; the grant was removed.
 - CI #50731856653 passed the isolated database suite: 39 files / 814 assertions, including M07 read-history pgTAP. Overall CI failed only because the local preflight bundle rejected the new migration as unlisted.
-- The M07 candidate migration is now included in the explicitly versioned local preflight manifest (57 migrations; M08 remains excluded). This validates only the disposable local fixture, not a hosted DEV/Production change.
+- CI #50732733956 passed all checks: application; isolated DB suite 39 files/814 assertions including M07 pgTAP; local mixed-history preflight with 57 versions and M08 excluded; secret scanning; both Vercel preview statuses. The candidate migration remains local-only in this preflight; no hosted DEV/Production change or merge occurred.
