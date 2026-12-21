@@ -131,9 +131,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2 className="mt-1 text-2xl font-semibold" id="m21-title">
+          <h1 className="mt-1 text-2xl font-semibold" id="m21-title">
             {module.name}
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
             Consulte o catálogo e experimente filtros, detalhes e uma prévia de
             movimentação. Esta demonstração não realiza transações.
@@ -281,9 +281,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <th className="px-4 py-3" scope="col">
                     Lote / validade
                   </th>
-                  <th className="px-4 py-3" scope="col">
-                    <span className="sr-only">Detalhes</span>
-                  </th>
+                  <th aria-label="Detalhes" className="px-4 py-3" scope="col" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

@@ -84,3 +84,10 @@ A auditoria item a item dos 11 itens que estavam `BLOCKED` está em `docs/orches
 
 O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no checkpoint `b45a95e` e passou no CI #259 / run `50525732662` (4/4 jobs); tarefa `DONE`. A viabilidade do E2E de browser M03→M05 foi verificada e marcada `BLOCKED`: RLS é forçada, não há policies/grants para os papéis API e as RPCs M05 não têm EXECUTE para esses papéis. Nenhum acesso foi aberto. A fila `READY` permanece em zero porque não há outra tarefa identificada que esteja simultaneamente sem gate, sem duplicação e pronta para execução; não foi criado trabalho artificial. A maturidade global não muda: todos os módulos continuam em 35% e sem aceite hospedado.
 
+
+## Evidência incremental de frontend — 2026-12-21
+
+- `npm run test:e2e:prototype-keyboard`: PASS com Turbopack e CSS real; percorreu M01–M37 em viewport 375 px, confirmou HTTP 200, exatamente um `main h1`, aviso explícito de demonstração, nomes acessíveis nos controles e ausência de overflow; nenhuma requisição `/api/` ou erro de página. O fluxo de teclado M24 também passou.
+- `npm run build`: PASS (Next.js/Turbopack; gerou 69 páginas estáticas). `npm run typecheck`: PASS. `npm run lint`: PASS (340 arquivos). `npm test`: PASS (134 arquivos/1.391 testes Vitest e 43 testes Node). `git diff --check`: PASS.
+- A hierarquia de títulos foi corrigida em M03, M04, M06, M08, M18–M22, M25, M30, M32 e M34 (13 módulos). M03 agora também contém uma versão em cartões para telas estreitas. Em M01, M19 e M21, rótulos visualmente ocultos em cabeçalhos de tabela foram substituídos por `aria-label`; o CSS real revelou que posicionamento absoluto desses rótulos causava overflow fora da tabela rolável.
+- Para a execução local em worktree com junction, o runner define `SIGS_E2E_TURBOPACK_ROOT` à raiz comum de worktrees. A configuração padrão continua usando `process.cwd()`; nenhum ajuste de Production ou hospedado foi feito. A maturidade por módulo permanece em 35%: responsividade, presença de rota e semântica não comprovam todos os critérios funcionais nem aceite técnico.

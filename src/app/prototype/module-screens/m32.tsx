@@ -74,12 +74,12 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2
+          <h1
             className="mt-1 text-3xl font-semibold tracking-tight"
             id="m32-title"
           >
             Comunicação institucional
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-slate-600">{module.description}</p>
         </div>
         <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-950">

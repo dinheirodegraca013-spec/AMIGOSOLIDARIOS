@@ -106,15 +106,15 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2 id="m03-title" className="mt-1 text-2xl font-semibold">
+          <h1 id="m03-title" className="mt-1 text-2xl font-semibold">
             CRM Social — cadastro central
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">
             {module.description} Pesquise a referência fictícia antes de iniciar
             uma solicitação e reutilize o cadastro central.
           </p>
         </div>
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap items-end gap-2">
           <label
             className="text-sm font-medium text-slate-800"
             htmlFor="m03-request-service"
@@ -122,7 +122,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             Serviço fictício
             <select
               id="m03-request-service"
-              className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="mt-1 block min-h-11 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               value={selectedService}
               onChange={(event) => setSelectedService(event.target.value)}
             >
@@ -208,72 +208,121 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           </p>
         </div>
         {filteredRecords.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Referência fictícia
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Situação
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Solicitações vinculadas
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Versão
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Ação
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredRecords.map((record) => (
-                  <tr
-                    key={record.reference}
-                    className={
-                      selectedReference === record.reference
-                        ? "bg-emerald-50/70"
-                        : undefined
-                    }
-                  >
-                    <td className="px-5 py-4 font-medium text-slate-900">
-                      {record.reference}
-                    </td>
-                    <td className="px-5 py-4 text-slate-700">
-                      {record.status}
-                    </td>
-                    <td className="px-5 py-4 text-slate-700">
-                      {record.requests}
-                    </td>
-                    <td className="px-5 py-4 text-slate-600">
-                      {record.version}
-                    </td>
-                    <td className="px-5 py-4">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedReference(record.reference);
-                          setNotice(
-                            "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
-                          );
-                        }}
-                        className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-                        aria-pressed={selectedReference === record.reference}
-                        aria-label={`Selecionar cadastro ${record.reference}`}
-                      >
-                        {selectedReference === record.reference
-                          ? "Cadastro selecionado"
-                          : "Selecionar cadastro"}
-                      </button>
-                    </td>
+          <>
+            <div className="hidden min-w-0 max-w-full overflow-x-auto sm:block">
+              <table className="w-full table-fixed text-left text-sm">
+                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Referência fictícia
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Situação
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Solicitações vinculadas
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Versão
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Ação
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredRecords.map((record) => (
+                    <tr
+                      key={record.reference}
+                      className={
+                        selectedReference === record.reference
+                          ? "bg-emerald-50/70"
+                          : undefined
+                      }
+                    >
+                      <td className="px-5 py-4 font-medium text-slate-900">
+                        {record.reference}
+                      </td>
+                      <td className="px-5 py-4 text-slate-700">
+                        {record.status}
+                      </td>
+                      <td className="px-5 py-4 text-slate-700">
+                        {record.requests}
+                      </td>
+                      <td className="px-5 py-4 text-slate-600">
+                        {record.version}
+                      </td>
+                      <td className="px-5 py-4">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedReference(record.reference);
+                            setNotice(
+                              "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
+                            );
+                          }}
+                          className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                          aria-pressed={selectedReference === record.reference}
+                          aria-label={`Selecionar cadastro ${record.reference}`}
+                        >
+                          {selectedReference === record.reference
+                            ? "Cadastro selecionado"
+                            : "Selecionar cadastro"}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="divide-y divide-slate-100 sm:hidden">
+              {filteredRecords.map((record) => (
+                <li className="space-y-2 p-4" key={record.reference}>
+                  <p className="font-semibold text-slate-900">
+                    {record.reference}
+                  </p>
+                  <dl className="grid gap-2 text-sm">
+                    <div>
+                      <dt className="text-slate-500">Situação</dt>
+                      <dd className="break-words text-slate-800">
+                        {record.status}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-500">
+                        Solicitações vinculadas
+                      </dt>
+                      <dd className="break-words text-slate-800">
+                        {record.requests}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-500">Versão</dt>
+                      <dd className="break-words text-slate-800">
+                        {record.version}
+                      </dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedReference(record.reference);
+                      setNotice(
+                        "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
+                      );
+                    }}
+                    className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                    aria-pressed={selectedReference === record.reference}
+                    aria-label={`Selecionar cadastro ${record.reference}`}
+                  >
+                    {selectedReference === record.reference
+                      ? "Cadastro selecionado"
+                      : "Selecionar cadastro"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <div className="px-5 py-12 text-center" role="status">
             <p className="font-medium text-slate-800">

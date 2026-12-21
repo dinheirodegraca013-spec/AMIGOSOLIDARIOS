@@ -185,9 +185,9 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
         <p className="text-sm font-semibold text-emerald-800">
           {module.group} · {module.id}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold" id="m04-screen-title">
+        <h1 className="mt-1 text-2xl font-semibold" id="m04-screen-title">
           {module.name}
-        </h2>
+        </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           Origem inicial, tipo de indicação, serviço procurado e canal de
           contato são dimensões separadas. Uma não é deduzida da outra.

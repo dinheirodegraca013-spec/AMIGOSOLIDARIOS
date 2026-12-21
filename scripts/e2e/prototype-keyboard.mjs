@@ -27,7 +27,15 @@ const nextCli = resolve("node_modules/next/dist/bin/next");
 const server = spawn(
   process.execPath,
   [nextCli, "dev", "--hostname", "127.0.0.1", "--port", String(port)],
-  { cwd: process.cwd(), stdio: "ignore", windowsHide: true },
+  {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), ".."),
+    },
+    stdio: "ignore",
+    windowsHide: true,
+  },
 );
 let browser;
 
@@ -57,6 +65,8 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   const apiRequests = [];
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.startsWith("/api/")) {
       apiRequests.push(request.url());
@@ -79,8 +89,119 @@ try {
   assert.equal(await calendarButton.getAttribute("aria-pressed"), "true");
   assert.deepEqual(apiRequests, [], "O teste não deve chamar APIs");
 
+  for (let number = 1; number <= 37; number += 1) {
+    const moduleId = `m${String(number).padStart(2, "0")}`;
+    await page.setViewportSize({ width: 375, height: 812 });
+    const routeResponse = await page.goto(
+      `http://127.0.0.1:${port}/prototype/${moduleId}`,
+      { waitUntil: "networkidle" },
+    );
+    assert.equal(
+      routeResponse?.status(),
+      200,
+      `${moduleId} deve responder 200`,
+    );
+    assert.equal(
+      await page.locator("main h1").count(),
+      1,
+      `${moduleId} deve exibir um título principal`,
+    );
+    assert.equal(
+      await page
+        .getByText("DEMONSTRAÇÃO — dados fictícios", { exact: false })
+        .count(),
+      1,
+      `${moduleId} deve identificar claramente o ambiente demonstrativo`,
+    );
+    const unnamedControls = await page
+      .locator("button, input, select, textarea")
+      .evaluateAll((controls) =>
+        controls
+          .filter(
+            (control) =>
+              !String(control.className).includes("error-overlay-pagination"),
+          )
+          .map((control) => {
+            const explicitName =
+              control.getAttribute("aria-label") ||
+              control.getAttribute("aria-labelledby") ||
+              control.getAttribute("title");
+            const associatedLabels =
+              control instanceof HTMLInputElement ||
+              control instanceof HTMLSelectElement ||
+              control instanceof HTMLTextAreaElement
+                ? [...(control.labels ?? [])]
+                    .map((label) => (label.textContent ?? "").trim())
+                    .join(" ")
+                : "";
+            const contentName =
+              control instanceof HTMLButtonElement
+                ? (control.textContent ?? "").trim()
+                : control instanceof HTMLInputElement &&
+                    ["button", "submit", "reset"].includes(control.type)
+                  ? control.value.trim()
+                  : "";
+            return {
+              tag: control.tagName.toLowerCase(),
+              id: control.id,
+              name: explicitName || associatedLabels || contentName,
+            };
+          })
+          .filter((control) => !control.name),
+      );
+    assert.deepEqual(
+      unnamedControls,
+      [],
+      `${moduleId} tem controles sem nome acessível`,
+    );
+    const errorOverlay = await page
+      .locator("nextjs-portal")
+      .evaluateAll((portals) =>
+        portals
+          .map((portal) => (portal.textContent ?? "").trim())
+          .filter(Boolean),
+      );
+    assert.deepEqual(errorOverlay, [], `${moduleId} exibe um erro do Next.js`);
+    const layout = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      offenders: [...document.querySelectorAll("body *")]
+        .map((element) => ({
+          tag: element.tagName.toLowerCase(),
+          id: element.id,
+          className:
+            typeof element.className === "string" ? element.className : "",
+          right: Math.round(element.getBoundingClientRect().right),
+          position: getComputedStyle(element).position,
+          width: Math.round(element.getBoundingClientRect().width),
+          overflowX: getComputedStyle(element).overflowX,
+          parent: element.parentElement
+            ? {
+                tag: element.parentElement.tagName.toLowerCase(),
+                className: element.parentElement.className,
+                right: Math.round(
+                  element.parentElement.getBoundingClientRect().right,
+                ),
+                overflowX: getComputedStyle(element.parentElement).overflowX,
+              }
+            : null,
+        }))
+        .filter((element) => element.right > window.innerWidth + 1)
+        .slice(0, 8),
+    }));
+    assert.ok(
+      layout.documentWidth <= 376,
+      `${moduleId} excede o viewport móvel de 375px: ${JSON.stringify(layout)}`,
+    );
+  }
+  assert.deepEqual(
+    pageErrors,
+    [],
+    "As telas não devem lançar erros no browser",
+  );
+  assert.deepEqual(apiRequests, [], "As telas demonstrativas não chamam APIs");
+
   console.log(
-    "PASS: M24 ativa Lista com Enter e Calendário com Espaço; nenhuma API chamada.",
+    "PASS: teclado M24; M01–M37 respondem, identificam demonstração, têm controles nomeados e cabem em 375px; nenhuma API chamada.",
   );
 } finally {
   await browser?.close();

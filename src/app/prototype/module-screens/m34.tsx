@@ -97,9 +97,9 @@ export function M34PrototypeScreen({ module }: { module: PrototypeModule }) {
         <p className="text-sm font-semibold text-emerald-800">
           {module.group} · {module.id}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold" id="m34-title">
+        <h1 className="mt-1 text-2xl font-semibold" id="m34-title">
           Business Intelligence — estrutura de indicadores
-        </h2>
+        </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           {module.description}
         </p>

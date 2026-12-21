@@ -145,9 +145,9 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             M06 · Operação social
           </p>
-          <h2 className="mt-1 text-2xl font-semibold" id="m06-queue-title">
+          <h1 className="mt-1 text-2xl font-semibold" id="m06-queue-title">
             Fila e triagem demonstrativas
-          </h2>
+          </h1>
           <p className="mt-1 text-sm text-slate-600">{module.description}</p>
         </div>
         <button

@@ -311,9 +311,11 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <th className="px-5 py-3 font-semibold" scope="col">
                   Situação
                 </th>
-                <th className="px-5 py-3 font-semibold" scope="col">
-                  <span className="sr-only">Detalhes</span>
-                </th>
+                <th
+                  aria-label="Detalhes"
+                  className="px-5 py-3 font-semibold"
+                  scope="col"
+                />
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
