@@ -588,10 +588,27 @@ async function verifyBrowserAuthJourney() {
       });
       return response.status;
     }, randomUUID());
+    const m05WriteProbe = await page.evaluate(
+      async ({ unitId, beneficiaryId }) => {
+        const response = await fetch(`/api/units/${unitId}/reception`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ beneficiaryId }),
+        });
+        return response.status;
+      },
+      { unitId: randomUUID(), beneficiaryId: randomUUID() },
+    );
     page.off("request", trackM05Writes);
     assert(m05GuardProbe === 403, "browser-m05-aal2-required");
-    assert(m05WriteRequests.length === 0, "browser-m05-no-write-without-aal2");
+    assert(m05WriteProbe === 403, "browser-m05-write-aal2-required");
+    assert(
+      m05WriteRequests.length === 1 && m05WriteRequests[0] === "POST",
+      "browser-m05-no-write-without-aal2",
+    );
     result.browserM05Aal2Denied = m05GuardProbe;
+    result.browserM05WriteAal2Denied = m05WriteProbe;
     result.browserM05DeniedWrites = m05WriteRequests.length;
     result.browserMfaCancel = cancelResponse.status();
     result.browserMfaCanceledFactorRejected = canceledFactorProbe;
@@ -1004,3 +1021,4 @@ try {
 }
 
 if (result.status !== "PASS") process.exitCode = 1;
+
