@@ -114,7 +114,7 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       search.dispatchEvent(new Event("input", { bubbles: true }));
     });
 
-    expect(container.textContent).toContain("1 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain("1 exemplo de catálogo visível");
     expect(container.textContent).toContain(
       "Preparação profissional — exemplo fictício",
     );
@@ -139,7 +139,7 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       setValue?.call(search, "Preparação profissional");
       search.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    expect(container.textContent).toContain("1 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain("1 exemplo de catálogo visível");
 
     clickButton("Limpar pesquisa");
 
@@ -200,5 +200,24 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     clickButton("Catálogo demonstrativo");
 
     expect(container.textContent).not.toContain("Revisão da proposta:");
+  });
+
+  it("anuncia corretamente o estado sem resultados", () => {
+    const search = container.querySelector<HTMLInputElement>("#m23-search");
+    if (!search) throw new Error("Pesquisa do catálogo não encontrada");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "curso inexistente");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("0 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à pesquisa",
+    );
   });
 });

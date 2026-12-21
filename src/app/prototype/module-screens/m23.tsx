@@ -238,8 +238,10 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
             )}
 
             <p aria-live="polite" className="mt-4 text-sm text-slate-600">
-              {visibleCourses.length} exemplos de catálogo visíveis · sem cursos
-              reais
+              {visibleCourses.length}{" "}
+              {visibleCourses.length === 1 ? "exemplo" : "exemplos"} de catálogo{" "}
+              {visibleCourses.length === 1 ? "visível" : "visíveis"} · sem
+              cursos reais
             </p>
 
             {visibleCourses.length > 0 ? (

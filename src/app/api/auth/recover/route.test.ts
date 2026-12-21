@@ -40,13 +40,10 @@ function request(email: string, headers: Record<string, string> = {}) {
 beforeEach(() => {
   vi.stubEnv("NODE_ENV", "development");
   vi.stubEnv("VERCEL_ENV", undefined);
-  vi.stubEnv(
-    "NEXT_PUBLIC_SUPABASE_URL",
-    "https://ephujmowttoqckmlizpm.supabase.co",
-  );
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:25432");
   vi.stubEnv(
     "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-    "ephujmowttoqckmlizpm.supabase.co",
+    "sigs-development.supabase.invalid",
   );
   vi.stubEnv(
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
