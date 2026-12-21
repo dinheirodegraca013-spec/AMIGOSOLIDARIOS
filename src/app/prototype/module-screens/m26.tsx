@@ -286,4 +286,3 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     </main>
   );
 }
-
