@@ -101,4 +101,32 @@ describe("M09 candidate create contract", () => {
       }),
     ).toBeNull();
   });
+
+  it("accepts ordered UTC attendance timestamps and rejects invalid chronology", () => {
+    expect(
+      parseAdministrativeAttendanceCreateCandidate({
+        beneficiaryId,
+        serviceId,
+        unitId,
+        startedAt: "2026-12-21T10:00:00Z",
+        endedAt: "2026-12-21T10:30:00Z",
+      }),
+    ).not.toBeNull();
+    for (const [startedAt, endedAt] of [
+      ["2026-12-21T10:00:00Z", "2026-12-21T10:00:00Z"],
+      ["2026-12-21T10:30:00Z", "2026-12-21T10:00:00Z"],
+      ["2026-12-21", "2026-12-21T10:30:00Z"],
+      ["2026-02-30T10:00:00Z", "2026-03-01T10:30:00Z"],
+    ]) {
+      expect(
+        parseAdministrativeAttendanceCreateCandidate({
+          beneficiaryId,
+          serviceId,
+          unitId,
+          startedAt,
+          endedAt,
+        }),
+      ).toBeNull();
+    }
+  });
 });

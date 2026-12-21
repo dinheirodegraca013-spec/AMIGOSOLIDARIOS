@@ -297,8 +297,8 @@
       "id": "M09",
       "name": "Atendimentos e resultados",
       "status": "PLANNED",
-      "code_state": "candidate_create_dto_not_integrated; synthetic_detail_selection_clears_on_filter_change",
-      "evidence": "Administrative create candidate contract is strict (12/12 contract tests) and remains unwired from API/persistence pending approved M09 model and transitions. Recent synthetic UI fix clears detail selection when search/status changes; focused 4/4, Biome, TypeScript, diff-check and CI #239 SUCCESS. No business state or clinical data changed.",
+      "code_state": "candidate_create_dto_not_integrated; validates_strict_utc_attendance_order; synthetic_detail_selection_clears_on_filter_change",
+      "evidence": "Administrative create candidate contract remains unwired from API/persistence pending approved M09 model and transitions. It now rejects malformed/non-UTC timestamps and requires endedAt > startedAt when both are provided (13/13 focused tests; TypeScript, Biome, diff-check PASS). No business state or clinical data changed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m09",
@@ -906,9 +906,7 @@
     "public_tables": 0,
     "private_tables": 1,
     "critical_advisories": 0,
-    "security_warnings": [
-      "auth_leaked_password_protection disabled"
-    ],
+    "security_warnings": ["auth_leaked_password_protection disabled"],
     "hosted_changes": false,
     "production_changes": false,
     "hosted_operational_persistence": "0/37",
