@@ -155,7 +155,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
               setFormError("");
             }}
             aria-expanded={formOpen}
-            aria-controls="m03-create-form"
+            aria-controls={formOpen ? "m03-create-form" : undefined}
             className="rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             {formOpen ? "Cancelar novo rascunho" : "Novo rascunho fictício"}

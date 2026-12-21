@@ -112,7 +112,15 @@ describe("protótipo M03 — identidade central reutilizada", () => {
   });
 
   it("valida e cria uma ficha fictícia somente no estado local", () => {
+    const openFormButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Novo rascunho fictício",
+    );
+    expect(openFormButton?.hasAttribute("aria-controls")).toBe(false);
     clickButton("Novo rascunho fictício");
+    expect(openFormButton?.getAttribute("aria-controls")).toBe(
+      "m03-create-form",
+    );
+    expect(document.getElementById("m03-create-form")).not.toBeNull();
     const input =
       container.querySelector<HTMLInputElement>("#m03-new-reference");
     const form = container.querySelector<HTMLFormElement>("#m03-create-form");

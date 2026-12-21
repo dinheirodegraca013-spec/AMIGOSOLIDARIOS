@@ -344,7 +344,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
               <button
                 type="button"
                 aria-expanded={unitFormOpen}
-                aria-controls="m01-unit-form"
+                aria-controls={unitFormOpen ? "m01-unit-form" : undefined}
                 onClick={() => {
                   setUnitFormOpen((open) => !open);
                   setUnitFormError("");

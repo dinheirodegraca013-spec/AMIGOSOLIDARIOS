@@ -117,7 +117,13 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
   });
 
   it("validates synthetic unit code and duplicate before local draft creation", () => {
+    const openFormButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova unidade demonstrativa",
+    );
+    expect(openFormButton?.hasAttribute("aria-controls")).toBe(false);
     clickButton("Nova unidade demonstrativa");
+    expect(openFormButton?.getAttribute("aria-controls")).toBe("m01-unit-form");
+    expect(document.getElementById("m01-unit-form")).not.toBeNull();
     const setInput = (input: HTMLInputElement, value: string) => {
       const setter = Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
