@@ -137,6 +137,25 @@ try {
     .waitFor();
 
   await page.goto(`${base}/prototype/m23`, { waitUntil: "networkidle" });
+  const proposalTitle = "Preparação profissional — exemplo fictício";
+  await page
+    .getByRole("button", {
+      name: `Revisar proposta ${proposalTitle}`,
+      exact: true,
+    })
+    .click();
+  const proposalReview = page.getByRole("heading", {
+    name: `Revisão da proposta: ${proposalTitle}`,
+    exact: true,
+  });
+  await proposalReview.waitFor();
+  await page
+    .getByRole("button", {
+      name: `Fechar detalhes de ${proposalTitle}`,
+      exact: true,
+    })
+    .click();
+  assert.equal(await proposalReview.count(), 0);
   await page
     .getByRole("tab", { name: "Planejamento de turmas", exact: true })
     .click();
@@ -166,7 +185,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M21 prévia de estoque; M22 detalhe de proposta; M23 planejamento; zero API; zero page errors\n",
+    "PASS M21 estoque e foco; M22 detalhe de proposta; M23 revisão contextual e planejamento; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

@@ -125,6 +125,12 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     clickButton("Revisar proposta");
     expect(container.textContent).toContain("Revisão da proposta:");
     expect(container.textContent).toContain("não cria ou publica um curso");
+    const proposalButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Fechar detalhes",
+    );
+    expect(proposalButton?.getAttribute("aria-label")).toBe(
+      "Fechar detalhes de Preparação profissional — exemplo fictício",
+    );
   });
 
   it("oferece limpar a pesquisa e restaura os exemplos do catálogo", () => {

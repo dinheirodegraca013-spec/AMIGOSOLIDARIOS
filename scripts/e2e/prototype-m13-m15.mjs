@@ -75,9 +75,20 @@ try {
   await page
     .getByRole("button", { name: "Agenda fictícia", exact: true })
     .click();
+  const agendaExamples = page.getByRole("list").locator("li");
+  assert.equal(
+    await agendaExamples.count(),
+    3,
+    "A agenda inicial deve exibir três exemplos",
+  );
   await page
     .getByLabel("Filtrar exemplos por modalidade")
     .selectOption("Domiciliar");
+  assert.equal(
+    await agendaExamples.count(),
+    1,
+    "O filtro deve reduzir os cartões visíveis a um",
+  );
   assert.equal(
     await page.getByRole("heading", { name: "Bloco demonstrativo 02" }).count(),
     1,
@@ -93,6 +104,14 @@ try {
   await page
     .getByText("1 exemplos fictícios visíveis.", { exact: false })
     .waitFor();
+  await page
+    .getByLabel("Filtrar exemplos por modalidade")
+    .selectOption("Presencial");
+  assert.equal(
+    await agendaExamples.count(),
+    2,
+    "A modalidade presencial deve exibir dois cartões",
+  );
 
   await page.goto(`${base}/prototype/m15`, { waitUntil: "networkidle" });
   const search = page.getByPlaceholder("Pesquisar exemplos");
