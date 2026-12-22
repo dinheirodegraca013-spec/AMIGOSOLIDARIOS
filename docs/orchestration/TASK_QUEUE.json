@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:23:31Z",
+  "updated_at": "2026-12-22T05:28:54Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -2072,6 +2072,23 @@
       "commit": null,
       "pr": "Draft PR #5",
       "tests": "M36 focused 5/5; Biome, tsc --noEmit and git diff --check PASS; no API or persistence."
+    },
+    {
+      "id": "SIGS-M37-F08-RECEIPT-TEST-001",
+      "module": "M37 candidate equipment request UI",
+      "requirement": "prove a synthetic F08 equipment request is displayed without enabling inventory actions",
+      "priority": "P2",
+      "owner": "m37_candidate_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m37.test.ts"
+      ],
+      "acceptance": "F08 example detail shows the requested fictitious equipment and no reserve/deliver/return control; proposal remains unapproved and no API or persistence is added",
+      "evidence": "Added focused proof that the synthetic F08 detail shows a fictitious wheelchair and exposes no inventory movement actions; D00-28 remains closed.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "M37 focused 6/6; Biome and git diff --check PASS; no API/persistence or operational actions."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2420,11 +2437,11 @@
     "hosted_database_writes": false,
     "production_changed": false
   },
-  "latest_increment_2026_12_22_m35_m36_frontend": {
-    "observed_at": "2026-12-22T05:23:31Z",
-    "queue_count": 104,
+  "latest_increment_2026_12_22_m35_m37_frontend": {
+    "observed_at": "2026-12-22T05:28:54Z",
+    "queue_count": 105,
     "status_counts": {
-      "TECHNICALLY_ACCEPTED": 79,
+      "TECHNICALLY_ACCEPTED": 80,
       "BLOCKED": 9,
       "DONE": 14,
       "INTEGRATION": 1,
@@ -2433,12 +2450,13 @@
     "ready_count": 0,
     "technically_accepted": [
       "SIGS-M35-GOVERNANCE-NAV-TEST-001",
-      "SIGS-M36-LOCAL-CURRICULUM-DRAFT-001"
+      "SIGS-M36-LOCAL-CURRICULUM-DRAFT-001",
+      "SIGS-M37-F08-RECEIPT-TEST-001"
     ],
-    "candidate_m37": "No additional M37 operation implemented; inventory/reservation/loan/return/maintenance remain pending D00-28 approval.",
+    "candidate_m37": "Synthetic F08 detail coverage added with no operational control; inventory/reservation/loan/return/maintenance remain pending D00-28 approval.",
     "subagents_started": 3,
     "peak_simultaneous": 3,
-    "productive_changes": 2,
+    "productive_changes": 3,
     "ci_run": "50978798351",
     "ci_run_number": 328,
     "ci_state": "SUCCESS",

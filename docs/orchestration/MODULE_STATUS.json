@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T05:23:31Z",
+  "updated_at": "2026-12-22T05:28:54Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -816,15 +816,15 @@
       "name": "Equipamentos hospitalares e assistivos",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "Proposta M37 não aprovada; implementação funcional integral não iniciada. Incremento seguro de acessibilidade: aria-controls exposto somente na linha selecionada enquanto o painel existe; teste 5/5, Biome, TypeScript, diff-check e CI #237 SUCCESS.",
+      "evidence": "Proposta M37 não aprovada. A cobertura agora confirma que o detalhe sintético F08 mostra o equipamento solicitado e não oferece reserva, entrega ou devolução; suíte focal 6/6, Biome e diff-check PASS. D00-28 segue bloqueando operações de inventário.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m37",
         "source": "src/app/prototype/module-screens/m37.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "verification": "M37 focused 6/6; Biome and diff-check PASS; prototype only; no API/persistence; proposal not approved",
+        "interaction_review": "F08_SYNTHETIC_DETAIL_NO_OPERATION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T05:28:54Z",
+        "interaction_scope": "F08 synthetic request detail shows fictitious equipment; no reservation, delivery or return; inventory operations remain blocked",
         "latest_interaction_candidate": {
           "observed_at": "2026-12-17T11:38:11Z",
           "change": "remove stale aria-controls relations and bind the selected row to its existing detail panel",

@@ -475,5 +475,6 @@ Atualizado: 2026-12-14T13:46:14Z.
 
 - M35 gained a focused navigation test across governance sections; its report search and disabled-generation behavior were already tested. M35 remains synthetic with AI disconnected: 3/3 focused, Biome and diff-check PASS.
 - M36 gained a local synthetic draft preview for the six candidate curriculum fields and a clear action. No submit, upload, persistence, API or employer sharing; the module remains proposed/unapproved. Focused 5/5, Biome, TypeScript and diff-check PASS.
-- Three subagents started in parallel: two delivered changes; M37 review confirmed D00-28 still blocks inventory, reservation, loan, return, maintenance and disposal operations.
-- CI #328 passed on the prior checkpoint; these M35/M36 changes are not yet published. Maturity unchanged; no Production, hosted database or permission changes.
+- Three subagents started in parallel: M35, M36 and M37 delivered scoped UI/test changes. M37 now verifies the synthetic F08 equipment detail and confirms no reservation, delivery or return action is exposed; D00-28 still blocks inventory, reservation, loan, return, maintenance and disposal operations.
+- Combined local verification: M35/M36/M37 focused tests 14/14; Biome, TypeScript and diff-check PASS.
+- CI #329 passed for checkpoint `7a93364` (M35/M36). Their changes are published on the draft PR; the M37 test and its queue/status evidence remain local for the next checkpoint. Maturity unchanged; no Production, hosted database or permission changes.
