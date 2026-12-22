@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:43:39.364Z",
+  "updated_at": "2026-12-22T04:47:34.679Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -135,25 +135,25 @@
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "Catalog UI ignores stale department responses after selection changes; local synthetic drafts can be created and edited with prefilled values and whitespace validation; 9 focused tests; M02 remains candidate and hosted persistence unverified.",
+      "evidence": "Catalog UI ignores stale department responses after selection changes; local synthetic drafts can be created and edited with prefilled values and whitespace validation; 9 focused tests; M02 remains candidate and hosted persistence unverified. Browser E2E creates a synthetic local draft, reopens it with values prefilled, edits it and confirms no API call; combined M01–M37 smoke passes at 375px.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
-        "verification": "M02 focused Vitest 9/9; Biome, typecheck and diff-check PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M02 focused Vitest 9/9; browser E2E create/edit local draft PASS; Biome, Node syntax, typecheck and diff-check PASS; no API/persistence",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-22T04:14:18Z",
+        "interaction_verified_at": "2026-12-22T04:47:34.679Z",
         "interaction_scope": "demonstração sintética; criar/editar rascunho local apenas em memória; não operacional",
         "latest_interaction_candidate": {
-          "observed_at": "2026-12-22T04:14:18Z",
+          "observed_at": "2026-12-22T04:47:34.679Z",
           "change": "edição local de rascunho M02, com valores atuais preenchidos; apenas registros explicitamente locais podem ser editados; validação de nome",
-          "verification": "M02 focused Vitest 9/9; Biome, typecheck and diff-check PASS; no API/persistence; institutional examples remain read-only"
+          "verification": "M02 9/9 focused and browser E2E create→edit→prefilled values; no API requests; full M01–M37 smoke at 375px; Biome, Node syntax and diff-check PASS; prototype only."
         }
       },
       "latest_interaction_candidate": {
-        "observed_at": "2026-12-17T07:20:00Z",
-        "change": "Tabs operam por ArrowLeft/ArrowRight com foco circular; somente a aba ativa entra na ordem de tabulação; aviso anterior é limpo.",
-        "verification": "Vitest 5/5, Biome nos dois arquivos, typecheck e diff-check PASS; protótipo sintético, sem persistência."
+        "observed_at": "2026-12-22T04:47:34.679Z",
+        "change": "E2E confirma criação e edição de rascunho local M02, com formulário reaberto preenchido; sem persistência.",
+        "verification": "Vitest 9/9; E2E browser PASS; Biome/typecheck/Node syntax/diff-check PASS; sem API."
       }
     },
     {

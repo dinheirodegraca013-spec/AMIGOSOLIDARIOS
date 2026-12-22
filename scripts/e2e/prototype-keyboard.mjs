@@ -165,6 +165,33 @@ try {
   await page.locator("#m10-record-detail").waitFor({ state: "detached" });
   assert.deepEqual(apiRequests, [], "M10 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m02`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: "Criar rascunho demonstrativo" })
+    .click();
+  await page.locator("#m02-resource").selectOption("Categorias");
+  await page.locator("#m02-label").fill("CATEGORIA-DEMO-E2E-01");
+  await page.locator("#m02-scope").fill("UNIDADE-SINTETICA-E2E");
+  await page.getByRole("button", { name: "Adicionar exemplo" }).click();
+  await page
+    .locator("tbody")
+    .getByText("CATEGORIA-DEMO-E2E-01", { exact: false })
+    .waitFor();
+  await page.getByRole("button", { name: "Editar rascunho local" }).click();
+  assert.equal(
+    await page.locator("#m02-label").inputValue(),
+    "CATEGORIA-DEMO-E2E-01",
+  );
+  await page.locator("#m02-label").fill("CATEGORIA-DEMO-E2E-02");
+  await page.getByRole("button", { name: "Adicionar exemplo" }).click();
+  await page
+    .locator("tbody")
+    .getByText("CATEGORIA-DEMO-E2E-02", { exact: false })
+    .waitFor();
+  assert.deepEqual(apiRequests, [], "M02 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });
