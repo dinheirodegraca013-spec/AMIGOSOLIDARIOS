@@ -902,6 +902,86 @@ it("creates entries with the selected sector and service", async () => {
   });
 });
 
+it("keeps the selected entry fields when a 2xx creation is not confirmed", async () => {
+  fetchMock.mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?") && init?.method === "GET") return queue();
+    if (url.includes("/services?"))
+      return Response.json({
+        ok: true,
+        canRead: true,
+        canManage: true,
+        services: [
+          { id: serviceId, name: "Acolhimento", status: "active", version: 1 },
+        ],
+      });
+    if (url.includes("/beneficiaries?"))
+      return Response.json({
+        ok: true,
+        beneficiaries: [
+          { id: beneficiaryId, full_name: "Maria Silva", social_name: null },
+        ],
+      });
+    if (init?.method === "POST")
+      return Response.json({ ok: true }, { status: 201 });
+    return Response.json({ ok: true });
+  });
+  await render();
+  await selectDepartment();
+  setInputValue(container.querySelector("input") as HTMLInputElement, "Maria");
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
+  const selects = container.querySelectorAll("select");
+  await act(async () => {
+    (selects[1] as HTMLSelectElement).value = beneficiaryId;
+    selects[1].dispatchEvent(new Event("change", { bubbles: true }));
+    (selects[2] as HTMLSelectElement).value = serviceId;
+    selects[2].dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  const form = container.querySelector(
+    'form[aria-label="Criar entrada na fila"]',
+  ) as HTMLFormElement;
+  await act(async () =>
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    ),
+  );
+  await settle();
+  expect(container.textContent).toContain("Os dados foram mantidos");
+  expect(container.textContent).not.toContain("Entrada criada na fila.");
+  const selected = container.querySelectorAll("select");
+  expect((selected[1] as HTMLSelectElement).value).toBe(beneficiaryId);
+  expect((selected[2] as HTMLSelectElement).value).toBe(serviceId);
+});
+
+it("does not report a queue transition from an unconfirmed 2xx response", async () => {
+  fetchMock.mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.endsWith("/queue/departments"))
+      return Response.json({
+        ok: true,
+        departments: [{ id: departmentId, name: "Acolhimento" }],
+      });
+    if (url.includes("/queue?") && init?.method === "GET") return queue();
+    if (init?.method === "PATCH") return Response.json({ ok: true });
+    return Response.json({ ok: true, services: [] });
+  });
+  await render();
+  await selectDepartment();
+  const callButton = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent === "Chamar",
+  ) as HTMLButtonElement;
+  await act(async () => callButton.click());
+  await settle();
+  expect(container.textContent).toContain("Não foi possível confirmar a ação");
+  expect(container.textContent).not.toContain("Ação registrada.");
+  expect(container.textContent).toContain("Chamar");
+});
+
 it("offers only actions valid for the current status", async () => {
   fetchMock.mockImplementation(async (input) => {
     const url = String(input);
