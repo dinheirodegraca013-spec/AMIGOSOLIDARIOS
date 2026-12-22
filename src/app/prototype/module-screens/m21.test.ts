@@ -24,6 +24,17 @@ afterEach(() => {
 });
 
 describe("protótipo M21 — contagem física local", () => {
+  it("distingue pelo nome acessível a prévia de cada item", () => {
+    const buttons = [...container.querySelectorAll("button")].filter(
+      (button) => button.textContent?.trim() === "Ver prévia",
+    );
+    expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Ver prévia de Sabonete líquido — exemplo fictício",
+      "Ver prévia de Fralda geriátrica — exemplo fictício",
+      "Ver prévia de Kit alimentar — exemplo fictício",
+    ]);
+  });
+
   it("recusa quantidade fracionária na prévia de estoque unitário", () => {
     const tab = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Prévia de movimentação"),

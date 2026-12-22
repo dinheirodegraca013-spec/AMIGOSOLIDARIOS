@@ -98,6 +98,9 @@ describe("protótipo M22 — jornada local de doações", () => {
     const selected = m22.records[0];
     if (!detailButton || !selected)
       throw new Error("Exemplo de proposta não encontrado");
+    expect(detailButton.getAttribute("aria-label")).toBe(
+      `Ver detalhes de ${selected.values.reference}`,
+    );
 
     act(() =>
       detailButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),

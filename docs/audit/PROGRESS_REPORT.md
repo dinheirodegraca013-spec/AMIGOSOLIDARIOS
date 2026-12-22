@@ -130,7 +130,7 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 
 ### Evidência local posterior — M23 e M28
 
-- `scripts/e2e/prototype-m21-m23.mjs` agora aciona a prévia de planejamento M23, confirma os seis critérios pendentes e o aviso de que nenhuma turma é registrada. Passou localmente sem chamadas `/api/` ou erros de página.
+- `scripts/e2e/prototype-m21-m23.mjs` agora valida um item sintético M21 e sua prévia de movimentação, uma proposta M22 e seus detalhes locais, além da prévia M23 com seis critérios pendentes e o aviso de que nenhuma turma é registrada. Passou localmente sem chamadas `/api/` ou erros de página.
 - `scripts/e2e/prototype-m28-m30.mjs` agora verifica limpeza da busca, filtro por despesas e abertura dos detalhes sintéticos, além dos fluxos M29/M30 já existentes. Passou localmente sem chamadas `/api/` ou erros de página.
-- Em M28, os botões repetidos de detalhe passaram a expor nomes acessíveis que identificam a área. Teste de componente: 4/4; Biome e `git diff --check` passaram.
+- Em M21, M22 e M28, os botões repetidos passaram a expor nomes acessíveis que identificam item, proposta ou área. Testes focados: 14/14; Biome e `git diff --check` passaram.
 - Isso amplia evidência de interação e acessibilidade, mas não muda a maturidade dos módulos nem declara aceite do frontend completo.

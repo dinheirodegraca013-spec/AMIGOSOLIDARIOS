@@ -319,6 +319,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                     </td>
                     <td className="px-4 py-4">
                       <button
+                        aria-label={`Ver prévia de ${item.name}`}
                         className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                         onClick={() => {
                           setSelectedItem(item);

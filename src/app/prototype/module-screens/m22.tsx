@@ -276,6 +276,7 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                       <td className="px-5 py-4">
                         <button
                           aria-pressed={selectedId === record.id}
+                          aria-label={`${selectedId === record.id ? "Fechar" : "Ver"} detalhes de ${record.values.reference ?? "registro demonstrativo"}`}
                           className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                           onClick={() =>
                             setSelectedId((current) =>

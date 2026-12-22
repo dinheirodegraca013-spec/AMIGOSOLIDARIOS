@@ -82,12 +82,51 @@ try {
       exact: true,
     })
     .waitFor();
+  await page
+    .getByPlaceholder("Nome, código de demonstração, local ou lote")
+    .fill("Sabonete líquido");
+  const stockRow = page
+    .getByRole("row")
+    .filter({ hasText: "Sabonete líquido — exemplo fictício" });
+  assert.equal(await stockRow.count(), 1);
+  await stockRow.getByRole("button", { name: "Ver prévia" }).click();
+  await page
+    .getByRole("heading", { name: "Montar prévia, sem confirmar" })
+    .waitFor();
+  assert.equal(
+    await page.getByLabel("Item fictício").inputValue(),
+    "DEMO-EST-001",
+  );
+  await page
+    .getByText(
+      "A seleção não altera estoque, reserva, lote, validade ou histórico.",
+      {
+        exact: false,
+      },
+    )
+    .waitFor();
 
   await page.goto(`${base}/prototype/m22`, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Propostas", exact: true }).click();
   await page.getByLabel("Filtrar exemplos locais").fill("sem correspondência");
   await page
     .getByText("Nenhum exemplo corresponde ao filtro.", { exact: false })
+    .waitFor();
+  await page
+    .getByRole("button", { name: "Limpar filtro", exact: true })
+    .click();
+  const proposalRow = page
+    .getByRole("row")
+    .filter({ hasText: "Organização demonstrativa A" });
+  assert.equal(await proposalRow.count(), 1);
+  await proposalRow.getByRole("button", { name: "Ver detalhe" }).click();
+  await page
+    .getByText("Proposta fictícia; não recebida", { exact: true })
+    .waitFor();
+  await page
+    .getByText("A seleção existe apenas no estado desta página.", {
+      exact: false,
+    })
     .waitFor();
 
   await page.goto(`${base}/prototype/m23`, { waitUntil: "networkidle" });
@@ -120,7 +159,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M21/M22 filtros sintéticos; M23 planejamento de turma; zero API; zero page errors\n",
+    "PASS M21 prévia de estoque; M22 detalhe de proposta; M23 planejamento; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();
