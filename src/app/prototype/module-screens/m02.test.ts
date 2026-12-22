@@ -7,9 +7,12 @@ import { M02PrototypeScreen } from "./m02";
 
 let container: HTMLDivElement;
 let root: Root;
+let fetchMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -149,6 +152,67 @@ describe("protótipo M02 — parâmetros pendentes de homologação", () => {
       "Rascunho demonstrativo adicionado apenas nesta tela",
     );
     expect(container.textContent).toContain("Nada foi enviado ou salvo.");
+  });
+
+  it("permite editar somente rascunhos locais, com valores preenchidos", () => {
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent?.trim() === "Editar rascunho local",
+      ),
+    ).toBe(false);
+
+    clickButton("Criar rascunho demonstrativo");
+    const resource =
+      container.querySelector<HTMLSelectElement>("#m02-resource");
+    const label = container.querySelector<HTMLInputElement>("#m02-label");
+    const scope = container.querySelector<HTMLInputElement>("#m02-scope");
+    const form = container.querySelector<HTMLFormElement>("form");
+    if (!resource || !label || !scope || !form)
+      throw new Error("Campos do rascunho demonstrativo não encontrados");
+
+    act(() => {
+      resource.value = "Categorias";
+      resource.dispatchEvent(new Event("change", { bubbles: true }));
+      label.value = "CATEGORIA-DEMO-01";
+      scope.value = "UNIDADE-SINTETICA-A";
+      form.requestSubmit();
+    });
+
+    clickButton("Editar rascunho local");
+    const editResource =
+      container.querySelector<HTMLSelectElement>("#m02-resource");
+    const editLabel = container.querySelector<HTMLInputElement>("#m02-label");
+    const editScope = container.querySelector<HTMLInputElement>("#m02-scope");
+    const editForm = container.querySelector<HTMLFormElement>("form");
+    if (!editResource || !editLabel || !editScope || !editForm)
+      throw new Error("Formulário de edição local não encontrado");
+
+    expect(editResource.value).toBe("Categorias");
+    expect(editLabel.value).toBe("CATEGORIA-DEMO-01");
+    expect(editScope.value).toBe("UNIDADE-SINTETICA-A");
+
+    act(() => {
+      editLabel.value = "   ";
+      editLabel.dispatchEvent(new Event("input", { bubbles: true }));
+      editForm.requestSubmit();
+    });
+    expect(editLabel.validationMessage).toBe(
+      "Informe um nome com pelo menos um caractere além de espaços.",
+    );
+    expect(container.textContent).toContain("CATEGORIA-DEMO-01");
+
+    act(() => {
+      editLabel.value = "CATEGORIA-DEMO-02";
+      editLabel.dispatchEvent(new Event("input", { bubbles: true }));
+      editForm.requestSubmit();
+    });
+
+    expect(container.textContent).toContain("CATEGORIA-DEMO-02");
+    expect(container.textContent).not.toContain("CATEGORIA-DEMO-01");
+    expect(container.textContent).toContain(
+      "Rascunho demonstrativo editado apenas nesta tela",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("explica e foca nome composto somente por espaços, limpando o erro ao editar", () => {

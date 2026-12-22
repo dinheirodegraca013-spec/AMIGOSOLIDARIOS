@@ -80,6 +80,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     ...module.records,
   ]);
   const [formOpen, setFormOpen] = useState(false);
+  const [editingDraftId, setEditingDraftId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const resourceOptions =
     module.fields.find((field) => field.id === "resource")?.options ?? [];
@@ -172,29 +173,58 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
     labelField.setCustomValidity("");
     if (!resource) return;
 
-    const nextVersion = records.length + 1;
-    setRecords((current) => [
-      {
-        id: `M02-demo-local-${nextVersion}`,
-        values: {
-          resource: `${resource}: ${label}`,
-          scope: scope || "Sem escopo informado",
-          review: "Rascunho local — não homologado",
-          version: `Demonstração v${nextVersion}`,
+    if (editingDraftId) {
+      setRecords((current) =>
+        current.map((record) =>
+          record.id === editingDraftId &&
+          record.values.review === "Rascunho local — não homologado"
+            ? {
+                ...record,
+                values: {
+                  ...record.values,
+                  resource: `${resource}: ${label}`,
+                  scope: scope || "Sem escopo informado",
+                },
+              }
+            : record,
+        ),
+      );
+      setNotice(
+        "Rascunho demonstrativo editado apenas nesta tela. Nada foi enviado ou salvo.",
+      );
+    } else {
+      const nextVersion = records.length + 1;
+      setRecords((current) => [
+        {
+          id: `M02-demo-local-${nextVersion}`,
+          values: {
+            resource: `${resource}: ${label}`,
+            scope: scope || "Sem escopo informado",
+            review: "Rascunho local — não homologado",
+            version: `Demonstração v${nextVersion}`,
+          },
         },
-      },
-      ...current,
-    ]);
+        ...current,
+      ]);
+      setNotice(
+        "Rascunho demonstrativo adicionado apenas nesta tela. Nada foi enviado ou salvo.",
+      );
+    }
     setActiveTab(
       resource.toLocaleLowerCase("pt-BR").includes("parâmetro")
         ? "Parâmetros"
         : "Catálogos",
     );
     setReviewFilter("Todos");
-    setNotice(
-      "Rascunho demonstrativo adicionado apenas nesta tela. Nada foi enviado ou salvo.",
-    );
+    setEditingDraftId(null);
     setFormOpen(false);
+  }
+
+  function openDraftEditor(record: PrototypeRecord) {
+    if (record.values.review !== "Rascunho local — não homologado") return;
+    setEditingDraftId(record.id);
+    setFormOpen(true);
+    setNotice("");
   }
 
   function handleTabKeyDown(
@@ -247,6 +277,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
         <button
           className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           onClick={() => {
+            setEditingDraftId(null);
             setFormOpen(true);
             setNotice("");
           }}
@@ -478,6 +509,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {column.label}
                       </th>
                     ))}
+                    <th className="px-4 py-3 font-semibold" scope="col">
+                      Ações demonstrativas
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -491,13 +525,29 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                           {record.values[column.id] ?? "—"}
                         </td>
                       ))}
+                      <td className="px-4 py-3 align-top">
+                        {record.values.review ===
+                        "Rascunho local — não homologado" ? (
+                          <button
+                            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                            onClick={() => openDraftEditor(record)}
+                            type="button"
+                          >
+                            Editar rascunho local
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-500">
+                            Exemplo somente para leitura
+                          </span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                   {rows.length === 0 && (
                     <tr>
                       <td
                         className="px-4 py-10 text-center text-slate-500"
-                        colSpan={module.columns.length}
+                        colSpan={module.columns.length + 1}
                       >
                         Nenhum exemplo corresponde aos filtros.
                       </td>
@@ -531,7 +581,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-semibold" id="m02-dialog-title">
-                  Rascunho de configuração
+                  {editingDraftId
+                    ? "Editar rascunho local"
+                    : "Rascunho de configuração"}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Simulação local; nenhum catálogo institucional será alterado.
@@ -558,6 +610,17 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3"
                   id="m02-resource"
                   name="resource"
+                  defaultValue={
+                    editingDraftId
+                      ? (resourceOptions
+                          .slice(2)
+                          .find((option) =>
+                            records
+                              .find((record) => record.id === editingDraftId)
+                              ?.values.resource?.startsWith(`${option}:`),
+                          ) ?? "")
+                      : ""
+                  }
                   required
                 >
                   <option value="">Selecione um item demonstrativo</option>
@@ -582,6 +645,13 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   maxLength={80}
                   name="label"
                   aria-describedby="m02-label-hint"
+                  defaultValue={
+                    editingDraftId
+                      ? (records
+                          .find((record) => record.id === editingDraftId)
+                          ?.values.resource?.replace(/^[^:]+:\s*/, "") ?? "")
+                      : ""
+                  }
                   onInput={(event) => event.currentTarget.setCustomValidity("")}
                   placeholder="ITEM-DEMONSTRATIVO-01"
                   required
@@ -604,6 +674,12 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   id="m02-scope"
                   maxLength={80}
                   name="scope"
+                  defaultValue={
+                    editingDraftId
+                      ? (records.find((record) => record.id === editingDraftId)
+                          ?.values.scope ?? "")
+                      : ""
+                  }
                   placeholder="UNIDADE-SINTÉTICA-A"
                 />
               </div>

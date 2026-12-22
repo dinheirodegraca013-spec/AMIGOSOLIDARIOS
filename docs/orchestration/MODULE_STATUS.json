@@ -11,7 +11,7 @@
       },
       {
         "id": "M02",
-        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified. Whitespace-only draft labels now receive a field-level validation message and focus (included in combined 25/25 focused suite)."
+        "state": "Catalog UI handles stale department responses and dialog focus; local synthetic drafts can be created and edited with prefilled values and whitespace validation. M02 focused Vitest 9/9, Biome, typecheck and diff-check PASS; candidate UI only, no hosted persistence."
       },
       {
         "id": "M03",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:05:56Z",
+  "updated_at": "2026-12-22T04:14:18Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -131,19 +131,19 @@
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified.",
+      "evidence": "Catalog UI ignores stale department responses after selection changes; local synthetic drafts can be created and edited with prefilled values and whitespace validation; 9 focused tests; M02 remains candidate and hosted persistence unverified.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
-        "verification": "M11 focused Vitest 7/7; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M02 focused Vitest 9/9; Biome, typecheck and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-22T04:05:56Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; browser E2E a 375px; não operacional",
+        "interaction_verified_at": "2026-12-22T04:14:18Z",
+        "interaction_scope": "demonstração sintética; criar/editar rascunho local apenas em memória; não operacional",
         "latest_interaction_candidate": {
-          "observed_at": "2026-12-22T04:05:56Z",
-          "change": "visualização sintética por dia, semana e mês; navegação por período, alinhamento mensal de segunda-feira e semana alinhada ao trocar do mês",
-          "verification": "M11 focused Vitest 7/7; prototype keyboard E2E at 375px (M01-M37 routes, no overflow/API, keyboard M24); Biome, Node syntax and diff-check PASS; CI #317 in progress; sem reserva ou persistência"
+          "observed_at": "2026-12-22T04:14:18Z",
+          "change": "edição local de rascunho M02, com valores atuais preenchidos; apenas registros explicitamente locais podem ser editados; validação de nome",
+          "verification": "M02 focused Vitest 9/9; Biome, typecheck and diff-check PASS; no API/persistence; institutional examples remain read-only"
         }
       },
       "latest_interaction_candidate": {
@@ -360,10 +360,15 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m11",
         "source": "src/app/prototype/module-screens/m11.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M11 focused Vitest 7/7; Biome, Node syntax and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:05:56Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; browser E2E a 375px; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-22T04:05:56Z",
+          "change": "visualização sintética por dia, semana e mês; navegação por período, alinhamento mensal de segunda-feira e semana alinhada ao trocar do mês",
+          "verification": "M11 focused Vitest 7/7; E2E at 375px verifies Dia→Mês→Próximo mês→Semana, no overflow/API; CI #317 passed; sem reserva ou persistência"
+        }
       }
     },
     {
@@ -1076,4 +1081,3 @@
     "external_changes": false
   }
 }
-
