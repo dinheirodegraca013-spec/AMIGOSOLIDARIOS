@@ -17,6 +17,17 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [teamDraft, setTeamDraft] = useState({
+    team: "Equipe fictícia A",
+    member: "Integrante fictício A",
+    role: "Papel candidato A",
+    shift: "Turno candidato A",
+    qualification: "Habilitação candidata A",
+    unit: "Unidade fictícia A",
+    availability: "Disponibilidade candidata A",
+    assignment: "Designação candidata A",
+  });
+  const [showTeamDraft, setShowTeamDraft] = useState(false);
 
   const records = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -103,6 +114,142 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {notice}
         </p>
+      )}
+
+      {view === "teams" && (
+        <section
+          aria-labelledby="m16-team-draft-title"
+          className="rounded-xl border border-slate-200 bg-white p-5"
+        >
+          <div>
+            <h2 id="m16-team-draft-title" className="font-semibold">
+              Rascunho local de equipe
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Campos e opções são exemplos candidatos, sem regras de aceite.
+              Nada será validado, designado ou salvo.
+            </p>
+          </div>
+          <form
+            className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setShowTeamDraft(true);
+              setNotice("Prévia local criada. Nenhuma equipe foi cadastrada.");
+            }}
+          >
+            {(
+              [
+                ["team", "Equipe", ["Equipe fictícia A", "Equipe fictícia B"]],
+                [
+                  "member",
+                  "Integrante",
+                  ["Integrante fictício A", "Integrante fictício B"],
+                ],
+                ["role", "Papel", ["Papel candidato A", "Papel candidato B"]],
+                ["shift", "Turno", ["Turno candidato A", "Turno candidato B"]],
+                [
+                  "qualification",
+                  "Habilitação",
+                  ["Habilitação candidata A", "Habilitação candidata B"],
+                ],
+                [
+                  "unit",
+                  "Unidade",
+                  ["Unidade fictícia A", "Unidade fictícia B"],
+                ],
+                [
+                  "availability",
+                  "Disponibilidade",
+                  [
+                    "Disponibilidade candidata A",
+                    "Disponibilidade candidata B",
+                  ],
+                ],
+                [
+                  "assignment",
+                  "Designação",
+                  ["Designação candidata A", "Designação candidata B"],
+                ],
+              ] as const
+            ).map(([field, label, options]) => (
+              <div key={field}>
+                <label
+                  className="mb-1 block text-sm font-medium text-slate-800"
+                  htmlFor={`m16-draft-${field}`}
+                >
+                  {label} · candidata
+                </label>
+                <select
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                  id={`m16-draft-${field}`}
+                  value={teamDraft[field]}
+                  onChange={(event) => {
+                    setTeamDraft((current) => ({
+                      ...current,
+                      [field]: event.target.value,
+                    }));
+                    setShowTeamDraft(false);
+                    setNotice("");
+                  }}
+                >
+                  {options.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ))}
+            <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3">
+              <button
+                className="min-h-10 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                type="submit"
+              >
+                Pré-visualizar rascunho
+              </button>
+              <button
+                className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                onClick={() => {
+                  setShowTeamDraft(false);
+                  setNotice("");
+                }}
+                type="button"
+              >
+                Limpar prévia
+              </button>
+            </div>
+          </form>
+          {showTeamDraft && (
+            <dl
+              className="mt-4 grid gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 sm:grid-cols-2 lg:grid-cols-4"
+              aria-label="Prévia local de equipe sintética"
+            >
+              {Object.entries(teamDraft).map(([field, value]) => (
+                <div key={field}>
+                  <dt className="text-xs font-semibold uppercase text-slate-600">
+                    {field === "team"
+                      ? "Equipe"
+                      : field === "member"
+                        ? "Integrante"
+                        : field === "role"
+                          ? "Papel"
+                          : field === "shift"
+                            ? "Turno"
+                            : field === "qualification"
+                              ? "Habilitação"
+                              : field === "unit"
+                                ? "Unidade"
+                                : field === "availability"
+                                  ? "Disponibilidade"
+                                  : "Designação"}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-900">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
       )}
 
       {view === "teams" || view === "assignments" ? (

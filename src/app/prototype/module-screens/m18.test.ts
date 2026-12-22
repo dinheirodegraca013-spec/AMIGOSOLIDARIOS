@@ -23,6 +23,135 @@ afterEach(() => {
 });
 
 describe("protótipo M18 — seleção coerente com filtros", () => {
+  it("adiciona apenas um identificador sintético como rascunho local", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const input = container.querySelector<HTMLInputElement>(
+      "#m18-draft-identifier",
+    );
+    const form = input?.closest("form");
+    if (!input || !form)
+      throw new Error("Formulário de rascunho não encontrado");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "veiculo-demo-03");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+
+    expect(container.textContent).toContain("VEICULO-DEMO-03");
+    expect(container.textContent).toContain("rascunho local");
+    expect(container.textContent).toContain(
+      "não representa cadastro ou disponibilidade institucional",
+    );
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("rejeita identificador que não use o prefixo sintético", () => {
+    const input = container.querySelector<HTMLInputElement>(
+      "#m18-draft-identifier",
+    );
+    const form = input?.closest("form");
+    if (!input || !form)
+      throw new Error("Formulário de rascunho não encontrado");
+
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "ABC1234");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "Use um identificador sintético",
+    );
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(container.textContent).not.toContain("ABC1234");
+  });
+
+  it("rejeita identificador sintético já presente nos exemplos", () => {
+    const input = container.querySelector<HTMLInputElement>(
+      "#m18-draft-identifier",
+    );
+    const form = input?.closest("form");
+    if (!input || !form)
+      throw new Error("Formulário de rascunho não encontrado");
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, "VEICULO-DEMO-01");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "já está na lista",
+    );
+  });
+
+  it("mostra os valores candidatos alterados no preview local", () => {
+    const setField = (id: string, value: string) => {
+      const input = container.querySelector<HTMLInputElement>(`#${id}`);
+      if (!input) throw new Error(`Campo ${id} não encontrado`);
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      act(() => {
+        setter?.call(input, value);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    const setSelect = (id: string, value: string) => {
+      const select = container.querySelector<HTMLSelectElement>(`#${id}`);
+      if (!select) throw new Error(`Campo ${id} não encontrado`);
+      act(() => {
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    setField("m18-draft-identifier", "VEICULO-DEMO-04");
+    setField("m18-draft-make", "Marca teste");
+    setField("m18-draft-model", "Modelo teste");
+    setField("m18-draft-year", "2022");
+    setField("m18-draft-category", "Categoria teste");
+    setField("m18-draft-capacity", "5");
+    setField("m18-draft-odometer", "900");
+    setSelect("m18-draft-availability", "Exemplo: em manutenção");
+    setSelect("m18-draft-conservation", "Exemplo: requer vistoria");
+
+    const form = container.querySelector("#m18-draft-heading")?.closest("form");
+    if (!form) throw new Error("Formulário de rascunho não encontrado");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    const detail = container.querySelector("aside")?.textContent ?? "";
+    expect(detail).toContain("Marca teste Modelo teste");
+    expect(detail).toContain("Categoria teste — exemplo não homologado");
+    expect(detail).toContain("Exemplo: em manutenção — rascunho local");
+    expect(detail).toContain("Exemplo: requer vistoria — rascunho local");
+    expect(detail).toContain("900 — valor fictício");
+    expect(detail).toContain("2022");
+    expect(detail).toContain("5");
+  });
+
   it("mantém o destino de aria-controls presente ao recolher o fluxo", () => {
     const toggle = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent?.includes("Ver etapas propostas"),
