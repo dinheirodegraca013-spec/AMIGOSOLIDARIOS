@@ -108,4 +108,3 @@ try {
   await browser?.close();
   if (server.exitCode === null) server.kill();
 }
-
