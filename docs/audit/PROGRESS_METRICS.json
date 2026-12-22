@@ -363,11 +363,11 @@
     "pr_state": "open_draft_unmerged",
     "incremental_local_evidence_2026_12_22": {
       "branch": "codex/sigs-fe-matrix-20261222",
-      "base_commit": "9caa8578b6369e1df9974b8f5e047694e0e0c856",
+      "base_commit": "602faacece4e4e18f9d9fdc00c866d25a68bd661",
       "state": "validated; included in PR checkpoint; CI pending",
-      "scope": ["M21 selected stock movement preview E2E", "M22 proposal detail E2E", "M23 planning preview E2E", "M28 search/filter/detail E2E", "M21/M22/M28 contextual accessible labels"],
+      "scope": ["M21 selected stock movement preview and focus handoff", "M22 proposal detail E2E", "M23 planning preview E2E", "M28 search/filter/detail E2E", "M21/M22/M28 contextual accessible labels"],
       "checks": {
-        "m21_m22_m28_component_tests": "14/14 passed",
+        "m21_m22_m28_component_tests": "15/15 passed",
         "m21_m22_m23_browser_runner": "passed locally; zero API requests and page errors",
         "m28_m30_browser_runner": "passed locally; zero API requests and page errors",
         "biome_changed_files": "passed",

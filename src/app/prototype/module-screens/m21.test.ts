@@ -35,6 +35,21 @@ describe("protótipo M21 — contagem física local", () => {
     ]);
   });
 
+  it("move o foco para a nova seção ao abrir a prévia de um item", () => {
+    const button = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Ver prévia de Sabonete líquido — exemplo fictício"]',
+    );
+    if (!button) throw new Error("Ação de prévia do item não encontrada");
+    act(() => button.focus());
+    act(() => button.click());
+
+    const heading = [...container.querySelectorAll("h3")].find((candidate) =>
+      candidate.textContent?.includes("Montar prévia, sem confirmar"),
+    );
+    expect(heading?.getAttribute("tabindex")).toBe("-1");
+    expect(document.activeElement).toBe(heading);
+  });
+
   it("recusa quantidade fracionária na prévia de estoque unitário", () => {
     const tab = [...container.querySelectorAll("button")].find((button) =>
       button.textContent?.includes("Prévia de movimentação"),

@@ -90,9 +90,16 @@ try {
     .filter({ hasText: "Sabonete líquido — exemplo fictício" });
   assert.equal(await stockRow.count(), 1);
   await stockRow.getByRole("button", { name: "Ver prévia" }).click();
-  await page
-    .getByRole("heading", { name: "Montar prévia, sem confirmar" })
-    .waitFor();
+  const movementHeading = page.getByRole("heading", {
+    name: "Montar prévia, sem confirmar",
+  });
+  await movementHeading.waitFor();
+  assert.equal(
+    await movementHeading.evaluate(
+      (heading) => document.activeElement === heading,
+    ),
+    true,
+  );
   assert.equal(
     await page.getByLabel("Item fictício").inputValue(),
     "DEMO-EST-001",

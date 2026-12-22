@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type DemoStockItem = {
@@ -72,6 +72,8 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [movementType, setMovementType] = useState("");
   const [quantity, setQuantity] = useState("");
   const [movementPreview, setMovementPreview] = useState("");
+  const movementHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const [focusMovementHeading, setFocusMovementHeading] = useState(false);
   const [physicalCounts, setPhysicalCounts] = useState<Record<string, string>>(
     {},
   );
@@ -93,6 +95,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
       return matchesCategory && matchesQuery;
     });
   }, [category, query]);
+
+  useEffect(() => {
+    if (tab === "movimentos" && focusMovementHeading) {
+      movementHeadingRef.current?.focus();
+      setFocusMovementHeading(false);
+    }
+  }, [focusMovementHeading, tab]);
 
   const totalAvailable = demoStock.reduce(
     (sum, item) => sum + Math.max(item.physical - item.reserved, 0),
@@ -325,6 +334,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                           setSelectedItem(item);
                           setTab("movimentos");
                           setMovementPreview("");
+                          setFocusMovementHeading(true);
                         }}
                         type="button"
                       >
@@ -359,7 +369,11 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
             onSubmit={handleMovementPreview}
           >
             <div>
-              <h3 className="font-semibold text-slate-900">
+              <h3
+                className="font-semibold text-slate-900"
+                ref={movementHeadingRef}
+                tabIndex={-1}
+              >
                 Montar prévia, sem confirmar
               </h3>
               <p className="mt-1 text-sm leading-6 text-slate-600">
