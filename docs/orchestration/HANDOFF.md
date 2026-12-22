@@ -470,3 +470,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - `node --check`, Biome for the E2E script and `git diff --check` PASS. CI #327 for the previous M18 implementation checkpoint passed all jobs.
 - M03 contract follow-up independently confirmed 24/24 focused tests and Biome/diff-check PASS; no code change was needed.
 - Maturity remains unchanged. No hosted database, Production, permissions or real data changed.
+
+## Checkpoint — 2026-12-22 — M35/M36 frontend increment
+
+- M35 gained a focused navigation test across governance sections; its report search and disabled-generation behavior were already tested. M35 remains synthetic with AI disconnected: 3/3 focused, Biome and diff-check PASS.
+- M36 gained a local synthetic draft preview for the six candidate curriculum fields and a clear action. No submit, upload, persistence, API or employer sharing; the module remains proposed/unapproved. Focused 5/5, Biome, TypeScript and diff-check PASS.
+- Three subagents started in parallel: two delivered changes; M37 review confirmed D00-28 still blocks inventory, reservation, loan, return, maintenance and disposal operations.
+- CI #328 passed on the prior checkpoint; these M35/M36 changes are not yet published. Maturity unchanged; no Production, hosted database or permission changes.

@@ -86,4 +86,21 @@ describe("protótipo M35 — governança da IA gerencial", () => {
       "Nenhum modelo ou provedor configurado",
     );
   });
+
+  it("navega pelas seções sem chamar APIs", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const sections = [
+      ["Fontes e finalidades", "Fontes candidatas sem conexão"],
+      ["Revisão humana", "Nenhuma saída foi gerada"],
+      ["Governança e riscos", "Usos proibidos"],
+      ["Painel demonstrativo", "Nenhum relatório ou processamento existe"],
+    ] as const;
+
+    for (const [button, expected] of sections) {
+      clickButton(button);
+      expect(container.textContent).toContain(expected);
+    }
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

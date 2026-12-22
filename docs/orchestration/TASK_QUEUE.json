@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:09:53Z",
+  "updated_at": "2026-12-22T05:23:31Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -2037,6 +2037,41 @@
       "commit": null,
       "pr": "Draft PR #5",
       "tests": "Vitest 134 files / 1415 tests PASS; browser smoke M01–M37 including M18 create/edit/cancel/save PASS; Node syntax, Biome and git diff --check PASS; CI #327 SUCCESS. No API or persistence."
+    },
+    {
+      "id": "SIGS-M35-GOVERNANCE-NAV-TEST-001",
+      "module": "M35 managerial AI governance UI",
+      "requirement": "verify local navigation across governance sections without enabling AI or calling APIs",
+      "priority": "P2",
+      "owner": "m35_frontend_tests",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m35.test.ts"
+      ],
+      "acceptance": "sections remain navigable, existing search and disabled generation behavior remain covered, and no network call is made",
+      "evidence": "Added a focused section-navigation test; M35 remains a synthetic governance-only demo with AI disabled.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "M35 focused 3/3; Biome and git diff --check PASS; no AI/API activation."
+    },
+    {
+      "id": "SIGS-M36-LOCAL-CURRICULUM-DRAFT-001",
+      "module": "M36 candidate curriculum UI",
+      "requirement": "preview the six explicitly proposed curriculum fields in an isolated local draft",
+      "priority": "P2",
+      "owner": "m36_candidate_frontend",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m36.tsx",
+        "src/app/prototype/module-screens/m36.test.ts"
+      ],
+      "acceptance": "synthetic-only fields for education, training, interest, experience, availability and courses; accessible local preview and clear action; no submit, API, storage, upload or external sharing; proposal remains unapproved",
+      "evidence": "Added a memory-only synthetic curriculum preview with explicit proposed/unapproved labels; no backend or persistence was introduced.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "M36 focused 5/5; Biome, tsc --noEmit and git diff --check PASS; no API or persistence."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2381,6 +2416,33 @@
     "ci_run_number": 327,
     "ci_state": "SUCCESS",
     "head": "ed88abdbaf1f679bae040959d88edf1e6eda4488",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m35_m36_frontend": {
+    "observed_at": "2026-12-22T05:23:31Z",
+    "queue_count": 104,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 79,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M35-GOVERNANCE-NAV-TEST-001",
+      "SIGS-M36-LOCAL-CURRICULUM-DRAFT-001"
+    ],
+    "candidate_m37": "No additional M37 operation implemented; inventory/reservation/loan/return/maintenance remain pending D00-28 approval.",
+    "subagents_started": 3,
+    "peak_simultaneous": 3,
+    "productive_changes": 2,
+    "ci_run": "50978798351",
+    "ci_run_number": 328,
+    "ci_state": "SUCCESS",
+    "head_before_increment": "582fa550cc7fa74439b3783d93fb0997de9c5bf6",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

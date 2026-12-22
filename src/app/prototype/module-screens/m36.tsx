@@ -3,14 +3,33 @@
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
-type View = "overview" | "requests" | "journey" | "limits";
+type View = "overview" | "requests" | "journey" | "limits" | "draft";
 
 const views: { id: View; label: string }[] = [
   { id: "overview", label: "Visão geral" },
   { id: "requests", label: "Solicitações demonstrativas" },
   { id: "journey", label: "Etapas do serviço" },
   { id: "limits", label: "Escopo e limites" },
+  { id: "draft", label: "Rascunho curricular (proposta)" },
 ];
+
+const emptyDraft = {
+  education: "",
+  training: "",
+  interest: "",
+  experience: "",
+  availability: "",
+  courses: "",
+};
+
+const draftFields = [
+  { id: "education", label: "Escolaridade" },
+  { id: "training", label: "Formação" },
+  { id: "interest", label: "Área de interesse" },
+  { id: "experience", label: "Experiência" },
+  { id: "availability", label: "Disponibilidade" },
+  { id: "courses", label: "Cursos" },
+] as const;
 
 const sampleRequests = [
   {
@@ -91,6 +110,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
     null,
   );
+  const [draft, setDraft] = useState(emptyDraft);
 
   const filteredRequests = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -464,6 +484,81 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Pré-visualizar sequência
           </button>
+        </article>
+      ) : view === "draft" ? (
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-semibold">Rascunho curricular fictício</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Campos complementares propostos para M36. Use somente exemplos
+            fictícios. Este rascunho existe apenas na memória desta tela; sair
+            ou recarregar o apaga.
+          </p>
+          <form
+            className="mt-5 space-y-4"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <fieldset>
+              <legend className="sr-only">
+                Campos propostos do rascunho curricular fictício
+              </legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {draftFields.map((field) => (
+                  <div key={field.id}>
+                    <label
+                      htmlFor={`m36-draft-${field.id}`}
+                      className="mb-1 block text-sm font-medium text-slate-800"
+                    >
+                      {field.label} — exemplo fictício
+                    </label>
+                    <input
+                      id={`m36-draft-${field.id}`}
+                      value={draft[field.id]}
+                      onChange={(event) =>
+                        setDraft((current) => ({
+                          ...current,
+                          [field.id]: event.target.value,
+                        }))
+                      }
+                      autoComplete="off"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                    />
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+            <button
+              type="button"
+              onClick={() => setDraft(emptyDraft)}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              Limpar rascunho fictício
+            </button>
+          </form>
+          <section
+            className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4"
+            aria-labelledby="m36-draft-preview-title"
+            aria-live="polite"
+          >
+            <h3 id="m36-draft-preview-title" className="font-medium">
+              Prévia local — proposta não aprovada
+            </h3>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+              {draftFields.map((field) => (
+                <div key={field.id}>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {field.label}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-800">
+                    {draft[field.id] || "Não preenchido"}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <p className="mt-3 text-xs text-slate-600">
+            Sem upload, salvamento, API, compartilhamento com empresas ou
+            candidatura operacional.
+          </p>
         </article>
       ) : (
         <article className="rounded-xl border border-slate-200 bg-white p-5">

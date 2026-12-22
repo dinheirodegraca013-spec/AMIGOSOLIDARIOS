@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:51:06.675Z",
+  "updated_at": "2026-12-22T05:23:31Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -490,12 +490,12 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests; browser smoke verifies M18 create/edit/cancel/save with zero API requests; Node syntax, Biome and diff-check PASS. CI #327 SUCCESS. Demo only; no API, persistence or homologation.",
+      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests; browser smoke verifies M18 create/edit/cancel/save with zero API requests; Node syntax, Biome and diff-check PASS. CI #327 and #328 SUCCESS. Demo only; no API, persistence or homologation.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
-        "verification": "Vitest 134 files/1415 tests PASS; browser smoke M18 create/edit/cancel/save PASS with zero API requests; Node syntax, Biome, diff-check and CI #327 PASS; prototype only; no API/persistence; not homologated",
+        "verification": "Vitest 134 files/1415 tests PASS; browser smoke M18 create/edit/cancel/save PASS with zero API requests; Node syntax, Biome, diff-check, CI #327 and #328 PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "LOCAL_DRAFT_EDIT_BROWSER_E2E_PASS",
         "interaction_verified_at": "2026-12-22T05:09:53Z",
         "interaction_scope": "synthetic local vehicle draft create/reopen/edit/cancel/save and duplicate validation; examples unchanged; no API/persistence"
@@ -783,16 +783,16 @@
       "id": "M35",
       "name": "Inteligência artificial gerencial",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "governance_navigation_verified_ai_disabled",
+      "evidence": "M35 governance sections navigation now has focused coverage (3/3), including no API calls; search and disabled-generation behavior remain covered. AI and data sources remain disconnected; UI demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m35",
         "source": "src/app/prototype/module-screens/m35.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "verification": "M35 focused 3/3; Biome and diff-check PASS; prototype only; AI/API disabled; no persistence; not homologated",
+        "interaction_review": "GOVERNANCE_NAVIGATION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T05:23:31Z",
+        "interaction_scope": "local navigation across governance sections; no AI, API, source connection or persistent data"
       }
     },
     {
@@ -800,15 +800,15 @@
       "name": "Currículos e empregabilidade",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "proposta; implementação integral não iniciada",
+      "evidence": "M36 remains a proposed, unapproved module. Added an isolated local draft preview for the six candidate fields (education, training, interest, experience, availability, courses), with clear action and no submission, API, storage, upload or external sharing; focused tests 5/5.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m36",
         "source": "src/app/prototype/module-screens/m36.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "verification": "M36 focused 5/5; Biome, TypeScript and diff-check PASS; prototype only; no API/persistence; proposal not approved",
+        "interaction_review": "LOCAL_CANDIDATE_DRAFT_PREVIEW_PASS",
+        "interaction_verified_at": "2026-12-22T05:23:31Z",
+        "interaction_scope": "six proposed curriculum fields; synthetic-only local preview and clear; no submit, upload, storage, API or sharing"
       }
     },
     {

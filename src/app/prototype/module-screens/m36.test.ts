@@ -30,6 +30,20 @@ function clickButton(label: string) {
   act(() => button.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 }
 
+function fillInput(id: string, value: string) {
+  const input = container.querySelector<HTMLInputElement>(`#${id}`);
+  if (!input) throw new Error(`Campo não encontrado: ${id}`);
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 describe("protótipo M36 — seleção de solicitação fictícia", () => {
   it("abre o detalhe da solicitação selecionada sem expor dados pessoais", () => {
     clickButton("Solicitações demonstrativas");
@@ -164,5 +178,37 @@ describe("protótipo M36 — seleção de solicitação fictícia", () => {
     expect(container.textContent).toContain(
       "0 exemplos sintéticos exportados neste dispositivo",
     );
+  });
+
+  it("monta uma prévia curricular fictícia local e limpa os seis campos", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    clickButton("Rascunho curricular (proposta)");
+
+    const examples = [
+      ["education", "Ensino médio fictício"],
+      ["training", "Formação demonstrativa em logística"],
+      ["interest", "Área fictícia de atendimento"],
+      ["experience", "Experiência sintética de dois anos"],
+      ["availability", "Disponibilidade fictícia à tarde"],
+      ["courses", "Curso demonstrativo de informática"],
+    ] as const;
+
+    for (const [field, value] of examples) {
+      fillInput(`m36-draft-${field}`, value);
+      expect(container.textContent).toContain(value);
+    }
+    expect(container.textContent).toContain(
+      "Prévia local — proposta não aprovada",
+    );
+    expect(container.textContent).toContain("apenas na memória desta tela");
+
+    clickButton("Limpar rascunho fictício");
+    for (const [field] of examples) {
+      expect(
+        container.querySelector<HTMLInputElement>(`#m36-draft-${field}`)?.value,
+      ).toBe("");
+    }
+    expect(container.textContent).toContain("Não preenchido");
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
