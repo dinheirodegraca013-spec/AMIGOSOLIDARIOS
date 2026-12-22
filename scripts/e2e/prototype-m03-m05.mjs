@@ -74,9 +74,7 @@ try {
   await page
     .getByText("Origem inicial: Evento comunitário", { exact: true })
     .waitFor();
-  await page
-    .getByText("Origem da visita: Escolas", { exact: true })
-    .waitFor();
+  await page.getByText("Origem da visita: Escolas", { exact: true }).waitFor();
   await page
     .getByText("Origem da solicitação: Procura espontânea", { exact: true })
     .waitFor();
