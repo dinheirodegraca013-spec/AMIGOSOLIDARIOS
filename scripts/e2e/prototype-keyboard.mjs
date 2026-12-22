@@ -136,6 +136,26 @@ try {
   );
   assert.deepEqual(apiRequests, [], "M11 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m07`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .locator("#m07-status-filter")
+    .selectOption("Recebida (estado candidato)");
+  await page
+    .getByRole("button", { name: "Avançar estado candidato (simulação local)" })
+    .click();
+  await page
+    .getByText("Selecione um protocolo demonstrativo para abrir seu detalhe.", {
+      exact: true,
+    })
+    .waitFor();
+  assert.match(
+    await page.locator('[aria-live="polite"]').textContent(),
+    /somente nesta sessão/,
+  );
+  assert.deepEqual(apiRequests, [], "M07 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });
