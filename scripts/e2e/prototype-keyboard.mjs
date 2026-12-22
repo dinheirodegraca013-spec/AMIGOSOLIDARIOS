@@ -170,6 +170,18 @@ try {
   await firstQueueEntry.getByText("Aguardando", { exact: true }).waitFor();
   assert.deepEqual(apiRequests, [], "M06 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m08`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: "Abrir detalhes de ENC-DEMO-001" })
+    .click();
+  await page.getByRole("dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached" });
+  await page.getByText("ENC-DEMO-001", { exact: false }).first().waitFor();
+  assert.deepEqual(apiRequests, [], "M08 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m10`, {
     waitUntil: "networkidle",
   });
@@ -491,3 +503,4 @@ try {
   await browser?.close();
   if (server.exitCode === null) server.kill();
 }
+
