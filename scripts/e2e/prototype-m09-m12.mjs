@@ -40,6 +40,26 @@ try {
   });
 
   await page.goto(`${base}/prototype/m09`, { waitUntil: "networkidle" });
+  await page
+    .getByRole("button", { name: "Adicionar atendimento fictício" })
+    .click();
+  await page.locator("#m09-required-fields-error").waitFor();
+  for (const label of [
+    "Serviço fictício",
+    "Situação candidata",
+    "Resultado administrativo candidato",
+  ]) {
+    assert.equal(
+      await page.getByLabel(label).getAttribute("aria-invalid"),
+      "true",
+      `${label} precisa anunciar a validação quando vazio`,
+    );
+    assert.equal(
+      await page.getByLabel(label).getAttribute("aria-describedby"),
+      "m09-required-fields-error",
+      `${label} precisa apontar para a mensagem de validação`,
+    );
+  }
   await page.getByLabel("Serviço fictício").selectOption({ index: 1 });
   await page.getByLabel("Situação candidata").selectOption({ index: 1 });
   await page
@@ -107,7 +127,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M09 registra atendimento local; M10 pesquisa e limpa acompanhamentos fictícios; M11 filtra e alterna período/visualização; M12 mantém gate clínico; zero API; zero page errors\n",
+    "PASS M09 valida e registra atendimento local; M10 pesquisa/limpa; M11 filtra e alterna visualização; M12 mantém o gate clínico; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

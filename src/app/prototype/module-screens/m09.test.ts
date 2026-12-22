@@ -122,6 +122,33 @@ describe("protótipo M09 — registro local de atendimento", () => {
     expect(container.textContent).not.toContain("Detalhes do exemplo fictício");
   });
 
+  it("rejeita um atendimento incompleto e associa a mensagem aos campos obrigatórios", () => {
+    const form = container.querySelector<HTMLFormElement>("form");
+    if (!form) throw new Error("Formulário demonstrativo incompleto");
+
+    act(() => {
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "Selecione o serviço, a situação e o resultado para continuar.",
+    );
+    expect(container.textContent).toContain("2 exemplo(s) visível(is)");
+    for (const id of ["m09-service", "m09-status", "m09-outcome"]) {
+      const field = container.querySelector<HTMLSelectElement>(`#${id}`);
+      expect(field?.getAttribute("aria-required")).toBe("true");
+      expect(field?.getAttribute("aria-invalid")).toBe("true");
+      expect(field?.getAttribute("aria-describedby")).toBe(
+        "m09-required-fields-error",
+      );
+    }
+    expect(container.querySelector('[role="alert"]')?.id).toBe(
+      "m09-required-fields-error",
+    );
+  });
+
   it("adiciona atendimento fictício à fila e informa que não houve gravação real", () => {
     const form = container.querySelector<HTMLFormElement>("form");
     if (!form) {

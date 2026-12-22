@@ -16,10 +16,13 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [status, setStatus] = useState("");
   const [outcome, setOutcome] = useState("");
   const [returnNeeded, setReturnNeeded] = useState("Não");
+  const [submissionAttempted, setSubmissionAttempted] = useState(false);
   const [candidateFields, setCandidateFields] = useState<
     Record<string, string>
   >({});
   const [nextId, setNextId] = useState(1);
+  const requiredSubmissionInvalid =
+    submissionAttempted && !(service && status && outcome);
 
   const records = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -40,6 +43,9 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
 
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmissionAttempted(true);
+    if (!service || !status || !outcome) return;
+
     const id = `M09-demo-new-${nextId}`;
     setAllRecords((current) => [
       {
@@ -60,6 +66,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
     setNotice(
       "Atendimento fictício adicionado somente nesta tela. Nenhuma pessoa real, API ou registro institucional foi alterado.",
     );
+    setSubmissionAttempted(false);
     setService("");
     setStatus("");
     setOutcome("");
@@ -124,6 +131,13 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
             <Select
               className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
               id="m09-service"
+              aria-required="true"
+              aria-invalid={submissionAttempted && !service ? true : undefined}
+              aria-describedby={
+                submissionAttempted && !service
+                  ? "m09-required-fields-error"
+                  : undefined
+              }
               onChange={(event) => setService(event.target.value)}
               value={service}
             >
@@ -214,6 +228,13 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
             <Select
               className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
               id="m09-status"
+              aria-required="true"
+              aria-invalid={submissionAttempted && !status ? true : undefined}
+              aria-describedby={
+                submissionAttempted && !status
+                  ? "m09-required-fields-error"
+                  : undefined
+              }
               onChange={(event) => setStatus(event.target.value)}
               value={status}
             >
@@ -235,6 +256,13 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
             <Select
               className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal"
               id="m09-outcome"
+              aria-required="true"
+              aria-invalid={submissionAttempted && !outcome ? true : undefined}
+              aria-describedby={
+                submissionAttempted && !outcome
+                  ? "m09-required-fields-error"
+                  : undefined
+              }
               onChange={(event) => setOutcome(event.target.value)}
               value={outcome}
             >
@@ -248,6 +276,15 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
             </Select>
           </label>
+          {requiredSubmissionInvalid && (
+            <p
+              className="text-sm font-medium text-rose-800 md:col-span-2"
+              id="m09-required-fields-error"
+              role="alert"
+            >
+              Selecione o serviço, a situação e o resultado para continuar.
+            </p>
+          )}
           <label
             className="text-sm font-medium text-slate-800"
             htmlFor="m09-return-needed"
