@@ -53,6 +53,18 @@ function setSelectValue(select: HTMLSelectElement, value: string) {
   select.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
+async function submitSuccessfulSearch(query: string) {
+  const input = container.querySelector<HTMLInputElement>(
+    'input[type="search"]',
+  );
+  const form = container.querySelector<HTMLFormElement>(
+    '[aria-label="Pesquisar beneficiários"]',
+  );
+  if (!input || !form) throw new Error("Identity search controls not found");
+  setInputValue(input, query);
+  await act(async () => form.requestSubmit());
+}
+
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   container = document.createElement("div");
@@ -97,7 +109,39 @@ describe("BeneficiariesClient", () => {
     expect(
       container.querySelector<HTMLButtonElement>('button[type="submit"]')
         ?.disabled,
-    ).toBe(false);
+    ).toBe(true);
+    expect(container.textContent).toContain(
+      "Pesquise a identidade central antes de iniciar um novo cadastro.",
+    );
+  });
+
+  it("enables creation only after an explicit successful identity search", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+    await renderClient();
+    const createButton = container.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!createButton || !searchInput || !searchForm)
+      throw new Error("Search and registration controls not found");
+    expect(createButton.disabled).toBe(true);
+    setInputValue(searchInput, "Pessoa Sintética");
+    await act(async () => searchForm.requestSubmit());
+    expect(createButton.disabled).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it("shows no data or registration form when unit authorization returns 403", async () => {
@@ -138,6 +182,9 @@ describe("BeneficiariesClient", () => {
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
       .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
       .mockResolvedValueOnce(
         response({
@@ -148,6 +195,7 @@ describe("BeneficiariesClient", () => {
       );
 
     await renderClient();
+    await submitSuccessfulSearch("Pessoa Sintética");
 
     const fullName = container.querySelector<HTMLInputElement>(
       'input[autocomplete="name"]',
@@ -171,7 +219,7 @@ describe("BeneficiariesClient", () => {
     });
 
     expect(fetchMock).toHaveBeenNthCalledWith(
-      3,
+      4,
       `/api/units/${unitId}/beneficiaries`,
       expect.objectContaining({
         method: "POST",
@@ -189,7 +237,7 @@ describe("BeneficiariesClient", () => {
     expect(continueLink?.getAttribute("href")).toBe(
       `/workspace/units/${unitId}/reception?beneficiaryId=${firstPersonId}`,
     );
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(
       fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
     ).toHaveLength(1);
@@ -202,12 +250,16 @@ describe("BeneficiariesClient", () => {
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
       .mockResolvedValueOnce(response({ ok: true, id: firstPersonId }, 201))
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [person], nextPage: null }),
       );
 
     await renderClient();
+    await submitSuccessfulSearch("Pessoa Sintética");
     const fullName = container.querySelector<HTMLInputElement>(
       'input[autocomplete="name"]',
     );
@@ -223,7 +275,7 @@ describe("BeneficiariesClient", () => {
     expect(
       fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
     ).toHaveLength(1);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
   });
 
   it.each([
@@ -237,9 +289,13 @@ describe("BeneficiariesClient", () => {
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
       .mockResolvedValueOnce(response(body, 201));
 
     await renderClient();
+    await submitSuccessfulSearch("Pessoa Sintética");
     const fullName = container.querySelector<HTMLInputElement>(
       'input[autocomplete="name"]',
     );
@@ -259,7 +315,7 @@ describe("BeneficiariesClient", () => {
         (link) => link.textContent === "Prosseguir para recepção",
       ),
     ).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(
       fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
     ).toHaveLength(1);
@@ -339,6 +395,111 @@ describe("BeneficiariesClient", () => {
     expect(
       container.querySelector("#beneficiary-search-notice")?.textContent,
     ).toContain("entre 3 e 100 caracteres");
+  });
+
+  it("keeps the newest search results when an older search resolves later", async () => {
+    let resolveOlderSearch!: (value: Response) => void;
+    const olderSearch = new Promise<Response>((resolve) => {
+      resolveOlderSearch = resolve;
+    });
+    const currentPerson = {
+      id: secondPersonId,
+      fullName: "Resultado Atual Sintético",
+      socialName: null,
+    };
+    const stalePerson = {
+      id: firstPersonId,
+      fullName: "Resultado Antigo Sintético",
+      socialName: null,
+    };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockImplementationOnce(() => olderSearch)
+      .mockResolvedValueOnce(
+        response({
+          ok: true,
+          beneficiaries: [currentPerson],
+          nextPage: null,
+        }),
+      );
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    if (!searchInput || !searchForm)
+      throw new Error("Search controls not found");
+
+    setInputValue(searchInput, "Busca Antiga");
+    await act(async () => searchForm.requestSubmit());
+    setInputValue(searchInput, "Busca Atual");
+    await act(async () => searchForm.requestSubmit());
+    expect(container.textContent).toContain("Resultado Atual Sintético");
+
+    await act(async () => {
+      resolveOlderSearch(
+        response({ ok: true, beneficiaries: [stalePerson], nextPage: null }),
+      );
+      await olderSearch;
+    });
+
+    expect(container.textContent).toContain("Resultado Atual Sintético");
+    expect(container.textContent).not.toContain("Resultado Antigo Sintético");
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("ignores an obsolete successful search after the newest search fails", async () => {
+    let resolveOlderSearch!: (value: Response) => void;
+    const olderSearch = new Promise<Response>((resolve) => {
+      resolveOlderSearch = resolve;
+    });
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(response(authorizedUnits))
+      .mockResolvedValueOnce(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      )
+      .mockImplementationOnce(() => olderSearch)
+      .mockResolvedValueOnce(response({ ok: false }, 503));
+
+    await renderClient();
+    const searchInput = container.querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    const searchForm = container.querySelector<HTMLFormElement>(
+      '[aria-label="Pesquisar beneficiários"]',
+    );
+    const createButton = container.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (!searchInput || !searchForm || !createButton)
+      throw new Error("Search and registration controls not found");
+
+    setInputValue(searchInput, "Busca Antiga");
+    await act(async () => searchForm.requestSubmit());
+    setInputValue(searchInput, "Busca Atual");
+    await act(async () => searchForm.requestSubmit());
+    expect(createButton.disabled).toBe(true);
+
+    await act(async () => {
+      resolveOlderSearch(
+        response({ ok: true, beneficiaries: [], nextPage: null }),
+      );
+      await olderSearch;
+    });
+
+    expect(container.textContent).toContain(
+      "Não foi possível carregar a lista. Nenhum dado foi exibido.",
+    );
+    expect(createButton.disabled).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("blocks queries above 100 Unicode code points before making a request", async () => {
