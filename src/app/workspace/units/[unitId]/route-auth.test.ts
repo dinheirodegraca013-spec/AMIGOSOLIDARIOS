@@ -1,6 +1,5 @@
 import { expect, it, vi } from "vitest";
 
-vi.mock("server-only", () => ({}));
 import ReceptionPage from "./reception/page";
 import ReferralsPage from "./referrals/page";
 import RequestsPage from "./requests/page";
