@@ -396,6 +396,36 @@ it("searches an existing beneficiary and posts only the selected id for check-in
   ).toBe(false);
 });
 
+it("does not announce check-in when a 2xx response body is invalid", async () => {
+  const defaultFetch = fetchMock.getMockImplementation();
+  if (!defaultFetch) throw new Error("Expected the reception fetch mock.");
+  fetchMock.mockImplementation(async (input, init) => {
+    if (
+      String(input).endsWith(`/api/units/${unitId}/reception`) &&
+      init?.method === "POST"
+    )
+      return Response.json({ ok: false }, { status: 201 });
+    return defaultFetch(input, init);
+  });
+  await render();
+  await selectBeneficiary();
+
+  const checkIn = [...container.querySelectorAll("button")].find(
+    (button) => button.textContent?.trim() === "Registrar check-in",
+  );
+  if (!checkIn) throw new Error("Ação de check-in ausente");
+  await act(async () => checkIn.click());
+
+  expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+    "Não foi possível confirmar o check-in",
+  );
+  expect(
+    container.querySelector<HTMLSelectElement>("#beneficiary-choice")?.value,
+  ).toBe(beneficiaryId);
+  expect(container.querySelector('a[href*="/queue?"]')).toBeNull();
+  expect(container.textContent).not.toContain("Check-in registrado.");
+});
+
 it("limpa pesquisa e seleção da recepção sem registrar check-in", async () => {
   await render();
   await selectBeneficiary();

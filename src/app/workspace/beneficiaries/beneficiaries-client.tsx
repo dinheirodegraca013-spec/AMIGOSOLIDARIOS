@@ -380,9 +380,14 @@ export function BeneficiariesClient() {
         );
         return;
       }
-      setCreatedBeneficiaryId(
-        parseCreatedBeneficiaryId(await readJson(response)) ?? "",
-      );
+      const createdId = parseCreatedBeneficiaryId(await readJson(response));
+      if (!createdId) {
+        setNotice(
+          "Não foi possível confirmar o cadastro. Seus dados foram mantidos; tente novamente.",
+        );
+        return;
+      }
+      setCreatedBeneficiaryId(createdId);
       setFullName("");
       setSocialName("");
       setSearchInput("");

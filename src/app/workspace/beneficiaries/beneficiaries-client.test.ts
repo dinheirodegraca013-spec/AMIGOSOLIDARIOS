@@ -230,17 +230,14 @@ describe("BeneficiariesClient", () => {
     ["missing id", { ok: true }],
     ["invalid id", { ok: true, id: "not-a-uuid" }],
     ["unsuccessful payload", { ok: false, id: firstPersonId }],
-  ])("does not create a reception link for %s", async (_label, body) => {
+  ])("keeps the draft and no reception link for %s", async (_label, body) => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(response(authorizedUnits))
       .mockResolvedValueOnce(
         response({ ok: true, beneficiaries: [], nextPage: null }),
       )
-      .mockResolvedValueOnce(response(body, 201))
-      .mockResolvedValueOnce(
-        response({ ok: true, beneficiaries: [], nextPage: null }),
-      );
+      .mockResolvedValueOnce(response(body, 201));
 
     await renderClient();
     const fullName = container.querySelector<HTMLInputElement>(
@@ -252,13 +249,17 @@ describe("BeneficiariesClient", () => {
       container.querySelector("form")?.requestSubmit();
     });
 
-    expect(container.textContent).toContain("Cadastro enviado.");
+    expect(fullName.value).toBe("Cadastro Sintético");
+    expect(container.textContent).toContain(
+      "Não foi possível confirmar o cadastro",
+    );
+    expect(container.textContent).not.toContain("Cadastro enviado.");
     expect(
       [...container.querySelectorAll("a")].some(
         (link) => link.textContent === "Prosseguir para recepção",
       ),
     ).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(
       fetchMock.mock.calls.filter(([, init]) => init?.method === "POST"),
     ).toHaveLength(1);

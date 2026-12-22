@@ -67,6 +67,13 @@ function parseBeneficiary(
     return null;
   return value.beneficiary as Beneficiary;
 }
+
+function parseCreatedVisitId(status: number, value: unknown): string | null {
+  if (status !== 201 || !object(value) || value.ok !== true) return null;
+  return typeof value.id === "string" && uuidPattern.test(value.id)
+    ? value.id.toLowerCase()
+    : null;
+}
 function parseVisits(value: unknown): VisitPage | null {
   if (
     !object(value) ||
@@ -267,14 +274,32 @@ export function ReceptionDesk({
     checkInRef.current = true;
     setBusy(true);
     setError("");
+    setCheckedInBeneficiaryId("");
     try {
       const response = await fetch(`/api/units/${unitId}/reception`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ beneficiaryId }),
       });
-      if (!response.ok)
+      if (response.status === 401 || response.status === 403) {
+        setBeneficiaries([]);
+        setSelectedId("");
+        setQuery("");
+        setFormId("");
+        setFormValues({});
+        setFormStatus("");
         throw new Error("Check-in não autorizado ou indisponível.");
+      }
+      const createdVisitId = parseCreatedVisitId(
+        response.status,
+        await response.json().catch(() => null),
+      );
+      if (!response.ok || !createdVisitId) {
+        setError(
+          "Não foi possível confirmar o check-in. Os dados foram mantidos.",
+        );
+        return;
+      }
       setCheckedInBeneficiaryId(beneficiaryId);
       setSelectedId("");
       setQuery("");
