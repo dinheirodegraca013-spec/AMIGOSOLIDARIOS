@@ -790,15 +790,17 @@
       "name": "Inteligência artificial gerencial",
       "status": "PLANNED",
       "code_state": "governance_navigation_verified_ai_disabled",
-      "evidence": "M35 governance sections navigation now has focused coverage (3/3), including no API calls; search and disabled-generation behavior remain covered. AI and data sources remain disconnected; UI demo only.",
+      "evidence": "M35 governance sections navigation has focused coverage (3/3). Browser E2E filters/clears a synthetic report example and confirms generation remains disabled; zero API calls. AI and data sources remain disconnected; UI demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m35",
         "source": "src/app/prototype/module-screens/m35.tsx",
-        "verification": "M35 focused 3/3; Biome and diff-check PASS; prototype only; AI/API disabled; no persistence; not homologated",
+        "verification": "M35 focused 3/3; browser E2E search/clear and disabled-generation PASS; Biome and diff-check PASS; prototype only; AI/API disabled; no persistence; not homologated",
         "interaction_review": "GOVERNANCE_NAVIGATION_TEST_PASS",
         "interaction_verified_at": "2026-12-22T05:23:31Z",
-        "interaction_scope": "local navigation across governance sections; no AI, API, source connection or persistent data"
+        "interaction_scope": "local navigation and synthetic report search/clear; generation disabled; no AI, API, source connection or persistent data",
+        "browser_e2e": "PASS: search returns one synthetic report; clear restores three; generate action disabled; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:04:59Z"
       }
     },
     {
@@ -806,15 +808,17 @@
       "name": "Currículos e empregabilidade",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "M36 remains a proposed, unapproved module. Added an isolated local draft preview for the six candidate fields (education, training, interest, experience, availability, courses), with clear action and no submission, API, storage, upload or external sharing; focused tests 5/5.",
+      "evidence": "M36 remains a proposed, unapproved module. Isolated local draft preview covers six candidate fields with clear action; browser E2E verifies edit and clear, with no submit/API/storage/upload/sharing; focused tests 5/5.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m36",
         "source": "src/app/prototype/module-screens/m36.tsx",
-        "verification": "M36 focused 5/5; Biome, TypeScript and diff-check PASS; prototype only; no API/persistence; proposal not approved",
+        "verification": "M36 focused 5/5; browser E2E preview/clear PASS; Biome, TypeScript and diff-check PASS; prototype only; no API/persistence; proposal not approved",
         "interaction_review": "LOCAL_CANDIDATE_DRAFT_PREVIEW_PASS",
         "interaction_verified_at": "2026-12-22T05:23:31Z",
-        "interaction_scope": "six proposed curriculum fields; synthetic-only local preview and clear; no submit, upload, storage, API or sharing"
+        "interaction_scope": "six proposed curriculum fields; synthetic-only local preview and clear; no submit, upload, storage, API or sharing",
+        "browser_e2e": "PASS: fill education draft, preview, clear; all six fields reset; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:04:59Z"
       }
     },
     {

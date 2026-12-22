@@ -294,6 +294,44 @@ try {
     .waitFor();
   assert.deepEqual(apiRequests, [], "M17 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m35`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("#m35-report-search").fill("DEMO-ANALISE-02");
+  await page
+    .locator("tbody")
+    .getByText("DEMO-ANALISE-02", { exact: true })
+    .waitFor();
+  assert.equal(await page.locator("tbody tr").count(), 1);
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Gerar análise · desativado" })
+      .isDisabled(),
+    true,
+  );
+  await page.getByRole("button", { name: "Limpar busca" }).click();
+  assert.equal(await page.locator("tbody tr").count(), 3);
+  assert.deepEqual(apiRequests, [], "M35 não deve chamar APIs");
+
+  await page.goto(`http://127.0.0.1:${port}/prototype/m36`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: "Rascunho curricular (proposta)" })
+    .click();
+  await page.locator("#m36-draft-education").fill("Curso fictício E2E");
+  const m36Preview = page.getByRole("region", {
+    name: "Prévia local — proposta não aprovada",
+  });
+  await m36Preview.getByText("Curso fictício E2E", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Limpar rascunho fictício" }).click();
+  assert.equal(
+    await m36Preview.getByText("Não preenchido", { exact: true }).count(),
+    6,
+  );
+  assert.equal(await page.locator("#m36-draft-education").inputValue(), "");
+  assert.deepEqual(apiRequests, [], "M36 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });

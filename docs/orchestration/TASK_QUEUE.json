@@ -2123,6 +2123,23 @@
       "commit": null,
       "pr": "Draft PR #5",
       "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome and git diff --check PASS; zero /api requests."
+    },
+    {
+      "id": "SIGS-M35-M36-BROWSER-DRAFT-E2E-001",
+      "module": "M35 governance reports and M36 candidate curriculum",
+      "requirement": "prove safe synthetic report search and local curriculum draft interactions in a real browser",
+      "priority": "P2",
+      "owner": "m35_m36_browser_forms",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/e2e/prototype-keyboard.mjs"
+      ],
+      "acceptance": "M35 search/clear returns expected synthetic rows and generation stays disabled; M36 local draft preview/clear resets all six fields; no /api request occurs",
+      "evidence": "Playwright browser smoke exercised M35 synthetic search/clear and disabled generation plus M36 six-field local draft preview and clear. No AI, submit, upload, sharing, API or persistence enabled.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome and git diff --check PASS; zero /api requests."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2547,6 +2564,32 @@
     "ci_run_number": null,
     "ci_state": "pending checkpoint publication",
     "head_before_increment": "0687afa8fbf340346a561789c12be22b452ac5ae",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m35_m36_browser_e2e": {
+    "observed_at": "2026-12-22T06:04:59Z",
+    "queue_count": 108,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 83,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M35-M36-BROWSER-DRAFT-E2E-001"
+    ],
+    "scope": "M35 synthetic report search/clear and disabled generation; M36 six-field local draft preview/clear; zero API requests",
+    "subagents_started": 1,
+    "peak_simultaneous": 1,
+    "productive_changes": 1,
+    "ci_run": null,
+    "ci_run_number": null,
+    "ci_state": "pending checkpoint publication",
+    "head_before_increment": "b40fc32ee3100af236bfe35f899396857856e7bb",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

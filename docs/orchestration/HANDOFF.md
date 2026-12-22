@@ -492,3 +492,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - No operational rules changed: M16 does not assign teams; M17 does not dispatch trips, query GPS or persist data.
 - Local smoke, `node --check`, Biome and `git diff --check` passed. No maturity change.
 - M06 checkpoint `0687afa` passed CI #331 in all four jobs; M16/M17 await a new checkpoint.
+
+## Checkpoint — 2026-12-22 — M35/M36 browser interactions
+
+- M35 browser E2E searches and clears a synthetic report, verifies expected row counts and that analysis generation remains disabled. M36 fills the education draft field, verifies the six-field local preview and clear/reset behavior.
+- Full Playwright smoke passed with zero `/api/` calls; Node syntax, Biome and diff-check passed. AI, upload, sharing, persistence and candidate approval remain disabled.
+- No maturity change. The M16/M17 checkpoint is published; this M35/M36 browser increment awaits publication.
