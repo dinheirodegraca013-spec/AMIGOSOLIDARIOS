@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:21:25.299Z",
+  "updated_at": "2026-12-22T04:29:04.790Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -248,15 +248,15 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "closed_request_candidate_event_serialization_two_session_race_ci_206",
-      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval. Actual request form-field preview passed focused verification and CI #235; UI remains a candidate and grants/RLS and hosted operational persistence remain closed.",
+      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval. Actual request form-field preview passed focused verification and CI #235; UI remains a candidate and grants/RLS and hosted operational persistence remain closed. M07 local status simulation now clears the open detail when a new status no longer matches the active filter; the live message remains visible. Focused Vitest 4/4; Biome and diff-check PASS; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
         "source": "src/app/prototype/module-screens/m07.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M07 focused Vitest 4/4; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:29:04.790Z",
+        "interaction_scope": "simulação sintética de estado; detalhe obsoleto limpo ao sair do filtro; aviso aria-live permanece visível; sem API/persistência"
       },
       "latest_verified_candidate": {
         "frontend": "Internal M07 page dynamically previews allowed F01–F08 fields and marks the server-generated date; it does not prefill beneficiary data. Candidate form remains gated.",
@@ -286,6 +286,11 @@
         "maturity": "candidate UI only; no operational grant or persistence",
         "no_permission_change": true,
         "no_hosted_database_change": true
+      },
+      "latest_interaction_candidate": {
+        "observed_at": "2026-12-22T04:29:04.790Z",
+        "change": "Ao avançar estado simulado fora do filtro ativo, o detalhe obsoleto é limpo e a mensagem acessível permanece visível.",
+        "verification": "M07 focused Vitest 4/4; Biome e diff-check PASS; somente sessão local sintética; sem API/persistência."
       }
     },
     {

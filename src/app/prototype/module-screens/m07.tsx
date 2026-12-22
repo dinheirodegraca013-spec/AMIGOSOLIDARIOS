@@ -91,6 +91,9 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
           : record,
       ),
     );
+    if (statusFilter !== "all" && nextStatus !== statusFilter) {
+      setSelectedId(null);
+    }
     setNotice(
       "Estado candidato avançado somente nesta sessão. Nenhuma solicitação real foi atualizada.",
     );
@@ -319,18 +322,18 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Avançar estado candidato (simulação local)
               </button>
-              {notice && (
-                <p
-                  aria-live="polite"
-                  className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
-                >
-                  {notice}
-                </p>
-              )}
             </>
           ) : (
             <p className="mt-4 text-sm text-slate-600">
               Selecione um protocolo demonstrativo para abrir seu detalhe.
+            </p>
+          )}
+          {notice && (
+            <p
+              aria-live="polite"
+              className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+            >
+              {notice}
             </p>
           )}
         </aside>
