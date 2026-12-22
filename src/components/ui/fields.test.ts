@@ -74,3 +74,32 @@ it("supports small sizing and appends caller classes", () => {
   expect(input?.className).toContain("mt-2 max-w-sm");
   expect(input?.className).not.toContain("py-2");
 });
+
+it("exposes a consistent accessible invalid state across text and select fields", () => {
+  act(() =>
+    root.render(
+      createElement(
+        "div",
+        null,
+        createElement(TextInput, {
+          "aria-invalid": true,
+          "aria-describedby": "name-error",
+        }),
+        createElement(TextArea, { "aria-invalid": "grammar" }),
+        createElement(Select, { "aria-invalid": "false" }),
+      ),
+    ),
+  );
+
+  const input = container.querySelector("input");
+  const textarea = container.querySelector("textarea");
+  const select = container.querySelector("select");
+  expect(input?.getAttribute("aria-invalid")).toBe("true");
+  expect(input?.getAttribute("aria-describedby")).toBe("name-error");
+  expect(input?.className).toContain("border-rose-700");
+  expect(input?.className).toContain("focus-visible:ring-rose-700");
+  expect(textarea?.getAttribute("aria-invalid")).toBe("grammar");
+  expect(textarea?.className).toContain("border-rose-700");
+  expect(select?.getAttribute("aria-invalid")).toBe("false");
+  expect(select?.className).not.toContain("border-rose-700");
+});

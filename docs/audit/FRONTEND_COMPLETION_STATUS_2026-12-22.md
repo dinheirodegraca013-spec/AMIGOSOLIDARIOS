@@ -76,3 +76,11 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - 11 runners E2E passaram: teclado/responsividade M01–M37; interações M03–M37; axe em 40/40 URLs, zero violações. Nenhuma chamada de API foi feita pelos fluxos de protótipo.
 - npm test: 1.429 Vitest e 43 Node aprovados. npm run lint: 355 arquivos aprovados. Isso valida o pacote local no snapshot do head remoto; a confirmação final do CI depende do novo checkpoint remoto.
 - Maturidade e aceite final não mudam; telas demonstrativas não comprovam persistência nem jornada operacional hospedada.
+
+
+### Estado inválido dos campos compartilhados — 22/12/2026
+
+- `TextInput`, `TextArea` e `Select` preservam `aria-invalid` e exibem borda/foco de erro para `true`, `grammar` e `spelling`; `false` não ativa o estilo.
+- `src/components/ui/fields.test.ts`: 3/3; typecheck, Biome e build aprovados.
+- O aceite visual global segue pendente; esta alteração não muda maturidade funcional nem comprova persistência.
+- CI #361 no checkpoint anterior passou; esta revisão de campos aguarda seu próprio CI.
