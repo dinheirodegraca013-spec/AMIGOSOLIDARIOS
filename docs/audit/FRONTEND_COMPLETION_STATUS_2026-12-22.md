@@ -127,3 +127,10 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 
 - `FRONTEND_COMPLETION_MATRIX.csv` registra um cenário de interação no navegador para cada um dos 37 módulos. M06 é exercitado por dois runners; M10 inclui busca e limpeza.
 - CI #367 (`51162257671`) passou: shards de módulos, keyboard/rotas, axe e headers/CSP. Cobertura automatizada não equivale a aceite institucional nem comprova persistência operacional.
+
+
+### Keyboard accessibility expansion — 22/12/2026
+
+- The mobile keyboard runner now traverses every visible, enabled focusable control in the initial state of each M01–M37 module: **416 distinct controls**. It checks accessible names, visible focus, unique DOM targets, and no focus entering the Next.js portal.
+- The Chromium date input on M09 allows a bounded repeat while Tab moves through its internal date segments; other controls must advance focus. Responsive checks remain 375, 768, and 1440 px with zero API calls.
+- Local production-build E2E passed across all 37 modules; CI #383 passed all four jobs. This adds initial-screen tab-order evidence; it does not prove manual screen-reader, contrast, every modal state, operational workflows, or final technical acceptance.
