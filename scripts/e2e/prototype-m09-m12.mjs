@@ -54,6 +54,19 @@ try {
     })
     .waitFor();
 
+  await page.goto(`${base}/prototype/m10`, { waitUntil: "networkidle" });
+  const followUpSummary = page.locator('[aria-live="polite"]').first();
+  await page.getByLabel("Pesquisar exemplos").fill("SOL-EXEMPLO-01");
+  assert.match(
+    await followUpSummary.textContent(),
+    /^1 de 2 exemplos visíveis$/,
+  );
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  assert.match(
+    await followUpSummary.textContent(),
+    /^2 de 2 exemplos visíveis$/,
+  );
+
   await page.goto(`${base}/prototype/m11`, { waitUntil: "networkidle" });
   const agendaSummary = page.locator('[aria-live="polite"]');
   await page.locator("#m11-service-filter").selectOption({
@@ -94,7 +107,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M09 registra atendimento local; M11 filtra serviço/unidade/profissional e alterna lista/mês/dia; M12 mantém gate clínico; zero API; zero page errors\n",
+    "PASS M09 registra atendimento local; M10 pesquisa e limpa acompanhamentos fictícios; M11 filtra e alterna período/visualização; M12 mantém gate clínico; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

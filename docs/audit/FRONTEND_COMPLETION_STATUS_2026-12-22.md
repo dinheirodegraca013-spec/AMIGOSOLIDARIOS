@@ -114,3 +114,10 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - Estados registrados: 539 `PARTIAL`, 107 `BLOCKED`, 0 `VERIFIED`. A contagem não representa percentual de conclusão; `VERIFIED` permanece vazio até a evidência e o aceite correspondente existirem.
 - Foram removidas duas duplicatas exatas em M05 e corrigidas as 39 referências ao arquivo M05 inexistente. A reimportação CSV confirmou 646 linhas e 37 módulos.
 - Limitações: critérios bloqueados por regra/permissão institucional permanecem separados; protótipos sintéticos não comprovam integração persistida nem aceite global.
+
+
+### Busca e limpeza E2E M10 — 22/12/2026
+
+- O runner `scripts/e2e/prototype-m09-m12.mjs` verifica busca pelo acompanhamento sintético `SOL-EXEMPLO-01` (1 de 2) e limpeza que restaura 2 de 2 registros.
+- Runner dev passou, com zero chamadas de API e zero erros de página; `node --check` e Biome aprovados.
+- A execução integral subsequente no CI do próximo checkpoint confirmará o cenário. M10 permanece demonstrativo; regras de SLA e propriedade dos dados seguem pendentes.
