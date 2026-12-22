@@ -197,7 +197,9 @@ try {
     .locator("tbody")
     .getByText("CATEGORIA-DEMO-E2E-01", { exact: false })
     .waitFor();
-  await page.getByRole("button", { name: "Editar rascunho local" }).click();
+  await page
+    .getByRole("button", { name: "Editar rascunho local", exact: true })
+    .click();
   assert.equal(
     await page.locator("#m02-label").inputValue(),
     "CATEGORIA-DEMO-E2E-01",
@@ -209,6 +211,38 @@ try {
     .getByText("CATEGORIA-DEMO-E2E-02", { exact: false })
     .waitFor();
   assert.deepEqual(apiRequests, [], "M02 não deve chamar APIs");
+
+  await page.goto(`http://127.0.0.1:${port}/prototype/m18`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("#m18-draft-identifier").fill("VEICULO-DEMO-E2E01");
+  await page.getByRole("button", { name: "Adicionar exemplo local" }).click();
+  await page
+    .locator("aside")
+    .getByText("VEICULO-DEMO-E2E01", { exact: false })
+    .waitFor();
+  await page
+    .getByRole("button", { name: "Editar rascunho local", exact: true })
+    .click();
+  assert.equal(
+    await page.locator("#m18-draft-identifier").inputValue(),
+    "VEICULO-DEMO-E2E01",
+  );
+  await page.getByRole("button", { name: "Cancelar edição" }).click();
+  assert.match(
+    (await page.locator("aside").textContent()) ?? "",
+    /VEICULO-DEMO-E2E01/,
+  );
+  await page
+    .getByRole("button", { name: "Editar rascunho local", exact: true })
+    .click();
+  await page.locator("#m18-draft-make").fill("Marca E2E alterada");
+  await page.getByRole("button", { name: "Salvar edição local" }).click();
+  assert.match(
+    (await page.locator("aside").textContent()) ?? "",
+    /Marca E2E alterada/,
+  );
+  assert.deepEqual(apiRequests, [], "M18 não deve chamar APIs");
 
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",

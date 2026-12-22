@@ -463,3 +463,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Verification reported by delegated validator: Vitest 134 files / 1415 tests, Biome and `git diff --check` PASS. Independent static review PASS.
 - Queue: 102 tasks, 77 technically accepted, 14 DONE, 9 BLOCKED, 1 INTEGRATION, 1 BACKLOG, 0 READY. One M01–M05 delegation was rejected by the platform usage limit; the remaining independent validations completed.
 - Maturity unchanged; no hosted database or Production changes. Continue by identifying a concrete local task not covered by existing criteria rather than promoting blocked integration work.
+
+## Checkpoint — 2026-12-22 — M18 browser validation
+
+- Browser smoke now exercises M18 synthetic draft creation, edit prefill, cancellation and save; it asserts no API requests. The first test attempts exposed invalid/ambiguous Playwright selectors, which were corrected; final smoke passed across M01–M37 and M24 keyboard checks.
+- `node --check`, Biome for the E2E script and `git diff --check` PASS. CI #327 for the previous M18 implementation checkpoint passed all jobs.
+- M03 contract follow-up independently confirmed 24/24 focused tests and Biome/diff-check PASS; no code change was needed.
+- Maturity remains unchanged. No hosted database, Production, permissions or real data changed.

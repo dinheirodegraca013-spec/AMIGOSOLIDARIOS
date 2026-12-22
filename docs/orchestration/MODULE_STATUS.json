@@ -490,15 +490,15 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests, Biome and diff-check PASS. Demo only; no API, persistence or homologation.",
+      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests; browser smoke verifies M18 create/edit/cancel/save with zero API requests; Node syntax, Biome and diff-check PASS. CI #327 SUCCESS. Demo only; no API, persistence or homologation.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
-        "verification": "Vitest 134 files/1415 tests PASS; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "LOCAL_DRAFT_EDIT_TEST_PASS",
-        "interaction_verified_at": "2026-12-22",
-        "interaction_scope": "synthetic local vehicle draft reopen/edit/cancel/save and duplicate validation; examples unchanged; no API/persistence"
+        "verification": "Vitest 134 files/1415 tests PASS; browser smoke M18 create/edit/cancel/save PASS with zero API requests; Node syntax, Biome, diff-check and CI #327 PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "LOCAL_DRAFT_EDIT_BROWSER_E2E_PASS",
+        "interaction_verified_at": "2026-12-22T05:09:53Z",
+        "interaction_scope": "synthetic local vehicle draft create/reopen/edit/cancel/save and duplicate validation; examples unchanged; no API/persistence"
       },
       "evidence_history": [
         {
@@ -507,7 +507,7 @@
         },
         {
           "observed_at": "2026-12-22",
-          "evidence": "Local synthetic vehicle draft reopen/edit/cancel/save validated. Full Vitest 134 files/1415 tests, Biome and diff-check PASS; independent static review PASS. No API/persistence and no maturity change."
+          "evidence": "Local synthetic vehicle draft reopen/edit/cancel/save validated. Full Vitest 134 files/1415 tests; browser smoke M18 E2E with zero API requests; Node syntax, Biome and diff-check PASS; independent review and CI #327 PASS. No API/persistence and no maturity change."
         }
       ]
     },

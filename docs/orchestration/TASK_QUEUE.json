@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T05:01:31Z",
+  "updated_at": "2026-12-22T05:09:53Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -2029,13 +2029,14 @@
       "depends_on": [],
       "files": [
         "src/app/prototype/module-screens/m18.tsx",
-        "src/app/prototype/module-screens/m18.test.ts"
+        "src/app/prototype/module-screens/m18.test.ts",
+        "scripts/e2e/prototype-keyboard.mjs"
       ],
       "acceptance": "only the local draft is edited; cancellation preserves its saved values; duplicate synthetic identifiers are rejected; no API, hosted persistence or operational claims are added",
-      "evidence": "Local synthetic draft can be reopened, edited and cancelled; original examples remain read-only. Independent static review found no actionable issue.",
+      "evidence": "Local synthetic draft can be reopened, edited and cancelled; original examples remain read-only. Independent static review found no actionable issue. Browser smoke verified create, cancel, edit and save with zero API requests; CI #327 passed all jobs for the M18 implementation checkpoint.",
       "commit": null,
       "pr": "Draft PR #5",
-      "tests": "Vitest 134 files / 1415 tests PASS; Biome PASS; git diff --check PASS. No API or persistence."
+      "tests": "Vitest 134 files / 1415 tests PASS; browser smoke M01–M37 including M18 create/edit/cancel/save PASS; Node syntax, Biome and git diff --check PASS; CI #327 SUCCESS. No API or persistence."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2376,6 +2377,10 @@
       "SIGS-M18-LOCAL-DRAFT-EDIT-001"
     ],
     "parallel_agents": "M18 validation and independent static review completed; one M01-M05 delegation was rejected by platform usage limit",
+    "ci_run": "50977533781",
+    "ci_run_number": 327,
+    "ci_state": "SUCCESS",
+    "head": "ed88abdbaf1f679bae040959d88edf1e6eda4488",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false
