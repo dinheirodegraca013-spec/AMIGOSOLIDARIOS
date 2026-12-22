@@ -71,3 +71,22 @@ it("supports small size while retaining the 10-unit minimum height", () => {
   expect(button?.className).toContain("px-4");
   expect(button?.className).not.toContain("py-2");
 });
+
+it("custom variant preserves caller classes without adding size or color classes", () => {
+  act(() =>
+    root.render(
+      createElement(
+        Button,
+        { variant: "custom", className: "min-h-9 border-slate-300" },
+        "Custom",
+      ),
+    ),
+  );
+
+  const button = container.querySelector("button");
+  expect(button?.className).toContain("min-h-9");
+  expect(button?.className).toContain("border-slate-300");
+  expect(button?.className).toContain("focus-visible:ring-2");
+  expect(button?.className).not.toContain("min-h-11");
+  expect(button?.className).not.toContain("bg-emerald-800");
+});
