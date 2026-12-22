@@ -167,6 +167,9 @@ jobs:
       - name: Verify M24 prototype keyboard interaction
         run: npm run test:e2e:prototype-keyboard
 
+      - name: Verify M13–M15 prototype interactions
+        run: npm run test:e2e:prototype-m13-m15
+
       - name: Set up Supabase CLI 3.5.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
         with:
@@ -545,5 +548,6 @@ jobs:
           if [[ -d "$bundle_dir/supabase" ]]; then
             supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
           fi
+
 
 

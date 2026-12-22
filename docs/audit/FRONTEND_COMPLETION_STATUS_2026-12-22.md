@@ -13,7 +13,7 @@
 | Controls have accessible names | 37/37 (100%) | Name smoke only; not a full WCAG audit |
 | No horizontal overflow at 375 px | 37/37 (100%) | One mobile viewport; tablet/desktop not measured here |
 | Module-focused test files present | 37/37 (100%) | Presence is not proof of complete behavior |
-| Module-specific Playwright scenarios | 16/37 (43.2%) | M01, M02, M04, M06–M08, M10–M11, M16–M20, M24, M35–M36 |
+| Module-specific Playwright scenarios | 19/37 (51.4%) | M01–M04, M06–M08, M10–M11, M13–M20, M24, M35–M36 |
 | Full Vitest and Node suites | 1,417 Vitest + 43 Node passed | CI #336 all four jobs passed |
 | Prototype screens with real API/persistence | 0/37 | Prototype-only boundary; operational workspace surfaces are outside this denominator |
 | Overall frontend completion / acceptance | Not calculated | A requirement-by-requirement acceptance denominator is still incomplete; no percentage inferred |
@@ -22,7 +22,7 @@ The module-by-module surface, form status, test path, browser scenario coverage,
 
 ### Limits and next work
 
-The smoke proves route access, headings, demo disclaimers, control names and a 375 px layout. It does not prove complete workflows, all form acceptance criteria, full accessibility conformance, operational integration, permission behavior or technical acceptance. Local synthetic drafts are not presented as persisted records. Remaining gaps are tracked per module in the CSV; institution-dependent clinical, scheduling, inventory, notification, reporting and operational rules remain gated where noted.
+The 19 module-specific scenarios cover local synthetic interactions; the broad smoke also proves route access, headings, demo disclaimers, control names and a 375 px layout. New local validation for M13–M15 is in `scripts/e2e/prototype-m13-m15.mjs`: select F06 and show its fields, filter M14 to home care, and search/clear M15. Its E2E command and lint passed locally; it is not yet covered by CI. These checks do not prove complete workflows, all form acceptance criteria, full accessibility conformance, operational integration, permission behavior or technical acceptance. Local synthetic drafts are not presented as persisted records. Remaining gaps are tracked per module in the CSV; institution-dependent clinical, scheduling, inventory, notification, reporting and operational rules remain gated where noted.
 
 Production and hosted Supabase were not changed. PR #5 remains draft/open and was not merged.
 

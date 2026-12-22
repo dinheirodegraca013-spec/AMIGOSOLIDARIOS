@@ -324,10 +324,10 @@
       "375px_without_horizontal_overflow": {"passed": 37, "total": 37, "percent": 100},
       "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
       "module_specific_browser_scenarios": {
-        "covered": 16,
+        "covered": 19,
         "total": 37,
-        "percent": 43.2,
-        "modules": ["M01", "M02", "M04", "M06", "M07", "M08", "M10", "M11", "M16", "M17", "M18", "M19", "M20", "M24", "M35", "M36"]
+        "percent": 51.4,
+        "modules": ["M01", "M02", "M03", "M04", "M06", "M07", "M08", "M10", "M11", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M24", "M35", "M36"]
       },
       "vitest": {"passed": 1417, "files": 134},
       "node_tests": {"passed": 43},
@@ -345,6 +345,16 @@
       "Prototype UI evidence is separate from real API/persistence integration and institutional acceptance.",
       "M36 and M37 are proposed SIGS 2.2 candidates, not part of the 35-module SIGS 2.1 approved scope."
     ],
+    "working_tree_validation": {
+      "branch": "codex/sigs-fe-matrix-20261222",
+      "commit": null,
+      "browser_scenarios_added": {"modules": ["M13", "M14", "M15"], "total": 3},
+      "command": "npm run test:e2e:prototype-m13-m15",
+      "result": "passed locally; CI pending",
+      "lint": "npm run lint passed locally",
+      "api_requests_observed": 0,
+      "page_errors_observed": 0
+    },
     "matrix": "docs/audit/FRONTEND_COMPLETION_MATRIX.csv",
     "report": "docs/audit/FRONTEND_COMPLETION_STATUS_2026-12-22.md",
     "production_modified": false,
