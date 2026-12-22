@@ -83,7 +83,7 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - `TextInput`, `TextArea` e `Select` preservam `aria-invalid` e exibem borda/foco de erro para `true`, `grammar` e `spelling`; `false` não ativa o estilo.
 - `src/components/ui/fields.test.ts`: 3/3; typecheck, Biome e build aprovados.
 - O aceite visual global segue pendente; esta alteração não muda maturidade funcional nem comprova persistência.
-- CI #362 (run 51153717031) passou para a revisão de campos; o runner M11 descrito abaixo aguarda CI do novo checkpoint.
+- CI #362 (run 51153717031) passou para a revisão de campos. O checkpoint M11 abaixo foi enviado e o CI #363 está em andamento.
 
 
 ### E2E sintético de filtros M11 — 22/12/2026
@@ -91,3 +91,11 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - O runner `scripts/e2e/prototype-m09-m12.mjs` agora escolhe serviço, unidade e profissional fictícios, verifica visualização Lista/Mês/Dia, contagem de 2 resultados no mês e zero no dia.
 - Execução focal local: PASS; sem chamadas `/api/` e sem erros de página nos protótipos M09/M11/M12.
 - É evidência de interação sintética; agenda real, persistência e aceite funcional continuam pendentes. O novo checkpoint aguarda CI.
+
+
+### Uso de controles compartilhados no formulário M05 — 22/12/2026
+
+- A recepção demonstrativa agora usa `Button`, `TextInput` e `Select` do design system compartilhado.
+- `m05-reception-demo.test.ts`: 8/8 testes; Biome aprovado no componente alterado.
+- Isso reduz variação nesta tela; não comprova aceite global do design system nem operação persistida.
+- O novo checkpoint precisa de confirmação no CI.
