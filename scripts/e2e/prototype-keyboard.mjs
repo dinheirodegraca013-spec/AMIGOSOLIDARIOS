@@ -110,6 +110,32 @@ try {
   await page.keyboard.press("Space");
   assert.equal(await calendarButton.getAttribute("aria-pressed"), "true");
 
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`http://127.0.0.1:${port}/prototype/m11`, {
+    waitUntil: "networkidle",
+  });
+  await page.getByRole("button", { name: "Dia", exact: true }).click();
+  await page
+    .getByText("Dia 14 de dezembro de 2026", { exact: false })
+    .waitFor();
+  await page.getByRole("button", { name: "Mês", exact: true }).click();
+  await page.getByText("Mês dezembro de 2026", { exact: false }).waitFor();
+  await page.getByRole("button", { name: "Próximo mês" }).click();
+  await page.getByText("Mês janeiro de 2027", { exact: false }).waitFor();
+  await page.getByRole("button", { name: "Semana", exact: true }).click();
+  await page
+    .getByText("Semana 28/12/2026 a 03/01/2027", { exact: false })
+    .waitFor();
+  const m11Layout = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+  }));
+  assert.ok(
+    m11Layout.documentWidth <= m11Layout.viewportWidth + 1,
+    `M11 excede o viewport de 375px: ${JSON.stringify(m11Layout)}`,
+  );
+  assert.deepEqual(apiRequests, [], "M11 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });

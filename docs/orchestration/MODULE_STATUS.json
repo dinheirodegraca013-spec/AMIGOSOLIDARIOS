@@ -47,7 +47,7 @@
       },
       {
         "id": "M11",
-        "state": "Synthetic agenda now has day/week/month views, period navigation and Monday-aligned monthly layout; M11 focused suite 7/7, Biome and diff-check passed at commit 651099ec. Demonstration only; no booking/API/persistence; no acceptance or clinical rules inferred."
+        "state": "Synthetic agenda now has day/week/month views, period navigation and Monday-aligned monthly layout; M11 focused suite 7/7 and browser E2E at 375px passed at commit 651099ec; no overflow or API calls. Demonstration only; no booking/API/persistence; no acceptance or clinical rules inferred."
       },
       {
         "id": "M14",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:00:55Z",
+  "updated_at": "2026-12-22T04:05:56Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -138,12 +138,12 @@
         "source": "src/app/prototype/module-screens/m02.tsx",
         "verification": "M11 focused Vitest 7/7; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-22T04:00:55Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; não operacional",
+        "interaction_verified_at": "2026-12-22T04:05:56Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; browser E2E a 375px; não operacional",
         "latest_interaction_candidate": {
-          "observed_at": "2026-12-22T04:00:55Z",
+          "observed_at": "2026-12-22T04:05:56Z",
           "change": "visualização sintética por dia, semana e mês; navegação por período, alinhamento mensal de segunda-feira e semana alinhada ao trocar do mês",
-          "verification": "M11 focused Vitest 7/7; Biome and diff-check PASS; CI #316 queued at commit 651099ec30bd13f686e740a5c2a10458762235f3; sem reserva ou persistência"
+          "verification": "M11 focused Vitest 7/7; prototype keyboard E2E at 375px (M01-M37 routes, no overflow/API, keyboard M24); Biome, Node syntax and diff-check PASS; CI #317 in progress; sem reserva ou persistência"
         }
       },
       "latest_interaction_candidate": {
