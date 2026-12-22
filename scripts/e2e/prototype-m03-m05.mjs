@@ -60,6 +60,24 @@ try {
     .getByRole("button", { name: "Selecionar cadastro FICTÍCIO-004" })
     .waitFor();
 
+  await page.goto(`${base}/prototype/m04`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Nova simulação" }).click();
+  await page.getByLabel("Origem inicial").selectOption("Evento comunitário");
+  await page.getByLabel("Origem da visita").selectOption("Escolas");
+  await page.getByLabel("Origem da solicitação").selectOption("Procura espontânea");
+  await page.getByLabel("Origem do encaminhamento recebido").selectOption("Unidades de saúde");
+  await page.getByRole("button", { name: "Registrar exemplo local" }).click();
+  await page.getByText("Origem inicial: Evento comunitário", { exact: true }).waitFor();
+  await page.getByText("Origem da visita: Escolas", { exact: true }).waitFor();
+  await page.getByText("Origem da solicitação: Procura espontânea", { exact: true }).waitFor();
+  await page.getByText("Origem do encaminhamento recebido: Unidades de saúde", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Nova simulação" }).click();
+  assert.equal(
+    await page.getByText("Origem inicial: Evento comunitário", { exact: true }).count(),
+    0,
+    "Abrir nova simulação deve limpar o registro anterior",
+  );
+
   await page.goto(`${base}/prototype/m05`, { waitUntil: "networkidle" });
   await page
     .getByRole("button", { name: "Pessoa demonstrativa A DEMO-A" })
@@ -108,7 +126,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M03 rascunho sintético; M05 protocolo local; M06 filtros combinados/limpeza; zero API; zero page errors\n",
+    "PASS M03 rascunho; M04 origem simulada/limpeza; M05 protocolo; M06 filtros/limpeza; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();
