@@ -138,6 +138,17 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
     if (!name || !code || !form) throw new Error("Unit form missing");
     act(() => {
       setInput(name, "Unidade sintética");
+      setInput(code, "código inválido");
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "formato DEMO-NORTE-01",
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
+
+    act(() => {
       setInput(code, "DEMO-NORTE-01");
       form.dispatchEvent(
         new Event("submit", { bubbles: true, cancelable: true }),

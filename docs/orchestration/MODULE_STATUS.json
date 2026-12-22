@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:14:18Z",
+  "updated_at": "2026-12-22T04:21:25.299Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -109,20 +109,24 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
-      "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only.",
+      "evidence": "M01 invalid synthetic unit-code submission now has focused coverage: accessible format error and no extra unit row; M01 test 4/4, Biome and diff-check PASS. Demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
         "source": "src/app/prototype/module-screens/m01.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
-        "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only."
+        "verification": "M01 focused Vitest 4/4; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T04:21:25.299Z",
+        "interaction_scope": "validação local de código inválido; erro acessível e nenhuma unidade criada; demonstração sintética, sem integração"
       },
       "evidence_history": [
         {
           "observed_at": "2026-12-17T07:49:51Z",
           "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes a dangling aria-controls reference. Demo only; no operational capability added."
+        },
+        {
+          "observed_at": "2026-12-22T04:21:25.299Z",
+          "evidence": "M01 invalid synthetic unit-code submission now has focused coverage: accessible format error and no extra unit row; M01 test 4/4, Biome and diff-check PASS. Demo only; no API/persistence."
         }
       ]
     },
