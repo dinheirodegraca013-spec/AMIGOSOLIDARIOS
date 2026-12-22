@@ -87,6 +87,22 @@ try {
   await calendarButton.focus();
   await page.keyboard.press("Space");
   assert.equal(await calendarButton.getAttribute("aria-pressed"), "true");
+
+  await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
+    waitUntil: "networkidle",
+  });
+  await page.getByRole("button", { name: "Nova simulação" }).click();
+  await page
+    .locator("#m04-referral-select")
+    .selectOption("Instituição parceira");
+  await page.locator("#m04-referral-reference").fill("referência inválida");
+  await page.getByRole("button", { name: "Registrar exemplo local" }).click();
+  await page.getByRole("alert").getByText("REF-DEMO-001").waitFor();
+  assert.equal(await page.locator("#m04-simulated-entry").count(), 0);
+
+  await page.locator("#m04-referral-reference").fill("ref-demo-ab12");
+  await page.getByRole("button", { name: "Registrar exemplo local" }).click();
+  await page.getByText("Referência: REF-DEMO-AB12", { exact: true }).waitFor();
   assert.deepEqual(apiRequests, [], "O teste não deve chamar APIs");
 
   for (let number = 1; number <= 37; number += 1) {
