@@ -319,7 +319,7 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       )}
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Protótipo visual somente. A navegação é local; não há coleta, API,
         persistência, acesso a prontuário ou agendamento. Todos os campos e
         fluxos são candidatos até homologação profissional e institucional.

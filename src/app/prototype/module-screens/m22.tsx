@@ -325,7 +325,7 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       )}
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Esta interface é uma simulação local. Anexos, contato, aceite,
         recebimento, destinação, pagamentos, recibos e lançamentos permanecem
         indisponíveis até definição e homologação institucional.

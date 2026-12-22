@@ -472,7 +472,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <option>Canal digital (exemplo)</option>
               </select>
             </label>
-            <p className="self-end text-xs leading-5 text-slate-500">
+            <p className="self-end text-xs leading-5 text-slate-600">
               Data e autoria seriam registradas pelo sistema real; esta
               simulação não envia nem armazena dados.
             </p>
@@ -559,7 +559,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
         </p>
       )}
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Nenhum dado individual é exibido. A tela filtra somente exemplos locais
         e não consulta nem grava informações.
       </p>

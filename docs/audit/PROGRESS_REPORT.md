@@ -142,3 +142,10 @@ Checkpoint seguinte: M14 E2E passou a conferir o conjunto real de cartões (3 in
 **Responsividade:** ampliei o smoke de todos os módulos para 375 × 812, 768 × 1024 e 1440 × 900. As 111 combinações de módulo e viewport passaram sem overflow localmente e no CI #350 (4/4 jobs); o teste de teclado e os checks de rota, aviso demonstrativo e nomes acessíveis também passaram nas três larguras. Isso é cobertura responsiva em três larguras, não garantia para todos os dispositivos ou navegadores.
 
 Também acrescentei uma verificação de foco por teclado em 375px: dois alvos sucessivos por módulo, 74/74 focados com nome acessível e `:focus-visible`; teste local passou. É um smoke de foco e não comprova comportamento de todos os controles nem conformidade WCAG completa.
+
+
+### Varredura automatizada de acessibilidade — 22/12/2026
+
+- axe-core validou 40 URLs: `/`, `/update-password`, `/prototype` e M01–M37. A linha de base tinha 15 violações graves (14 de contraste e uma de estrutura de lista); a varredura final encontrou zero nas regras WCAG 2.0/2.1 A/AA configuradas.
+- Suíte local: 1.423 testes Vitest e 43 testes Node aprovados; typecheck, Biome, `git diff --check`, build e smoke E2E M01–M37 em 375/768/1440 px aprovados.
+- Evidência limitada às URLs e regras automatizadas listadas. Não altera maturidade, integração ou aceite funcional; Production e Supabase hospedado não foram modificados.

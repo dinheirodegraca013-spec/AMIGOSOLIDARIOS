@@ -55,7 +55,7 @@ function MetricCard({
       <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-950">
         {value}
       </p>
-      <p className="mt-1 text-xs leading-5 text-slate-500">{detail}</p>
+      <p className="mt-1 text-xs leading-5 text-slate-600">{detail}</p>
     </article>
   );
 }
@@ -423,7 +423,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       )}
 
-      <footer className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <footer className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         {module.notice ??
           "Protótipo sem backend ou persistência. Todos os números são fictícios e agregados."}
         <span className="mt-1 block">

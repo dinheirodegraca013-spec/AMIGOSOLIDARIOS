@@ -188,6 +188,9 @@ jobs:
       - name: Verify M31–M34 and M37 prototype interactions
         run: npm run test:e2e:prototype-m31-m34-m37
 
+      - name: Verify automated accessibility on public and prototype pages
+        run: npm run test:e2e:prototype-accessibility
+
       - name: Set up Supabase CLI 3.5.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
         with:

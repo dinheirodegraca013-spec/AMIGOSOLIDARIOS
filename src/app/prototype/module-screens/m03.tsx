@@ -445,7 +445,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
         )}
       </div>
 
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-600">
         Ao solicitar outro serviço no sistema real, a identidade central deverá
         ser reutilizada. Atualizações cadastrais exigem autorização,
         versionamento e trilha de auditoria sem duplicar valores pessoais.

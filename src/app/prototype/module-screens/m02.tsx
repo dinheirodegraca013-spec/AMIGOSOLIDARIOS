@@ -707,7 +707,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
       )}
 
-      <p className="text-xs text-slate-500">{module.notice}</p>
+      <p className="text-xs text-slate-600">{module.notice}</p>
     </section>
   );
 }

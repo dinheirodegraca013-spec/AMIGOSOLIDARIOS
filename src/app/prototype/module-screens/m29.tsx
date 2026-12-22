@@ -83,7 +83,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
         <button
           aria-describedby="m29-upload-help"
-          className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500"
+          className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700"
           disabled
           type="button"
         >
@@ -283,7 +283,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
         </aside>
       )}
 
-      <p id="m29-upload-help" className="text-xs text-slate-500">
+      <p id="m29-upload-help" className="text-xs text-slate-600">
         Upload, Storage, exposição, retenção e descarte dependem de homologação
         institucional e do gate 14B; nenhum arquivo real deve ser inserido aqui.
       </p>

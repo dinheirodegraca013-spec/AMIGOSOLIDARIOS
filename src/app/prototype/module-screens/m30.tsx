@@ -104,10 +104,10 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
             <dt className="text-sm font-medium text-slate-600">{label}</dt>
             <dd className="mt-2 text-xl font-semibold text-slate-900">
               {value}
+              <p className="mt-1 text-xs text-slate-600">
+                Demonstração local; não é dado operacional
+              </p>
             </dd>
-            <p className="mt-1 text-xs text-slate-500">
-              Demonstração local; não é dado operacional
-            </p>
           </div>
         ))}
       </dl>
@@ -269,7 +269,7 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
         </ul>
       </section>
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Protótipo somente no navegador: as interações filtram dados constantes
         no arquivo e desaparecem ao recarregar. Nenhuma informação digitada ou
         enviada é coletada.

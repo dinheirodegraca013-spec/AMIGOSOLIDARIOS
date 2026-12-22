@@ -201,7 +201,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
           </article>
         ))}
       </div>
-      <p className="-mt-3 text-xs text-slate-500">
+      <p className="-mt-3 text-xs text-slate-600">
         Indicadores estáticos de demonstração; não representam dados ou
         resultados da instituição.
       </p>

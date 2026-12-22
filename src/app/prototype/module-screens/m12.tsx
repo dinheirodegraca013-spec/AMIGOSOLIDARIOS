@@ -275,7 +275,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
         </div>
       )}
 
-      <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Maturidade: candidata. A implementação clínica exige protocolos
         aprovados, profissionais habilitados e vinculados, permissões
         específicas, segregação, auditoria e homologação institucional. A

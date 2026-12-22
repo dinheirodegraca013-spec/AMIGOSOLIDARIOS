@@ -463,7 +463,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             </button>
           ))}
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-600">
           Contagens dos registros fictícios deste protótipo; não representam a
           frota institucional.
         </p>
@@ -620,7 +620,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
         </ol>
       </div>
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Nenhum dado operacional é consultado ou gravado. Disponibilidade,
         conservação, motoristas, reservas, checklists, rotas, abastecimento e
         manutenção aguardam definição e homologação institucional.

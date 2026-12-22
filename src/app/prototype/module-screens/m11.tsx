@@ -418,7 +418,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                       </button>
                     ))}
                     {events.length === 0 && (
-                      <p className="text-xs text-slate-400">Sem exemplos</p>
+                      <p className="text-xs text-slate-600">Sem exemplos</p>
                     )}
                   </div>
                 </section>

@@ -334,7 +334,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
         )}
       </div>
 
-      <p className="text-xs leading-5 text-slate-500">
+      <p className="text-xs leading-5 text-slate-600">
         Protótipo somente em memória nesta página. A prioridade, critérios de
         ordenação, metas de espera, atribuição, transições válidas e trilha de
         auditoria exigem definição institucional e testes antes de qualquer
