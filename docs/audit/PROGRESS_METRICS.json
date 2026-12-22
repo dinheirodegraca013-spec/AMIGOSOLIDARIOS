@@ -307,6 +307,51 @@
     "docs/orchestration/DECISIONS.md",
     "docs/orchestration/EXECUTION_STATE.json",
     "Git worktree/branch/PR inspection and read-only audit subagent findings"
-  ]
+  ],
+  "frontend_verification_2026_12_22": {
+    "repository": "dinheirodegraca013-spec/AMIGOSOLIDARIOS",
+    "branch": "codex/sigs-pr4-ui-integration-20261221",
+    "commit": "8bf54711a32190376158a22c1aae5aac622c466f",
+    "scope": {
+      "approved_sigs_2_1_modules": 35,
+      "proposed_sigs_2_2_modules": 2,
+      "mvp_modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"]
+    },
+    "prototype_evidence": {
+      "routes_http_200": {"passed": 37, "total": 37, "percent": 100},
+      "one_h1_and_demo_notice": {"passed": 37, "total": 37, "percent": 100},
+      "controls_accessibly_named": {"passed": 37, "total": 37, "percent": 100},
+      "375px_without_horizontal_overflow": {"passed": 37, "total": 37, "percent": 100},
+      "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
+      "module_specific_browser_scenarios": {
+        "covered": 16,
+        "total": 37,
+        "percent": 43.2,
+        "modules": ["M01", "M02", "M04", "M06", "M07", "M08", "M10", "M11", "M16", "M17", "M18", "M19", "M20", "M24", "M35", "M36"]
+      },
+      "vitest": {"passed": 1417, "files": 134},
+      "node_tests": {"passed": 43},
+      "ci_run": 336,
+      "ci_jobs_passed": {"passed": 4, "total": 4}
+    },
+    "prototype_api_or_persistence": {"modules": 0, "total": 37, "interpretation": "prototype-only denominator; operational workspace routes are not included"},
+    "overall_frontend_completion_percent": null,
+    "technical_frontend_acceptance_percent": null,
+    "unknown_reason": "A complete requirement-to-frontend acceptance denominator is not established. Route, test-file, responsive smoke and accessible-name coverage do not prove all workflows or accepted criteria.",
+    "limitations": [
+      "375px is the only viewport in the broad browser smoke.",
+      "Accessible-name smoke is not a full accessibility conformance audit.",
+      "The 16 module-specific E2E scenarios do not cover every interaction in all 37 modules.",
+      "Prototype UI evidence is separate from real API/persistence integration and institutional acceptance.",
+      "M36 and M37 are proposed SIGS 2.2 candidates, not part of the 35-module SIGS 2.1 approved scope."
+    ],
+    "matrix": "docs/audit/FRONTEND_COMPLETION_MATRIX.csv",
+    "report": "docs/audit/FRONTEND_COMPLETION_STATUS_2026-12-22.md",
+    "production_modified": false,
+    "hosted_supabase_modified": false,
+    "pr_number": 5,
+    "pr_state": "open_draft_unmerged"
+  }
 }
+
 
