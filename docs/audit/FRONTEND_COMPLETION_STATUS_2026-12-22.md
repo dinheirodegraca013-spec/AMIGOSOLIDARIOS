@@ -98,4 +98,11 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - A recepção demonstrativa agora usa `Button`, `TextInput` e `Select` do design system compartilhado.
 - `m05-reception-demo.test.ts`: 8/8 testes; Biome aprovado no componente alterado.
 - Isso reduz variação nesta tela; não comprova aceite global do design system nem operação persistida.
-- O novo checkpoint precisa de confirmação no CI.
+- CI #364 falhou no parse desse arquivo M05, pois o blob publicado continha prefixo textual do comando e foi detectado como binário. O blob UTF-8 está sendo corrigido em checkpoint subsequente.
+
+
+### Correção do blob M05 e limpeza de filtros M19 — 22/12/2026
+
+- M05: o CI #364 identificou o blob da tela como binário. A fonte local íntegra foi validada com 8/8 testes e Biome; este checkpoint republica os bytes corretos.
+- M19: novo teste cobre busca + situação e a ação “Limpar filtros”, restaurando os três registros sintéticos. Vitest 6/6 e Biome aprovados.
+- Ambos os fluxos são locais/sintéticos; persistência real e aceite global do frontend continuam pendentes. A correção deve ser confirmada pelo CI subsequente.

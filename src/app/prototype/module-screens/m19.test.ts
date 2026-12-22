@@ -117,4 +117,34 @@ describe("protótipo M19 — detalhes compatíveis com filtros", () => {
     expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
     expect(container.textContent).not.toContain("Detalhes de DEMO-01");
   });
+
+  it("limpa pesquisa e situação e restaura os três exemplos", () => {
+    const search = container.querySelector<HTMLInputElement>("#m19-search");
+    const filter =
+      container.querySelector<HTMLSelectElement>("#m19-status-filter");
+    if (!search || !filter)
+      throw new Error("Controles de filtro não encontrados");
+
+    act(() => {
+      search.value = "DEMO-02";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => {
+      filter.value = "Em análise";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    const clear = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Limpar filtros",
+    );
+    if (!clear) throw new Error("Ação de limpar filtros não encontrada");
+    act(() => clear.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(search.value).toBe("");
+    expect(filter.value).toBe("Todos");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(
+      m19.records.length,
+    );
+  });
 });

@@ -1,2 +1,567 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌÔN9NãZñã≠¶Îeäw¨‘â’ÕîÅç±•ïπ–àÏ()•µ¡Ω…–ÅÏÅ’Õï5ïµº∞Å’ÕïM—Ö—îÅÙÅô…Ω¥Äâ…ïÖç–àÏ)•µ¡Ω…–ÅÏÅ	’——Ω∏ÅÙÅô…Ω¥Äà∏∏º∏∏ΩçΩµ¡Ωπïπ—ÃΩ’§Ωâ’——Ω∏àÏ)•µ¡Ω…–ÅÏÅMï±ïç–∞ÅQï·—%π¡’–ÅÙÅô…Ω¥Äà∏∏º∏∏ΩçΩµ¡Ωπïπ—ÃΩ’§Ωô•ï±ëÃàÏ()çΩπÕ–Å¡ïΩ¡±îÄÙÅl(ÄÅÏ(ÄÄÄÅ•êËÄâ5<µà∞(ÄÄÄÅπÖµîËÄâAïÕÕΩÑÅëïµΩπÕ—…Ö—•ŸÑÅà∞(ÄÄÄÅ¡°ΩπîËÄâQï±ïôΩπîÅô•ç”µç•ºÅà∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ5<µà∞(ÄÄÄÅπÖµîËÄâAïÕÕΩÑÅëïµΩπÕ—…Ö—•ŸÑÅà∞(ÄÄÄÅ¡°ΩπîËÄâQï±ïôΩπîÅô•ç”µç•ºÅà∞(ÄÅÙ∞)tÅÖÃÅçΩπÕ–Ï()çΩπÕ–ÅôΩ…µÃÄÙÅl(ÄÅÏ(ÄÄÄÅ•êËÄâ¿ƒà∞(ÄÄÄÅπÖµîËÄâÖ±Ö»ÅçΩ¥ÅMÖπ—•Öùºà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿»à∞(ÄÄÄÅπÖµîËÄâÖ±Ö»ÅçΩ¥Å7Ö…ç•Ñà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâIÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâAÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ…”çºÅMULÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ@Ä°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿Ãà∞(ÄÄÄÅπÖµîËÄâ’…Àµç’±ΩÃà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿–à∞(ÄÄÄÅπÖµîËÄâAÕ•çΩ±Ωù•Ñà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâIÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâAÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ…”çºÅMULÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ@Ä°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâA…Ωô•ÕÕ•ΩπÖ∞ÅëïÕ•ùπÖëºÄ°â±Ω≈’ïÖëº§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿‘à∞(ÄÄÄÅπÖµîËÄâ•Õ•Ω—ï…Ö¡•Ñà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâIÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâAÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ…”çºÅMULÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ@Ä°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâA…Ωô•ÕÕ•ΩπÖ∞ÅëïÕ•ùπÖëºÄ°â±Ω≈’ïÖëº§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿ÿà∞(ÄÄÄÅπÖµîËÄâAÕ•çΩ±Ωù•ÑÅ!ΩµîÅÖ…îà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâIÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâAÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ…”çºÅMULÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ@Ä°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâA…Ωô•ÕÕ•ΩπÖ∞ÅëïÕ•ùπÖëºÄ°â±Ω≈’ïÖëº§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿‹à∞(ÄÄÄÅπÖµîËÄâ•Õ•Ω—ï…Ö¡•ÑÅ!ΩµîÅÖ…îà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâIÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâAÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâÖ—ÑÅëîÅπÖÕç•µïπ—ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâÖ…”çºÅMULÄ°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ	Ö•……ºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ@Ä°…ïÕ—…•—ºÏÅªçºÅçΩ±ï—Öëº§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâA…Ωô•ÕÕ•ΩπÖ∞ÅëïÕ•ùπÖëºÄ°â±Ω≈’ïÖëº§à∞(ÄÄÄÅt∞(ÄÅÙ∞(ÄÅÏ(ÄÄÄÅ•êËÄâ¿‡à∞(ÄÄÄÅπÖµîËÄâ≈’•¡Öµïπ—ΩÃÅ°ΩÕ¡•—Ö±Ö…ïÃà∞(ÄÄÄÅô•ï±ëÃËÅl(ÄÄÄÄÄÄâÖ—ÑÅëºÅçÖëÖÕ—…ºÄ°Ö’—Ω∑Ö—•çÑ§à∞(ÄÄÄÄÄÄâ%πë•çáüçºà∞(ÄÄÄÄÄÄâ9ΩµîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâπëï…óùºÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâQï±ïôΩπîÄ°çÖëÖÕ—…ºÅçïπ—…Ö∞§à∞(ÄÄÄÄÄÄâ≈’•¡Öµïπ—ºÅÕΩ±•ç•—Öëºà∞(ÄÄÄÅt∞(ÄÅÙ∞)tÅÖÃÅçΩπÕ–Ï()çΩπÕ–Å…ïÕ—…•ç—ïëΩ…µÃÄÙÅπï‹ÅMï–°lâ¿»à∞Äâ¿–à∞Äâ¿‘à∞Äâ¿ÿà∞Äâ¿‹ât§Ï)çΩπÕ–Å¡…ΩôïÕÕ•ΩπÖ±Ω…µÃÄÙÅπï‹ÅMï–°lâ¿–à∞Äâ¿‘à∞Äâ¿ÿà∞Äâ¿‹ât§Ï)çΩπÕ–Åï≈’•¡µïπ—=¡—•ΩπÃÄÙÅl(ÄÄâÖëï•…ÑÅëîÅ…ΩëÖÃÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄâ5’±ï—ÖÃÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄâπëÖëΩ»ÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄâÖµÑÅ°ΩÕ¡•—Ö±Ö»ÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄâÖëï•…ÑÅëîÅâÖπ°ºÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄâΩ±ç£çºÅ°ΩÕ¡•—Ö±Ö»ÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞)tÏ()—Â¡îÅ1ΩçÖ±Iï≈’ïÕ–ÄÙÅÏ(ÄÅ¡…Ω—ΩçΩ∞ËÅÕ—…•πúÏ(ÄÅ¡ï…ÕΩπ%êËÅÕ—…•πúÏ(ÄÅ¡ï…ÕΩ∏ËÅÕ—…•πúÏ(ÄÅôΩ…¥ËÅÕ—…•πúÏ(ÄÅ•πë•çÖ—•Ω∏ËÅÕ—…•πúÏ(ÄÅï·—…ÑËÅÕ—…•πúÏ)ÙÏ()ï·¡Ω…–Åô’πç—•Ω∏Å4¿’Iïçï¡—•Ωπïµº†§ÅÏ(ÄÅçΩπÕ–Åm≈’ï…‰∞ÅÕï—E’ï…ÂtÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–Åm¡ï…ÕΩπ%ê∞ÅÕï—Aï…ÕΩπ%ëtÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–ÅmôΩ…µ%ê∞ÅÕï—Ω…µ%ëtÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–Åm•πë•çÖ—•Ω∏∞ÅÕï—%πë•çÖ—•ΩπtÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–Åmï≈’•¡µïπ–∞ÅÕï—≈’•¡µïπ—tÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–ÅmπΩ—•çî∞ÅÕï—9Ω—•çïtÄÙÅ’ÕïM—Ö—î†àà§Ï(ÄÅçΩπÕ–Åm…ï≈’ïÕ—Ã∞ÅÕï—Iï≈’ïÕ—ÕtÄÙÅ’ÕïM—Ö—îÒ1ΩçÖ±Iï≈’ïÕ—mt¯°mt§Ï(ÄÅçΩπÕ–Åm…ï≈’ïÕ—Aï…ÕΩπ•±—ï»∞ÅÕï—Iï≈’ïÕ—Aï…ÕΩπ•±—ï…tÄÙÅ’ÕïM—Ö—î†âÖ±∞à§Ï((ÄÅçΩπÕ–Åô•±—ï…ïëAïΩ¡±îÄÙÅ’Õï5ïµº††§ÄÙ¯ÅÏ(ÄÄÄÅçΩπÕ–ÅπΩ…µÖ±•ÈïêÄÙÅ≈’ï…‰π—…•¥†§π—Ω1ΩçÖ±ï1Ω›ï…ÖÕî†â¡–µ	Hà§Ï(ÄÄÄÅ•òÄ†ÖπΩ…µÖ±•Èïê§Å…ï—’…∏Å¡ïΩ¡±îÏ(ÄÄÄÅ…ï—’…∏Å¡ïΩ¡±îπô•±—ï»†°¡ï…ÕΩ∏§ÄÙ¯(ÄÄÄÄÄÅm¡ï…ÕΩ∏π•ê∞Å¡ï…ÕΩ∏ππÖµî∞Å¡ï…ÕΩ∏π¡°ΩπïtπÕΩµî†°ŸÖ±’î§ÄÙ¯(ÄÄÄÄÄÄÄÅŸÖ±’îπ—Ω1ΩçÖ±ï1Ω›ï…ÖÕî†â¡–µ	Hà§π•πç±’ëïÃ°πΩ…µÖ±•Èïê§∞(ÄÄÄÄÄÄ§∞(ÄÄÄÄ§Ï(ÄÅÙ∞Åm≈’ï…Ât§Ï(ÄÅçΩπÕ–ÅÕï±ïç—ïëAï…ÕΩ∏ÄÙÅ¡ïΩ¡±îπô•πê†°¡ï…ÕΩ∏§ÄÙ¯Å¡ï…ÕΩ∏π•êÄÙÙÙÅ¡ï…ÕΩπ%ê§Ï(ÄÅçΩπÕ–ÅÕï±ïç—ïëΩ…¥ÄÙÅôΩ…µÃπô•πê†°ôΩ…¥§ÄÙ¯ÅôΩ…¥π•êÄÙÙÙÅôΩ…µ%ê§Ï(ÄÅçΩπÕ–Å•ÕIïÕ—…•ç—ïêÄÙÅ…ïÕ—…•ç—ïëΩ…µÃπ°ÖÃ°ôΩ…µ%ê§Ï(ÄÅçΩπÕ–ÅπïïëÕA…ΩôïÕÕ•ΩπÖ∞ÄÙÅ¡…ΩôïÕÕ•ΩπÖ±Ω…µÃπ°ÖÃ°ôΩ…µ%ê§Ï((ÄÅô’πç—•Ω∏Åç…ïÖ—ïIï≈’ïÕ–°ïŸïπ–ËÅIïÖç–πΩ…µŸïπ–Ò!Q51Ω…µ±ïµïπ–¯§ÅÏ(ÄÄÄÅïŸïπ–π¡…ïŸïπ—ïôÖ’±–†§Ï(ÄÄÄÅ•òÄ†ÖÕï±ïç—ïëAï…ÕΩ∏ÅÒÄÖÕï±ïç—ïëΩ…¥§Å…ï—’…∏Ï(ÄÄÄÅçΩπÕ–ÅÕï≈’ïπçîÄÙÅ…ï≈’ïÕ—Ãπ±ïπù—†Ä¨ÄƒÏ(ÄÄÄÅÕï—Iï≈’ïÕ—Ã†°ç’……ïπ–§ÄÙ¯Ål(ÄÄÄÄÄÅÏ(ÄÄÄÄÄÄÄÅ¡…Ω—ΩçΩ∞ËÅÅ5<¥ëÌM—…•πú°Õï≈’ïπçî§π¡ÖëM—Ö…–†–∞Äà¿à•ıÄ∞(ÄÄÄÄÄÄÄÅ¡ï…ÕΩπ%êËÅÕï±ïç—ïëAï…ÕΩ∏π•ê∞(ÄÄÄÄÄÄÄÅ¡ï…ÕΩ∏ËÅÕï±ïç—ïëAï…ÕΩ∏ππÖµî∞(ÄÄÄÄÄÄÄÅôΩ…¥ËÅÄëÌÕï±ïç—ïëΩ…¥π•ëÙÉäPÄëÌÕï±ïç—ïëΩ…¥ππÖµïıÄ∞(ÄÄÄÄÄÄÄÅ•πë•çÖ—•Ω∏ËÅ•πë•çÖ—•Ω∏ÅÒÄâMï¥Å•πë•çáüçºÅ•πôΩ…µÖëÑÉäPÅï·ïµ¡±ºÅô•ç”µç•ºà∞(ÄÄÄÄÄÄÄÅï·—…ÑËÅÕï±ïç—ïëΩ…¥π•êÄÙÙÙÄâ¿‡àÄ¸Åï≈’•¡µïπ–ÄËÄãäPà∞(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄ∏∏πç’……ïπ–∞(ÄÄÄÅt§Ï(ÄÄÄÅÕï—9Ω—•çî†(ÄÄÄÄÄÅÅA…Ω—ΩçΩ±ºÅ5<¥ëÌM—…•πú°Õï≈’ïπçî§π¡ÖëM—Ö…–†–∞Äà¿à•ÙÅç…•ÖëºÅÖ¡ïπÖÃÅπïÕ—ÑÅÕïÕœçº∏Å;çºÅôΩ§ÅïπŸ•ÖëºÅπï¥ÅÕÖ±ŸºπÄ∞(ÄÄÄÄ§Ï(ÄÄÄÅÕï—Ω…µ%ê†àà§Ï(ÄÄÄÅÕï—%πë•çÖ—•Ω∏†àà§Ï(ÄÄÄÅÕï—≈’•¡µïπ–†àà§Ï(ÄÅÙ((ÄÅçΩπÕ–ÅŸ•Õ•â±ïIï≈’ïÕ—ÃÄÙ(ÄÄÄÅ…ï≈’ïÕ—Aï…ÕΩπ•±—ï»ÄÙÙÙÄâÖ±∞à(ÄÄÄÄÄÄ¸Å…ï≈’ïÕ—Ã(ÄÄÄÄÄÄËÅ…ï≈’ïÕ—Ãπô•±—ï»†°…ï≈’ïÕ–§ÄÙ¯Å…ï≈’ïÕ–π¡ï…ÕΩπ%êÄÙÙÙÅ…ï≈’ïÕ—Aï…ÕΩπ•±—ï»§Ï((ÄÅ…ï—’…∏Ä†(ÄÄÄÄÒÕïç—•Ω∏ÅÖ…•Ñµ±Öâï±±ïëâ‰Ùâ¥¿‘µ—•—±îà¯(ÄÄÄÄÄÄÒë•ÿÅç±ÖÕÕ9ÖµîÙâµà¥ÿÅ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µâ±’î¥»¿¿Åâúµâ±’î¥‘¿Å¡‡¥–Å¡‰¥ÃÅ—ï·–µÕ¥Å—ï·–µâ±’î¥‰‘¿à¯(ÄÄÄÄÄÄÄÅA…Ω”Õ—•¡ºÅëîÅ…ïçï√üçº∏ÅUÕîÅÕΩµïπ—îÅΩÃÅï·ïµ¡±ΩÃÅô•ç”µç•ΩÃÅÖâÖ•·º∏Å9ÖëÑÉ§(ÄÄÄÄÄÄÄÅïπŸ•ÖëºÅΩ‘Å¡ï…Õ•Õ—•ëºÏÅªçºÅë•ù•—îÅëÖëΩÃÅ¡ïÕÕΩÖ•ÃÅ…ïÖ•Ã∏(ÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÒë•ÿÅç±ÖÕÕ9ÖµîÙâô±ï‡Åô±ï‡µ›…Ö¿Å•—ïµÃµïπêÅ©’Õ—•ô‰µâï—›ïï∏ÅùÖ¿¥–à¯(ÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒ¿Åç±ÖÕÕ9ÖµîÙâ—ï·–µÕ¥ÅôΩπ–µÕïµ•âΩ±êÅ—ï·–µïµï…Ö±ê¥‡¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÅ=¡ï…áüçºÅÕΩç•Ö∞É
-‹Å4¿‘(ÄÄÄÄÄÄÄÄÄÄΩ¿¯(ÄÄÄÄÄÄÄÄÄÄÒ†ƒ(ÄÄÄÄÄÄÄÄÄÄÄÅç±ÖÕÕ9ÖµîÙâµ–¥ƒÅ—ï·–¥Õ·∞ÅôΩπ–µÕïµ•âΩ±êÅ—…Öç≠•πúµ—•ù°–à(ÄÄÄÄÄÄÄÄÄÄÄÅ•êÙâ¥¿‘µ—•—±îà(ÄÄÄÄÄÄÄÄÄÄ¯(ÄÄÄÄÄÄÄÄÄÄÄÅïπ—…Ö∞ÅëîÅçÖëÖÕ—…ΩÃ(ÄÄÄÄÄÄÄÄÄÄΩ†ƒ¯(ÄÄÄÄÄÄÄÄÄÄÒ¿Åç±ÖÕÕ9ÖµîÙâµ–¥»ÅµÖ‡µ‹¥Õ·∞Å—ï·–µÕ±Ö—î¥ÿ¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÅ1ΩçÖ±•ÈîÅ’µÑÅ¡ïÕÕΩÑÅëïµΩπÕ—…Ö—•ŸÑ∞Å…ï’—•±•ÈîÅºÅçÖëÖÕ—…ºÅçïπ—…Ö∞Åî(ÄÄÄÄÄÄÄÄÄÄÄÅÖâ…ÑÅÕΩ±•ç•—áü’ïÃÅë•Õ—•π—ÖÃÅ¡ï±ΩÃÅôΩ…µ’≥Ö…•ΩÃÅ¿«äM¿‡∏(ÄÄÄÄÄÄÄÄÄÄΩ¿¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±Öœm8Ê⁄$z{-ÆÈ‹j◊ù¬ˆ∆ì‡¢íó–¢¬˜V√‡¢«6∆74Ê÷S“'FWáB◊á2FWáB◊6∆FR”S#‡¢˜26◊˜26F7G&ó2<:6Ú6ˆ÷VÁFR∆VóGW&Rl:¶“FÚ6F7G&¢6VÁG&¬‚FF:íWFˆ‹:Fñ6ÊÚ6ó7FV÷&V¬‡¢¬˜‡¢∆∆&V¿¢6∆74Ê÷S“&&∆ˆ6≤FWáB◊6“fˆÁB÷÷VFóV“ ¢áF÷ƒf˜#“&”R÷ñÊFñ6Fñˆ‚ ¢‡¢ñÊFñ6:|:6Ú+r6FVv˜&ñfñ7L:÷6ñ¢≈6V∆V7@¢6∆74Ê÷S“&◊B”fˆÁB÷Ê˜&÷¬ ¢ñC“&”R÷ñÊFñ6Fñˆ‚ ¢ˆ‰6ÜÊvS◊≤ÜWfVÁBí”‚6WDñÊFñ6Fñˆ‚ÜWfVÁBÁF&vWBÁf«VRó–¢f«VS◊∂ñÊFñ6FñˆÁ–¢‡¢∆˜Fñˆ‚f«VS“"#‡¢6V∆V6ñˆÊRV÷6FVv˜&ñFV÷ˆÁ7G&Fóf¢¬ˆ˜Fñˆ„‡¢∆˜Fñˆ„‰÷ñvÚ(	BWÜV◊∆Úfñ7L:÷6ñÛ¬ˆ˜Fñˆ„‡¢∆˜Fñˆ„‰f÷ñ∆ñ"(	BWÜV◊∆Úfñ7L:÷6ñÛ¬ˆ˜Fñˆ„‡¢∆˜Fñˆ„‰ñÁ7FóGVú:|:6Ú(	BWÜV◊∆Úfñ7L:÷6ñÛ¬ˆ˜Fñˆ„‡¢∆˜Fñˆ„Â&ˆfó76ñˆÊ¬(	BWÜV◊∆Úfñ7L:÷6ñÛ¬ˆ˜Fñˆ„‡¢∆˜Fñˆ„Â6V“ñÊFñ6:|:6Ú(	BWÜV◊∆Úfñ7L:÷6ñÛ¬ˆ˜Fñˆ„‡¢¬ı6V∆V7C‡¢¬ˆ∆&V√‡¢∂ó5&W7G&ñ7FVBbbÄ¢«6∆74Ê÷S“'&˜VÊFVB÷∆r&˜&FW"&˜&FW"÷÷&W"”#&r÷÷&W"”S”2FWáB◊6“FWáB÷÷&W"”ìS#‡¢$r¬5b¬6'L:6Ú5U2R4UÏ:6Ú<:6Ú6ˆ∆WFF˜2ÊW7F,:ófñ‡¢fñÊ∆ñFFRR2W&÷ó7<;VW2&V6ó6“FRÜˆ÷ˆ∆ˆv:|:6Ú‡¢¬˜‡¢ó–¢∂ÊVVG5&ˆfW76ñˆÊ¬bbÄ¢«6∆74Ê÷S“'&˜VÊFVB÷∆r&˜&FW"&˜&FW"÷÷&W"”#&r÷÷&W"”S”2FWáB◊6“FWáB÷÷&W"”ìS#‡¢Ú&ˆfó76ñˆÊ¬FW6ñvÊFÚ&V6R6ˆ÷Ú6◊Ú&Wfó7FÚ¬÷0¢6V∆\:|:6Úfñ6&∆˜VVFL:íf∆ñF"l:÷Ê7V∆ÚFófÚP¢WF˜&ó¶:|:6Ú‡¢¬˜‡¢ó–¢∂f˜&‘ñB””“$cÇ"bbÄ¢∆∆&V¿¢6∆74Ê÷S“&&∆ˆ6≤FWáB◊6“fˆÁB÷÷VFóV“ ¢áF÷ƒf˜#“&”R÷WVó÷VÁB ¢‡¢WVó÷VÁFÚ6ˆ∆ñ6óFFÚ+rWÜV◊∆¢≈6V∆V7@¢6∆74Ê÷S“&◊B”fˆÁB÷Ê˜&÷¬ ¢ñC“&”R÷WVó÷VÁB ¢ˆ‰6ÜÊvS◊≤ÜWfVÁBí”‚6WDWVó÷VÁBÜWfVÁBÁF&vWBÁf«VRó–¢&WVó&V@¢f«VS◊∂WVó÷VÁG–¢‡¢∆˜Fñˆ‚f«VS“"#‡¢6V∆V6ñˆÊRV÷6FVv˜&ñfñ7L:÷6ñ¢¬ˆ˜Fñˆ„‡¢∂WVó÷VÁD˜FñˆÁ2Ê÷ÇÜ˜Fñˆ‚í”‚Ä¢∆˜Fñˆ‚∂Wì◊∂˜FñˆÁ”Á∂˜FñˆÁ”¬ˆ˜Fñˆ„‡¢íó–¢¬ı6V∆V7C‡¢¬ˆ∆&V√‡¢ó–¢ƒ'WGFˆ‡¢f&ñÁC“&7W7Fˆ“ ¢6∆74Ê÷S“'&˜VÊFVB÷∆r&r÷V÷W&∆B”ÉÇ”Bí”"„RFWáB◊6“fˆÁB◊6V÷ñ&ˆ∆BFWáB◊vÜóFRFó6&∆VC¶7W'6˜"÷Ê˜B÷∆∆˜vVBFó6&∆VC¶˜6óGí”S ¢Fó6&∆VC◊∞¢6V∆V7FVEW'6ˆ‚«¬Üf˜&‘ñB””“$cÇ"bbWVó÷VÁBê¢–¢GóS“'7V&÷óB ¢‡¢vW&"&˜Fˆ6ˆ∆ÚFV÷ˆÁ7G&Fóf¢¬Ù'WGFˆ„‡¢¬ˆf˜&”‡¢ó–¢¬Û‡¢ó–¢¬˜6V7Fñˆ„‡¢¬ˆFóc‡†¢∂Ê˜Fñ6RbbÄ¢« ¢&ñ÷∆ófS“'ˆ∆óFR ¢6∆74Ê÷S“&◊B”R&˜VÊFVB÷∆r&r÷V÷W&∆B”SÇ”Bí”2FWáB◊6“FWáB÷V÷W&∆B”ìS ¢‡¢∂Ê˜Fñ6W–¢¬˜‡¢ó–†¢«6V7Fñˆ‡¢6∆74Ê÷S“&◊B”b&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"◊6∆FR”#&r◊vÜóFR ¢&ñ÷∆&V∆∆VF'ì“&”R◊&WVW7G2◊FóF∆R ¢‡¢∆Fób6∆74Ê÷S“&&˜&FW"÷"&˜&FW"◊6∆FR””R#‡¢∆É"6∆74Ê÷S“&fˆÁB◊6V÷ñ&ˆ∆B"ñC“&”R◊&WVW7G2◊FóF∆R#‡¢2‚6ˆ∆ñ6óF:|;VW2ÊW7FFV÷ˆÁ7G&:|:6¢¬ˆÉ#‡¢«6∆74Ê÷S“&◊B”FWáB◊6“FWáB◊6∆FR”S#‡¢ˆFRÜfW"÷ó2FRV÷6ˆ∆ñ6óF:|:6Ú76ˆ6ñFÚ÷W6÷Ú6F7G&¢6VÁG&¬‡¢¬˜‡¢∆fñV∆G6WB6∆74Ê÷S“&◊B”Bf∆WÇf∆WÇ◊w&v”"#‡¢∆∆VvVÊB6∆74Ê÷S“'7"÷ˆÊ«í#‡¢fñ«G&"6ˆ∆ñ6óF:|;VW2˜"&VÊVfñ6ú:&ñ¢¬ˆ∆VvVÊC‡¢ƒ'WGFˆ‡¢f&ñÁC“&7W7Fˆ“ ¢&ñ◊&W76VC◊∑&WVW7EW'6ˆ‰fñ«FW"””“&∆¬'–¢6∆74Ê÷S◊∂&˜VÊFVB÷gV∆¬&˜&FW"Ç”2í”„RFWáB◊6“G∑&WVW7EW'6ˆ‰fñ«FW"””“&∆¬"Ú&&˜&FW"÷V÷W&∆B”s&r÷V÷W&∆B”SFWáB÷V÷W&∆B”ì"¢&&˜&FW"◊6∆FR”3FWáB◊6∆FR”s'÷–¢ˆ‰6∆ñ6≥◊≤Çí”‚6WE&WVW7EW'6ˆ‰fñ«FW"Ç&∆¬"ó–¢GóS“&'WGFˆ‚ ¢‡¢FˆF22W76ˆ2á∑&WVW7G2Ê∆VÊwFá“ê¢¬Ù'WGFˆ„‡¢∑V˜∆RÊ÷ÇáW'6ˆ‚í”‚∞¢6ˆÁ7B6˜VÁB“&WVW7G2Êfñ«FW"Ä¢á&WVW7Bí”‚&WVW7BÁW'6ˆ‰ñB””“W'6ˆ‚ÊñB¿¢íÊ∆VÊwFÉ∞¢&WGW&‚Ä¢ƒ'WGFˆ‡¢f&ñÁC“&7W7Fˆ“ ¢&ñ◊&W76VC◊∑&WVW7EW'6ˆ‰fñ«FW"””“W'6ˆ‚ÊñG–¢6∆74Ê÷S◊∂&˜VÊFVB÷gV∆¬&˜&FW"Ç”2í”„RFWáB◊6“G∑&WVW7EW'6ˆ‰fñ«FW"””“W'6ˆ‚ÊñBÚ&&˜&FW"÷V÷W&∆B”s&r÷V÷W&∆B”SFWáB÷V÷W&∆B”ì"¢&&˜&FW"◊6∆FR”3FWáB◊6∆FR”s'÷–¢∂Wì◊∑W'6ˆ‚ÊñG–¢ˆ‰6∆ñ6≥◊≤Çí”‚6WE&WVW7EW'6ˆ‰fñ«FW"áW'6ˆ‚ÊñBó–¢GóS“&'WGFˆ‚ ¢‡¢∑W'6ˆ‚ÊÊ÷W“á∂6˜VÁG“ê¢¬Ù'WGFˆ„‡¢ì∞¢“ó–¢¬ˆfñV∆G6WC‡¢¬ˆFóc‡¢∆Fób6∆74Ê÷S“&˜fW&f∆˜r◊Ç÷WFÚ#‡¢«F&∆R6∆74Ê÷S“'r÷gV∆¬FWáB÷∆VgBFWáB◊6“#‡¢«FÜVB6∆74Ê÷S“&&r◊6∆FR”SFWáB◊á2WW&66RFWáB◊6∆FR”S#‡¢«G#‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#Â&˜Fˆ6ˆ∆Û¬˜FÉ‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#‰6F7G&Ú6VÁG&√¬˜FÉ‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#‰f˜&◊VÃ:&ñÛ¬˜FÉ‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#‰ñÊFñ6:|:6ÚFV÷ˆÁ7G&Fóf¬˜FÉ‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#‰6ˆ◊∆V÷VÁFÛ¬˜FÉ‡¢«FÇ6∆74Ê÷S“'Ç”Rí”2#Â6óGV:|:6Û¬˜FÉ‡¢¬˜G#‡¢¬˜FÜVC‡¢«F&ˆGí6∆74Ê÷S“&FófñFR◊íFófñFR◊6∆FR”#‡¢∑fó6ñ&∆U&WVW7G2Ê÷Çá&WVW7Bí”‚Ä¢«G"∂Wì◊∑&WVW7BÁ&˜Fˆ6ˆ«”‡¢«FB6∆74Ê÷S“'Ç”Rí”BfˆÁB÷÷ˆÊÚ#Á∑&WVW7BÁ&˜Fˆ6ˆ«”¬˜FC‡¢«FB6∆74Ê÷S“'Ç”Rí”B#Á∑&WVW7BÁW'6ˆÁ”¬˜FC‡¢«FB6∆74Ê÷S“'Ç”Rí”B#Á∑&WVW7BÊf˜&◊”¬˜FC‡¢«FB6∆74Ê÷S“'Ç”Rí”B#Á∑&WVW7BÊñÊFñ6FñˆÁ”¬˜FC‡¢«FB6∆74Ê÷S“'Ç”Rí”B#Á∑&WVW7BÊWáG&”¬˜FC‡¢«FB6∆74Ê÷S“'Ç”Rí”B#Â&67VÊÜÚ∆ˆ6¬+rÏ:6ÚVÁfñFÛ¬˜FC‡¢¬˜G#‡¢íó–¢∑fó6ñ&∆U&WVW7G2Ê∆VÊwFÇ””“bbÄ¢«G#‡¢«F@¢6∆74Ê÷S“'Ç”Rí”ÇFWáB÷6VÁFW"FWáB◊6∆FR”S ¢6ˆ≈7„◊≥g–¢‡¢∑&WVW7G2Ê∆VÊwFÇ””“ ¢Ú$ÊVÊáV÷6ˆ∆ñ6óF:|:6Ú7&ñFÊW7F6W7<:6Ú‚ ¢¢$ÊVÊáV÷6ˆ∆ñ6óF:|:6ÚFW7FR6F7G&ÚÊW7F6W7<:6Ú‚'–¢¬˜FC‡¢¬˜G#‡¢ó–¢¬˜F&ˆGì‡¢¬˜F&∆S‡¢¬ˆFóc‡¢¬˜6V7Fñˆ„‡¢¬˜6V7Fñˆ„‡¢ì∞ß–
+"use client";
+
+import { useMemo, useState } from "react";
+import { Button } from "../../components/ui/button";
+import { Select, TextInput } from "../../components/ui/fields";
+
+const people = [
+  {
+    id: "DEMO-A",
+    name: "Pessoa demonstrativa A",
+    phone: "Telefone fict√≠cio A",
+  },
+  {
+    id: "DEMO-B",
+    name: "Pessoa demonstrativa B",
+    phone: "Telefone fict√≠cio B",
+  },
+] as const;
+
+const forms = [
+  {
+    id: "F01",
+    name: "Falar com Santiago",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "Data de nascimento (cadastro central)",
+      "Telefone (cadastro central)",
+    ],
+  },
+  {
+    id: "F02",
+    name: "Falar com M√°rcia",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "RG (restrito; n√£o coletado)",
+      "CPF (restrito; n√£o coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cart√£o SUS (restrito; n√£o coletado)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "CEP (restrito; n√£o coletado)",
+      "Telefone (cadastro central)",
+    ],
+  },
+  {
+    id: "F03",
+    name: "Curr√≠culos",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "Data de nascimento (cadastro central)",
+      "Telefone (cadastro central)",
+    ],
+  },
+  {
+    id: "F04",
+    name: "Psicologia",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "RG (restrito; n√£o coletado)",
+      "CPF (restrito; n√£o coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cart√£o SUS (restrito; n√£o coletado)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "CEP (restrito; n√£o coletado)",
+      "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
+    ],
+  },
+  {
+    id: "F05",
+    name: "Fisioterapia",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "RG (restrito; n√£o coletado)",
+      "CPF (restrito; n√£o coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cart√£o SUS (restrito; n√£o coletado)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "CEP (restrito; n√£o coletado)",
+      "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
+    ],
+  },
+  {
+    id: "F06",
+    name: "Psicologia Home Care",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "RG (restrito; n√£o coletado)",
+      "CPF (restrito; n√£o coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cart√£o SUS (restrito; n√£o coletado)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "CEP (restrito; n√£o coletado)",
+      "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
+    ],
+  },
+  {
+    id: "F07",
+    name: "Fisioterapia Home Care",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "RG (restrito; n√£o coletado)",
+      "CPF (restrito; n√£o coletado)",
+      "Data de nascimento (cadastro central)",
+      "Cart√£o SUS (restrito; n√£o coletado)",
+      "Endere√ßo (cadastro central)",
+      "Bairro (cadastro central)",
+      "CEP (restrito; n√£o coletado)",
+      "Telefone (cadastro central)",
+      "Profissional designado (bloqueado)",
+    ],
+  },
+  {
+    id: "F08",
+    name: "Equipamentos hospitalares",
+    fields: [
+      "Data do cadastro (autom√°tica)",
+      "Indica√ß√£o",
+      "Nome (cadastro central)",
+      "Endere√ßo (cadastro central)",
+      "Telefone (cadastro central)",
+      "Equipamento solicitado",
+    ],
+  },
+] as const;
+
+const restrictedForms = new Set(["F02", "F04", "F05", "F06", "F07"]);
+const professionalForms = new Set(["F04", "F05", "F06", "F07"]);
+const equipmentOptions = [
+  "Cadeira de rodas ‚Äî exemplo fict√≠cio",
+  "Muletas ‚Äî exemplo fict√≠cio",
+  "Andador ‚Äî exemplo fict√≠cio",
+  "Cama hospitalar ‚Äî exemplo fict√≠cio",
+  "Cadeira de banho ‚Äî exemplo fict√≠cio",
+  "Colch√£o hospitalar ‚Äî exemplo fict√≠cio",
+];
+
+type LocalRequest = {
+  protocol: string;
+  personId: string;
+  person: string;
+  form: string;
+  indication: string;
+  extra: string;
+};
+
+export function M05ReceptionDemo() {
+  const [query, setQuery] = useState("");
+  const [personId, setPersonId] = useState("");
+  const [formId, setFormId] = useState("");
+  const [indication, setIndication] = useState("");
+  const [equipment, setEquipment] = useState("");
+  const [notice, setNotice] = useState("");
+  const [requests, setRequests] = useState<LocalRequest[]>([]);
+  const [requestPersonFilter, setRequestPersonFilter] = useState("all");
+
+  const filteredPeople = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase("pt-BR");
+    if (!normalized) return people;
+    return people.filter((person) =>
+      [person.id, person.name, person.phone].some((value) =>
+        value.toLocaleLowerCase("pt-BR").includes(normalized),
+      ),
+    );
+  }, [query]);
+  const selectedPerson = people.find((person) => person.id === personId);
+  const selectedForm = forms.find((form) => form.id === formId);
+  const isRestricted = restrictedForms.has(formId);
+  const needsProfessional = professionalForms.has(formId);
+
+  function createRequest(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!selectedPerson || !selectedForm) return;
+    const sequence = requests.length + 1;
+    setRequests((current) => [
+      {
+        protocol: `DEMO-${String(sequence).padStart(4, "0")}`,
+        personId: selectedPerson.id,
+        person: selectedPerson.name,
+        form: `${selectedForm.id} ‚Äî ${selectedForm.name}`,
+        indication: indication || "Sem indica√ß√£o informada ‚Äî exemplo fict√≠cio",
+        extra: selectedForm.id === "F08" ? equipment : "‚Äî",
+      },
+      ...current,
+    ]);
+    setNotice(
+      `Protocolo DEMO-${String(sequence).padStart(4, "0")} criado apenas nesta sess√£o. N√£o foi enviado nem salvo.`,
+    );
+    setFormId("");
+    setIndication("");
+    setEquipment("");
+  }
+
+  const visibleRequests =
+    requestPersonFilter === "all"
+      ? requests
+      : requests.filter((request) => request.personId === requestPersonFilter);
+
+  return (
+    <section aria-labelledby="m05-title">
+      <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950">
+        Prot√≥tipo de recep√ß√£o. Use somente os exemplos fict√≠cios abaixo. Nada √©
+        enviado ou persistido; n√£o digite dados pessoais reais.
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-emerald-800">
+            Opera√ß√£o social ¬∑ M05
+          </p>
+          <h1
+            className="mt-1 text-3xl font-semibold tracking-tight"
+            id="m05-title"
+          >
+            Central de cadastros
+          </h1>
+          <p className="mt-2 max-w-3xl text-slate-600">
+            Localize uma pessoa demonstrativa, reutilize o cadastro central e
+            abra solicita√ß√µes distintas pelos formul√°rios F01‚ÄìF08.
+          </p>
+        </div>
+        <span className="rounded-full bg-amber-100 px-3 py-1.5 text-sm font-medium text-amber-950">
+          Envio institucional bloqueado
+        </span>
+      </div>
+
+      <div className="mt-7 grid gap-3 sm:grid-cols-3">
+        {[
+          ["Pessoas demonstrativas", String(people.length)],
+          ["Formul√°rios oficiais", "8 ¬∑ pr√©via"],
+          ["Solicita√ß√µes nesta sess√£o", String(requests.length)],
+        ].map(([label, value]) => (
+          <div
+            className="rounded-2xl border border-slate-200 bg-white p-5"
+            key={label}
+          >
+            <p className="text-sm text-slate-500">{label}</p>
+            <p className="mt-2 text-xl font-semibold">{value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <section
+          className="rounded-2xl border border-slate-200 bg-white p-5"
+          aria-labelledby="m05-search-title"
+        >
+          <h2 className="font-semibold" id="m05-search-title">
+            1. Pesquisar cadastro central
+          </h2>
+          <label
+            className="mt-4 block text-sm font-medium"
+            htmlFor="m05-search"
+          >
+            Buscar exemplo por nome, refer√™ncia interna ou telefone fict√≠cio
+          </label>
+          <TextInput
+            className="mt-1"
+            id="m05-search"
+            onChange={(event) => {
+              setQuery(event.target.value);
+              if (personId) {
+                setPersonId("");
+                setFormId("");
+                setIndication("");
+                setEquipment("");
+                setNotice(
+                  "A busca mudou. Selecione novamente o cadastro demonstrativo antes de continuar.",
+                );
+              }
+            }}
+            placeholder="Ex.: Pessoa demonstrativa A ou DEMO-A"
+            value={query}
+          />
+          <ul className="mt-3 space-y-2" aria-label="Resultados demonstrativos">
+            {filteredPeople.map((person) => (
+              <li key={person.id}>
+                <Button
+                  variant="custom"
+                  aria-pressed={personId === person.id}
+                  className={`w-full rounded-xl border p-3 text-left ${personId === person.id ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
+                  onClick={() => {
+                    setPersonId(person.id);
+                    setFormId("");
+                    setIndication("");
+                    setEquipment("");
+                    setNotice(
+                      `${person.name} selecionada; escolha novamente o formul√°rio e a indica√ß√£o para este cadastro demonstrativo.`,
+                    );
+                  }}
+                  type="button"
+                >
+                  <span className="block font-medium">{person.name}</span>
+                  <span className="mt-1 block text-xs text-slate-500">
+                    {person.id} ¬∑ {person.phone}
+                  </span>
+                </Button>
+              </li>
+            ))}
+            {filteredPeople.length === 0 && (
+              <li className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+                Nenhum exemplo corresponde √† busca. Cadastro novo n√£o est√°
+                dispon√≠vel nesta demonstra√ß√£o.
+              </li>
+            )}
+          </ul>
+          {selectedPerson && (
+            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm">
+              <p className="font-semibold">Cadastro central reutilizado</p>
+              <p className="mt-1 text-slate-700">
+                {selectedPerson.name} ¬∑ {selectedPerson.id}
+              </p>
+              <p className="mt-1 text-slate-600">
+                Nome, endere√ßo, bairro, nascimento e telefone n√£o s√£o copiados
+                nem exibidos nesta pr√©via.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section
+          className="rounded-2xl border border-slate-200 bg-white p-5"
+          aria-labelledby="m05-form-title"
+        >
+          <h2 className="font-semibold" id="m05-form-title">
+            2. Selecionar servi√ßo e conferir a pr√©via
+          </h2>
+          {!selectedPerson ? (
+            <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+              Pesquise e selecione primeiro uma pessoa demonstrativa.
+            </p>
+          ) : (
+            <>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {forms.map((form) => (
+                  <Button
+                    variant="custom"
+                    aria-pressed={formId === form.id}
+                    className={`rounded-xl border p-3 text-left text-sm ${formId === form.id ? "border-emerald-700 bg-emerald-50 text-emerald-950" : "border-slate-200 hover:bg-slate-50"}`}
+                    key={form.id}
+                    onClick={() => {
+                      setFormId(form.id);
+                      setIndication("");
+                      setEquipment("");
+                      setNotice("");
+                    }}
+                    type="button"
+                  >
+                    <span className="block text-xs font-semibold text-emerald-800">
+                      {form.id}
+                    </span>
+                    <span className="mt-1 block font-medium">{form.name}</span>
+                  </Button>
+                ))}
+              </div>
+              {selectedForm && (
+                <form
+                  className="mt-5 space-y-4 border-t border-slate-100 pt-5"
+                  onSubmit={createRequest}
+                >
+                  <h3 className="font-semibold">
+                    Campos previstos ‚Äî {selectedForm.id}
+                  </h3>
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {selectedForm.fields.map((field) => (
+                      <li
+                        className="rounded-lg bg-slate-50 px-3 py-2 text-sm"
+                        key={field}
+                      >
+                        {field}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-slate-500">
+                    Os campos cadastrais s√£o somente leitura e v√™m do cadastro
+                    central. A data √© autom√°tica no sistema real.
+                  </p>
+                  <label
+                    className="block text-sm font-medium"
+                    htmlFor="m05-indication"
+                  >
+                    Indica√ß√£o ¬∑ categoria fict√≠cia
+                    <Select
+                      className="mt-1 font-normal"
+                      id="m05-indication"
+                      onChange={(event) => setIndication(event.target.value)}
+                      value={indication}
+                    >
+                      <option value="">
+                        Selecione uma categoria demonstrativa
+                      </option>
+                      <option>Amigo ‚Äî exemplo fict√≠cio</option>
+                      <option>Familiar ‚Äî exemplo fict√≠cio</option>
+                      <option>Institui√ß√£o ‚Äî exemplo fict√≠cio</option>
+                      <option>Profissional ‚Äî exemplo fict√≠cio</option>
+                      <option>Sem indica√ß√£o ‚Äî exemplo fict√≠cio</option>
+                    </Select>
+                  </label>
+                  {isRestricted && (
+                    <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+                      RG, CPF, Cart√£o SUS e CEP n√£o s√£o coletados nesta pr√©via.
+                      A finalidade e as permiss√µes precisam de homologa√ß√£o.
+                    </p>
+                  )}
+                  {needsProfessional && (
+                    <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+                      O profissional designado aparece como campo previsto, mas
+                      a sele√ß√£o fica bloqueada at√© validar v√≠nculo ativo e
+                      autoriza√ß√£o.
+                    </p>
+                  )}
+                  {formId === "F08" && (
+                    <label
+                      className="block text-sm font-medium"
+                      htmlFor="m05-equipment"
+                    >
+                      Equipamento solicitado ¬∑ exemplo
+                      <Select
+                        className="mt-1 font-normal"
+                        id="m05-equipment"
+                        onChange={(event) => setEquipment(event.target.value)}
+                        required
+                        value={equipment}
+                      >
+                        <option value="">
+                          Selecione uma categoria fict√≠cia
+                        </option>
+                        {equipmentOptions.map((option) => (
+                          <option key={option}>{option}</option>
+                        ))}
+                      </Select>
+                    </label>
+                  )}
+                  <Button
+                    variant="custom"
+                    className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    disabled={
+                      !selectedPerson || (formId === "F08" && !equipment)
+                    }
+                    type="submit"
+                  >
+                    Gerar protocolo demonstrativo
+                  </Button>
+                </form>
+              )}
+            </>
+          )}
+        </section>
+      </div>
+
+      {notice && (
+        <p
+          aria-live="polite"
+          className="mt-5 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-950"
+        >
+          {notice}
+        </p>
+      )}
+
+      <section
+        className="mt-6 rounded-2xl border border-slate-200 bg-white"
+        aria-labelledby="m05-requests-title"
+      >
+        <div className="border-b border-slate-100 p-5">
+          <h2 className="font-semibold" id="m05-requests-title">
+            3. Solicita√ß√µes nesta demonstra√ß√£o
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Pode haver mais de uma solicita√ß√£o associada ao mesmo cadastro
+            central.
+          </p>
+          <fieldset className="mt-4 flex flex-wrap gap-2">
+            <legend className="sr-only">
+              Filtrar solicita√ß√µes por benefici√°rio
+            </legend>
+            <Button
+              variant="custom"
+              aria-pressed={requestPersonFilter === "all"}
+              className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === "all" ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
+              onClick={() => setRequestPersonFilter("all")}
+              type="button"
+            >
+              Todas as pessoas ({requests.length})
+            </Button>
+            {people.map((person) => {
+              const count = requests.filter(
+                (request) => request.personId === person.id,
+              ).length;
+              return (
+                <Button
+                  variant="custom"
+                  aria-pressed={requestPersonFilter === person.id}
+                  className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === person.id ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
+                  key={person.id}
+                  onClick={() => setRequestPersonFilter(person.id)}
+                  type="button"
+                >
+                  {person.name} ({count})
+                </Button>
+              );
+            })}
+          </fieldset>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-5 py-3">Protocolo</th>
+                <th className="px-5 py-3">Cadastro central</th>
+                <th className="px-5 py-3">Formul√°rio</th>
+                <th className="px-5 py-3">Indica√ß√£o demonstrativa</th>
+                <th className="px-5 py-3">Complemento</th>
+                <th className="px-5 py-3">Situa√ß√£o</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {visibleRequests.map((request) => (
+                <tr key={request.protocol}>
+                  <td className="px-5 py-4 font-mono">{request.protocol}</td>
+                  <td className="px-5 py-4">{request.person}</td>
+                  <td className="px-5 py-4">{request.form}</td>
+                  <td className="px-5 py-4">{request.indication}</td>
+                  <td className="px-5 py-4">{request.extra}</td>
+                  <td className="px-5 py-4">Rascunho local ¬∑ n√£o enviado</td>
+                </tr>
+              ))}
+              {visibleRequests.length === 0 && (
+                <tr>
+                  <td
+                    className="px-5 py-8 text-center text-slate-500"
+                    colSpan={6}
+                  >
+                    {requests.length === 0
+                      ? "Nenhuma solicita√ß√£o criada nesta sess√£o."
+                      : "Nenhuma solicita√ß√£o deste cadastro nesta sess√£o."}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  );
+}
