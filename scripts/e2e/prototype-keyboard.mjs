@@ -156,6 +156,15 @@ try {
   );
   assert.deepEqual(apiRequests, [], "M07 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m10`, {
+    waitUntil: "networkidle",
+  });
+  await page.getByRole("button", { name: "Ver detalhes" }).first().click();
+  await page.locator("#m10-record-detail").waitFor();
+  await page.locator("#m10-search").fill("SOL-EXEMPLO-02");
+  await page.locator("#m10-record-detail").waitFor({ state: "detached" });
+  assert.deepEqual(apiRequests, [], "M10 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });
