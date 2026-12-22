@@ -678,6 +678,28 @@
       "accessibility_scan": "40 URLs scanned; 0 final axe violations",
       "production_modified": false,
       "hosted_supabase_modified": false
+    },
+    "shared_button_checkpoint_2026_12_22": {
+      "component": "src/components/ui/button.tsx",
+      "scope": [
+        "beneficiary create/search/edit",
+        "logout",
+        "department create",
+        "service create"
+      ],
+      "variant_sizes": [
+        "default",
+        "compact",
+        "small"
+      ],
+      "local_tests": {
+        "files": 8,
+        "passed": 97,
+        "typecheck": "passed",
+        "biome": "passed",
+        "diff_check": "passed"
+      },
+      "acceptance_impact": "No module maturity, frontend completion or technical acceptance percentage changed."
     }
   }
 }

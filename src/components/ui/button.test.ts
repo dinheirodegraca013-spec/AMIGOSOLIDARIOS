@@ -55,3 +55,19 @@ it("preserves an explicit submit type and accessible label", () => {
   expect(button?.type).toBe("submit");
   expect(button?.getAttribute("aria-label")).toBe("Salvar");
 });
+
+it("supports compact size without vertical padding", () => {
+  act(() => root.render(createElement(Button, { size: "compact" }, "Compact")));
+  const button = container.querySelector("button");
+  expect(button?.className).toContain("min-h-11");
+  expect(button?.className).toContain("px-4");
+  expect(button?.className).not.toContain("py-2");
+});
+
+it("supports small size while retaining the 10-unit minimum height", () => {
+  act(() => root.render(createElement(Button, { size: "small" }, "Small")));
+  const button = container.querySelector("button");
+  expect(button?.className).toContain("min-h-10");
+  expect(button?.className).toContain("px-4");
+  expect(button?.className).not.toContain("py-2");
+});

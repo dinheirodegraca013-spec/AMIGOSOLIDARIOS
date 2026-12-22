@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "../../../components/ui/button";
 import {
   type AuthorizedUnit,
   type BeneficiaryIdentity,
@@ -489,13 +490,9 @@ export function BeneficiariesClient() {
                   disabled={listState !== "ready" || saving}
                 />
               </label>
-              <button
-                className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                type="submit"
-                disabled={listState !== "ready" || saving}
-              >
+              <Button type="submit" disabled={listState !== "ready" || saving}>
                 {saving ? "Salvando…" : "Cadastrar"}
-              </button>
+              </Button>
               <p role="status" aria-live="polite">
                 {notice}
               </p>
@@ -570,13 +567,9 @@ export function BeneficiariesClient() {
                 />
               </label>
               <div className="flex items-end gap-2">
-                <button
-                  className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
-                  type="submit"
-                  disabled={listState !== "ready"}
-                >
+                <Button type="submit" disabled={listState !== "ready"}>
                   Pesquisar
-                </button>
+                </Button>
                 <button
                   className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 enabled:hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                   type="button"
@@ -653,15 +646,14 @@ export function BeneficiariesClient() {
                           />
                         </label>
                         <div className="flex flex-wrap gap-2">
-                          <button
-                            className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                          <Button
                             type="submit"
                             disabled={editSaving || !canUpdate}
                           >
                             {editSaving
                               ? "Salvando alterações…"
                               : "Salvar alterações"}
-                          </button>
+                          </Button>
                           {editConflict ? (
                             <button
                               className="min-h-11 rounded-lg border border-amber-700 px-4 py-2 font-medium text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
