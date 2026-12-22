@@ -111,6 +111,36 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     expect(result).toContain("somente nesta tela");
   });
 
+  it("mantém origem da visita, solicitação e encaminhamento recebido separadas", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+
+    selectValue("m04-origin-select", "Google");
+    selectValue("m04-visit-origin-select", "Escolas");
+    selectValue("m04-request-origin-select", "CRAS");
+    selectValue("m04-received-referral-origin-select", "CREAS");
+
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    const result =
+      container.querySelector("#m04-simulated-entry")?.textContent ?? "";
+    expect(result).toContain("Origem inicial: Google");
+    expect(result).toContain("Origem da visita: Escolas");
+    expect(result).toContain("Origem da solicitação: CRAS");
+    expect(result).toContain("Origem do encaminhamento recebido: CREAS");
+  });
+
   it("mostra instituição e referência somente para indicação institucional", () => {
     const openButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Nova simulação",
@@ -163,6 +193,10 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     );
 
     selectValue("m04-beneficiary-select", "BEN-DEMO-002");
+    selectValue("m04-origin-select", "Google");
+    selectValue("m04-visit-origin-select", "Escolas");
+    selectValue("m04-request-origin-select", "CRAS");
+    selectValue("m04-received-referral-origin-select", "CREAS");
     const form = container.querySelector("form");
     if (!form) throw new Error("Formulário demonstrativo ausente");
     act(() =>
@@ -199,6 +233,19 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     expect(
       container.querySelector<HTMLSelectElement>("#m04-origin-select")?.value,
     ).toBe("Procura espontânea");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m04-visit-origin-select")
+        ?.value,
+    ).toBe("Procura espontânea");
+    expect(
+      container.querySelector<HTMLSelectElement>("#m04-request-origin-select")
+        ?.value,
+    ).toBe("Procura espontânea");
+    expect(
+      container.querySelector<HTMLSelectElement>(
+        "#m04-received-referral-origin-select",
+      )?.value,
+    ).toBe("Não informado");
   });
 
   it("remove o resultado anterior ao iniciar uma nova simulação", () => {
