@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 type M16View = "teams" | "assignments" | "occurrences" | "gates";
@@ -29,9 +29,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [module.records, query]);
 
   const selectedRecord = records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) setSelectedId(null);
+  }, [selectedId, selectedRecord]);
 
   return (
     <section className="space-y-6" aria-labelledby="m16-title">

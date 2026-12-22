@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
 
 type M22View = "overview" | "proposals" | "stock" | "history" | "finance";
@@ -38,9 +38,9 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRecord = module.records.find(
     (record) => record.id === selectedId,
   );
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) setSelectedId(null);
+  }, [selectedId, selectedRecord]);
   const currentFlow = Math.min(flowStep, module.flow.length - 1);
 
   return (
