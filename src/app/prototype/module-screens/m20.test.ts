@@ -115,6 +115,36 @@ describe("protótipo M20 — detalhe local da solicitação", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("fecha o detalhe quando a pesquisa oculta a solicitação selecionada", () => {
+    const request = [...container.querySelectorAll("tbody button")].find(
+      (candidate) => candidate.textContent?.trim() === "DEMO-20-001",
+    );
+    if (!request) throw new Error("Exemplo M20 não encontrado");
+    act(() =>
+      request.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.textContent).toContain("Detalhe do exemplo selecionado");
+
+    const search =
+      container.querySelector<HTMLInputElement>("#m20-demo-search");
+    if (!search) throw new Error("Pesquisa M20 não encontrada");
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "DEMO-20-002");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(container.textContent).toContain("DEMO-20-002");
+    expect(container.textContent).not.toContain(
+      "Detalhe do exemplo selecionado",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("limpa pesquisa e etapa e restaura todos os exemplos locais", () => {
     const search =
       container.querySelector<HTMLInputElement>("#m20-demo-search");
