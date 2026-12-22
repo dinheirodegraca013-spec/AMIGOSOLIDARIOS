@@ -55,6 +55,75 @@ jobs:
         env:
           VERCEL_ENV: production
 
+      - name: Install Chromium for production browser E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify prototype keyboard interaction against production build
+        run: npm run test:e2e:prototype-keyboard
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M03/M05 and M06 filters in production
+        run: npm run test:e2e:prototype-m03-m05
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M09/M12 prototype interactions in production
+        run: npm run test:e2e:prototype-m09-m12
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M13–M15 prototype interactions in production
+        run: npm run test:e2e:prototype-m13-m15
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M16–M18 prototype interactions in production
+        run: npm run test:e2e:prototype-m16-m18
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M19–M20 prototype interactions in production
+        run: npm run test:e2e:prototype-m19-m20
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M21–M23 prototype interactions in production
+        run: npm run test:e2e:prototype-m21-m23
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M25–M27 prototype interactions in production
+        run: npm run test:e2e:prototype-m25-m27
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M28–M30 prototype interactions in production
+        run: npm run test:e2e:prototype-m28-m30
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M31–M37 prototype interactions in production
+        run: npm run test:e2e:prototype-m31-m34-m37
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify accessibility on public and prototype pages in production
+        run: npm run test:e2e:prototype-accessibility
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
       - name: Verify production HTTP security headers and CSP nonces
         run: node scripts/ci/verify-csp-http.mjs
 
@@ -163,33 +232,6 @@ jobs:
 
       - name: Install Chromium for local browser E2E
         run: npx playwright install --with-deps chromium
-
-      - name: Verify M24 prototype keyboard interaction
-        run: npm run test:e2e:prototype-keyboard
-
-      - name: Verify M03/M05 prototype interactions
-        run: npm run test:e2e:prototype-m03-m05
-
-      - name: Verify M09/M12 prototype interactions
-        run: npm run test:e2e:prototype-m09-m12
-
-      - name: Verify M13–M15 prototype interactions
-        run: npm run test:e2e:prototype-m13-m15
-
-      - name: Verify M21–M23 prototype interactions
-        run: npm run test:e2e:prototype-m21-m23
-
-      - name: Verify M25–M27 prototype interactions
-        run: npm run test:e2e:prototype-m25-m27
-
-      - name: Verify M28–M30 prototype interactions
-        run: npm run test:e2e:prototype-m28-m30
-
-      - name: Verify M31–M34 and M37 prototype interactions
-        run: npm run test:e2e:prototype-m31-m34-m37
-
-      - name: Verify automated accessibility on public and prototype pages
-        run: npm run test:e2e:prototype-accessibility
 
       - name: Set up Supabase CLI 3.5.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13

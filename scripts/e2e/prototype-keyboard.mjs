@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -24,14 +25,27 @@ async function reservePort() {
 const port = await reservePort();
 const url = `http://127.0.0.1:${port}/prototype/m24`;
 const nextCli = resolve("node_modules/next/dist/bin/next");
+const useExistingBuild = process.env.SIGS_E2E_USE_EXISTING_BUILD === "1";
+if (useExistingBuild && !existsSync(resolve(".next/BUILD_ID"))) {
+  throw new Error("SIGS_E2E_USE_EXISTING_BUILD exige um build em .next");
+}
 const server = spawn(
   process.execPath,
-  [nextCli, "dev", "--hostname", "127.0.0.1", "--port", String(port)],
+  [
+    nextCli,
+    useExistingBuild ? "start" : "dev",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    String(port),
+  ],
   {
     cwd: process.cwd(),
     env: {
       ...process.env,
-      SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), ".."),
+      ...(useExistingBuild
+        ? {}
+        : { SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), "..") }),
     },
     stdio: "ignore",
     windowsHide: true,
@@ -97,18 +111,47 @@ try {
     ),
     "A página deve listar exatamente os links M01–M37",
   );
-  await page.locator('a[href="/prototype/m24"]').click();
-  await page.waitForURL(`http://127.0.0.1:${port}/prototype/m24`);
+  await page.goto(`http://127.0.0.1:${port}/prototype/m24`, {
+    waitUntil: "networkidle",
+  });
 
   const listButton = page.getByRole("button", { name: "Lista" });
-  await listButton.focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await listButton.getAttribute("aria-pressed"), "true");
-
+  await listButton.click();
+  await page.waitForFunction(
+    () => {
+      const button = [...document.querySelectorAll("button")].find(
+        (candidate) => candidate.textContent?.trim() === "Lista",
+      );
+      return button?.getAttribute("aria-pressed") === "true";
+    },
+    undefined,
+    { timeout: 5000 },
+  );
   const calendarButton = page.getByRole("button", { name: "Calendário" });
   await calendarButton.focus();
   await page.keyboard.press("Space");
-  assert.equal(await calendarButton.getAttribute("aria-pressed"), "true");
+  await page.waitForFunction(
+    () => {
+      const button = [...document.querySelectorAll("button")].find(
+        (candidate) => candidate.textContent?.trim() === "Calendário",
+      );
+      return button?.getAttribute("aria-pressed") === "true";
+    },
+    undefined,
+    { timeout: 5000 },
+  );
+  await listButton.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(
+    () => {
+      const button = [...document.querySelectorAll("button")].find(
+        (candidate) => candidate.textContent?.trim() === "Lista",
+      );
+      return button?.getAttribute("aria-pressed") === "true";
+    },
+    undefined,
+    { timeout: 5000 },
+  );
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(`http://127.0.0.1:${port}/prototype/m11`, {
@@ -166,6 +209,23 @@ try {
     .getByRole("button", { name: "Simular próxima etapa" })
     .click();
   await firstQueueEntry.getByText("Chamado (simulação local)").waitFor();
+  await page.getByLabel("Setor demonstrativo").selectOption("Setor exemplo B");
+  await page
+    .getByRole("article", { name: "Registro fictício M06-DEMO-003" })
+    .waitFor();
+  assert.equal(
+    await page.getByRole("article").count(),
+    1,
+    "O setor deve filtrar a fila demonstrativa",
+  );
+  await page
+    .getByLabel("Profissional demonstrativo")
+    .selectOption("STAFF-DEMO-002");
+  await page
+    .getByText("Nenhum registro demonstrativo corresponde aos filtros.")
+    .waitFor();
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  assert.equal(await page.getByRole("article").count(), 3);
   await page.getByRole("button", { name: "Reiniciar demonstração" }).click();
   await firstQueueEntry.getByText("Aguardando", { exact: true }).waitFor();
   assert.deepEqual(apiRequests, [], "M06 não deve chamar APIs");

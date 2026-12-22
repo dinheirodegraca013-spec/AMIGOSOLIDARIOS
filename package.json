@@ -6,7 +6,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.mjs scripts/ci/checkpoint-integrity.test.mjs scripts/supabase-dev-release/verify-dev-target.mjs scripts/supabase-dev-release/verify-dev-target.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs scripts/e2e/prototype-keyboard.mjs scripts/e2e/prototype-m03-m05.mjs scripts/e2e/prototype-m09-m12.mjs scripts/e2e/prototype-m13-m15.mjs scripts/e2e/prototype-m21-m23.mjs scripts/e2e/prototype-m25-m27.mjs scripts/e2e/prototype-m28-m30.mjs scripts/e2e/prototype-m31-m34-m37.mjs scripts/e2e/prototype-accessibility.mjs next.config.ts vitest.config.mts package.json biome.json",
+    "lint": "biome check src scripts/ci/verify-csp-http.mjs scripts/ci/csp-http-assertions.mjs scripts/ci/verify-git-publication.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.mjs scripts/ci/checkpoint-integrity.test.mjs scripts/supabase-dev-release/verify-dev-target.mjs scripts/supabase-dev-release/verify-dev-target.test.mjs scripts/e2e/local-auth-mfa.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/e2e/local-auth-runner-support.mjs scripts/e2e/prototype-keyboard.mjs scripts/e2e/prototype-server.mjs scripts/e2e/prototype-m03-m05.mjs scripts/e2e/prototype-m09-m12.mjs scripts/e2e/prototype-m13-m15.mjs scripts/e2e/prototype-m21-m23.mjs scripts/e2e/prototype-m25-m27.mjs scripts/e2e/prototype-m28-m30.mjs scripts/e2e/prototype-m31-m34-m37.mjs scripts/e2e/prototype-accessibility.mjs scripts/e2e/prototype-m16-m18.mjs scripts/e2e/prototype-m19-m20.mjs next.config.ts vitest.config.mts package.json biome.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run && node --test scripts/supabase-dev-release/verify-dev-target.test.mjs scripts/e2e/local-auth-origin-guard.test.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.test.mjs",
     "test:e2e:local-auth": "node scripts/e2e/local-auth-mfa.mjs",
@@ -21,7 +21,9 @@
     "test:integrity": "node --test scripts/supabase-dev-release/verify-dev-target.test.mjs scripts/ci/verify-git-publication.test.mjs scripts/ci/summarize-supabase-start-failure.test.mjs scripts/ci/summarize-supabase-containers.test.mjs scripts/ci/summarize-gitleaks-report.test.mjs scripts/ci/checkpoint-integrity.test.mjs",
     "verify:publication": "node scripts/ci/verify-git-publication.mjs",
     "preflight:checkpoint": "node scripts/ci/checkpoint-integrity.mjs",
-    "test:e2e:prototype-accessibility": "node scripts/e2e/prototype-accessibility.mjs"
+    "test:e2e:prototype-accessibility": "node scripts/e2e/prototype-accessibility.mjs",
+    "test:e2e:prototype-m16-m18": "node scripts/e2e/prototype-m16-m18.mjs",
+    "test:e2e:prototype-m19-m20": "node scripts/e2e/prototype-m19-m20.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

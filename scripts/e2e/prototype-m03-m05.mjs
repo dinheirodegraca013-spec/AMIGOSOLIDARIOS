@@ -1,48 +1,24 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "@playwright/test";
+import { startPrototypeE2EServer } from "./prototype-server.mjs";
 
 async function reservePort() {
   const server = createServer();
-  await new Promise((resolveListen, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolveListen);
-  });
+  server.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
   const address = server.address();
-  if (!address || typeof address === "string") {
-    throw new Error("Porta local indisponível");
-  }
-  await new Promise((resolveClose, reject) => {
-    server.close((error) => (error ? reject(error) : resolveClose()));
-  });
+  if (!address || typeof address === "string")
+    throw new Error("Porta indisponível");
+  await new Promise((resolve, reject) =>
+    server.close((error) => (error ? reject(error) : resolve())),
+  );
   return address.port;
 }
-
 const port = await reservePort();
 const base = `http://127.0.0.1:${port}`;
-const server = spawn(
-  process.execPath,
-  [
-    resolve("node_modules/next/dist/bin/next"),
-    "dev",
-    "--hostname",
-    "127.0.0.1",
-    "--port",
-    String(port),
-  ],
-  {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), ".."),
-    },
-    stdio: "ignore",
-    windowsHide: true,
-  },
-);
+const server = startPrototypeE2EServer(port);
 let browser;
 
 try {
@@ -99,10 +75,40 @@ try {
     .waitFor();
   await page.getByText("DEMO-0001", { exact: true }).waitFor();
 
+  await page.goto(`${base}/prototype/m06`, { waitUntil: "networkidle" });
+  const queueResults = page.getByText(
+    "Exibindo 1 de 3 registros demonstrativos.",
+    { exact: true },
+  );
+  await page.getByLabel("Pesquisar demonstração").fill("M06-DEMO-002");
+  await page
+    .getByLabel("Profissional demonstrativo")
+    .selectOption("STAFF-DEMO-002");
+  await queueResults.waitFor();
+  await page
+    .getByText("M06-DEMO-002 · sem pessoa real", { exact: true })
+    .waitFor();
+  assert.equal(
+    await page
+      .getByText("M06-DEMO-001 · sem pessoa real", { exact: true })
+      .count(),
+    0,
+    "A combinação de busca e profissional deve excluir os outros registros",
+  );
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  await page
+    .getByText("Exibindo 3 de 3 registros demonstrativos.", { exact: true })
+    .waitFor();
+  assert.equal(
+    await page.locator("article").count(),
+    3,
+    "Limpar filtros deve restaurar todos os registros fictícios",
+  );
+
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M03 cria rascunho sintético; M05 cria protocolo local; zero API; zero page errors\n",
+    "PASS M03 rascunho sintético; M05 protocolo local; M06 filtros combinados/limpeza; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

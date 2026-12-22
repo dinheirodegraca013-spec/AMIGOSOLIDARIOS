@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "@playwright/test";
+import { startPrototypeE2EServer } from "./prototype-server.mjs";
 
 async function reservePort() {
   const server = createServer();
@@ -23,26 +22,7 @@ async function reservePort() {
 
 const port = await reservePort();
 const base = `http://127.0.0.1:${port}`;
-const server = spawn(
-  process.execPath,
-  [
-    resolve("node_modules/next/dist/bin/next"),
-    "dev",
-    "--hostname",
-    "127.0.0.1",
-    "--port",
-    String(port),
-  ],
-  {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), ".."),
-    },
-    stdio: "ignore",
-    windowsHide: true,
-  },
-);
+const server = startPrototypeE2EServer(port);
 let browser;
 
 try {

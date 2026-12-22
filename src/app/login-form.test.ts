@@ -301,7 +301,7 @@ describe("LoginForm", () => {
     expect(markup).toMatch(/<h1[^>]*tabindex="-1"/);
     expect(text).toContain("Entre na sua conta");
     expect(text).toContain("Acesso de teste");
-    expect(markup).toContain('class="relative text-xs text-emerald-100/80"');
+    expect(markup).toContain('class="relative text-xs text-emerald-50"');
     expect(transitionElements).toHaveLength(3);
     expect(
       transitionElements.every(([, classes]) =>

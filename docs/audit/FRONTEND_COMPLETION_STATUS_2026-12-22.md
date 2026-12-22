@@ -68,3 +68,11 @@ O runner scripts/e2e/prototype-m31-m34-m37.mjs passou localmente: filtro M31, pr
 
 
 CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M34/M37 foram executados e aprovados; lint, typecheck, builds e demais verificações do workflow também passaram.
+
+
+### Checkpoint de verificação frontend no head remoto — 22/12/2026
+
+- Sobre a base remota PR #5 d9a7e4c, o build de produção passou com a correção dinâmica da rota de protótipo e os testes de contraste do login.
+- 11 runners E2E passaram: teclado/responsividade M01–M37; interações M03–M37; axe em 40/40 URLs, zero violações. Nenhuma chamada de API foi feita pelos fluxos de protótipo.
+- npm test: 1.429 Vitest e 43 Node aprovados. npm run lint: 355 arquivos aprovados. Isso valida o pacote local no snapshot do head remoto; a confirmação final do CI depende do novo checkpoint remoto.
+- Maturidade e aceite final não mudam; telas demonstrativas não comprovam persistência nem jornada operacional hospedada.

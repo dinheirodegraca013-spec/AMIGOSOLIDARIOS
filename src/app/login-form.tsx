@@ -192,7 +192,7 @@ export function LoginForm({
               <p className="text-sm font-semibold tracking-wide">
                 Amigos Solidários
               </p>
-              <p className="mt-0.5 text-xs text-emerald-100/80">
+              <p className="mt-0.5 text-xs text-emerald-50">
                 Sistema Integrado de Gestão Social
               </p>
             </div>
@@ -211,7 +211,7 @@ export function LoginForm({
             </p>
           </div>
 
-          <p className="relative text-xs text-emerald-100/80">
+          <p className="relative text-xs text-emerald-50">
             {productionEnvironment
               ? "Acesso restrito a pessoas autorizadas pela instituição."
               : "Ambiente de teste: somente a conta sintética autorizada pode entrar."}

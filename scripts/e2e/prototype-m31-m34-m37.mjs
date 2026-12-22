@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "@playwright/test";
+import { startPrototypeE2EServer } from "./prototype-server.mjs";
 
 async function reservePort() {
   const server = createServer();
@@ -22,26 +21,7 @@ async function reservePort() {
 
 const port = await reservePort();
 const base = `http://127.0.0.1:${port}`;
-const server = spawn(
-  process.execPath,
-  [
-    resolve("node_modules/next/dist/bin/next"),
-    "dev",
-    "--hostname",
-    "127.0.0.1",
-    "--port",
-    String(port),
-  ],
-  {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      SIGS_E2E_TURBOPACK_ROOT: resolve(process.cwd(), ".."),
-    },
-    stdio: "ignore",
-    windowsHide: true,
-  },
-);
+const server = startPrototypeE2EServer(port);
 let browser;
 try {
   let response;
@@ -117,6 +97,82 @@ try {
     .getByText("Nenhum indicador corresponde à busca.", { exact: true })
     .waitFor();
 
+  await page.goto(`${base}/prototype/m35`, { waitUntil: "networkidle" });
+  const governanceSections = [
+    ["Fontes e finalidades", "Fontes candidatas sem conexão"],
+    ["Revisão humana", "Nenhuma saída foi gerada"],
+    ["Governança e riscos", "Usos proibidos"],
+    ["Painel demonstrativo", "Nenhum relatório ou processamento existe"],
+  ];
+  for (const [section, expected] of governanceSections) {
+    await page.getByRole("button", { name: section, exact: true }).click();
+    await page.getByText(expected, { exact: false }).waitFor();
+  }
+  await page.locator("#m35-report-search").fill("sem indicador sintético");
+  await page
+    .getByText("Nenhum exemplo fictício corresponde à busca.", {
+      exact: true,
+    })
+    .waitFor();
+  await page.getByRole("button", { name: "Limpar busca", exact: true }).click();
+  await page.getByText("3 de 3 exemplos", { exact: false }).waitFor();
+
+  await page.goto(`${base}/prototype/m36`, { waitUntil: "networkidle" });
+  await page
+    .getByRole("button", { name: "Solicitações demonstrativas", exact: true })
+    .click();
+  const m36Search = page.locator("#m36-request-search");
+  await m36Search.fill("DEMO-002");
+  await page.getByRole("row").filter({ hasText: "DEMO-002" }).waitFor();
+  assert.equal(
+    await page.getByRole("row").filter({ hasText: "DEMO-001" }).count(),
+    0,
+    "A busca M36 deve ocultar os exemplos sem correspondência",
+  );
+  const csvDownloadPromise = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Exportar exemplos CSV", exact: true })
+    .click();
+  const csvDownload = await csvDownloadPromise;
+  assert.equal(
+    csvDownload.suggestedFilename(),
+    "sigs-m36-exemplos-sinteticos.csv",
+  );
+  await page
+    .getByText("1 exemplo sintético exportado neste dispositivo", {
+      exact: false,
+    })
+    .waitFor();
+  await page.getByRole("button", { name: "Limpar busca", exact: true }).click();
+  await page.getByRole("row").filter({ hasText: "DEMO-001" }).waitFor();
+
+  await page
+    .getByRole("button", {
+      name: "Rascunho curricular (proposta)",
+      exact: true,
+    })
+    .click();
+  const m36Draft = [
+    ["education", "Escolaridade sintética"],
+    ["training", "Formação demonstrativa"],
+    ["interest", "Interesse fictício"],
+    ["experience", "Experiência de teste"],
+    ["availability", "Disponibilidade sintética"],
+    ["courses", "Curso demonstrativo"],
+  ];
+  for (const [field, value] of m36Draft) {
+    const input = page.locator(`#m36-draft-${field}`);
+    await input.fill(value);
+    await page.getByText(value, { exact: true }).waitFor();
+  }
+  await page
+    .getByRole("button", { name: "Limpar rascunho fictício", exact: true })
+    .click();
+  for (const [field] of m36Draft) {
+    assert.equal(await page.locator(`#m36-draft-${field}`).inputValue(), "");
+  }
+  await page.getByText("Não preenchido", { exact: true }).first().waitFor();
+
   await page.goto(`${base}/prototype/m37`, { waitUntil: "networkidle" });
   await page
     .getByPlaceholder("Ex.: cadeira de rodas")
@@ -152,7 +208,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M31 filtro; M32/M33 prévias locais; M34/M37 filtro, detalhe F08 sintético e fechamento; zero API; zero page errors\n",
+    "PASS M31 filtro; M32/M33 prévias locais; M34 busca; M35 navegação e limpeza; M36 CSV sintético e rascunho; M37 detalhe F08 sintético; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

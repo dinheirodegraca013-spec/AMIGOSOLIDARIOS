@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 type View = "overview" | "sources" | "review" | "governance";
 
@@ -139,7 +141,8 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M35">
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             key={item.id}
             type="button"
             aria-pressed={view === item.id}
@@ -154,7 +157,7 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
             }`}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -181,7 +184,7 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
               <div className="w-full text-sm font-medium sm:w-auto">
                 <label htmlFor="m35-report-search">Buscar exemplo</label>
                 <div className="mt-1 flex gap-2">
-                  <input
+                  <TextInput
                     autoComplete="off"
                     className="block min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 font-normal sm:w-64"
                     id="m35-report-search"
@@ -191,13 +194,14 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
                     value={query}
                   />
                   {query && (
-                    <button
+                    <Button
+                      variant="custom"
                       className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                       onClick={() => setQuery("")}
                       type="button"
                     >
                       Limpar busca
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -263,20 +267,22 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
                 estão habilitados.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <button
+                <Button
+                  variant="custom"
                   className="cursor-not-allowed rounded-lg bg-emerald-800 px-3 py-2 text-sm font-semibold text-white opacity-50"
                   disabled
                   type="button"
                 >
                   Gerar análise · desativado
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="custom"
                   className="cursor-not-allowed rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium opacity-50"
                   disabled
                   type="button"
                 >
                   Conectar fonte · desativado
-                </button>
+                </Button>
               </div>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-5">
@@ -323,13 +329,14 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </tbody>
               </table>
             </div>
-            <button
+            <Button
+              variant="custom"
               className="mt-4 cursor-not-allowed rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium opacity-50"
               disabled
               type="button"
             >
               Autorizar fonte · indisponível
-            </button>
+            </Button>
           </article>
           <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
             Qualquer futura fonte exige finalidade aprovada, necessidade
@@ -364,13 +371,14 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
               revisão humana é um requisito futuro, não uma ação disponível
               nesta demonstração.
             </p>
-            <button
+            <Button
+              variant="custom"
               className="mt-4 cursor-not-allowed rounded-lg bg-slate-700 px-3 py-2 text-sm font-semibold text-white opacity-50"
               disabled
               type="button"
             >
               Registrar revisão · desativado
-            </button>
+            </Button>
           </article>
         </section>
       )}
@@ -403,7 +411,8 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <li>• Usar dados assistenciais para finalidade eleitoral</li>
               </ul>
             </article>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               onClick={() =>
                 setNotice(
@@ -413,7 +422,7 @@ export function M35PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               Mostrar situação dos gates
-            </button>
+            </Button>
           </aside>
         </section>
       )}

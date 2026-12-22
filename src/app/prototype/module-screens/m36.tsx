@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 type View = "overview" | "requests" | "journey" | "limits" | "draft";
 
@@ -208,7 +210,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M36">
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             key={item.id}
             type="button"
             aria-pressed={view === item.id}
@@ -223,7 +226,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             }`}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -278,22 +281,24 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             </dl>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button
+              <Button
+                variant="custom"
                 type="button"
                 disabled
                 aria-describedby="m36-action-limit"
                 className="cursor-not-allowed rounded-lg bg-slate-200 px-3 py-2 text-sm font-medium text-slate-500"
               >
                 Anexar currículo (desativado)
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 type="button"
                 disabled
                 aria-describedby="m36-action-limit"
                 className="cursor-not-allowed rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-500"
               >
                 Compartilhar com empresa (desativado)
-              </button>
+              </Button>
             </div>
             <p id="m36-action-limit" className="mt-3 text-xs text-slate-500">
               Ações indisponíveis até aprovação institucional e implementação
@@ -330,19 +335,21 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-1 text-sm text-slate-600">
                 Linhas construídas para demonstração; não representam pessoas.
               </p>
-              <button
+              <Button
+                variant="custom"
                 className="mt-3 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 onClick={exportSyntheticExamples}
                 type="button"
               >
                 Exportar exemplos CSV
-              </button>
+              </Button>
             </div>
-            <label className="w-full sm:max-w-xs">
+            <label className="w-full sm:max-w-xs" htmlFor="m36-request-search">
               <span className="sr-only">
                 Filtrar solicitações demonstrativas
               </span>
-              <input
+              <TextInput
+                id="m36-request-search"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 type="search"
                 value={query}
@@ -354,7 +361,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               />
             </label>
             {query && (
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 onClick={() => {
                   setQuery("");
@@ -363,7 +371,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar busca
-              </button>
+              </Button>
             )}
           </div>
           <div className="overflow-x-auto">
@@ -391,14 +399,15 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {filteredRequests.map((request) => (
                   <tr key={request.id}>
                     <td className="px-4 py-3 font-mono text-xs">
-                      <button
+                      <Button
+                        variant="custom"
                         aria-pressed={selectedRequestId === request.id}
                         className="rounded font-mono text-xs text-emerald-800 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                         onClick={() => setSelectedRequestId(request.id)}
                         type="button"
                       >
                         {request.id}
-                      </button>
+                      </Button>
                     </td>
                     <td className="px-4 py-3">{request.area}</td>
                     <td className="px-4 py-3">{request.status}</td>
@@ -475,7 +484,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               </li>
             ))}
           </ol>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() =>
               setNotice("Fluxo apenas visual; nenhuma etapa foi gravada.")
@@ -483,7 +493,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             Pré-visualizar sequência
-          </button>
+          </Button>
         </article>
       ) : view === "draft" ? (
         <article className="rounded-xl border border-slate-200 bg-white p-5">
@@ -510,7 +520,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                     >
                       {field.label} — exemplo fictício
                     </label>
-                    <input
+                    <TextInput
                       id={`m36-draft-${field.id}`}
                       value={draft[field.id]}
                       onChange={(event) =>
@@ -526,13 +536,14 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
               </div>
             </fieldset>
-            <button
+            <Button
+              variant="custom"
               type="button"
               onClick={() => setDraft(emptyDraft)}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             >
               Limpar rascunho fictício
-            </button>
+            </Button>
           </form>
           <section
             className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4"
@@ -580,7 +591,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             M36 permanece proposto. Nenhuma decisão ou operação institucional é
             presumida por esta tela.
           </div>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() =>
               setNotice(
@@ -590,7 +602,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-4 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             Ver ações indisponíveis
-          </button>
+          </Button>
         </article>
       )}
     </section>
