@@ -324,10 +324,10 @@
       "375px_without_horizontal_overflow": {"passed": 37, "total": 37, "percent": 100},
       "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
       "module_specific_browser_scenarios": {
-        "covered": 19,
+        "covered": 21,
         "total": 37,
-        "percent": 51.4,
-        "modules": ["M01", "M02", "M03", "M04", "M06", "M07", "M08", "M10", "M11", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M24", "M35", "M36"]
+        "percent": 56.8,
+        "modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10", "M11", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M24", "M35", "M36"]
       },
       "vitest": {"passed": 1417, "files": 134},
       "node_tests": {"passed": 43},
@@ -348,8 +348,8 @@
     "working_tree_validation": {
       "branch": "codex/sigs-fe-matrix-20261222",
       "commit": null,
-      "browser_scenarios_added": {"modules": ["M13", "M14", "M15"], "total": 3},
-      "command": "npm run test:e2e:prototype-m13-m15",
+      "browser_scenarios_added": {"modules": ["M03", "M05", "M13", "M14", "M15"], "total": 5},
+      "commands": ["npm run test:e2e:prototype-m03-m05", "npm run test:e2e:prototype-m13-m15"],
       "result": "passed locally; CI pending",
       "lint": "npm run lint passed locally",
       "api_requests_observed": 0,
@@ -363,5 +363,4 @@
     "pr_state": "open_draft_unmerged"
   }
 }
-
 

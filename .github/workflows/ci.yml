@@ -167,6 +167,9 @@ jobs:
       - name: Verify M24 prototype keyboard interaction
         run: npm run test:e2e:prototype-keyboard
 
+      - name: Verify M03/M05 prototype interactions
+        run: npm run test:e2e:prototype-m03-m05
+
       - name: Verify M13–M15 prototype interactions
         run: npm run test:e2e:prototype-m13-m15
 
@@ -548,6 +551,4 @@ jobs:
           if [[ -d "$bundle_dir/supabase" ]]; then
             supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
           fi
-
-
 

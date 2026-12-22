@@ -78,7 +78,21 @@ try {
   await page
     .getByLabel("Filtrar exemplos por modalidade")
     .selectOption("Domiciliar");
-  assert.ok(await page.getByText("Domiciliar", { exact: true }).count());
+  assert.equal(
+    await page.getByRole("heading", { name: "Bloco demonstrativo 02" }).count(),
+    1,
+  );
+  assert.equal(
+    await page.getByRole("heading", { name: "Bloco demonstrativo 01" }).count(),
+    0,
+  );
+  assert.equal(
+    await page.getByRole("heading", { name: "Bloco demonstrativo 03" }).count(),
+    0,
+  );
+  await page
+    .getByText("1 exemplos fictícios visíveis.", { exact: false })
+    .waitFor();
 
   await page.goto(`${base}/prototype/m15`, { waitUntil: "networkidle" });
   const search = page.getByPlaceholder("Pesquisar exemplos");
