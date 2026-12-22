@@ -26,6 +26,18 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [step, setStep] = useState(0);
   const [message, setMessage] = useState("");
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
+  const [draftReference, setDraftReference] = useState("");
+  const [draftDriver, setDraftDriver] = useState("MOTORISTA-DEMO-01");
+  const [draftVehicle, setDraftVehicle] = useState("VEICULO-DEMO-01");
+  const [draftOrigin, setDraftOrigin] = useState("Unidade fictícia A");
+  const [draftDestination, setDraftDestination] = useState(
+    "Local demonstrativo A",
+  );
+  const [draftPurpose, setDraftPurpose] = useState(
+    "Finalidade não homologada A",
+  );
+  const [draftError, setDraftError] = useState("");
+  const [draftPreview, setDraftPreview] = useState(false);
 
   const records = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("pt-BR");
@@ -55,6 +67,19 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
     setMessage(
       `${action}: somente demonstração local. Nenhuma viagem, abastecimento ou operação real foi registrada.`,
     );
+  }
+
+  function previewTrip(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const reference = draftReference.trim().toUpperCase();
+    if (!/^ATIVIDADE-DEMO-[A-Z0-9]{2,8}$/.test(reference)) {
+      setDraftError("Use uma referência sintética, como ATIVIDADE-DEMO-03.");
+      setDraftPreview(false);
+      return;
+    }
+    setDraftReference(reference);
+    setDraftError("");
+    setDraftPreview(true);
   }
 
   const columns = module.columns;
@@ -143,6 +168,152 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {message}
         </p>
+      )}
+
+      {view === "deslocamentos" && (
+        <section
+          aria-labelledby="m17-draft-title"
+          className="rounded-2xl border border-slate-200 bg-white p-5"
+        >
+          <h2 id="m17-draft-title" className="font-semibold">
+            Prévia local de deslocamento
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Rascunho sintético: não agenda, despacha, registra viagem, consulta
+            GPS nem persiste dados.
+          </p>
+          <form
+            className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            onSubmit={previewTrip}
+          >
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-reference"
+            >
+              Referência sintética
+              <input
+                id="m17-draft-reference"
+                value={draftReference}
+                onChange={(event) => {
+                  setDraftReference(event.target.value);
+                  setDraftError("");
+                }}
+                aria-invalid={draftError ? true : undefined}
+                aria-describedby={
+                  draftError ? "m17-draft-error" : "m17-draft-help"
+                }
+                autoComplete="off"
+                placeholder="ATIVIDADE-DEMO-03"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              />
+              <span
+                id="m17-draft-help"
+                className="mt-1 block text-xs font-normal text-slate-500"
+              >
+                Motorista e veículo: referências DEMO fixas. Origem/destino:
+                locais fictícios.
+              </span>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Motorista
+              <select
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value={draftDriver}
+                onChange={(event) => setDraftDriver(event.target.value)}
+              >
+                <option>MOTORISTA-DEMO-01</option>
+                <option>MOTORISTA-DEMO-02</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Veículo
+              <select
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value={draftVehicle}
+                onChange={(event) => setDraftVehicle(event.target.value)}
+              >
+                <option>VEICULO-DEMO-01</option>
+                <option>VEICULO-DEMO-02</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Origem fictícia
+              <select
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value={draftOrigin}
+                onChange={(event) => setDraftOrigin(event.target.value)}
+              >
+                <option>Unidade fictícia A</option>
+                <option>Unidade fictícia B</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Destino fictício
+              <select
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value={draftDestination}
+                onChange={(event) => setDraftDestination(event.target.value)}
+              >
+                <option>Local demonstrativo A</option>
+                <option>Local demonstrativo B</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Finalidade candidata
+              <select
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value={draftPurpose}
+                onChange={(event) => setDraftPurpose(event.target.value)}
+              >
+                <option>Finalidade não homologada A</option>
+                <option>Finalidade não homologada B</option>
+              </select>
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Horários ilustrativos
+              <input
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value="Saída 08:00 · chegada 08:25 · retorno 09:10 (exemplo)"
+                readOnly
+              />
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Odômetro fictício
+              <input
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                value="100 → 108 km (exemplo)"
+                readOnly
+              />
+            </label>
+            <div className="flex items-end">
+              <button
+                type="submit"
+                className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white"
+              >
+                Pré-visualizar rascunho
+              </button>
+            </div>
+          </form>
+          {draftError && (
+            <p
+              id="m17-draft-error"
+              role="alert"
+              className="mt-3 text-sm text-red-800"
+            >
+              {draftError}
+            </p>
+          )}
+          {draftPreview && (
+            <p
+              role="status"
+              className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950"
+            >
+              Prévia de {draftReference}: {draftDriver}, {draftVehicle}, de{" "}
+              {draftOrigin} para {draftDestination}; {draftPurpose}. Sem viagem
+              real ou operação registrada.
+            </p>
+          )}
+        </section>
       )}
 
       {view === "painel" && (
@@ -247,6 +418,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
               <label className="text-sm font-medium text-slate-700">
                 <span className="sr-only">Filtrar exemplos</span>
                 <select
+                  id="m17-status-filter"
                   className="rounded-lg border border-slate-300 px-3 py-2"
                   onChange={(event) => {
                     setStatusFilter(event.target.value);
