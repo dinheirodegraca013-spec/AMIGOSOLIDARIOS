@@ -258,6 +258,42 @@ try {
   );
   assert.deepEqual(apiRequests, [], "M18 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m16`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("#m16-draft-team").selectOption("Equipe fictícia B");
+  await page.getByRole("button", { name: "Pré-visualizar rascunho" }).click();
+  await page
+    .locator('dl[aria-label="Prévia local de equipe sintética"]')
+    .getByText("Equipe fictícia B", { exact: true })
+    .waitFor();
+  await page.getByRole("button", { name: "Limpar prévia" }).click();
+  await page
+    .locator('dl[aria-label="Prévia local de equipe sintética"]')
+    .waitFor({ state: "detached" });
+  assert.deepEqual(apiRequests, [], "M16 não deve chamar APIs");
+
+  await page.goto(`http://127.0.0.1:${port}/prototype/m17`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: "Deslocamentos", exact: true })
+    .click();
+  await page.locator("#m17-draft-reference").fill("ATIVIDADE-REAL-123");
+  await page.getByRole("button", { name: "Pré-visualizar rascunho" }).click();
+  await page
+    .getByRole("alert")
+    .getByText("Use uma referência sintética", { exact: false })
+    .waitFor();
+  assert.equal(await page.getByRole("status").count(), 0);
+  await page.locator("#m17-draft-reference").fill("atividade-demo-e2e01");
+  await page.getByRole("button", { name: "Pré-visualizar rascunho" }).click();
+  await page
+    .getByRole("status")
+    .getByText("ATIVIDADE-DEMO-E2E01", { exact: false })
+    .waitFor();
+  assert.deepEqual(apiRequests, [], "M17 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });

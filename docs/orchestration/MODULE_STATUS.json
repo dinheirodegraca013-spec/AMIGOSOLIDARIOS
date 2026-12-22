@@ -460,7 +460,7 @@
       "name": "Equipes externas",
       "status": "PLANNED",
       "code_state": "synthetic_detail_clears_when_team_disappears",
-      "evidence": "M16 focused tests 4/4 reported PASS; selected detail closes when its team disappears from current records. Demo only; no API/persistence.",
+      "evidence": "M16 focused tests 4/4 reported PASS; selected detail closes when its team disappears from current records. Browser E2E previews and clears a synthetic team draft with no API request. Demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m16",
@@ -468,7 +468,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic team detail, draft preview and clear; no API or persistence",
+        "browser_e2e": "PASS: preview synthetic team and clear preview; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:58:25Z"
       }
     },
     {
@@ -476,7 +478,7 @@
       "name": "Motoristas",
       "status": "PLANNED",
       "code_state": "synthetic_filters_plus_empty_state_reset",
-      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Demo only; no API/persistence or operational approval.",
+      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Browser E2E rejects a non-synthetic reference, accepts a normalized synthetic reference, and makes no API request. Demo only; no API/persistence or operational approval.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
@@ -484,7 +486,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-17T06:15:53Z",
-        "interaction_scope": "demonstração sintética; filtros controlados em memória e ação de limpeza; não operacional"
+        "interaction_scope": "synthetic filters and local trip draft preview; no API or persistence",
+        "browser_e2e": "PASS: invalid reference rejected; valid synthetic reference normalized and previewed; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:58:25Z"
       }
     },
     {

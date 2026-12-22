@@ -2106,6 +2106,23 @@
       "commit": null,
       "pr": "Draft PR #5",
       "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome, and git diff --check PASS; no /api calls."
+    },
+    {
+      "id": "SIGS-M16-M17-DRAFT-BROWSER-E2E-001",
+      "module": "M16 teams and M17 drivers",
+      "requirement": "prove existing synthetic draft preview interactions in a real browser without network persistence",
+      "priority": "P2",
+      "owner": "m16_m17_browser_forms",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/e2e/prototype-keyboard.mjs"
+      ],
+      "acceptance": "M16 previews and clears a synthetic team draft; M17 rejects a non-synthetic reference and normalizes/previews a valid synthetic reference; no /api request occurs",
+      "evidence": "Playwright smoke exercised the M16 preview/clear and M17 invalid/valid reference flows without enabling operational team assignment, trip dispatch or persistence.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome and git diff --check PASS; zero /api requests."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2504,6 +2521,32 @@
     "ci_run_number": null,
     "ci_state": "pending checkpoint publication",
     "head_before_increment": "ee03b74c3b9305bdf9a67afeed9278f37ad95e27",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m16_m17_browser_e2e": {
+    "observed_at": "2026-12-22T05:58:25Z",
+    "queue_count": 107,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 82,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M16-M17-DRAFT-BROWSER-E2E-001"
+    ],
+    "scope": "M16 synthetic team draft preview/clear; M17 invalid and valid synthetic reference preview; no /api requests or operational action",
+    "subagents_started": 1,
+    "peak_simultaneous": 1,
+    "productive_changes": 1,
+    "ci_run": null,
+    "ci_run_number": null,
+    "ci_state": "pending checkpoint publication",
+    "head_before_increment": "0687afa8fbf340346a561789c12be22b452ac5ae",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

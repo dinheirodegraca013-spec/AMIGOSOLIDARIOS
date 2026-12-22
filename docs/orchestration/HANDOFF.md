@@ -485,3 +485,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Local verification: `npm run test:e2e:prototype-keyboard`, `node --check scripts/e2e/prototype-keyboard.mjs`, Biome and `git diff --check` PASS. No entry creation is claimed.
 - Entry creation remains gated by beneficiary/department/service association criteria and catalogs under D00-09/15. Maturity unchanged; no real access, persistence or Production change.
 - M37 checkpoint `ee03b74` passed CI #330 in all four jobs. The M06 smoke change awaits checkpoint publication.
+
+## Checkpoint — 2026-12-22 — M16/M17 browser forms
+
+- Playwright smoke now covers M16: preview and clear synthetic team draft; M17: reject a non-synthetic reference and normalize/preview a valid synthetic reference. Zero `/api/` requests.
+- No operational rules changed: M16 does not assign teams; M17 does not dispatch trips, query GPS or persist data.
+- Local smoke, `node --check`, Biome and `git diff --check` passed. No maturity change.
+- M06 checkpoint `0687afa` passed CI #331 in all four jobs; M16/M17 await a new checkpoint.
