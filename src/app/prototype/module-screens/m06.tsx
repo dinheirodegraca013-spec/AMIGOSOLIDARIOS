@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type QueueRecord = PrototypeRecord & {
-  values: PrototypeRecord["values"] & { status: string };
+  values: PrototypeRecord["values"] & { status: string; professional: string };
 };
 
 const transitions: Readonly<Record<string, string>> = {
@@ -12,6 +14,21 @@ const transitions: Readonly<Record<string, string>> = {
   Chamado: "Em atendimento (simulação local)",
   "Em atendimento": "Concluído (simulação local)",
 };
+
+function createQueueRecords(
+  records: PrototypeModule["records"],
+): QueueRecord[] {
+  return records.map((record, index) => ({
+    ...record,
+    values: {
+      ...record.values,
+      status: record.values.status ?? "Aguardando",
+      professional:
+        record.values.professional ??
+        `STAFF-DEMO-${String((index % 2) + 1).padStart(3, "0")}`,
+    },
+  }));
+}
 
 function getStatusGroup(status: string) {
   if (status.startsWith("Aguardando")) return "Aguardando";
@@ -22,17 +39,12 @@ function getStatusGroup(status: string) {
 
 export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [records, setRecords] = useState<QueueRecord[]>(() =>
-    module.records.map((record) => ({
-      ...record,
-      values: {
-        ...record.values,
-        status: record.values.status ?? "Aguardando",
-      },
-    })),
+    createQueueRecords(module.records),
   );
   const [statusFilter, setStatusFilter] = useState("Todos");
   const [unitFilter, setUnitFilter] = useState("Todas");
   const [priorityFilter, setPriorityFilter] = useState("Todas");
+  const [professionalFilter, setProfessionalFilter] = useState("Todos");
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState(
     "Os cartões abaixo são fictícios. Ações alteram apenas esta demonstração local.",
@@ -54,6 +66,10 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     ],
     [records],
   );
+  const professionals = useMemo(
+    () => [...new Set(records.map(({ values }) => values.professional))],
+    [records],
+  );
   const visibleRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
     return records.filter(({ values }) => {
@@ -63,18 +79,35 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
       const unitMatches = unitFilter === "Todas" || values.unit === unitFilter;
       const priorityMatches =
         priorityFilter === "Todas" || values.priority === priorityFilter;
+      const professionalMatches =
+        professionalFilter === "Todos" ||
+        values.professional === professionalFilter;
       const textMatches = Object.values(values)
         .join(" ")
         .toLocaleLowerCase("pt-BR")
         .includes(normalizedQuery);
-      return statusMatches && unitMatches && priorityMatches && textMatches;
+      return (
+        statusMatches &&
+        unitMatches &&
+        priorityMatches &&
+        professionalMatches &&
+        textMatches
+      );
     });
-  }, [priorityFilter, query, records, statusFilter, unitFilter]);
+  }, [
+    priorityFilter,
+    professionalFilter,
+    query,
+    records,
+    statusFilter,
+    unitFilter,
+  ]);
   const hasActiveFilters =
     query.trim() !== "" ||
     statusFilter !== "Todos" ||
     unitFilter !== "Todas" ||
-    priorityFilter !== "Todas";
+    priorityFilter !== "Todas" ||
+    professionalFilter !== "Todos";
 
   function simulateNext(record: QueueRecord) {
     const current = getStatusGroup(record.values.status);
@@ -94,15 +127,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
   }
 
   function resetDemo() {
-    setRecords(
-      module.records.map((record) => ({
-        ...record,
-        values: {
-          ...record.values,
-          status: record.values.status ?? "Aguardando",
-        },
-      })),
-    );
+    setRecords(createQueueRecords(module.records));
     setNotice(
       "A fila voltou aos exemplos iniciais; nenhuma operação real ocorreu.",
     );
@@ -110,6 +135,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     setStatusFilter("Todos");
     setUnitFilter("Todas");
     setPriorityFilter("Todas");
+    setProfessionalFilter("Todos");
   }
 
   function clearFilters() {
@@ -117,6 +143,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     setStatusFilter("Todos");
     setUnitFilter("Todas");
     setPriorityFilter("Todas");
+    setProfessionalFilter("Todos");
     setNotice(
       "Filtros removidos; a fila demonstrativa voltou à visão completa.",
     );
@@ -150,13 +177,14 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
           </h1>
           <p className="mt-1 text-sm text-slate-600">{module.description}</p>
         </div>
-        <button
+        <Button
+          variant="custom"
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           onClick={resetDemo}
           type="button"
         >
           Reiniciar demonstração
-        </button>
+        </Button>
       </div>
 
       <fieldset
@@ -175,10 +203,10 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
         ))}
       </fieldset>
 
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="text-sm font-medium" htmlFor="m06-search">
           Pesquisar demonstração
-          <input
+          <TextInput
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m06-search"
             onChange={(event) => setQuery(event.target.value)}
@@ -189,7 +217,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
         </label>
         <label className="text-sm font-medium" htmlFor="m06-unit-filter">
           Unidade demonstrativa
-          <select
+          <Select
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m06-unit-filter"
             onChange={(event) => setUnitFilter(event.target.value)}
@@ -199,11 +227,11 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
             {units.map((unit) => (
               <option key={unit}>{unit}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="text-sm font-medium" htmlFor="m06-status-filter">
           Estado demonstrativo
-          <select
+          <Select
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m06-status-filter"
             onChange={(event) => setStatusFilter(event.target.value)}
@@ -218,11 +246,11 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
             ].map((status) => (
               <option key={status}>{status}</option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="text-sm font-medium" htmlFor="m06-priority-filter">
           Prioridade candidata
-          <select
+          <Select
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m06-priority-filter"
             onChange={(event) => setPriorityFilter(event.target.value)}
@@ -232,7 +260,24 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
             {priorities.map((priority) => (
               <option key={priority}>{priority}</option>
             ))}
-          </select>
+          </Select>
+        </label>
+        <label
+          className="text-sm font-medium"
+          htmlFor="m06-professional-filter"
+        >
+          Profissional demonstrativo
+          <Select
+            className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
+            id="m06-professional-filter"
+            onChange={(event) => setProfessionalFilter(event.target.value)}
+            value={professionalFilter}
+          >
+            <option>Todos</option>
+            {professionals.map((professional) => (
+              <option key={professional}>{professional}</option>
+            ))}
+          </Select>
         </label>
       </div>
 
@@ -242,13 +287,14 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
           demonstrativos.
         </p>
         {hasActiveFilters && (
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             onClick={clearFilters}
             type="button"
           >
             Limpar filtros
-          </button>
+          </Button>
         )}
       </div>
 
@@ -291,6 +337,10 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </dd>
                 </div>
                 <div>
+                  <dt className="text-slate-500">Profissional</dt>
+                  <dd className="font-medium">{record.values.professional}</dd>
+                </div>
+                <div>
                   <dt className="text-slate-500">Serviço</dt>
                   <dd className="font-medium">
                     {record.values.service ?? "—"}
@@ -310,14 +360,15 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </div>
               </dl>
               <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg bg-emerald-800 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={!nextAction}
                   onClick={() => simulateNext(record)}
                   type="button"
                 >
                   Simular próxima etapa
-                </button>
+                </Button>
                 <span className="text-xs text-slate-500">
                   {nextAction
                     ? `Candidato: ${statusGroup} → ${nextAction}`
