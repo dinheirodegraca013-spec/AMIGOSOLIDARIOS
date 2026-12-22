@@ -54,6 +54,29 @@ try {
     })
     .waitFor();
 
+  await page.goto(`${base}/prototype/m11`, { waitUntil: "networkidle" });
+  const agendaSummary = page.locator('[aria-live="polite"]');
+  await page.locator("#m11-service-filter").selectOption({
+    label: "Fisioterapia — exemplo fictício",
+  });
+  await page.locator("#m11-unit-filter").selectOption({
+    label: "Unidade Norte — fictícia",
+  });
+  await page.locator("#m11-professional-filter").selectOption({
+    label: "Profissional Beta — fictício",
+  });
+  await page.getByRole("button", { name: "Lista", exact: true }).click();
+  await page.getByRole("button", { name: "Mês", exact: true }).click();
+  assert.match(await agendaSummary.textContent(), /Mês .* · 2 exemplos/);
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Lista", exact: true })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.getByRole("button", { name: "Dia", exact: true }).click();
+  assert.match(await agendaSummary.textContent(), /Dia .* · 0 exemplos/);
+
   await page.goto(`${base}/prototype/m12`, { waitUntil: "networkidle" });
   await page.getByRole("tab", { name: "Medicina", exact: true }).click();
   await page
@@ -71,7 +94,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M09 registra atendimento local; M12 mantém gate clínico; zero API; zero page errors\n",
+    "PASS M09 registra atendimento local; M11 filtra serviço/unidade/profissional e alterna lista/mês/dia; M12 mantém gate clínico; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();
