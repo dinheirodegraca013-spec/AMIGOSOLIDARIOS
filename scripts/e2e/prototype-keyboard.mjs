@@ -385,109 +385,123 @@ try {
   await page.getByText("Referência: REF-DEMO-AB12", { exact: true }).waitFor();
   assert.deepEqual(apiRequests, [], "O teste não deve chamar APIs");
 
-  for (let number = 1; number <= 37; number += 1) {
-    const moduleId = `m${String(number).padStart(2, "0")}`;
-    await page.setViewportSize({ width: 375, height: 812 });
-    const routeResponse = await page.goto(
-      `http://127.0.0.1:${port}/prototype/${moduleId}`,
-      { waitUntil: "networkidle" },
-    );
-    assert.equal(
-      routeResponse?.status(),
-      200,
-      `${moduleId} deve responder 200`,
-    );
-    assert.equal(
-      await page.locator("main h1").count(),
-      1,
-      `${moduleId} deve exibir um título principal`,
-    );
-    assert.equal(
-      await page
-        .getByText("DEMONSTRAÇÃO — dados fictícios", { exact: false })
-        .count(),
-      1,
-      `${moduleId} deve identificar claramente o ambiente demonstrativo`,
-    );
-    const unnamedControls = await page
-      .locator("button, input, select, textarea")
-      .evaluateAll((controls) =>
-        controls
-          .filter(
-            (control) =>
-              !String(control.className).includes("error-overlay-pagination"),
-          )
-          .map((control) => {
-            const explicitName =
-              control.getAttribute("aria-label") ||
-              control.getAttribute("aria-labelledby") ||
-              control.getAttribute("title");
-            const associatedLabels =
-              control instanceof HTMLInputElement ||
-              control instanceof HTMLSelectElement ||
-              control instanceof HTMLTextAreaElement
-                ? [...(control.labels ?? [])]
-                    .map((label) => (label.textContent ?? "").trim())
-                    .join(" ")
-                : "";
-            const contentName =
-              control instanceof HTMLButtonElement
-                ? (control.textContent ?? "").trim()
-                : control instanceof HTMLInputElement &&
-                    ["button", "submit", "reset"].includes(control.type)
-                  ? control.value.trim()
+  const responsiveViewports = [
+    { name: "mobile", width: 375, height: 812 },
+    { name: "tablet", width: 768, height: 1024 },
+    { name: "desktop", width: 1440, height: 900 },
+  ];
+  for (const viewport of responsiveViewports) {
+    await page.setViewportSize({
+      width: viewport.width,
+      height: viewport.height,
+    });
+    for (let number = 1; number <= 37; number += 1) {
+      const moduleId = `m${String(number).padStart(2, "0")}`;
+      const routeResponse = await page.goto(
+        `http://127.0.0.1:${port}/prototype/${moduleId}`,
+        { waitUntil: "networkidle" },
+      );
+      assert.equal(
+        routeResponse?.status(),
+        200,
+        `${moduleId} deve responder 200`,
+      );
+      assert.equal(
+        await page.locator("main h1").count(),
+        1,
+        `${moduleId} deve exibir um título principal`,
+      );
+      assert.equal(
+        await page
+          .getByText("DEMONSTRAÇÃO — dados fictícios", { exact: false })
+          .count(),
+        1,
+        `${moduleId} deve identificar claramente o ambiente demonstrativo`,
+      );
+      const unnamedControls = await page
+        .locator("button, input, select, textarea")
+        .evaluateAll((controls) =>
+          controls
+            .filter(
+              (control) =>
+                !String(control.className).includes("error-overlay-pagination"),
+            )
+            .map((control) => {
+              const explicitName =
+                control.getAttribute("aria-label") ||
+                control.getAttribute("aria-labelledby") ||
+                control.getAttribute("title");
+              const associatedLabels =
+                control instanceof HTMLInputElement ||
+                control instanceof HTMLSelectElement ||
+                control instanceof HTMLTextAreaElement
+                  ? [...(control.labels ?? [])]
+                      .map((label) => (label.textContent ?? "").trim())
+                      .join(" ")
                   : "";
-            return {
-              tag: control.tagName.toLowerCase(),
-              id: control.id,
-              name: explicitName || associatedLabels || contentName,
-            };
-          })
-          .filter((control) => !control.name),
+              const contentName =
+                control instanceof HTMLButtonElement
+                  ? (control.textContent ?? "").trim()
+                  : control instanceof HTMLInputElement &&
+                      ["button", "submit", "reset"].includes(control.type)
+                    ? control.value.trim()
+                    : "";
+              return {
+                tag: control.tagName.toLowerCase(),
+                id: control.id,
+                name: explicitName || associatedLabels || contentName,
+              };
+            })
+            .filter((control) => !control.name),
+        );
+      assert.deepEqual(
+        unnamedControls,
+        [],
+        `${moduleId} tem controles sem nome acessível`,
       );
-    assert.deepEqual(
-      unnamedControls,
-      [],
-      `${moduleId} tem controles sem nome acessível`,
-    );
-    const errorOverlay = await page
-      .locator("nextjs-portal")
-      .evaluateAll((portals) =>
-        portals
-          .map((portal) => (portal.textContent ?? "").trim())
-          .filter(Boolean),
+      const errorOverlay = await page
+        .locator("nextjs-portal")
+        .evaluateAll((portals) =>
+          portals
+            .map((portal) => (portal.textContent ?? "").trim())
+            .filter(Boolean),
+        );
+      assert.deepEqual(
+        errorOverlay,
+        [],
+        `${moduleId} exibe um erro do Next.js`,
       );
-    assert.deepEqual(errorOverlay, [], `${moduleId} exibe um erro do Next.js`);
-    const layout = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      offenders: [...document.querySelectorAll("body *")]
-        .map((element) => ({
-          tag: element.tagName.toLowerCase(),
-          id: element.id,
-          className:
-            typeof element.className === "string" ? element.className : "",
-          right: Math.round(element.getBoundingClientRect().right),
-          position: getComputedStyle(element).position,
-          width: Math.round(element.getBoundingClientRect().width),
-          overflowX: getComputedStyle(element).overflowX,
-          parent: element.parentElement
-            ? {
-                tag: element.parentElement.tagName.toLowerCase(),
-                className: element.parentElement.className,
-                right: Math.round(
-                  element.parentElement.getBoundingClientRect().right,
-                ),
-                overflowX: getComputedStyle(element.parentElement).overflowX,
-              }
-            : null,
-        }))
-        .filter((element) => element.right > window.innerWidth + 1)
-        .slice(0, 8),
-    }));
-    assert.ok(
-      layout.documentWidth <= 376,
-      `${moduleId} excede o viewport móvel de 375px: ${JSON.stringify(layout)}`,
-    );
+      const layout = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        offenders: [...document.querySelectorAll("body *")]
+          .map((element) => ({
+            tag: element.tagName.toLowerCase(),
+            id: element.id,
+            className:
+              typeof element.className === "string" ? element.className : "",
+            right: Math.round(element.getBoundingClientRect().right),
+            position: getComputedStyle(element).position,
+            width: Math.round(element.getBoundingClientRect().width),
+            overflowX: getComputedStyle(element).overflowX,
+            parent: element.parentElement
+              ? {
+                  tag: element.parentElement.tagName.toLowerCase(),
+                  className: element.parentElement.className,
+                  right: Math.round(
+                    element.parentElement.getBoundingClientRect().right,
+                  ),
+                  overflowX: getComputedStyle(element.parentElement).overflowX,
+                }
+              : null,
+          }))
+          .filter((element) => element.right > window.innerWidth + 1)
+          .slice(0, 8),
+      }));
+      assert.ok(
+        layout.documentWidth <= viewport.width + 1,
+        `${moduleId} excede o viewport ${viewport.name} de ${viewport.width}px: ${JSON.stringify(layout)}`,
+      );
+    }
   }
   assert.deepEqual(
     pageErrors,
@@ -497,7 +511,7 @@ try {
   assert.deepEqual(apiRequests, [], "As telas demonstrativas não chamam APIs");
 
   console.log(
-    "PASS: teclado M24; M01–M37 respondem, identificam demonstração, têm controles nomeados e cabem em 375px; nenhuma API chamada.",
+    "PASS: teclado M24; M01–M37 respondem, identificam demonstração, têm controles nomeados e cabem em 375/768/1440px; nenhuma API chamada.",
   );
 } finally {
   await browser?.close();

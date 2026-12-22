@@ -11,7 +11,7 @@
 | Dedicated prototype routes returned 200 | 37/37 (100%) | Route availability only |
 | One H1 and explicit demo notice | 37/37 (100%) | Page structure and demo boundary |
 | Controls have accessible names | 37/37 (100%) | Name smoke only; not a full WCAG audit |
-| No horizontal overflow at 375 px | 37/37 (100%) | One mobile viewport; tablet/desktop not measured here |
+| No horizontal overflow at 375, 768 and 1440 px | 111/111 route/viewport checks (100%) | One mobile, tablet and desktop width; other browser/device combinations remain unmeasured |
 | Module-focused test files present | 37/37 (100%) | Presence is not proof of complete behavior |
 | Module-specific Playwright scenarios | 37/37 (100%) | M01–M37 |
 | Full Vitest and Node suites | 1,417 Vitest + 43 Node passed | CI #336 all four jobs passed |
@@ -22,7 +22,7 @@ The module-by-module surface, form status, test path, browser scenario coverage,
 
 ### Limits and next work
 
-The 26 module-specific scenarios cover local synthetic interactions; the broad smoke also proves route access, headings, demo disclaimers, control names and a 375 px layout. New local validation for M03/M05, M09/M12 and M13–M15 is in `scripts/e2e/prototype-m03-m05.mjs`, `scripts/e2e/prototype-m09-m12.mjs` and `scripts/e2e/prototype-m13-m15.mjs`. The scenarios create synthetic drafts/requests, submit a synthetic encounter, confirm M12 clinical access remains blocked, select F06 in M13, filter M14 to the single domiciliary card while excluding both in-person cards, and search/clear M15, then test empty states in M21/M22 and navigate to M23 class planning. All four E2E commands and lint passed locally. CI #339 reran M03/M05 and M13–M15 E2E successfully, but application lint failed due to extra CR bytes at EOF in three published files. I isolated the connector line-ending behavior; this worktree sends exact UTF-8 bytes on the next checkpoint. These checks do not prove complete workflows, all form acceptance criteria, full accessibility conformance, operational integration, permission behavior or technical acceptance. Local synthetic drafts are not presented as persisted records. Remaining gaps are tracked per module in the CSV; institution-dependent clinical, scheduling, inventory, notification, reporting and operational rules remain gated where noted.
+The 37 module-specific scenarios cover at least one local synthetic interaction per module. The broad smoke proves route access, headings, demo disclaimers, named controls and responsive layout at 375, 768 and 1440 px across all 37 routes. Runners also cover synthetic drafts/requests, the M12 clinical gate, M13 F06 selection, M14 modality filtering and M15 search/clear. These checks do not prove every workflow, form criterion, full accessibility conformance, operational integration, permission behavior or technical acceptance. Local synthetic drafts are not presented as persisted records. Remaining gaps are tracked per module in the CSV; institution-dependent clinical, scheduling, inventory, notification, reporting and operational rules remain gated where noted.
 
 Production and hosted Supabase were not changed. PR #5 remains draft/open and was not merged.
 
@@ -33,6 +33,21 @@ Production and hosted Supabase were not changed. PR #5 remains draft/open and wa
 - Focused checks passed: M21/M22/M28 Vitest 15/15, M21–M23 and M28–M30 E2E runners, Biome on changed files and `git diff --check`.
 - CI #347 (`51011796110`) passed all four jobs for checkpoint `47dec3908d5e83097ba5d9e8eeaa577f1682c168`.
 - Module maturity and overall frontend completion remain unchanged; these are focused local checks, not complete acceptance.
+
+### Checkpoint M14/M23 — 22/12/2026
+
+- PR #5 head: `b3ff4c5ca940a7d020650deac6563932db5d58c1` (open, draft, not merged).
+- M14 browser test verifies the actual visible result set: three cards initially, one for Domiciliar, two for Presencial, and checks specific card headings.
+- M23 course review buttons expose contextual accessible names; the browser test opens and closes a course review and validates the six planning gates.
+- Vitest M21/M22/M23/M28: 22/22; Biome and diff check passed. E2E M13–M15 and M21–M23 passed with zero API requests/page errors.
+- CI #349 (`51014746097`) passed four of four jobs, including application build, all prototype runners, migrations/pgTAP, Auth/MFA, and secret scan.
+- No maturity increase is inferred from test coverage. Production and hosted Supabase were not modified.
+
+### Responsividade — 22/12/2026
+
+- O smoke `scripts/e2e/prototype-keyboard.mjs` agora verifica M01–M37 em 375 × 812, 768 × 1024 e 1440 × 900.
+- Resultado local: 111/111 combinações rota/viewport sem overflow; nomes dos controles, rota 200 e aviso demonstrativo foram verificados em cada combinação. Biome passou.
+- Essa evidência cobre três larguras-alvo, sem alegar validação de todos os navegadores, dispositivos ou larguras intermediárias.
 
 
 ### Incremento E2E M25–M27

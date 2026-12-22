@@ -321,7 +321,7 @@
       "routes_http_200": {"passed": 37, "total": 37, "percent": 100},
       "one_h1_and_demo_notice": {"passed": 37, "total": 37, "percent": 100},
       "controls_accessibly_named": {"passed": 37, "total": 37, "percent": 100},
-      "375px_without_horizontal_overflow": {"passed": 37, "total": 37, "percent": 100},
+      "responsive_without_horizontal_overflow": {"passed": 111, "total": 111, "percent": 100, "viewports_px": [375, 768, 1440], "module_routes": 37},
       "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
       "module_specific_browser_scenarios": {
         "covered": 37,
@@ -339,7 +339,7 @@
     "technical_frontend_acceptance_percent": null,
     "unknown_reason": "A complete requirement-to-frontend acceptance denominator is not established. Route, test-file, responsive smoke and accessible-name coverage do not prove all workflows or accepted criteria.",
     "limitations": [
-      "375px is the only viewport in the broad browser smoke.",
+      "Responsive smoke checks 375px, 768px and 1440px; it does not cover every browser, device or intermediate width.",
       "Accessible-name smoke is not a full accessibility conformance audit.",
       "The 37 module-specific E2E scenarios prove at least one local synthetic interaction per module; they do not cover every interaction or prove operational acceptance.",
       "Prototype UI evidence is separate from real API/persistence integration and institutional acceptance.",
@@ -377,6 +377,41 @@
         "ci_jobs_passed": {"passed": 4, "total": 4}
       },
       "acceptance_impact": "No maturity percentage change; prototype E2E breadth and contextual labels do not prove complete module acceptance.",
+      "production_modified": false,
+      "hosted_supabase_modified": false
+    },
+    "checkpoint_m14_m23_2026_12_22": {
+      "branch": "codex/sigs-pr4-ui-integration-20261221",
+      "commit": "b3ff4c5ca940a7d020650deac6563932db5d58c1",
+      "pr_number": 5,
+      "pr_state": "open_draft_unmerged",
+      "checks": {
+        "vitest_m21_m22_m23_m28": "22/22 passed",
+        "e2e_m13_m14_m15": "passed; visible counts 3/1/2; zero API requests and page errors",
+        "e2e_m21_m22_m23": "passed; course review/close and planning preview; zero API requests and page errors",
+        "biome": "passed",
+        "diff_check": "passed",
+        "ci_run": 349,
+        "ci_run_id": 51014746097,
+        "ci_jobs_passed": {"passed": 4, "total": 4}
+      },
+      "acceptance_impact": "No maturity percentage change; focused interaction and accessibility evidence does not establish full frontend acceptance.",
+      "production_modified": false,
+      "hosted_supabase_modified": false
+    },
+    "responsive_smoke_2026_12_22": {
+      "base_commit": "b3ff4c5ca940a7d020650deac6563932db5d58c1",
+      "module_routes": 37,
+      "viewports": [
+        {"name": "mobile", "width_px": 375, "height_px": 812},
+        {"name": "tablet", "width_px": 768, "height_px": 1024},
+        {"name": "desktop", "width_px": 1440, "height_px": 900}
+      ],
+      "route_viewport_pairs": {"passed": 111, "total": 111, "percent": 100},
+      "result": "passed locally; CI pending for this change",
+      "api_requests_observed": 0,
+      "page_errors_observed": 0,
+      "acceptance_impact": "Expands responsive evidence at three target widths; not a complete viewport/browser accessibility acceptance.",
       "production_modified": false,
       "hosted_supabase_modified": false
     }

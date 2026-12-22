@@ -136,3 +136,7 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 - Em M21, abrir a prévia pelo item transfere o foco para o título da nova seção; o teste focal confirma a mudança. O E2E M21–M23 também verifica o foco no navegador.
 - CI #347, run 51011796110, passou nos quatro jobs para o checkpoint `47dec3908d5e83097ba5d9e8eeaa577f1682c168`.
 - Isso amplia evidência de interação e acessibilidade, mas não muda a maturidade dos módulos nem declara aceite do frontend completo.
+
+Checkpoint seguinte: M14 E2E passou a conferir o conjunto real de cartões (3 inicial, 1 Domiciliar, 2 Presencial); M23 passou a identificar ações de revisão/fechamento por curso e a cobrir abrir/fechar a revisão no navegador. Vitest focal M21/M22/M23/M28 22/22, Biome, diff-check e runners M13–M15/M21–M23 passaram. PR #5 checkpoint `b3ff4c5ca940a7d020650deac6563932db5d58c1`; CI #349 passou 4/4. A maturidade funcional permanece inalterada.
+
+**Responsividade:** ampliei o smoke de todos os módulos para 375 × 812, 768 × 1024 e 1440 × 900. As 111 combinações de módulo e viewport passaram sem overflow; o teste de teclado e os checks de rota, aviso demonstrativo e nomes acessíveis também passaram nas três larguras. Isso é cobertura responsiva em três larguras, não garantia para todos os dispositivos ou navegadores.
