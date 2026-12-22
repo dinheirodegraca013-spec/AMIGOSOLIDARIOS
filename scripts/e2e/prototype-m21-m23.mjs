@@ -96,11 +96,31 @@ try {
     .click();
   await page.locator("#m23-panel-classes").waitFor({ state: "visible" });
   await page.getByText("Nenhuma turma operacional", { exact: true }).waitFor();
+  await page
+    .getByRole("button", { name: "Pré-visualizar planejamento", exact: true })
+    .click();
+  const planningChecks = page.locator(
+    "#m23-panel-classes [aria-live='polite'] > div",
+  );
+  assert.equal(await planningChecks.count(), 6);
+  await page
+    .getByText("Curso aprovado e responsável definido · pendente", {
+      exact: true,
+    })
+    .waitFor();
+  await page
+    .getByText(
+      "A pré-visualização não registra turma, data, capacidade ou responsável.",
+      {
+        exact: true,
+      },
+    )
+    .waitFor();
 
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M21/M22 filtros sintéticos; M23 navegação de tabs; zero API; zero page errors\n",
+    "PASS M21/M22 filtros sintéticos; M23 planejamento de turma; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

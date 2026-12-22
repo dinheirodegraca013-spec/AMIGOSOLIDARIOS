@@ -127,3 +127,10 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 - CI #343 passou nos quatro jobs e executou ambos os runners novos.
 
 - CI #343 / run 51004819559 passou nos quatro jobs; M28–M30 e M31–M34/M37 E2E passaram no job de aplicação/DB. Typecheck, builds Preview/Production, migrações/pgTAP, Auth/MFA, corridas de sessão e Gitleaks também passaram. PR #5 continua draft e sem merge.
+
+### Evidência local posterior — M23 e M28
+
+- `scripts/e2e/prototype-m21-m23.mjs` agora aciona a prévia de planejamento M23, confirma os seis critérios pendentes e o aviso de que nenhuma turma é registrada. Passou localmente sem chamadas `/api/` ou erros de página.
+- `scripts/e2e/prototype-m28-m30.mjs` agora verifica limpeza da busca, filtro por despesas e abertura dos detalhes sintéticos, além dos fluxos M29/M30 já existentes. Passou localmente sem chamadas `/api/` ou erros de página.
+- Em M28, os botões repetidos de detalhe passaram a expor nomes acessíveis que identificam a área. Teste de componente: 4/4; Biome e `git diff --check` passaram.
+- Isso amplia evidência de interação e acessibilidade, mas não muda a maturidade dos módulos nem declara aceite do frontend completo.

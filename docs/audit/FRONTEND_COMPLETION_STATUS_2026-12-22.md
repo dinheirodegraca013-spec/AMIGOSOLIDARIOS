@@ -26,6 +26,13 @@ The 26 module-specific scenarios cover local synthetic interactions; the broad s
 
 Production and hosted Supabase were not changed. PR #5 remains draft/open and was not merged.
 
+### Local follow-up evidence — 2026-12-22
+
+- M23 E2E now opens the planning preview, verifies six pending criteria and confirms that no class is registered.
+- M28 E2E now covers empty search, reset, filtering to the expenses area, opening its details and the non-operational notice. M28 detail buttons identify their associated synthetic area in the accessible name.
+- Focused checks passed: M28 Vitest 4/4, M21–M23 and M28–M30 E2E runners, Biome on changed files and `git diff --check`.
+- Module maturity and overall frontend completion remain unchanged; these are focused local checks, not complete acceptance.
+
 
 ### Incremento E2E M25–M27
 

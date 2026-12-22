@@ -75,6 +75,44 @@ try {
       exact: true,
     })
     .waitFor();
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  const areas = page.getByRole("region", {
+    name: "Áreas financeiras demonstrativas",
+  });
+  assert.equal(await areas.getByRole("article").count(), 5);
+  await page
+    .getByRole("button", {
+      name: "Despesas — solicitações e comprovantes",
+      exact: true,
+    })
+    .click();
+  await areas
+    .getByRole("heading", { name: "Despesa — exemplo sem valor", exact: true })
+    .waitFor();
+  assert.equal(await areas.getByRole("article").count(), 1);
+  assert.equal(
+    await page
+      .getByRole("heading", {
+        name: "Recebimento — exemplo sem valor",
+        exact: true,
+      })
+      .count(),
+    0,
+  );
+  await page
+    .getByRole("button", {
+      name: "Ver controles de Despesa — exemplo sem valor",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByText("Solicitação, aprovação e documento fiscal", { exact: true })
+    .waitFor();
+  await page
+    .getByText("Nenhum lançamento, pagamento ou saldo é criado", {
+      exact: false,
+    })
+    .waitFor();
 
   await page.goto(`${base}/prototype/m29`, { waitUntil: "networkidle" });
   await page
@@ -104,7 +142,7 @@ try {
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M28 estado vazio; M29 metadados sintéticos; M30 filtro de categoria; zero API; zero page errors\n",
+    "PASS M28 busca, navegação e detalhes; M29 metadados sintéticos; M30 filtro de categoria; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();

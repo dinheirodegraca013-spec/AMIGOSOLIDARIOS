@@ -360,6 +360,22 @@
     "production_modified": false,
     "hosted_supabase_modified": false,
     "pr_number": 5,
-    "pr_state": "open_draft_unmerged"
+    "pr_state": "open_draft_unmerged",
+    "incremental_local_evidence_2026_12_22": {
+      "branch": "codex/sigs-fe-matrix-20261222",
+      "base_commit": "8bf54711a32190376158a22c1aae5aac622c466f",
+      "state": "locally validated; checkpoint commit pending",
+      "scope": ["M23 planning preview E2E", "M28 search/filter/detail E2E", "M28 contextual accessible labels"],
+      "checks": {
+        "m28_component_tests": "4/4 passed",
+        "m23_m21_browser_runner": "passed locally; zero API requests and page errors",
+        "m28_m30_browser_runner": "passed locally; zero API requests and page errors",
+        "biome_changed_files": "passed",
+        "diff_check": "passed"
+      },
+      "acceptance_impact": "No maturity percentage change; prototype E2E breadth and one accessibility improvement do not prove complete module acceptance.",
+      "production_modified": false,
+      "hosted_supabase_modified": false
+    }
   }
 }
