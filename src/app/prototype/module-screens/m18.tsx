@@ -45,6 +45,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [draftAvailability, setDraftAvailability] = useState("Não calculada");
   const [draftConservation, setDraftConservation] = useState("Não avaliado");
   const [draftError, setDraftError] = useState("");
+  const [editingDraftId, setEditingDraftId] = useState<string | null>(null);
   const [localDrafts, setLocalDrafts] = useState<PrototypeModule["records"]>(
     [],
   );
@@ -149,31 +150,62 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
     }
     if (
       [...module.records, ...localDrafts].some(
-        (record) => record.values.vehicle?.split(" · ")[0] === normalized,
+        (record) =>
+          record.id !== editingDraftId &&
+          record.values.vehicle?.split(" · ")[0] === normalized,
       )
     ) {
       setDraftError("Esse identificador de demonstração já está na lista.");
       return;
     }
-    const id = `M18-local-${localDrafts.length + 1}`;
-    setLocalDrafts((current) => [
-      ...current,
-      {
-        id,
-        values: {
-          vehicle: `${normalized} · ${draftMake.trim()} ${draftModel.trim()}`,
-          category: `${draftCategory.trim()} — exemplo não homologado`,
-          availability: `${draftAvailability} — rascunho local`,
-          conservation: `${draftConservation} — rascunho local`,
-          operation: "Nenhuma operação",
-          odometer: `${draftOdometer || "Sem leitura"} — valor fictício`,
-          year: draftYear || "Não informado",
-          capacity: draftCapacity || "Não informada",
-        },
-      },
-    ]);
+    const values = {
+      vehicle: `${normalized} · ${draftMake.trim()} ${draftModel.trim()}`,
+      make: draftMake.trim(),
+      model: draftModel.trim(),
+      category: `${draftCategory.trim()} — exemplo não homologado`,
+      availability: `${draftAvailability} — rascunho local`,
+      conservation: `${draftConservation} — rascunho local`,
+      operation: "Nenhuma operação",
+      odometer: `${draftOdometer || "Sem leitura"} — valor fictício`,
+      year: draftYear || "Não informado",
+      capacity: draftCapacity || "Não informada",
+    };
+    const id = editingDraftId ?? `M18-local-${localDrafts.length + 1}`;
+    setLocalDrafts((current) =>
+      editingDraftId
+        ? current.map((record) =>
+            record.id === editingDraftId ? { ...record, values } : record,
+          )
+        : [...current, { id, values }],
+    );
     setSelectedId(id);
     setDraftIdentifier("");
+    setDraftError("");
+    setEditingDraftId(null);
+  }
+
+  function editLocalDraft(id: string) {
+    const record = localDrafts.find((draft) => draft.id === id);
+    if (!record) return;
+    const [identifier] = (record.values.vehicle ?? "").split(" · ");
+    setDraftIdentifier(identifier ?? "");
+    setDraftMake(record.values.make ?? "");
+    setDraftModel(record.values.model ?? "");
+    setDraftCategory(
+      (record.values.category ?? "").replace(/ — exemplo não homologado$/, ""),
+    );
+    setDraftAvailability(
+      (record.values.availability ?? "").replace(/ — rascunho local$/, ""),
+    );
+    setDraftConservation(
+      (record.values.conservation ?? "").replace(/ — rascunho local$/, ""),
+    );
+    setDraftOdometer(
+      (record.values.odometer ?? "").replace(/ — valor fictício$/, ""),
+    );
+    setDraftYear(record.values.year ?? "");
+    setDraftCapacity(record.values.capacity ?? "");
+    setEditingDraftId(id);
     setDraftError("");
   }
 
@@ -308,8 +340,28 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
           type="submit"
           className="mt-4 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
         >
-          Adicionar exemplo local
+          {editingDraftId ? "Salvar edição local" : "Adicionar exemplo local"}
         </button>
+        {editingDraftId && (
+          <button
+            type="button"
+            onClick={() => {
+              setEditingDraftId(null);
+              setDraftIdentifier("");
+              setDraftMake("Marca fictícia A");
+              setDraftModel("Modelo demonstrativo");
+              setDraftYear("2024");
+              setDraftCategory("Categoria exemplo A");
+              setDraftCapacity("4");
+              setDraftOdometer("1200");
+              setDraftAvailability("Não calculada");
+              setDraftConservation("Não avaliado");
+              setDraftError("");
+            }}
+          >
+            Cancelar edição
+          </button>
+        )}
         {draftError && (
           <p
             id="m18-draft-error"
@@ -442,6 +494,14 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <span className="mt-2 block font-semibold text-slate-900">
                     {vehicle.vehicle}
                   </span>
+                  {localDrafts.some((draft) => draft.id === vehicle.id) && (
+                    <button
+                      type="button"
+                      onClick={() => editLocalDraft(vehicle.id)}
+                    >
+                      Editar rascunho local
+                    </button>
+                  )}
                   <span className="mt-3 block text-sm text-slate-700">
                     Disponibilidade: {vehicle.availability}
                   </span>

@@ -456,3 +456,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #284 covered app, isolated Supabase migrations/pgTAP/Auth/MFA/races, local DEV migration-history preflight and Gitleaks. Browser M05 AAL2 test confirmed 403 and zero writes; task moved to TECHNICALLY_ACCEPTED.
 - Read-only Supabase inventory: project ephujmowttoqckmlizpm healthy; migration history still 5 entries. No hosted database writes, Production changes or global maturity increase.
 - D-02/D-03/D-04 remain open; M01-M11 operational journey remains blocked. No subagents remain active; resource telemetry unavailable.
+
+## Checkpoint — 2026-12-22 — M18 draft editing
+
+- M18 now lets staff reopen, edit, cancel and save a synthetic vehicle draft locally. Original examples remain unchanged; duplicate identifiers are rejected. No API, hosted persistence or operational access was added.
+- Verification reported by delegated validator: Vitest 134 files / 1415 tests, Biome and `git diff --check` PASS. Independent static review PASS.
+- Queue: 102 tasks, 77 technically accepted, 14 DONE, 9 BLOCKED, 1 INTEGRATION, 1 BACKLOG, 0 READY. One M01–M05 delegation was rejected by the platform usage limit; the remaining independent validations completed.
+- Maturity unchanged; no hosted database or Production changes. Continue by identifying a concrete local task not covered by existing criteria rather than promoting blocked integration work.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:32:30Z",
+  "updated_at": "2026-12-22T05:01:31Z",
   "statuses": [
     "BACKLOG",
     "READY",
@@ -2018,6 +2018,24 @@
       "commit": "70d5eea32e60d055ca7f9bcbbc80ca1fd885a644",
       "pr": "https://github.com/dinheirodegraca013-spec/AMIGOSOLIDARIOS/pull/5",
       "tests": "verify-dev-target.test.mjs 4/4; test:integrity 28/28; lint PASS; CI #296 SUCCESS; nenhuma mudança hosted/Production"
+    },
+    {
+      "id": "SIGS-M18-LOCAL-DRAFT-EDIT-001",
+      "module": "M18 fleet and logistics",
+      "requirement": "create, reopen, edit, cancel and save a synthetic vehicle draft within the local prototype",
+      "priority": "P2",
+      "owner": "m18_frontend_edit",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "src/app/prototype/module-screens/m18.tsx",
+        "src/app/prototype/module-screens/m18.test.ts"
+      ],
+      "acceptance": "only the local draft is edited; cancellation preserves its saved values; duplicate synthetic identifiers are rejected; no API, hosted persistence or operational claims are added",
+      "evidence": "Local synthetic draft can be reopened, edited and cancelled; original examples remain read-only. Independent static review found no actionable issue.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "Vitest 134 files / 1415 tests PASS; Biome PASS; git diff --check PASS. No API or persistence."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2339,6 +2357,25 @@
     "ci_run_number": 296,
     "ci_state": "SUCCESS",
     "head": "70d5eea32e60d055ca7f9bcbbc80ca1fd885a644",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m18_local_draft_edit": {
+    "observed_at": "2026-12-22",
+    "queue_count": 102,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 77,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M18-LOCAL-DRAFT-EDIT-001"
+    ],
+    "parallel_agents": "M18 validation and independent static review completed; one M01-M05 delegation was rejected by platform usage limit",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

@@ -490,20 +490,24 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only.",
+      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests, Biome and diff-check PASS. Demo only; no API, persistence or homologation.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
-        "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only."
+        "verification": "Vitest 134 files/1415 tests PASS; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "LOCAL_DRAFT_EDIT_TEST_PASS",
+        "interaction_verified_at": "2026-12-22",
+        "interaction_scope": "synthetic local vehicle draft reopen/edit/cancel/save and duplicate validation; examples unchanged; no API/persistence"
       },
       "evidence_history": [
         {
           "observed_at": "2026-12-17T07:49:51Z",
           "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused accessibility test included in 26/26 wave. Demo only."
+        },
+        {
+          "observed_at": "2026-12-22",
+          "evidence": "Local synthetic vehicle draft reopen/edit/cancel/save validated. Full Vitest 134 files/1415 tests, Biome and diff-check PASS; independent static review PASS. No API/persistence and no maturity change."
         }
       ]
     },

@@ -152,6 +152,91 @@ describe("protótipo M18 — seleção coerente com filtros", () => {
     expect(detail).toContain("5");
   });
 
+  it("reabre, cancela e salva somente o rascunho sintético local", () => {
+    const setField = (id: string, value: string) => {
+      const input = container.querySelector<HTMLInputElement>(`#${id}`);
+      if (!input) throw new Error(`Campo ${id} não encontrado`);
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      act(() => {
+        setter?.call(input, value);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    const submit = () => {
+      const form = container
+        .querySelector<HTMLFormElement>("#m18-draft-heading")
+        ?.closest("form");
+      if (!form) throw new Error("Formulário M18 não encontrado");
+      act(() =>
+        form.dispatchEvent(
+          new Event("submit", { bubbles: true, cancelable: true }),
+        ),
+      );
+    };
+
+    setField("m18-draft-identifier", "VEICULO-DEMO-09");
+    setField("m18-draft-make", "Marca inicial");
+    setField("m18-draft-model", "Modelo inicial");
+    submit();
+    const original = container.querySelector("aside")?.textContent ?? "";
+    expect(original).toContain("VEICULO-DEMO-09");
+
+    const edit = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Editar rascunho local",
+    );
+    if (!edit) throw new Error("Ação de edição local não encontrada");
+    act(() => edit.click());
+    expect(
+      container.querySelector<HTMLInputElement>("#m18-draft-identifier")?.value,
+    ).toBe("VEICULO-DEMO-09");
+    expect(
+      container.querySelector<HTMLInputElement>("#m18-draft-make")?.value,
+    ).toBe("Marca inicial");
+    expect(
+      container.querySelector<HTMLInputElement>("#m18-draft-model")?.value,
+    ).toBe("Modelo inicial");
+
+    setField("m18-draft-identifier", "VEICULO-DEMO-01");
+    submit();
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "já está na lista",
+    );
+    const cancel = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Cancelar edição",
+    );
+    if (!cancel) throw new Error("Ação de cancelar edição não encontrada");
+    act(() => cancel.click());
+    expect(
+      container.querySelector<HTMLInputElement>("#m18-draft-identifier")?.value,
+    ).toBe("");
+    expect(
+      container.querySelector<HTMLInputElement>("#m18-draft-make")?.value,
+    ).toBe("Marca fictícia A");
+    expect(container.querySelector("aside")?.textContent).toContain(
+      "VEICULO-DEMO-09",
+    );
+
+    if (!edit.isConnected) throw new Error("Ação de edição local indisponível");
+    act(() => edit.click());
+    setField("m18-draft-make", "Marca alterada");
+    act(() =>
+      container
+        .querySelector<HTMLButtonElement>("#m18-draft-heading")
+        ?.closest("form")
+        ?.requestSubmit(),
+    );
+    expect(container.querySelector("aside")?.textContent).toContain(
+      "Marca alterada Modelo inicial",
+    );
+    expect(container.querySelector("aside")?.textContent).not.toContain(
+      "Marca inicial Modelo inicial",
+    );
+  });
+
   it("mantém o destino de aria-controls presente ao recolher o fluxo", () => {
     const toggle = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent?.includes("Ver etapas propostas"),
