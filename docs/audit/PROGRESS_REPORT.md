@@ -134,4 +134,5 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 - `scripts/e2e/prototype-m28-m30.mjs` agora verifica limpeza da busca, filtro por despesas e abertura dos detalhes sintéticos, além dos fluxos M29/M30 já existentes. Passou localmente sem chamadas `/api/` ou erros de página.
 - Em M21, M22 e M28, os botões repetidos passaram a expor nomes acessíveis que identificam item, proposta ou área. Testes focados: 15/15; Biome e `git diff --check` passaram.
 - Em M21, abrir a prévia pelo item transfere o foco para o título da nova seção; o teste focal confirma a mudança. O E2E M21–M23 também verifica o foco no navegador.
+- CI #347, run 51011796110, passou nos quatro jobs para o checkpoint `47dec3908d5e83097ba5d9e8eeaa577f1682c168`.
 - Isso amplia evidência de interação e acessibilidade, mas não muda a maturidade dos módulos nem declara aceite do frontend completo.

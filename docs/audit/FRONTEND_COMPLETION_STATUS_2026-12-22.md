@@ -31,6 +31,7 @@ Production and hosted Supabase were not changed. PR #5 remains draft/open and wa
 - M21 E2E selects a matched synthetic stock item, opens a local movement preview and verifies focus moved to the new section title; M22 filters to a matched proposal and opens its local detail; M23 opens the planning preview and verifies six pending criteria plus the no-registration notice.
 - M28 E2E covers empty search, reset, filtering to the expenses area, opening its details and the non-operational notice. M21, M22 and M28 repeated action buttons identify the associated synthetic record in the accessible name.
 - Focused checks passed: M21/M22/M28 Vitest 15/15, M21–M23 and M28–M30 E2E runners, Biome on changed files and `git diff --check`.
+- CI #347 (`51011796110`) passed all four jobs for checkpoint `47dec3908d5e83097ba5d9e8eeaa577f1682c168`.
 - Module maturity and overall frontend completion remain unchanged; these are focused local checks, not complete acceptance.
 
 

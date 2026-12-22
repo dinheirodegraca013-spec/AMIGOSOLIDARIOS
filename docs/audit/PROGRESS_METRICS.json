@@ -364,14 +364,17 @@
     "incremental_local_evidence_2026_12_22": {
       "branch": "codex/sigs-fe-matrix-20261222",
       "base_commit": "602faacece4e4e18f9d9fdc00c866d25a68bd661",
-      "state": "validated; included in PR checkpoint; CI pending",
+      "checkpoint_commit": "47dec3908d5e83097ba5d9e8eeaa577f1682c168",
+      "state": "PR checkpoint CI passed",
       "scope": ["M21 selected stock movement preview and focus handoff", "M22 proposal detail E2E", "M23 planning preview E2E", "M28 search/filter/detail E2E", "M21/M22/M28 contextual accessible labels"],
       "checks": {
         "m21_m22_m28_component_tests": "15/15 passed",
         "m21_m22_m23_browser_runner": "passed locally; zero API requests and page errors",
         "m28_m30_browser_runner": "passed locally; zero API requests and page errors",
         "biome_changed_files": "passed",
-        "diff_check": "passed"
+        "diff_check": "passed",
+        "ci_run": 347,
+        "ci_jobs_passed": {"passed": 4, "total": 4}
       },
       "acceptance_impact": "No maturity percentage change; prototype E2E breadth and contextual labels do not prove complete module acceptance.",
       "production_modified": false,
