@@ -111,3 +111,17 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 - Cobertura E2E específica: 29/37 módulos (78,4%). Isso não altera a maturidade geral de 35% nem prova integração operacional/persistência.
 - CI #340 / run 50999913036 passou nos quatro jobs para o checkpoint 665d6bc4d988c6e7f2866185761ad280bff71d05. O runner M25–M27 ainda não estava nesse commit e aguarda CI no próximo checkpoint.
 - Tentativas paralelas adicionais para M28–M30 e M31–M37 não produziram scripts aprovados nesta execução; nenhuma evidência foi contada.
+
+
+## Incremento E2E M28–M30 — 2026-12-22
+
+- scripts/e2e/prototype-m28-m30.mjs valida busca vazia sintética em M28, metadados fictícios em M29 e filtro de categoria em M30. Passou localmente sem chamadas /api/ nem erros de página.
+- Cobertura de módulos com cenário E2E específico: 32/37 (86,5%). Isso não representa percentual de conclusão do frontend ou maturidade geral.
+- CI #342 passou nos quatro jobs para o checkpoint anterior. O runner M28–M30 aguarda CI no próximo checkpoint.
+
+
+## Incremento E2E M31–M34 e M37 — 2026-12-22
+
+- scripts/e2e/prototype-m31-m34-m37.mjs passou localmente para filtro M31, prévia local M32, prévia/histórico de sessão M33 e estados vazios M34/M37. Sem chamadas /api/ e sem erros de página.
+- Cobertura de ao menos um cenário Playwright específico por módulo: 37/37 (100%). Essa métrica não representa conclusão frontend: não comprova todos os critérios, interações, acessibilidade integral, API/persistência operacional ou aceite técnico.
+- CI #342 aprovou o incremento anterior; estes dois runners novos aguardam o próximo CI.
