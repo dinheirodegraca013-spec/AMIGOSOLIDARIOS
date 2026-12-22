@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
 
 export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
@@ -48,10 +48,12 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
     [documentType, module.records, query, status],
   );
   const selectedRecord = records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-    setNotice("");
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) {
+      setSelectedId(null);
+      setNotice("");
+    }
+  }, [selectedId, selectedRecord]);
 
   return (
     <section aria-labelledby="m29-title" className="space-y-6">
