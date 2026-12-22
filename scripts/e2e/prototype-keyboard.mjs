@@ -78,6 +78,28 @@ try {
     "M24 · Eventos e ações sociais | SIGS Amigos Solidários",
   );
 
+  await page.goto(`http://127.0.0.1:${port}/prototype`, {
+    waitUntil: "networkidle",
+  });
+  const moduleLinks = page.locator('a[href^="/prototype/m"]');
+  assert.equal(
+    await moduleLinks.count(),
+    37,
+    "A página deve listar 37 módulos",
+  );
+  assert.deepEqual(
+    await moduleLinks.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")),
+    ),
+    Array.from(
+      { length: 37 },
+      (_, index) => `/prototype/m${String(index + 1).padStart(2, "0")}`,
+    ),
+    "A página deve listar exatamente os links M01–M37",
+  );
+  await page.locator('a[href="/prototype/m24"]').click();
+  await page.waitForURL(`http://127.0.0.1:${port}/prototype/m24`);
+
   const listButton = page.getByRole("button", { name: "Lista" });
   await listButton.focus();
   await page.keyboard.press("Enter");
