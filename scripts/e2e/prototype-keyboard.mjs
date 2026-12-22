@@ -165,6 +165,24 @@ try {
   await page.locator("#m10-record-detail").waitFor({ state: "detached" });
   assert.deepEqual(apiRequests, [], "M10 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m01`, {
+    waitUntil: "networkidle",
+  });
+  await page
+    .getByRole("button", { name: "Nova unidade demonstrativa" })
+    .click();
+  const m01Rows = page.locator("tbody tr");
+  const m01InitialRows = await m01Rows.count();
+  await page.locator("#m01-unit-name").fill("Unidade E2E sintética");
+  await page.locator("#m01-unit-code").fill("codigo invalido");
+  await page.getByRole("button", { name: "Criar rascunho local" }).click();
+  await page.locator("#m01-unit-form-error").waitFor();
+  assert.equal(await m01Rows.count(), m01InitialRows);
+  await page.locator("#m01-unit-code").fill("DEMO-E2E-01");
+  await page.getByRole("button", { name: "Criar rascunho local" }).click();
+  await m01Rows.getByText("DEMO-E2E-01", { exact: true }).waitFor();
+  assert.deepEqual(apiRequests, [], "M01 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m02`, {
     waitUntil: "networkidle",
   });
