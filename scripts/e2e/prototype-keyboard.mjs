@@ -156,6 +156,20 @@ try {
   );
   assert.deepEqual(apiRequests, [], "M07 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m06`, {
+    waitUntil: "networkidle",
+  });
+  const firstQueueEntry = page.locator("article").filter({
+    hasText: "M06-DEMO-001",
+  });
+  await firstQueueEntry
+    .getByRole("button", { name: "Simular próxima etapa" })
+    .click();
+  await firstQueueEntry.getByText("Chamado (simulação local)").waitFor();
+  await page.getByRole("button", { name: "Reiniciar demonstração" }).click();
+  await firstQueueEntry.getByText("Aguardando", { exact: true }).waitFor();
+  assert.deepEqual(apiRequests, [], "M06 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m10`, {
     waitUntil: "networkidle",
   });

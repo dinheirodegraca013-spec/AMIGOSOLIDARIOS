@@ -478,3 +478,10 @@ Atualizado: 2026-12-14T13:46:14Z.
 - Three subagents started in parallel: M35, M36 and M37 delivered scoped UI/test changes. M37 now verifies the synthetic F08 equipment detail and confirms no reservation, delivery or return action is exposed; D00-28 still blocks inventory, reservation, loan, return, maintenance and disposal operations.
 - Combined local verification: M35/M36/M37 focused tests 14/14; Biome, TypeScript and diff-check PASS.
 - CI #329 passed for checkpoint `7a93364` (M35/M36). Their changes are published on the draft PR; the M37 test and its queue/status evidence remain local for the next checkpoint. Maturity unchanged; no Production, hosted database or permission changes.
+
+## Checkpoint — 2026-12-22 — M06 browser smoke
+
+- Playwright smoke now advances synthetic entry `M06-DEMO-001` to local “Chamado (simulação local)” and resets it to `Aguardando`; no `/api/` requests.
+- Local verification: `npm run test:e2e:prototype-keyboard`, `node --check scripts/e2e/prototype-keyboard.mjs`, Biome and `git diff --check` PASS. No entry creation is claimed.
+- Entry creation remains gated by beneficiary/department/service association criteria and catalogs under D00-09/15. Maturity unchanged; no real access, persistence or Production change.
+- M37 checkpoint `ee03b74` passed CI #330 in all four jobs. The M06 smoke change awaits checkpoint publication.

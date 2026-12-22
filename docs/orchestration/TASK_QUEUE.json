@@ -2089,6 +2089,23 @@
       "commit": null,
       "pr": "Draft PR #5",
       "tests": "M37 focused 6/6; Biome and git diff --check PASS; no API/persistence or operational actions."
+    },
+    {
+      "id": "SIGS-M06-BROWSER-ADVANCE-RESET-001",
+      "module": "M06 service queue",
+      "requirement": "prove the synthetic queue transition and reset work in a real browser without network persistence",
+      "priority": "P1",
+      "owner": "m06_browser_flow",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/e2e/prototype-keyboard.mjs"
+      ],
+      "acceptance": "browser advances M06-DEMO-001 to the local simulated called state, reset returns it to Aguardando, and no /api request occurs; no queue-create flow is claimed",
+      "evidence": "Playwright E2E exercised the existing synthetic transition and reset. M06 entry creation remains gated because approved beneficiary/department/service association criteria and catalogs are pending D00-09/15.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome, and git diff --check PASS; no /api calls."
     }
   ],
   "latest_functional_increment_2026_12_17_0720": {
@@ -2461,6 +2478,32 @@
     "ci_run_number": 328,
     "ci_state": "SUCCESS",
     "head_before_increment": "582fa550cc7fa74439b3783d93fb0997de9c5bf6",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m06_browser_e2e": {
+    "observed_at": "2026-12-22T05:44:55Z",
+    "queue_count": 106,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 81,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M06-BROWSER-ADVANCE-RESET-001"
+    ],
+    "candidate_m06": "Browser E2E covers synthetic advance and reset with zero API calls. New-entry flow remains gated by D00-09/15; no functional maturity change.",
+    "subagents_started": 1,
+    "peak_simultaneous": 1,
+    "productive_changes": 1,
+    "ci_run": null,
+    "ci_run_number": null,
+    "ci_state": "pending checkpoint publication",
+    "head_before_increment": "ee03b74c3b9305bdf9a67afeed9278f37ad95e27",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

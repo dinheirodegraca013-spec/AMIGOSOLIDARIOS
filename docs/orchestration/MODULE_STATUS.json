@@ -237,7 +237,7 @@
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
       "code_state": "queue_deep_link_fail_closed_manual_selection_and_m07_request_handoff",
-      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed.",
+      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed. Browser E2E now advances one synthetic queue entry and resets it to Aguardando, with no API calls. Creating a queue entry remains unavailable because beneficiary/service association criteria and catalog access depend on D00-09/15.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
@@ -245,7 +245,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic local queue transition and reset; no API or persistence; create entry remains gated by D00-09/15",
+        "browser_e2e": "PASS: advance M06-DEMO-001 to simulated called state, reset to Aguardando, zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:44:55Z"
       }
     },
     {
