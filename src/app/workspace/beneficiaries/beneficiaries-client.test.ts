@@ -332,6 +332,13 @@ describe("BeneficiariesClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(container.textContent).toContain("entre 3 e 100 caracteres");
     expect(container.textContent).toContain("Pessoa Sintética");
+    expect(searchInput.getAttribute("aria-invalid")).toBe("true");
+    expect(searchInput.getAttribute("aria-describedby")).toBe(
+      "beneficiary-search-notice",
+    );
+    expect(
+      container.querySelector("#beneficiary-search-notice")?.textContent,
+    ).toContain("entre 3 e 100 caracteres");
   });
 
   it("blocks queries above 100 Unicode code points before making a request", async () => {

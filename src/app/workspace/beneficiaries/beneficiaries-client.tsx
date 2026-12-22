@@ -558,6 +558,10 @@ export function BeneficiariesClient() {
                       ? "Número interno do beneficiário"
                       : "Nome do beneficiário"
                   }
+                  aria-invalid={searchNotice ? true : undefined}
+                  aria-describedby={
+                    searchNotice ? "beneficiary-search-notice" : undefined
+                  }
                   value={searchInput}
                   onChange={(event) => {
                     setSearchInput(event.target.value);
@@ -583,6 +587,7 @@ export function BeneficiariesClient() {
               </div>
             </form>
             <p
+              id="beneficiary-search-notice"
               role="status"
               aria-live="polite"
               className="mt-2 text-sm text-slate-700"
