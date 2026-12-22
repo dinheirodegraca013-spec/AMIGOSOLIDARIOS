@@ -47,7 +47,7 @@
       },
       {
         "id": "M11",
-        "state": "Synthetic schedule filters/week reset clear selected detail and stale aria-live notice; focused test 4/4 and full CI #201 passed. Demonstration only; no booking/API/persistence."
+        "state": "Synthetic agenda now has day/week/month views, period navigation and Monday-aligned monthly layout; M11 focused suite 7/7, Biome and diff-check passed at commit 651099ec. Demonstration only; no booking/API/persistence; no acceptance or clinical rules inferred."
       },
       {
         "id": "M14",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-19T23:14:24Z",
+  "updated_at": "2026-12-22T04:00:55Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -136,10 +136,15 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M11 focused Vitest 7/7; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:00:55Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-22T04:00:55Z",
+          "change": "visualização sintética por dia, semana e mês; navegação por período, alinhamento mensal de segunda-feira e semana alinhada ao trocar do mês",
+          "verification": "M11 focused Vitest 7/7; Biome and diff-check PASS; CI #316 queued at commit 651099ec30bd13f686e740a5c2a10458762235f3; sem reserva ou persistência"
+        }
       },
       "latest_interaction_candidate": {
         "observed_at": "2026-12-17T07:20:00Z",
