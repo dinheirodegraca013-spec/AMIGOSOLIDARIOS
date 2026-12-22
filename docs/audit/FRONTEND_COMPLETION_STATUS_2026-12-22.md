@@ -134,3 +134,10 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - The mobile keyboard runner now traverses every visible, enabled focusable control in the initial state of each M01–M37 module: **416 distinct controls**. It checks accessible names, visible focus, unique DOM targets, and no focus entering the Next.js portal.
 - The Chromium date input on M09 allows a bounded repeat while Tab moves through its internal date segments; other controls must advance focus. Responsive checks remain 375, 768, and 1440 px with zero API calls.
 - Local production-build E2E passed across all 37 modules; CI #383 passed all four jobs. This adds initial-screen tab-order evidence; it does not prove manual screen-reader, contrast, every modal state, operational workflows, or final technical acceptance.
+
+
+### M09 local form validation — 22/12/2026
+
+- The M09 demonstration form now refuses an incomplete local draft unless service, candidate status, and administrative result are selected. Inline error text is linked to each missing control with `aria-describedby`/`aria-invalid`; `aria-required` marks this local demonstration requirement only.
+- Focused Vitest: 6/6; M09–M12 browser E2E passed with blank-submit rejection followed by successful local submission. CI #385 passed all four jobs; no API requests or institutional records are created.
+- M09 remains PARTIAL: candidate statuses/results and operational persistence, authorization, and institutional acceptance remain unproven.
