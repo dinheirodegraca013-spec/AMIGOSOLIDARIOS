@@ -103,3 +103,11 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 - CI #338 / run `50996659446` executou o E2E M13–M15 com sucesso, mas o job de aplicação falhou no lint porque `package.json` e `prototype-m13-m15.mjs` continham um CR isolado ao fim do arquivo, introduzido no checkpoint de conteúdo. Normalizei os arquivos para UTF-8/LF no worktree e `npm run lint` passou localmente; o CI do commit corretivo ainda está pendente.
 
 - CI #339 / run 50997938963 aprovou os jobs de migrations/pgTAP, histórico DEV e Gitleaks; o job de aplicação falhou apenas no Biome por CR isolado no fim de package.json, prototype-m03-m05.mjs e prototype-m13-m15.mjs. O conector de publicação preservou um CR extra mesmo após normalização local; o próximo checkpoint envia os bytes UTF-8 exatos para remover a causa. CI do checkpoint seguinte permanece pendente.
+
+
+## Incremento de cobertura E2E — 2026-12-22
+
+- O runner scripts/e2e/prototype-m25-m27.mjs cobre filtro de período/escopo sintéticos em M25, estado vazio de busca em M26 e busca/detalhe em M27. Passou localmente; nenhuma chamada /api/ ou erro de página foi observado.
+- Cobertura E2E específica: 29/37 módulos (78,4%). Isso não altera a maturidade geral de 35% nem prova integração operacional/persistência.
+- CI #340 / run 50999913036 passou nos quatro jobs para o checkpoint 665d6bc4d988c6e7f2866185761ad280bff71d05. O runner M25–M27 ainda não estava nesse commit e aguarda CI no próximo checkpoint.
+- Tentativas paralelas adicionais para M28–M30 e M31–M37 não produziram scripts aprovados nesta execução; nenhuma evidência foi contada.

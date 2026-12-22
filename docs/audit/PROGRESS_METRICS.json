@@ -324,10 +324,10 @@
       "375px_without_horizontal_overflow": {"passed": 37, "total": 37, "percent": 100},
       "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
       "module_specific_browser_scenarios": {
-        "covered": 26,
+        "covered": 29,
         "total": 37,
-        "percent": 70.3,
-        "modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M35", "M36"]
+        "percent": 78.4,
+        "modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M35", "M36"]
       },
       "vitest": {"passed": 1417, "files": 134},
       "node_tests": {"passed": 43},
@@ -341,15 +341,15 @@
     "limitations": [
       "375px is the only viewport in the broad browser smoke.",
       "Accessible-name smoke is not a full accessibility conformance audit.",
-      "The 26 module-specific E2E scenarios do not cover every interaction in all 37 modules.",
+      "The 29 module-specific E2E scenarios do not cover every interaction in all 37 modules.",
       "Prototype UI evidence is separate from real API/persistence integration and institutional acceptance.",
       "M36 and M37 are proposed SIGS 2.2 candidates, not part of the 35-module SIGS 2.1 approved scope."
     ],
     "working_tree_validation": {
       "branch": "codex/sigs-fe-matrix-20261222",
       "commit": null,
-      "browser_scenarios_added": {"modules": ["M03", "M05", "M09", "M12", "M13", "M14", "M15", "M21", "M22", "M23"], "total": 10},
-      "commands": ["npm run test:e2e:prototype-m03-m05", "npm run test:e2e:prototype-m09-m12", "npm run test:e2e:prototype-m13-m15", "npm run test:e2e:prototype-m21-m23"],
+      "browser_scenarios_added": {"modules": ["M03", "M05", "M09", "M12", "M13", "M14", "M15", "M21", "M22", "M23", "M25", "M26", "M27"], "total": 13},
+      "commands": ["npm run test:e2e:prototype-m03-m05", "npm run test:e2e:prototype-m09-m12", "npm run test:e2e:prototype-m13-m15", "npm run test:e2e:prototype-m21-m23", "npm run test:e2e:prototype-m25-m27"],
       "result": "passed locally; CI pending",
       "lint": "npm run lint passed locally",
       "api_requests_observed": 0,

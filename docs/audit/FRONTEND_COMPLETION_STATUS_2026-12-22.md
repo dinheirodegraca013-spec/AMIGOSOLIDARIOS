@@ -13,7 +13,7 @@
 | Controls have accessible names | 37/37 (100%) | Name smoke only; not a full WCAG audit |
 | No horizontal overflow at 375 px | 37/37 (100%) | One mobile viewport; tablet/desktop not measured here |
 | Module-focused test files present | 37/37 (100%) | Presence is not proof of complete behavior |
-| Module-specific Playwright scenarios | 26/37 (70.3%) | M01–M24, M35–M36 |
+| Module-specific Playwright scenarios | 29/37 (78.4%) | M01–M27, M35–M36 |
 | Full Vitest and Node suites | 1,417 Vitest + 43 Node passed | CI #336 all four jobs passed |
 | Prototype screens with real API/persistence | 0/37 | Prototype-only boundary; operational workspace surfaces are outside this denominator |
 | Overall frontend completion / acceptance | Not calculated | A requirement-by-requirement acceptance denominator is still incomplete; no percentage inferred |
@@ -25,3 +25,8 @@ The module-by-module surface, form status, test path, browser scenario coverage,
 The 26 module-specific scenarios cover local synthetic interactions; the broad smoke also proves route access, headings, demo disclaimers, control names and a 375 px layout. New local validation for M03/M05, M09/M12 and M13–M15 is in `scripts/e2e/prototype-m03-m05.mjs`, `scripts/e2e/prototype-m09-m12.mjs` and `scripts/e2e/prototype-m13-m15.mjs`. The scenarios create synthetic drafts/requests, submit a synthetic encounter, confirm M12 clinical access remains blocked, select F06 in M13, filter M14 to the single domiciliary card while excluding both in-person cards, and search/clear M15, then test empty states in M21/M22 and navigate to M23 class planning. All four E2E commands and lint passed locally. CI #339 reran M03/M05 and M13–M15 E2E successfully, but application lint failed due to extra CR bytes at EOF in three published files. I isolated the connector line-ending behavior; this worktree sends exact UTF-8 bytes on the next checkpoint. These checks do not prove complete workflows, all form acceptance criteria, full accessibility conformance, operational integration, permission behavior or technical acceptance. Local synthetic drafts are not presented as persisted records. Remaining gaps are tracked per module in the CSV; institution-dependent clinical, scheduling, inventory, notification, reporting and operational rules remain gated where noted.
 
 Production and hosted Supabase were not changed. PR #5 remains draft/open and was not merged.
+
+
+### Incremento E2E M25–M27
+
+Foi acrescentado scripts/e2e/prototype-m25-m27.mjs: M25 alterna período/escopo fictícios, M26 verifica busca sem resultados e M27 pesquisa e abre ficha demonstrativa. O runner passou localmente sem chamadas /api/ nem erros de página. Cobertura específica: 29/37 (78,4%); isso continua sendo cobertura E2E de protótipos, não percentual de conclusão funcional. CI #340 passou nos quatro jobs para o checkpoint anterior; o novo runner aguarda o CI do próximo checkpoint.
