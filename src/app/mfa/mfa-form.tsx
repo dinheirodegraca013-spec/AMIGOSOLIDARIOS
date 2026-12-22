@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "../../components/ui/button";
 
 type Enrollment = { factorId: string; qrCode?: string; secret?: string };
 
@@ -170,15 +171,13 @@ export default function MfaForm() {
     <main className="mx-auto max-w-xl space-y-4 px-4 py-8">
       <h1 className="text-2xl font-semibold">Autenticação em duas etapas</h1>
       {!outcome && !enrollment && (
-        <button
-          className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        <Button
           disabled={pending}
           onClick={() => void start()}
           ref={setupButtonRef}
-          type="button"
         >
           Configurar ou confirmar
-        </button>
+        </Button>
       )}
       {enrollment && (
         <form
@@ -220,21 +219,16 @@ export default function MfaForm() {
             ref={codeRef}
             required
           />
-          <button
-            className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={pending}
-            type="submit"
-          >
+          <Button disabled={pending} type="submit">
             Confirmar código
-          </button>
-          <button
-            className="min-h-11 rounded-lg border border-slate-500 px-4 py-2 text-slate-800 enabled:hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          </Button>
+          <Button
+            variant="secondary"
             disabled={pending}
             onClick={() => void cancelEnrollment()}
-            type="button"
           >
             Cancelar configuração
-          </button>
+          </Button>
         </form>
       )}
       <p role="status">{notice}</p>

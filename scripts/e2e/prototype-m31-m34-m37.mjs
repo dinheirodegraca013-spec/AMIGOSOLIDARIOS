@@ -124,10 +124,35 @@ try {
   await page
     .getByText("Nenhum item fictício corresponde aos filtros.", { exact: true })
     .waitFor();
+  await page
+    .getByRole("button", { name: "Limpar filtros", exact: true })
+    .click();
+  const f08Example = page
+    .getByRole("row")
+    .filter({ hasText: "Cadeira de rodas (item fictício)" })
+    .getByRole("button", {
+      name: "F08 de exemplo — sem pessoa identificada",
+      exact: true,
+    });
+  await f08Example.click();
+  const selectedExample = page.locator("#m37-selected-record");
+  await selectedExample
+    .getByRole("heading", {
+      name: "Detalhes do exemplo selecionado",
+      exact: true,
+    })
+    .waitFor();
+  assert.match(await selectedExample.textContent(), /cadeira de rodas/i);
+  await selectedExample.getByRole("button", { name: /fechar/i }).click();
+  assert.equal(
+    await selectedExample.count(),
+    0,
+    "O detalhe sintético deve fechar",
+  );
   assert.deepEqual(apiRequests, [], "Os protótipos não podem chamar API");
   assert.deepEqual(pageErrors, [], "As rotas não podem emitir erro de página");
   process.stdout.write(
-    "PASS M31 filtro; M32/M33 prévias locais; M34/M37 estados vazios; zero API; zero page errors\n",
+    "PASS M31 filtro; M32/M33 prévias locais; M34/M37 filtro, detalhe F08 sintético e fechamento; zero API; zero page errors\n",
   );
 } finally {
   await browser?.close();
