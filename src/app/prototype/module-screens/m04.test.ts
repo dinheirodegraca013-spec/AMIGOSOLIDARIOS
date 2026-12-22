@@ -238,4 +238,77 @@ describe("protótipo M04 — registro separado de origem e indicação", () => {
     expect(container.querySelector("#m04-simulated-entry")).toBeNull();
     expect(container.querySelector("form")).toBeTruthy();
   });
+
+  it("rejects a non-synthetic referral reference with an accessible error", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    selectValue("m04-referral-select", "Instituição parceira");
+    const reference = container.querySelector<HTMLInputElement>(
+      "#m04-referral-reference",
+    );
+    if (!reference) throw new Error("Campo de referência ausente");
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(reference, "nome-pessoa@exemplo.com");
+      reference.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    expect(reference.getAttribute("aria-invalid")).toBe("true");
+    expect(
+      container.querySelector("#m04-referral-reference-error")?.textContent,
+    ).toContain("REF-DEMO-001");
+    expect(container.querySelector("#m04-simulated-entry")).toBeNull();
+    expect(
+      container.querySelector("#m04-simulated-entry-live")?.textContent,
+    ).toBe("");
+  });
+
+  it("normalizes a valid synthetic referral reference", () => {
+    const openButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova simulação",
+    );
+    if (!openButton) throw new Error("Ação de nova simulação ausente");
+    act(() =>
+      openButton.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    selectValue("m04-referral-select", "Instituição parceira");
+    const reference = container.querySelector<HTMLInputElement>(
+      "#m04-referral-reference",
+    );
+    if (!reference) throw new Error("Campo de referência ausente");
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(reference, " ref-demo-ab12 ");
+      reference.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const form = container.querySelector("form");
+    if (!form) throw new Error("Formulário demonstrativo ausente");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+
+    expect(
+      container.querySelector("#m04-simulated-entry")?.textContent,
+    ).toContain("Referência: REF-DEMO-AB12");
+  });
 });

@@ -154,6 +154,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [referralType, setReferralType] = useState("Sem indicação");
   const [referralInstitution, setReferralInstitution] = useState("");
   const [referralReference, setReferralReference] = useState("");
+  const [referralReferenceError, setReferralReferenceError] = useState("");
   const [requestedService, setRequestedService] = useState(
     "Atendimento institucional",
   );
@@ -285,6 +286,20 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-4 grid gap-4 border-t border-slate-200 pt-4 md:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
+              const normalizedReference = referralReference
+                .trim()
+                .toUpperCase();
+              if (
+                referralType === "Instituição parceira" &&
+                normalizedReference &&
+                !/^REF-DEMO-[A-Z0-9]{2,8}$/.test(normalizedReference)
+              ) {
+                setReferralReferenceError(
+                  "Use somente um código sintético no formato REF-DEMO-001.",
+                );
+                return;
+              }
+              setReferralReferenceError("");
               const contract = parseBeneficiaryOriginCandidateInput({
                 beneficiaryId:
                   syntheticIds.beneficiaries[
@@ -307,8 +322,8 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ...(referralType === "Instituição parceira"
                   ? [
                       `Instituição de origem: ${referralInstitution || "Não informada"}`,
-                      ...(referralReference.trim()
-                        ? [`Referência: ${referralReference.trim()}`]
+                      ...(normalizedReference
+                        ? [`Referência: ${normalizedReference}`]
                         : []),
                     ]
                   : []),
@@ -359,6 +374,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                   if (event.target.value !== "Instituição parceira") {
                     setReferralInstitution("");
                     setReferralReference("");
+                    setReferralReferenceError("");
                   }
                 }}
                 value={referralType}
@@ -394,15 +410,34 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                     className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                     id="m04-referral-reference"
                     maxLength={40}
-                    onChange={(event) =>
-                      setReferralReference(event.target.value)
+                    aria-invalid={referralReferenceError ? true : undefined}
+                    aria-describedby={
+                      referralReferenceError
+                        ? "m04-referral-reference-error"
+                        : "m04-referral-reference-help"
                     }
+                    onChange={(event) => {
+                      setReferralReference(event.target.value);
+                      setReferralReferenceError("");
+                    }}
                     placeholder="Ex.: REF-DEMO-001"
                     value={referralReference}
                   />
-                  <span className="mt-1 block text-xs font-normal text-slate-500">
+                  <span
+                    className="mt-1 block text-xs font-normal text-slate-500"
+                    id="m04-referral-reference-help"
+                  >
                     Use apenas um código fictício; não insira dados pessoais.
                   </span>
+                  {referralReferenceError && (
+                    <span
+                      className="mt-1 block text-sm font-normal text-red-700"
+                      id="m04-referral-reference-error"
+                      role="alert"
+                    >
+                      {referralReferenceError}
+                    </span>
+                  )}
                 </label>
               </>
             )}
@@ -481,6 +516,7 @@ export function M04PrototypeScreen({ module }: { module: PrototypeModule }) {
                 setReferralType("Sem indicação");
                 setReferralInstitution("");
                 setReferralReference("");
+                setReferralReferenceError("");
                 setRequestedService("Atendimento institucional");
                 setContactChannel("Não informado");
                 setFormOpen(false);
