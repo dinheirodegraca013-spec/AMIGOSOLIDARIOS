@@ -136,6 +136,13 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
     const code = container.querySelector<HTMLInputElement>("#m01-unit-code");
     const form = container.querySelector<HTMLFormElement>("#m01-unit-form");
     if (!name || !code || !form) throw new Error("Unit form missing");
+    expect(
+      container.querySelector('label[for="m01-unit-name"]')?.textContent,
+    ).toContain("Nome da unidade");
+    expect(name.className).toContain("focus-visible:ring-2");
+    expect(code.className).toContain("focus-visible:ring-2");
+    expect(name.required).toBe(true);
+    expect(code.pattern).toBe("DEMO-[A-Z0-9-]{2,12}");
     act(() => {
       setInput(name, "Unidade sintética");
       setInput(code, "código inválido");

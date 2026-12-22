@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type M16View = "teams" | "assignments" | "occurrences" | "gates";
 
@@ -87,7 +89,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M16">
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             key={item.id}
             type="button"
             aria-pressed={view === item.id}
@@ -103,7 +106,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }`}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -180,8 +183,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 >
                   {label} · candidata
                 </label>
-                <select
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                <Select
+                  className="w-full text-sm"
                   id={`m16-draft-${field}`}
                   value={teamDraft[field]}
                   onChange={(event) => {
@@ -198,17 +201,19 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {option}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             ))}
             <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3">
-              <button
+              <Button
+                variant="custom"
                 className="min-h-10 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 type="submit"
               >
                 Pré-visualizar rascunho
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 onClick={() => {
                   setShowTeamDraft(false);
@@ -217,7 +222,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar prévia
-              </button>
+              </Button>
             </div>
           </form>
           {showTeamDraft && (
@@ -269,9 +274,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
               <label className="sr-only" htmlFor="m16-example-filter">
                 Filtrar equipes e atividades de exemplo
               </label>
-              <input
+              <TextInput
                 id="m16-example-filter"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full text-sm"
                 type="search"
                 value={query}
                 onChange={(event) => {
@@ -295,7 +300,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 placeholder="Filtrar exemplos"
               />
               {query && (
-                <button
+                <Button
+                  variant="custom"
                   className="mt-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
                   onClick={() => {
                     setQuery("");
@@ -304,7 +310,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Limpar busca
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -344,7 +350,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                         </td>
                       ))}
                       <td className="px-4 py-3 align-top">
-                        <button
+                        <Button
+                          variant="custom"
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
@@ -361,7 +368,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           }
                         >
                           {expanded ? "Fechar" : "Ver exemplo"}
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   );
@@ -396,7 +403,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             atividade precisam ser definidos antes de qualquer registro real.
             Esta demonstração não oferece formulário de ocorrência.
           </p>
-          <button
+          <Button
+            variant="custom"
             type="button"
             className="mt-4 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700"
             onClick={() =>
@@ -406,7 +414,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }
           >
             Ver aviso do fluxo
-          </button>
+          </Button>
         </article>
       ) : (
         <article className="rounded-xl border border-slate-200 bg-white p-5">
@@ -440,7 +448,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             ))}
           </dl>
-          <button
+          <Button
+            variant="custom"
             type="button"
             className="mt-4 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900"
             onClick={() =>
@@ -450,7 +459,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }
           >
             Confirmar visualização
-          </button>
+          </Button>
         </aside>
       )}
 

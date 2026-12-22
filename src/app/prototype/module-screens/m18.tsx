@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type AvailabilityFilter = "all" | "available" | "maintenance" | "unavailable";
 
@@ -261,7 +263,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Identificador sintético obrigatório
             </label>
-            <input
+            <TextInput
               id="m18-draft-identifier"
               value={draftIdentifier}
               onChange={(event) => {
@@ -288,7 +290,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 {label}
               </label>
-              <input
+              <TextInput
                 id={id}
                 value={value as string}
                 onChange={(event) => setValue(event.target.value)}
@@ -305,7 +307,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Estado ilustrativo
             </label>
-            <select
+            <Select
               id="m18-draft-availability"
               value={draftAvailability}
               onChange={(event) => setDraftAvailability(event.target.value)}
@@ -315,7 +317,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               <option>Exemplo: disponível</option>
               <option>Exemplo: em manutenção</option>
               <option>Exemplo: indisponível</option>
-            </select>
+            </Select>
           </div>
           <div>
             <label
@@ -324,7 +326,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Conservação ilustrativa
             </label>
-            <select
+            <Select
               id="m18-draft-conservation"
               value={draftConservation}
               onChange={(event) => setDraftConservation(event.target.value)}
@@ -333,17 +335,19 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               <option>Não avaliado</option>
               <option>Exemplo: requer vistoria</option>
               <option>Exemplo: requer manutenção</option>
-            </select>
+            </Select>
           </div>
         </div>
-        <button
+        <Button
+          variant="custom"
           type="submit"
           className="mt-4 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
         >
           {editingDraftId ? "Salvar edição local" : "Adicionar exemplo local"}
-        </button>
+        </Button>
         {editingDraftId && (
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() => {
               setEditingDraftId(null);
@@ -360,7 +364,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             }}
           >
             Cancelar edição
-          </button>
+          </Button>
         )}
         {draftError && (
           <p
@@ -381,8 +385,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Filtrar disponibilidade
           </label>
-          <select
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+          <Select
+            className="w-full text-sm"
             id="m18-availability-filter"
             onChange={(event) =>
               setFilter(event.target.value as AvailabilityFilter)
@@ -394,7 +398,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label
@@ -403,9 +407,9 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Pesquisar veículos fictícios
           </label>
-          <input
+          <TextInput
             autoComplete="off"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+            className="w-full text-sm"
             id="m18-vehicle-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Ex.: manutenção ou vistoria"
@@ -413,13 +417,14 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             value={query}
           />
         </div>
-        <button
+        <Button
+          variant="custom"
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
           onClick={clearFilters}
           type="button"
         >
           Limpar filtros
-        </button>
+        </Button>
       </div>
 
       <section aria-labelledby="m18-demo-summary" className="space-y-3">
@@ -448,7 +453,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               ],
             ] as const
           ).map(([value, label, count]) => (
-            <button
+            <Button
+              variant="custom"
               aria-pressed={filter === value}
               className={`rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${filter === value ? "border-emerald-700 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-400"}`}
               key={value}
@@ -460,7 +466,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {count}
               </span>
               <span className="sr-only">Filtrar exemplos por {label}</span>
-            </button>
+            </Button>
           ))}
         </div>
         <p className="text-xs text-slate-600">
@@ -482,7 +488,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             const isSelected = vehicle.id === selectedId;
             return (
               <li key={vehicle.id}>
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={isSelected}
                   className={`h-full w-full rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${isSelected ? "border-emerald-700 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-400"}`}
                   onClick={() => setSelectedId(vehicle.id)}
@@ -495,12 +502,13 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {vehicle.vehicle}
                   </span>
                   {localDrafts.some((draft) => draft.id === vehicle.id) && (
-                    <button
+                    <Button
+                      variant="custom"
                       type="button"
                       onClick={() => editLocalDraft(vehicle.id)}
                     >
                       Editar rascunho local
-                    </button>
+                    </Button>
                   )}
                   <span className="mt-3 block text-sm text-slate-700">
                     Disponibilidade: {vehicle.availability}
@@ -516,7 +524,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                       ? "Selecionado para visualizar detalhes"
                       : "Selecionar para visualizar detalhes"}
                   </span>
-                </button>
+                </Button>
               </li>
             );
           })}
@@ -588,7 +596,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               Rotas e GPS não fazem parte desta demonstração.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             aria-expanded={showFlow}
             aria-controls="m18-proposed-flow"
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
@@ -596,7 +605,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {showFlow ? "Ocultar etapas" : "Ver etapas propostas"}
-          </button>
+          </Button>
         </div>
         <ol
           className="mt-4 space-y-3"

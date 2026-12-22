@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type DemoFollowUp = {
   id: string;
@@ -157,13 +159,14 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                 consultada.
               </p>
             </div>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               onClick={resetFilters}
               type="button"
             >
               Limpar filtros
-            </button>
+            </Button>
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.7fr)]">
@@ -174,9 +177,9 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Pesquisar nos exemplos
               </label>
-              <input
+              <TextInput
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                className="w-full text-sm"
                 id="m19-search"
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -194,8 +197,8 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Situação demonstrativa
               </label>
-              <select
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+              <Select
+                className="w-full text-sm"
                 id="m19-status-filter"
                 onChange={(event) => {
                   setStatusFilter(
@@ -210,7 +213,7 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {status}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
         </div>
@@ -262,7 +265,8 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </td>
                   <td className="px-4 py-4 text-slate-600">{item.updatedAt}</td>
                   <td className="px-4 py-4 text-right">
-                    <button
+                    <Button
+                      variant="custom"
                       aria-controls={
                         selectedId === item.id
                           ? "m19-selected-details"
@@ -277,7 +281,7 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
                       type="button"
                     >
                       {selectedId === item.id ? "Fechar" : "Detalhes"}
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -321,13 +325,14 @@ export function M19PrototypeScreen({ module }: { module: PrototypeModule }) {
             Próxima etapa ilustrativa: {selected.nextStep}. A tela não altera o
             status nem encaminha o caso.
           </p>
-          <button
+          <Button
+            variant="custom"
             className="mt-3 cursor-not-allowed rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-500"
             disabled
             type="button"
           >
             Ação bloqueada até homologação
-          </button>
+          </Button>
         </section>
       )}
 

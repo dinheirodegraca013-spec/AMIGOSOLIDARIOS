@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 type View = "overview" | "agenda" | "fields" | "gates";
 type ModalityFilter = "Todas" | "Presencial" | "Domiciliar";
@@ -97,7 +99,8 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="flex gap-2 overflow-x-auto border-b border-slate-200"
       >
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             aria-pressed={view === item.id}
             className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
             key={item.id}
@@ -108,7 +111,7 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -127,8 +130,8 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
               htmlFor="m14-modality-filter"
             >
               Filtrar exemplos por modalidade
-              <select
-                className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+              <Select
+                className="mt-1 w-full"
                 id="m14-modality-filter"
                 onChange={(event) => {
                   setModalityFilter(event.target.value as ModalityFilter);
@@ -139,7 +142,7 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <option value="Todas">Todas</option>
                 <option value="Presencial">Presencial</option>
                 <option value="Domiciliar">Domiciliar</option>
-              </select>
+              </Select>
             </label>
           </div>
           <ul className="grid gap-4 md:grid-cols-3">
@@ -164,7 +167,8 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <p className="mt-4 border-t border-slate-100 pt-3 text-sm text-slate-600">
                   Nenhuma pessoa, profissional ou sessão está vinculada.
                 </p>
-                <button
+                <Button
+                  variant="custom"
                   aria-expanded={expandedAgendaExampleId === item.id}
                   aria-controls={
                     expandedAgendaExampleId === item.id
@@ -182,7 +186,7 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {expandedAgendaExampleId === item.id
                     ? "Ocultar explicação"
                     : "Ver explicação"}
-                </button>
+                </Button>
                 {expandedAgendaExampleId === item.id && (
                   <p
                     className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm leading-5 text-emerald-950"
@@ -308,13 +312,14 @@ export function M14PrototypeScreen({ module }: { module: PrototypeModule }) {
               autorização explícita. Protocolos, campos clínicos, autoria,
               retenção e critérios de alta aguardam homologação.
             </p>
-            <button
+            <Button
+              variant="custom"
               className="mt-5 rounded-lg border border-amber-400 bg-white px-4 py-2 text-sm font-medium text-amber-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800"
               onClick={() => setView("gates")}
               type="button"
             >
               Ver condições do gate
-            </button>
+            </Button>
           </aside>
         </section>
       )}

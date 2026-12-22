@@ -34,6 +34,35 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M02 — parâmetros pendentes de homologação", () => {
+  it("usa os campos compartilhados preservando ids, rótulos e validações", () => {
+    const search = container.querySelector<HTMLInputElement>("#m02-search");
+    const review =
+      container.querySelector<HTMLSelectElement>("#m02-review-filter");
+    if (!search || !review) throw new Error("Filtros não encontrados");
+
+    expect(
+      container.querySelector('label[for="m02-search"]')?.textContent,
+    ).toContain("Pesquisar nesta lista");
+    expect(search.type).toBe("search");
+    expect(search.className).toContain("focus-visible:ring-2");
+    expect(review.className).toContain("focus-visible:ring-2");
+
+    clickButton("Criar rascunho demonstrativo");
+    const resource =
+      container.querySelector<HTMLSelectElement>("#m02-resource");
+    const label = container.querySelector<HTMLInputElement>("#m02-label");
+    if (!resource || !label)
+      throw new Error("Campos do rascunho não encontrados");
+    expect(
+      container.querySelector('label[for="m02-resource"]')?.textContent,
+    ).toContain("Função do catálogo");
+    expect(resource.required).toBe(true);
+    expect(label.required).toBe(true);
+    expect(label.maxLength).toBe(80);
+    expect(label.getAttribute("aria-describedby")).toBe("m02-label-hint");
+    expect(label.className).toContain("focus-visible:ring-2");
+  });
+
   it("explica a decisão pendente para o parâmetro selecionado", () => {
     clickButton("Parâmetros");
     const select = container.querySelector<HTMLSelectElement>(

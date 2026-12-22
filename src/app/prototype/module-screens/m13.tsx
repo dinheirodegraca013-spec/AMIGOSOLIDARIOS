@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 const sections = [
   {
@@ -123,7 +125,8 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
           <fieldset className="mt-4 flex flex-wrap gap-2">
             <legend className="sr-only">Áreas do módulo de Psicologia</legend>
             {sections.map((section) => (
-              <button
+              <Button
+                variant="custom"
                 aria-pressed={activeSection.id === section.id}
                 className={`rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeSection.id === section.id ? "border-emerald-700 bg-emerald-50 text-emerald-950" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
                 key={section.id}
@@ -131,7 +134,7 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 {section.title}
-              </button>
+              </Button>
             ))}
           </fieldset>
 
@@ -178,8 +181,8 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
                   htmlFor="m13-form-select"
                 >
                   Serviço
-                  <select
-                    className="ml-2 min-h-10 rounded-lg border border-slate-300 bg-white px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  <Select
+                    className="ml-2 inline-block w-auto"
                     id="m13-form-select"
                     onChange={(event) =>
                       setSelectedForm(event.target.value as "F04" | "F06")
@@ -191,7 +194,7 @@ export function M13PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {id} — {form.label}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </label>
               </div>
               <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">

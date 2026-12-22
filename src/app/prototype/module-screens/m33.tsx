@@ -2,6 +2,8 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 const scenarios = [
   {
@@ -122,7 +124,7 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
             htmlFor="m33-scenario"
           >
             Cenário demonstrativo
-            <select
+            <Select
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
               id="m33-scenario"
               onChange={(event) => {
@@ -137,16 +139,17 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {scenario.title} (fictício)
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
 
-          <button
+          <Button
+            variant="custom"
             className="mt-4 rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             onClick={showPreview}
             type="button"
           >
             Exibir prévia local
-          </button>
+          </Button>
 
           {previewVisible && (
             <div
@@ -282,14 +285,15 @@ export function M33PrototypeScreen({ module }: { module: PrototypeModule }) {
               e não representa envio ou entrega.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={previewHistory.length === 0}
             onClick={() => setPreviewHistory([])}
             type="button"
           >
             Limpar histórico desta sessão
-          </button>
+          </Button>
         </div>
         {previewHistory.length > 0 ? (
           <ol className="mt-4 space-y-2">

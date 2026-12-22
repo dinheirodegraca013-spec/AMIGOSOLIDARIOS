@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 type DemoCategory = {
   id: string;
@@ -126,13 +128,14 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
                 A seleção altera somente esta visualização temporária.
               </p>
             </div>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               onClick={resetView}
               type="button"
             >
               Limpar filtro
-            </button>
+            </Button>
           </div>
 
           <div className="mt-4 max-w-md">
@@ -142,7 +145,7 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Filtrar categoria demonstrativa
             </label>
-            <select
+            <Select
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               id="m30-category-filter"
               onChange={(event) => setCategoryFilter(event.target.value)}
@@ -156,7 +159,7 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {category.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
 
@@ -244,7 +247,8 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
               prévia.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             aria-controls="m30-gates-list"
             aria-expanded={showGates}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -252,7 +256,7 @@ export function M30PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {showGates ? "Ocultar controles" : "Ver controles pendentes"}
-          </button>
+          </Button>
         </div>
         <ul
           className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700"

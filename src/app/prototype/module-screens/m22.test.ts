@@ -32,6 +32,16 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M22 — jornada local de doações", () => {
+  it("mantém o filtro com seu id e rótulo acessível", () => {
+    clickButton("Propostas");
+    const filter =
+      container.querySelector<HTMLInputElement>("#m22-demo-filter");
+    expect(filter?.getAttribute("type")).toBe("search");
+    expect(
+      container.querySelector('label[for="m22-demo-filter"]'),
+    ).not.toBeNull();
+  });
+
   it("avança, encerra e reinicia a jornada demonstrativa sem registrar dados", () => {
     expect(container.textContent).toContain(
       "Etapa demonstrativa 1 de 6. Nada foi registrado.",

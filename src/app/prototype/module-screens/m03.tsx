@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type DemoBeneficiary = {
   reference: string;
@@ -148,7 +150,8 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           </p>
         </div>
         <div className="flex min-w-0 max-w-full flex-wrap items-end gap-2">
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() => {
               setFormOpen((open) => !open);
@@ -159,15 +162,16 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             {formOpen ? "Cancelar novo rascunho" : "Novo rascunho fictício"}
-          </button>
+          </Button>
           <label
             className="text-sm font-medium text-slate-800"
             htmlFor="m03-request-service"
           >
             Serviço fictício
-            <select
+            <Select
               id="m03-request-service"
-              className="mt-1 block min-h-11 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              fieldSize="default"
+              className="mt-1 max-w-full text-sm"
               value={selectedService}
               onChange={(event) => setSelectedService(event.target.value)}
             >
@@ -176,16 +180,17 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {service}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={addDemoRequest}
             disabled={!selectedReference}
             className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             Vincular serviço demonstrativo
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -209,7 +214,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Referência fictícia
           </label>
-          <input
+          <TextInput
             id="m03-new-reference"
             value={newReference}
             onChange={(event) => {
@@ -223,7 +228,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             required
             aria-invalid={formError ? true : undefined}
             aria-describedby={formError ? "m03-create-error" : undefined}
-            className="block min-h-11 w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="max-w-sm text-sm"
           />
           {formError && (
             <p
@@ -234,12 +239,13 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
               {formError}
             </p>
           )}
-          <button
+          <Button
             type="submit"
-            className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            size="small"
+            className="py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             Criar rascunho nesta tela
-          </button>
+          </Button>
         </form>
       )}
 
@@ -254,7 +260,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           Pesquise somente pela referência, serviço ou situação fictícia.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <input
+          <TextInput
             id="m03-demo-search"
             type="search"
             value={query}
@@ -265,9 +271,11 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             }}
             placeholder="Ex.: FICTÍCIO-001 ou Psicologia"
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            fieldSize="small"
+            className="min-w-0 flex-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           />
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() => {
               setQuery("");
@@ -277,7 +285,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
           >
             Limpar busca
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -352,7 +360,8 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {record.version}
                       </td>
                       <td className="px-5 py-4">
-                        <button
+                        <Button
+                          variant="custom"
                           type="button"
                           onClick={() => {
                             setSelectedReference(record.reference);
@@ -367,7 +376,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                           {selectedReference === record.reference
                             ? "Cadastro selecionado"
                             : "Selecionar cadastro"}
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ))}
@@ -402,7 +411,8 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                       </dd>
                     </div>
                   </dl>
-                  <button
+                  <Button
+                    variant="custom"
                     type="button"
                     onClick={() => {
                       setSelectedReference(record.reference);
@@ -417,7 +427,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {selectedReference === record.reference
                       ? "Cadastro selecionado"
                       : "Selecionar cadastro"}
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type CatalogTab = "Catálogos" | "Serviços e setores" | "Parâmetros" | "Versões";
 type ReviewFilter = "Todos" | "Candidato" | "Pendente";
@@ -274,8 +276,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             {module.description}
           </p>
         </div>
-        <button
-          className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+        <Button
+          size="small"
+          className="py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           onClick={() => {
             setEditingDraftId(null);
             setFormOpen(true);
@@ -285,7 +288,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
           type="button"
         >
           Criar rascunho demonstrativo
-        </button>
+        </Button>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -311,7 +314,8 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
             role="tablist"
           >
             {tabs.map((tab, index) => (
-              <button
+              <Button
+                variant="custom"
                 aria-controls="m02-panel"
                 aria-selected={activeTab === tab}
                 className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700 ${
@@ -334,7 +338,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 {tab}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -389,8 +393,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <label className="sr-only" htmlFor="m02-search">
                   Pesquisar nesta lista
                 </label>
-                <input
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                <TextInput
+                  fieldSize="small"
+                  className="text-sm"
                   id="m02-search"
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Pesquisar exemplos"
@@ -400,8 +405,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <label className="sr-only" htmlFor="m02-review-filter">
                   Filtrar pela situação de homologação
                 </label>
-                <select
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                <Select
+                  fieldSize="small"
+                  className="text-sm"
                   id="m02-review-filter"
                   onChange={(event) =>
                     setReviewFilter(event.target.value as ReviewFilter)
@@ -413,8 +419,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                       <option key={filter}>{filter}</option>
                     ),
                   )}
-                </select>
-                <button
+                </Select>
+                <Button
+                  variant="custom"
                   className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                   onClick={() => {
                     setQuery("");
@@ -423,7 +430,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Limpar filtros
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -440,8 +447,8 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                     >
                       Tipo de parâmetro em análise
                     </label>
-                    <select
-                      className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                    <Select
+                      className="mt-2 text-sm"
                       id="m02-parameter-select"
                       onChange={(event) =>
                         setSelectedParameter(event.target.value)
@@ -453,7 +460,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                           {option}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
                   <div>
                     <h3
@@ -481,13 +488,14 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Nenhum valor está definido. Até a homologação, esta
                     configuração permanece indisponível.
                   </p>
-                  <button
+                  <Button
+                    variant="custom"
                     className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-sm font-medium text-slate-500"
                     disabled
                     type="button"
                   >
                     Aplicação bloqueada
-                  </button>
+                  </Button>
                 </div>
               </section>
             )}
@@ -528,13 +536,14 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                       <td className="px-4 py-3 align-top">
                         {record.values.review ===
                         "Rascunho local — não homologado" ? (
-                          <button
+                          <Button
+                            variant="custom"
                             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                             onClick={() => openDraftEditor(record)}
                             type="button"
                           >
                             Editar rascunho local
-                          </button>
+                          </Button>
                         ) : (
                           <span className="text-xs text-slate-500">
                             Exemplo somente para leitura
@@ -589,14 +598,15 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                   Simulação local; nenhum catálogo institucional será alterado.
                 </p>
               </div>
-              <button
+              <Button
+                variant="custom"
                 aria-label="Fechar janela de demonstração"
                 className="rounded-md px-2 text-xl text-slate-500 hover:bg-slate-100"
                 onClick={() => setFormOpen(false)}
                 type="button"
               >
                 ×
-              </button>
+              </Button>
             </div>
             <form className="mt-5 space-y-4" onSubmit={addLocalDraft}>
               <div>
@@ -606,8 +616,8 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 >
                   Função do catálogo
                 </label>
-                <select
-                  className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                <Select
+                  className="mt-1"
                   id="m02-resource"
                   name="resource"
                   defaultValue={
@@ -629,7 +639,7 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {option}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
               <div>
                 <label
@@ -638,9 +648,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 >
                   Nome sintético do exemplo
                 </label>
-                <input
+                <TextInput
                   autoComplete="off"
-                  className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                  className="mt-1"
                   id="m02-label"
                   maxLength={80}
                   name="label"
@@ -668,9 +678,9 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 >
                   Escopo demonstrativo (opcional)
                 </label>
-                <input
+                <TextInput
                   autoComplete="off"
-                  className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                  className="mt-1"
                   id="m02-scope"
                   maxLength={80}
                   name="scope"
@@ -688,19 +698,21 @@ export function M02PrototypeScreen({ module }: { module: PrototypeModule }) {
                 publicada, e não modifica serviços, setores, prazos ou filas.
               </div>
               <div className="flex justify-end gap-2">
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
                   onClick={() => setFormOpen(false)}
                   type="button"
                 >
                   Cancelar
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="custom"
                   className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900"
                   type="submit"
                 >
                   Adicionar exemplo
-                </button>
+                </Button>
               </div>
             </form>
           </section>

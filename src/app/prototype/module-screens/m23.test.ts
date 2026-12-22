@@ -31,6 +31,17 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M23 — cursos demonstrativos", () => {
+  it("preserva ids, rótulos e tipos dos filtros compartilhados", () => {
+    expect(container.querySelector<HTMLInputElement>("#m23-search")?.type).toBe(
+      "search",
+    );
+    expect(
+      container.querySelector<HTMLSelectElement>("#m23-area"),
+    ).not.toBeNull();
+    expect(container.querySelector('label[for="m23-search"]')).not.toBeNull();
+    expect(container.querySelector('label[for="m23-area"]')).not.toBeNull();
+  });
+
   it("expõe abas acessíveis e navega por teclado entre elas", () => {
     const tablist = container.querySelector('[role="tablist"]');
     const catalogTab = container.querySelector<HTMLButtonElement>(

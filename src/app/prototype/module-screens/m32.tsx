@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 const previewCopy: Record<string, string> = {
   "Lembrete demonstrativo — sem pessoa, data ou endereço real":
@@ -108,7 +110,8 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
           className="flex gap-2 overflow-x-auto"
         >
           {module.screens.map((screen) => (
-            <button
+            <Button
+              variant="custom"
               aria-pressed={effectiveScreen === screen}
               className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${effectiveScreen === screen ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
               key={screen}
@@ -119,7 +122,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               {screen}
-            </button>
+            </Button>
           ))}
         </nav>
       </div>
@@ -139,7 +142,7 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-medium" htmlFor="m32-purpose">
                 Finalidade candidata
-                <select
+                <Select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-purpose"
                   onChange={(event) =>
@@ -153,11 +156,11 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {option}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
               <label className="text-sm font-medium" htmlFor="m32-channel">
                 Canal candidato
-                <select
+                <Select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-channel"
                   onChange={(event) =>
@@ -171,14 +174,14 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {option}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
               <label
                 className="text-sm font-medium sm:col-span-2"
                 htmlFor="m32-template"
               >
                 Modelo de conteúdo demonstrativo
-                <select
+                <Select
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                   id="m32-template"
                   onChange={(event) =>
@@ -192,33 +195,36 @@ export function M32PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {option}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 onClick={showPreview}
                 type="button"
               >
                 Gerar prévia local
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 onClick={clearSelection}
                 type="button"
               >
                 Limpar seleção
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500"
                 disabled
                 title="Envio bloqueado até homologação institucional"
                 type="button"
               >
                 Enviar — indisponível
-              </button>
+              </Button>
               <span className="text-xs text-slate-500">
                 Nenhum destinatário será consultado ou escolhido.
               </span>

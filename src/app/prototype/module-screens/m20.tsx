@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
@@ -98,9 +100,9 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Pesquisar exemplos
           </label>
-          <input
+          <TextInput
             autoComplete="off"
-            className="mt-1 w-full max-w-xl rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="mt-1 w-full max-w-xl text-sm"
             id="m20-demo-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Categoria ou etapa demonstrativa"
@@ -113,8 +115,8 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Filtrar por etapa demonstrativa
           </label>
-          <select
-            className="mt-1 w-full max-w-xl rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          <Select
+            className="mt-1 w-full max-w-xl text-sm"
             id="m20-stage-filter"
             onChange={(event) => setStageFilter(event.target.value)}
             value={stageFilter}
@@ -127,8 +129,9 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {stage}
               </option>
             ))}
-          </select>
-          <button
+          </Select>
+          <Button
+            variant="custom"
             className="mt-3 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!query && stageFilter === "all"}
             onClick={() => {
@@ -140,7 +143,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             Limpar filtros
-          </button>
+          </Button>
         </div>
 
         <div className="overflow-x-auto">
@@ -171,7 +174,8 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {...(index === 0 ? { role: "rowheader" } : {})}
                     >
                       {index === 0 ? (
-                        <button
+                        <Button
+                          variant="custom"
                           aria-pressed={record.id === selectedId}
                           className="rounded text-left underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           onClick={() => {
@@ -181,7 +185,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                         >
                           {record.values[column.id] ?? "—"}
-                        </button>
+                        </Button>
                       ) : (
                         (record.values[column.id] ?? "—")
                       )}
@@ -238,13 +242,14 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
               </dl>
             </div>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               onClick={() => setSelectedId(null)}
               type="button"
             >
               Fechar detalhe
-            </button>
+            </Button>
           </div>
           <p className="mt-4 border-t border-emerald-200 pt-3 text-xs leading-5 text-emerald-950">
             Exemplo fictício. Selecionar um item não avalia elegibilidade,
@@ -267,7 +272,8 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
               executada.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             aria-controls={showFlow ? "m20-candidate-flow" : undefined}
             aria-expanded={showFlow}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -275,7 +281,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {showFlow ? "Ocultar etapas" : "Mostrar etapas"}
-          </button>
+          </Button>
         </div>
 
         {showFlow && (
@@ -309,7 +315,8 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
       )}
       <div className="flex flex-wrap gap-2">
         {module.actions.map((action) => (
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             key={action}
             onClick={() =>
@@ -320,7 +327,7 @@ export function M20PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {action} (prévia)
-          </button>
+          </Button>
         ))}
       </div>
     </section>

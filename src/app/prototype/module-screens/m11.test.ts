@@ -173,4 +173,49 @@ describe("M11 — agenda demonstrativa", () => {
     expect(container.textContent).toContain("Mês fevereiro de 2027");
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("gera e limpa uma proposta local sem reservar vaga nem chamar API", () => {
+    const select = container.querySelector<HTMLSelectElement>(
+      "#m11-proposal-event",
+    );
+    if (!select) throw new Error("Seletor de faixa sintética ausente");
+    const form = select.closest("form");
+    if (!form) throw new Error("Formulário de proposta ausente");
+
+    act(() => form.dispatchEvent(new Event("submit", { bubbles: true })));
+    expect(container.textContent).not.toContain("Proposta fictícia em memória");
+
+    selectValue("m11-proposal-event", "agenda-demo-02");
+    selectValue("m11-proposal-modality", "Domiciliar — proposta, sem operação");
+    selectValue("m11-proposal-status", "Conflito simulado — requer revisão");
+    const resource = container.querySelector<HTMLInputElement>(
+      "#m11-proposal-resource",
+    );
+    if (!resource) throw new Error("Campo de recurso candidato ausente");
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("Setter do recurso candidato ausente");
+    act(() => {
+      setter.call(resource, "Sala demonstrativa — sem reserva");
+      resource.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => form.dispatchEvent(new Event("submit", { bubbles: true })));
+    expect(container.textContent).toContain("Proposta fictícia em memória");
+    expect(container.textContent).toContain("Conflito ilustrativo");
+    expect(container.textContent).toContain("Nenhuma vaga foi reservada");
+    expect(container.textContent).toContain(
+      "Domiciliar — proposta, sem operação",
+    );
+    expect(container.textContent).toContain("Sala demonstrativa — sem reserva");
+    expect(container.textContent).toContain(
+      "Conflito simulado — requer revisão",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+
+    clickButton("Limpar prévia");
+    expect(container.textContent).not.toContain("Proposta fictícia em memória");
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

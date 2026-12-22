@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 type QueueFilter = "todas" | "pendentes" | "agenda";
 
@@ -108,7 +110,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
           className="mt-8 flex gap-2 overflow-x-auto border-b border-slate-200"
         >
           {module.screens.map((name) => (
-            <button
+            <Button
+              variant="custom"
               aria-current={screen === name ? "page" : undefined}
               className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium ${screen === name ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
               key={name}
@@ -116,7 +119,7 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               {name}
-            </button>
+            </Button>
           ))}
         </nav>
 
@@ -145,8 +148,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <label className="sr-only" htmlFor="m15-search">
                     Pesquisar exemplos
                   </label>
-                  <input
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm sm:max-w-xs"
+                  <TextInput
+                    className="w-full text-sm sm:max-w-xs"
                     id="m15-search"
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Pesquisar exemplos"
@@ -165,7 +168,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                       ["agenda", "Agenda/designação"],
                     ] as const
                   ).map(([value, label]) => (
-                    <button
+                    <Button
+                      variant="custom"
                       aria-pressed={filter === value}
                       className={`rounded-full border px-3 py-1.5 text-sm ${filter === value ? "border-emerald-800 bg-emerald-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
                       key={value}
@@ -173,7 +177,7 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                       type="button"
                     >
                       {label}
-                    </button>
+                    </Button>
                   ))}
                 </fieldset>
               </div>
@@ -184,7 +188,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 {visits.map((visit) => (
                   <li key={visit.id}>
-                    <button
+                    <Button
+                      variant="custom"
                       aria-pressed={selectedVisit?.id === visit.id}
                       className={`w-full p-5 text-left transition hover:bg-slate-50 ${selectedVisit?.id === visit.id ? "bg-emerald-50" : "bg-white"}`}
                       onClick={() => setSelectedId(visit.id)}
@@ -202,13 +207,14 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {visit.values.location ??
                           "Região fictícia · sem endereço"}
                       </span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
                 {visits.length === 0 && (
                   <li className="flex flex-col items-center gap-3 p-8 text-center text-sm text-slate-600">
                     <p>Nenhum exemplo corresponde à busca e aos filtros.</p>
-                    <button
+                    <Button
+                      variant="custom"
                       className="rounded-lg border border-slate-300 px-3 py-2 font-medium text-slate-700 hover:bg-slate-50"
                       onClick={() => {
                         setQuery("");
@@ -217,7 +223,7 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                       type="button"
                     >
                       Limpar busca e filtros
-                    </button>
+                    </Button>
                   </li>
                 )}
               </ul>
@@ -264,7 +270,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Selecione um exemplo na fila.
                   </p>
                 )}
-                <button
+                <Button
+                  variant="custom"
                   className="mt-5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                   onClick={() =>
                     setNotice(
@@ -274,7 +281,7 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Simular revisão de designação
-                </button>
+                </Button>
               </section>
 
               <section
@@ -321,7 +328,8 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 {flow.map((item, index) => (
                   <li key={item}>
-                    <button
+                    <Button
+                      variant="custom"
                       aria-current={step === index ? "step" : undefined}
                       className={`w-full rounded-xl border p-4 text-left ${step === index ? "border-emerald-300 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                       onClick={() => setStep(index)}
@@ -331,12 +339,13 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                         ETAPA {index + 1}
                       </span>
                       <span className="mt-1 block font-medium">{item}</span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ol>
               <div className="mt-5 flex flex-wrap gap-2">
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={step >= flow.length - 1}
                   onClick={() =>
@@ -345,14 +354,15 @@ export function M15PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Avançar etapa demonstrativa
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="custom"
                   className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
                   onClick={() => setStep(0)}
                   type="button"
                 >
                   Reiniciar prévia
-                </button>
+                </Button>
               </div>
             </div>
             <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-5">

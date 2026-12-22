@@ -24,6 +24,14 @@ afterEach(() => {
 });
 
 describe("protótipo M21 — contagem física local", () => {
+  it("mantém rótulos ligados aos controles do design system", () => {
+    for (const id of ["m21-search", "m21-category"]) {
+      const control = container.querySelector<HTMLElement>(`#${id}`);
+      expect(control).not.toBeNull();
+      expect(container.querySelector(`label[for="${id}"]`)).not.toBeNull();
+    }
+  });
+
   it("distingue pelo nome acessível a prévia de cada item", () => {
     const buttons = [...container.querySelectorAll("button")].filter(
       (button) => button.textContent?.trim() === "Ver prévia",

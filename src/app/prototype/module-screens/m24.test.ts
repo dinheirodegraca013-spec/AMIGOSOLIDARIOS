@@ -31,6 +31,15 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M24 — seleção de eventos", () => {
+  it("mantém o filtro ligado ao rótulo após a padronização", () => {
+    expect(
+      container.querySelector<HTMLSelectElement>("#m24-stage-filter"),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('label[for="m24-stage-filter"]'),
+    ).not.toBeNull();
+  });
+
   it("mantém rótulos de indicadores únicos", () => {
     const labels = m24.metrics.map((metric) => metric.label);
     expect(new Set(labels).size).toBe(labels.length);

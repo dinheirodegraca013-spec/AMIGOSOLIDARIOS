@@ -2,6 +2,8 @@
 
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type CourseExample = {
   id: string;
@@ -162,7 +164,8 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
           className="flex gap-2 overflow-x-auto border-b border-slate-200 p-3"
         >
           {tabs.map((tab) => (
-            <button
+            <Button
+              variant="custom"
               aria-controls={`m23-panel-${tab.id}`}
               aria-selected={activeTab === tab.id}
               className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeTab === tab.id ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
@@ -178,7 +181,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -193,9 +196,10 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
             <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.65fr)] md:items-end">
               <label className="block text-sm font-medium" htmlFor="m23-search">
                 Pesquisar exemplos fictícios
-                <input
+                <TextInput
                   autoComplete="off"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  className="mt-1 font-normal"
+                  fieldSize="small"
                   id="m23-search"
                   onChange={(event) => {
                     setQuery(event.target.value);
@@ -208,8 +212,9 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
               </label>
               <label className="block text-sm font-medium" htmlFor="m23-area">
                 Área demonstrativa
-                <select
-                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                <Select
+                  className="mt-1 font-normal"
+                  fieldSize="small"
                   id="m23-area"
                   onChange={(event) => {
                     setArea(event.target.value);
@@ -220,12 +225,13 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {areas.map((option) => (
                     <option key={option}>{option}</option>
                   ))}
-                </select>
+                </Select>
               </label>
             </div>
 
             {query && (
-              <button
+              <Button
+                variant="custom"
                 className="mt-3 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 onClick={() => {
                   setQuery("");
@@ -234,7 +240,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar pesquisa
-              </button>
+              </Button>
             )}
 
             <p aria-live="polite" className="mt-4 text-sm text-slate-600">
@@ -281,7 +287,8 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                         <dd>{course.workload}</dd>
                       </div>
                     </dl>
-                    <button
+                    <Button
+                      variant="custom"
                       aria-label={`${selectedId === course.id ? "Fechar detalhes de" : "Revisar proposta"} ${course.title}`}
                       aria-pressed={selectedId === course.id}
                       className="mt-4 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -295,7 +302,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                       {selectedId === course.id
                         ? "Fechar detalhes"
                         : "Revisar proposta"}
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -348,7 +355,8 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                   estudantes cadastrados.
                 </p>
               </div>
-              <button
+              <Button
+                variant="custom"
                 aria-pressed={planningPreview}
                 className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 onClick={() => setPlanningPreview(!planningPreview)}
@@ -357,7 +365,7 @@ export function M23PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {planningPreview
                   ? "Ocultar revisão"
                   : "Pré-visualizar planejamento"}
-              </button>
+              </Button>
             </div>
             <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full min-w-[38rem] text-left text-sm">

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 type M22View = "overview" | "proposals" | "stock" | "history" | "finance";
 
@@ -95,7 +97,8 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="flex gap-2 overflow-x-auto border-b border-slate-200"
       >
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             aria-current={view === item.id ? "page" : undefined}
             className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
             key={item.id}
@@ -111,7 +114,7 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                 bloqueado
               </span>
             )}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -145,21 +148,23 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
               ))}
             </ol>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={currentFlow >= module.flow.length - 1}
                 onClick={() => setFlowStep((step) => step + 1)}
                 type="button"
               >
                 Avançar demonstração
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 onClick={() => setFlowStep(0)}
                 type="button"
               >
                 Reiniciar
-              </button>
+              </Button>
             </div>
             <p aria-live="polite" className="mt-3 text-xs text-slate-500">
               Etapa demonstrativa {currentFlow + 1} de {module.flow.length}.
@@ -211,9 +216,10 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Filtrar exemplos locais
               </label>
-              <input
+              <TextInput
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                className="text-sm"
+                fieldSize="small"
                 id="m22-demo-filter"
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -224,7 +230,8 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={query}
               />
               {query && (
-                <button
+                <Button
+                  variant="custom"
                   className="mt-2 text-sm font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                   onClick={() => {
                     setQuery("");
@@ -233,7 +240,7 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Limpar filtro
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -274,7 +281,8 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                         </td>
                       ))}
                       <td className="px-5 py-4">
-                        <button
+                        <Button
+                          variant="custom"
                           aria-pressed={selectedId === record.id}
                           aria-label={`${selectedId === record.id ? "Fechar" : "Ver"} detalhes de ${record.values.reference ?? "registro demonstrativo"}`}
                           className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
@@ -288,7 +296,7 @@ export function M22PrototypeScreen({ module }: { module: PrototypeModule }) {
                           {selectedId === record.id
                             ? "Fechar detalhe"
                             : "Ver detalhe"}
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ))}

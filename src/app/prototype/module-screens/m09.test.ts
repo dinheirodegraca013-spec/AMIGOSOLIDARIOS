@@ -124,22 +124,40 @@ describe("protótipo M09 — registro local de atendimento", () => {
 
   it("adiciona atendimento fictício à fila e informa que não houve gravação real", () => {
     const form = container.querySelector<HTMLFormElement>("form");
-    const selects = form?.querySelectorAll("select");
-    if (!form || !selects || selects.length !== 4) {
+    if (!form) {
       throw new Error("Formulário demonstrativo incompleto");
     }
 
     act(() => {
-      const values = [
-        "Serviço social — exemplo",
-        "Em atendimento (candidato)",
-        "Orientação administrativa (candidato)",
-        "Sim",
-      ];
-      selects.forEach((select, index) => {
-        select.value = values[index] ?? "";
+      const values = {
+        "m09-service": "Serviço social — exemplo",
+        "m09-status": "Em atendimento (candidato)",
+        "m09-outcome": "Orientação administrativa (candidato)",
+      };
+      for (const [id, value] of Object.entries(values)) {
+        const select = container.querySelector<HTMLSelectElement>(`#${id}`);
+        if (!select) throw new Error(`Campo ausente: ${id}`);
+        select.value = value;
         select.dispatchEvent(new Event("change", { bubbles: true }));
-      });
+      }
+      const returnSelect = container.querySelector<HTMLSelectElement>(
+        "#m09-requiresReturn",
+      );
+      if (returnSelect) {
+        returnSelect.value = "Sim";
+        returnSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      const beneficiary =
+        container.querySelector<HTMLInputElement>("#m09-beneficiaryId");
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      if (!beneficiary || !setValue) {
+        throw new Error("Referência sintética do beneficiário ausente");
+      }
+      setValue.call(beneficiary, "M03-DEMO-001");
+      beneficiary.dispatchEvent(new InputEvent("input", { bubbles: true }));
       form.dispatchEvent(new Event("submit", { bubbles: true }));
     });
 
@@ -148,6 +166,11 @@ describe("protótipo M09 — registro local de atendimento", () => {
     expect(container.textContent).toContain(
       "Nenhuma pessoa real, API ou registro institucional foi alterado",
     );
+    expect(container.textContent).toContain(
+      "Beneficiário (referência central)",
+    );
+    expect(container.textContent).toContain("Próxima ação administrativa");
+    expect(container.textContent).toContain("M03-DEMO-001");
   });
 
   it("não usa campos fora da allowlist administrativa para filtrar a fila", () => {
