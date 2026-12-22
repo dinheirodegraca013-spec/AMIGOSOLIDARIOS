@@ -322,6 +322,7 @@
       "one_h1_and_demo_notice": {"passed": 37, "total": 37, "percent": 100},
       "controls_accessibly_named": {"passed": 37, "total": 37, "percent": 100},
       "responsive_without_horizontal_overflow": {"passed": 111, "total": 111, "percent": 100, "viewports_px": [375, 768, 1440], "module_routes": 37},
+      "keyboard_focus_smoke": {"modules_passed": 37, "modules_total": 37, "sequential_tab_targets": 74, "named_and_focus_visible": 74},
       "module_focused_test_files_present": {"present": 37, "total": 37, "percent": 100},
       "module_specific_browser_scenarios": {
         "covered": 37,
@@ -341,6 +342,7 @@
     "limitations": [
       "Responsive smoke checks 375px, 768px and 1440px; it does not cover every browser, device or intermediate width.",
       "Accessible-name smoke is not a full accessibility conformance audit.",
+      "Keyboard focus smoke checks two successive controls per module at 375px; it does not prove every control's keyboard behavior or full WCAG conformance.",
       "The 37 module-specific E2E scenarios prove at least one local synthetic interaction per module; they do not cover every interaction or prove operational acceptance.",
       "Prototype UI evidence is separate from real API/persistence integration and institutional acceptance.",
       "M36 and M37 are proposed SIGS 2.2 candidates, not part of the 35-module SIGS 2.1 approved scope."
@@ -408,12 +410,23 @@
         {"name": "desktop", "width_px": 1440, "height_px": 900}
       ],
       "route_viewport_pairs": {"passed": 111, "total": 111, "percent": 100},
-      "result": "passed locally; CI pending for this change",
+      "result": "passed locally and in CI #350 (4/4 jobs)",
+      "ci_run": 350,
+      "ci_run_id": 51017600660,
       "api_requests_observed": 0,
       "page_errors_observed": 0,
       "acceptance_impact": "Expands responsive evidence at three target widths; not a complete viewport/browser accessibility acceptance.",
       "production_modified": false,
       "hosted_supabase_modified": false
+    },
+    "keyboard_focus_smoke_2026_12_22": {
+      "base_commit": "cb221a97adf7bda8677cb91af608d126fc49f630",
+      "module_routes": 37,
+      "viewport_px": 375,
+      "sequential_tab_targets": {"passed": 74, "total": 74},
+      "accessible_name_and_focus_visible": {"passed": 74, "total": 74},
+      "result": "passed locally; CI pending for this checkpoint",
+      "limitation": "Two successive targets per module; not a full audit of every control or WCAG conformance."
     }
   }
 }

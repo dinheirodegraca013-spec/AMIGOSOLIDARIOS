@@ -459,6 +459,67 @@ try {
         [],
         `${moduleId} tem controles sem nome acessível`,
       );
+      if (viewport.name === "mobile") {
+        await page.evaluate(() => {
+          if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+          }
+        });
+        let previousFocus = "";
+        for (let tabIndex = 0; tabIndex < 2; tabIndex += 1) {
+          await page.keyboard.press("Tab");
+          const focus = await page.evaluate(() => {
+            const element = document.activeElement;
+            const labels =
+              element instanceof HTMLInputElement ||
+              element instanceof HTMLSelectElement ||
+              element instanceof HTMLTextAreaElement
+                ? [...(element.labels ?? [])]
+                    .map((label) => label.textContent?.trim())
+                    .filter(Boolean)
+                    .join(" ")
+                : "";
+            const name =
+              element?.getAttribute("aria-label") ||
+              labels ||
+              element?.textContent?.trim() ||
+              "";
+            return {
+              tag: element?.tagName ?? "",
+              name,
+              focusVisible: element?.matches(":focus-visible") ?? false,
+              inNextPortal: Boolean(element?.closest("nextjs-portal")),
+              signature: `${element?.tagName}:${element?.id}:${name}`,
+            };
+          });
+          assert.notEqual(
+            focus.tag,
+            "BODY",
+            `${moduleId} deve receber foco por Tab`,
+          );
+          assert.notEqual(
+            focus.inNextPortal,
+            true,
+            `${moduleId} não deve focar a ferramenta do Next.js`,
+          );
+          assert.notEqual(
+            focus.name,
+            "",
+            `${moduleId} deve nomear o controle focado`,
+          );
+          assert.equal(
+            focus.focusVisible,
+            true,
+            `${moduleId} deve expor o foco visível após Tab`,
+          );
+          assert.notEqual(
+            focus.signature,
+            previousFocus,
+            `${moduleId} deve avançar o foco ao pressionar Tab novamente`,
+          );
+          previousFocus = focus.signature;
+        }
+      }
       const errorOverlay = await page
         .locator("nextjs-portal")
         .evaluateAll((portals) =>
@@ -511,7 +572,7 @@ try {
   assert.deepEqual(apiRequests, [], "As telas demonstrativas não chamam APIs");
 
   console.log(
-    "PASS: teclado M24; M01–M37 respondem, identificam demonstração, têm controles nomeados e cabem em 375/768/1440px; nenhuma API chamada.",
+    "PASS: teclado M24 e foco Tab M01–M37; rotas, demonstrações, controles nomeados e layout em 375/768/1440px; nenhuma API chamada.",
   );
 } finally {
   await browser?.close();

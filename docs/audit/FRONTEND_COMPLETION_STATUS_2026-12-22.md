@@ -12,6 +12,7 @@
 | One H1 and explicit demo notice | 37/37 (100%) | Page structure and demo boundary |
 | Controls have accessible names | 37/37 (100%) | Name smoke only; not a full WCAG audit |
 | No horizontal overflow at 375, 768 and 1440 px | 111/111 route/viewport checks (100%) | One mobile, tablet and desktop width; other browser/device combinations remain unmeasured |
+| First two keyboard focus targets named and visible at 375 px | 37/37 modules (74 focus steps) | Focus smoke only; does not test every control or full WCAG behavior |
 | Module-focused test files present | 37/37 (100%) | Presence is not proof of complete behavior |
 | Module-specific Playwright scenarios | 37/37 (100%) | M01–M37 |
 | Full Vitest and Node suites | 1,417 Vitest + 43 Node passed | CI #336 all four jobs passed |
@@ -46,8 +47,9 @@ Production and hosted Supabase were not changed. PR #5 remains draft/open and wa
 ### Responsividade — 22/12/2026
 
 - O smoke `scripts/e2e/prototype-keyboard.mjs` agora verifica M01–M37 em 375 × 812, 768 × 1024 e 1440 × 900.
-- Resultado local: 111/111 combinações rota/viewport sem overflow; nomes dos controles, rota 200 e aviso demonstrativo foram verificados em cada combinação. Biome passou.
+- Resultado local e CI #350: 111/111 combinações rota/viewport sem overflow; nomes dos controles, rota 200 e aviso demonstrativo foram verificados em cada combinação. Biome passou; CI terminou 4/4.
 - Essa evidência cobre três larguras-alvo, sem alegar validação de todos os navegadores, dispositivos ou larguras intermediárias.
+- Na largura mobile, o teste também percorre os dois primeiros alvos de Tab em cada módulo e confirma nomes acessíveis e foco visível: 74/74 alvos. Essa verificação adicional passou localmente; o checkpoint seguinte aguarda CI.
 
 
 ### Incremento E2E M25–M27
