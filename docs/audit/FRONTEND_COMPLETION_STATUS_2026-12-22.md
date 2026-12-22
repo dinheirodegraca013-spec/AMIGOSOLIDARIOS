@@ -98,11 +98,19 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 - A recepção demonstrativa agora usa `Button`, `TextInput` e `Select` do design system compartilhado.
 - `m05-reception-demo.test.ts`: 8/8 testes; Biome aprovado no componente alterado.
 - Isso reduz variação nesta tela; não comprova aceite global do design system nem operação persistida.
-- CI #364 falhou no parse desse arquivo M05, pois o blob publicado continha prefixo textual do comando e foi detectado como binário. O blob UTF-8 está sendo corrigido em checkpoint subsequente.
+- O CI #364 identificou o blob publicado de M05 como binário; o commit `d0433521dae884ca035e954ea72bac39f40e7b83` corrigiu a transferência. CI #365 (`51158549513`) passou integralmente.
 
 
 ### Correção do blob M05 e limpeza de filtros M19 — 22/12/2026
 
 - M05: o CI #364 identificou o blob da tela como binário. A fonte local íntegra foi validada com 8/8 testes e Biome; este checkpoint republica os bytes corretos.
 - M19: novo teste cobre busca + situação e a ação “Limpar filtros”, restaurando os três registros sintéticos. Vitest 6/6 e Biome aprovados.
-- Ambos os fluxos são locais/sintéticos; persistência real e aceite global do frontend continuam pendentes. A correção deve ser confirmada pelo CI subsequente.
+- Ambos os fluxos são locais/sintéticos; persistência real e aceite global do frontend continuam pendentes. O CI #365 confirmou a correção e os E2E deste checkpoint.
+
+
+### Matriz de aceite por requisito — 22/12/2026
+
+- `FRONTEND_ACCEPTANCE_MATRIX.csv` cobre 646 critérios distribuídos nos 37 módulos: 610 no escopo aprovado 2.1 (M01–M35) e 36 candidatos 2.2 (M36–M37).
+- Estados registrados: 539 `PARTIAL`, 107 `BLOCKED`, 0 `VERIFIED`. A contagem não representa percentual de conclusão; `VERIFIED` permanece vazio até a evidência e o aceite correspondente existirem.
+- Foram removidas duas duplicatas exatas em M05 e corrigidas as 39 referências ao arquivo M05 inexistente. A reimportação CSV confirmou 646 linhas e 37 módulos.
+- Limitações: critérios bloqueados por regra/permissão institucional permanecem separados; protótipos sintéticos não comprovam integração persistida nem aceite global.
