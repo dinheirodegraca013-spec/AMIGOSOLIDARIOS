@@ -120,4 +120,10 @@ CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M
 
 - O runner `scripts/e2e/prototype-m09-m12.mjs` verifica busca pelo acompanhamento sintético `SOL-EXEMPLO-01` (1 de 2) e limpeza que restaura 2 de 2 registros.
 - Runner dev passou, com zero chamadas de API e zero erros de página; `node --check` e Biome aprovados.
-- A execução integral subsequente no CI do próximo checkpoint confirmará o cenário. M10 permanece demonstrativo; regras de SLA e propriedade dos dados seguem pendentes.
+- CI #367 (`51162257671`) passou, incluindo a busca/limpeza de M10. M10 permanece demonstrativo; regras de SLA e propriedade dos dados seguem pendentes.
+
+
+### Cobertura de interação E2E por módulo — 22/12/2026
+
+- `FRONTEND_COMPLETION_MATRIX.csv` registra um cenário de interação no navegador para cada um dos 37 módulos. M06 é exercitado por dois runners; M10 inclui busca e limpeza.
+- CI #367 (`51162257671`) passou: shards de módulos, keyboard/rotas, axe e headers/CSP. Cobertura automatizada não equivale a aceite institucional nem comprova persistência operacional.
