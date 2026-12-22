@@ -450,6 +450,7 @@ try {
     { name: "tablet", width: 768, height: 1024 },
     { name: "desktop", width: 1440, height: 900 },
   ];
+  let totalMobileTabStops = 0;
   for (const viewport of responsiveViewports) {
     await page.setViewportSize({
       width: viewport.width,
@@ -520,13 +521,47 @@ try {
         `${moduleId} tem controles sem nome acessível`,
       );
       if (viewport.name === "mobile") {
+        const candidates = await page.evaluate(() => {
+          const path = (element) => {
+            const parts = [];
+            for (
+              let current = element;
+              current instanceof HTMLElement;
+              current = current.parentElement
+            ) {
+              const siblings = [
+                ...(current.parentElement?.children ?? []),
+              ].filter((item) => item.tagName === current.tagName);
+              parts.unshift(
+                `${current.tagName.toLowerCase()}:${siblings.indexOf(current)}`,
+              );
+            }
+            return parts.join("/");
+          };
+          return [
+            ...document.querySelectorAll(
+              "a[href], button, input, select, textarea, [tabindex]",
+            ),
+          ]
+            .filter(
+              (element) =>
+                element instanceof HTMLElement &&
+                element.tabIndex >= 0 &&
+                !element.matches(":disabled, [hidden], [inert]") &&
+                !element.closest("[hidden], [inert]") &&
+                element.getClientRects().length > 0,
+            )
+            .map(path);
+        });
         await page.evaluate(() => {
           if (document.activeElement instanceof HTMLElement) {
             document.activeElement.blur();
           }
         });
         let previousFocus = "";
-        for (let tabIndex = 0; tabIndex < 2; tabIndex += 1) {
+        let repeatedFocusCount = 0;
+        const visitedFocus = new Set();
+        for (let tabIndex = 0; tabIndex < 150; tabIndex += 1) {
           await page.keyboard.press("Tab");
           const focus = await page.evaluate(() => {
             const element = document.activeElement;
@@ -544,14 +579,37 @@ try {
               labels ||
               element?.textContent?.trim() ||
               "";
+            const path = (node) => {
+              const parts = [];
+              for (
+                let current = node;
+                current instanceof HTMLElement;
+                current = current.parentElement
+              ) {
+                const siblings = [
+                  ...(current.parentElement?.children ?? []),
+                ].filter((item) => item.tagName === current.tagName);
+                parts.unshift(
+                  `${current.tagName.toLowerCase()}:${siblings.indexOf(current)}`,
+                );
+              }
+              return parts.join("/");
+            };
             return {
               tag: element?.tagName ?? "",
+              type: element instanceof HTMLInputElement ? element.type : "",
               name,
               focusVisible: element?.matches(":focus-visible") ?? false,
               inNextPortal: Boolean(element?.closest("nextjs-portal")),
-              signature: `${element?.tagName}:${element?.id}:${name}`,
+              signature: element instanceof HTMLElement ? path(element) : "",
             };
           });
+          if (
+            tabIndex > 0 &&
+            (focus.tag === "BODY" || focus.signature === [...visitedFocus][0])
+          ) {
+            break;
+          }
           assert.notEqual(
             focus.tag,
             "BODY",
@@ -567,18 +625,44 @@ try {
             "",
             `${moduleId} deve nomear o controle focado`,
           );
-          assert.equal(
-            focus.focusVisible,
-            true,
-            `${moduleId} deve expor o foco visível após Tab`,
-          );
-          assert.notEqual(
-            focus.signature,
-            previousFocus,
-            `${moduleId} deve avançar o foco ao pressionar Tab novamente`,
-          );
+          const repeatedDateSegment =
+            focus.signature === previousFocus &&
+            focus.tag === "INPUT" &&
+            focus.type === "date";
+          if (!repeatedDateSegment) {
+            assert.equal(
+              focus.focusVisible,
+              true,
+              `${moduleId} deve expor o foco visível após Tab ${tabIndex}: ${focus.tag} ${focus.type} ${focus.name} (${focus.signature})`,
+            );
+          }
+          if (repeatedDateSegment) {
+            repeatedFocusCount += 1;
+            assert.equal(
+              focus.type,
+              "date",
+              `${moduleId} reteve foco em controle diferente de date`,
+            );
+            assert.ok(
+              repeatedFocusCount <= 4,
+              `${moduleId} input[type=date] reteve foco por mais de quatro tentativas`,
+            );
+          } else {
+            repeatedFocusCount = 0;
+          }
           previousFocus = focus.signature;
+          visitedFocus.add(focus.signature);
         }
+        assert.ok(
+          visitedFocus.size < 150,
+          `${moduleId} excedeu o limite de foco`,
+        );
+        assert.deepEqual(
+          candidates.filter((candidate) => !visitedFocus.has(candidate)),
+          [],
+          `${moduleId} tem controles visíveis habilitados fora da ordem de Tab`,
+        );
+        totalMobileTabStops += visitedFocus.size;
       }
       const errorOverlay = await page
         .locator("nextjs-portal")
@@ -632,7 +716,7 @@ try {
   assert.deepEqual(apiRequests, [], "As telas demonstrativas não chamam APIs");
 
   console.log(
-    "PASS: teclado M24 e foco Tab M01–M37; rotas, demonstrações, controles nomeados e layout em 375/768/1440px; nenhuma API chamada.",
+    `PASS: teclado M24 e foco Tab em ${totalMobileTabStops} controles M01–M37; rotas, demonstrações e layout em 375/768/1440px; nenhuma API chamada.`,
   );
 } finally {
   await browser?.close();
