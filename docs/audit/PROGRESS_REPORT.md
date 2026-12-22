@@ -124,4 +124,6 @@ O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no 
 
 - scripts/e2e/prototype-m31-m34-m37.mjs passou localmente para filtro M31, prévia local M32, prévia/histórico de sessão M33 e estados vazios M34/M37. Sem chamadas /api/ e sem erros de página.
 - Cobertura de ao menos um cenário Playwright específico por módulo: 37/37 (100%). Essa métrica não representa conclusão frontend: não comprova todos os critérios, interações, acessibilidade integral, API/persistência operacional ou aceite técnico.
-- CI #342 aprovou o incremento anterior; estes dois runners novos aguardam o próximo CI.
+- CI #343 passou nos quatro jobs e executou ambos os runners novos.
+
+- CI #343 / run 51004819559 passou nos quatro jobs; M28–M30 e M31–M34/M37 E2E passaram no job de aplicação/DB. Typecheck, builds Preview/Production, migrações/pgTAP, Auth/MFA, corridas de sessão e Gitleaks também passaram. PR #5 continua draft e sem merge.

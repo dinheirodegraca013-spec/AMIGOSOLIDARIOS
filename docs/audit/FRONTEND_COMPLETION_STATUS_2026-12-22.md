@@ -34,9 +34,12 @@ Foi acrescentado scripts/e2e/prototype-m25-m27.mjs: M25 alterna período/escopo 
 
 ### Incremento E2E M28–M30
 
-O runner scripts/e2e/prototype-m28-m30.mjs passou localmente: M28 mostra estado vazio da busca, M29 abre metadados fictícios e M30 filtra categoria sintética. Zero chamadas /api/ e zero erros de página. A cobertura específica fica em 32/37 (86,5%); continua independente da conclusão funcional geral. CI pendente para este incremento.
+O runner scripts/e2e/prototype-m28-m30.mjs passou localmente: M28 mostra estado vazio da busca, M29 abre metadados fictícios e M30 filtra categoria sintética. Zero chamadas /api/ e zero erros de página. A cobertura específica fica em 32/37 (86,5%); continua independente da conclusão funcional geral. CI #343 passed all four jobs, including the M28–M30 runner.
 
 
 ### Incremento E2E M31–M34 e M37
 
 O runner scripts/e2e/prototype-m31-m34-m37.mjs passou localmente: filtro M31, prévia M32, prévia/histórico M33 e estados vazios M34/M37. Zero chamadas /api/ e zero erros de página. Há pelo menos um cenário de interação local sintética para cada um dos 37 módulos. Isso não equivale a 100% do frontend nem cobre todos os critérios e fluxos.
+
+
+CI #343 / run 51004819559 passed nos quatro jobs. Os runners M28–M30 e M31–M34/M37 foram executados e aprovados; lint, typecheck, builds e demais verificações do workflow também passaram.

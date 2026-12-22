@@ -331,7 +331,7 @@
       },
       "vitest": {"passed": 1417, "files": 134},
       "node_tests": {"passed": 43},
-      "ci_run": 336,
+      "ci_run": 343,
       "ci_jobs_passed": {"passed": 4, "total": 4}
     },
     "prototype_api_or_persistence": {"modules": 0, "total": 37, "interpretation": "prototype-only denominator; operational workspace routes are not included"},
@@ -350,7 +350,7 @@
       "commit": null,
       "browser_scenarios_added": {"modules": ["M03", "M05", "M09", "M12", "M13", "M14", "M15", "M21", "M22", "M23", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M32", "M33", "M34", "M37"], "total": 21},
       "commands": ["npm run test:e2e:prototype-m03-m05", "npm run test:e2e:prototype-m09-m12", "npm run test:e2e:prototype-m13-m15", "npm run test:e2e:prototype-m21-m23", "npm run test:e2e:prototype-m25-m27", "npm run test:e2e:prototype-m28-m30", "npm run test:e2e:prototype-m31-m34-m37"],
-      "result": "passed locally; CI pending",
+      "result": "passed locally; CI #343 success (4/4 jobs)",
       "lint": "npm run lint passed locally",
       "api_requests_observed": 0,
       "page_errors_observed": 0
