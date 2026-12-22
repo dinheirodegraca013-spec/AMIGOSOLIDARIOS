@@ -43,12 +43,12 @@ export function M10PrototypeScreen({ module }: { module: PrototypeModule }) {
       return matchesQuery && matchesStatus;
     });
   }, [module.records, query, statusColumn, statusFilter]);
-  const selectedRecord = module.records.find(
-    (record) => record.id === selectedId,
-  );
+  const selectedRecord = rows.find((record) => record.id === selectedId);
   useEffect(() => {
-    if (selectedId !== null && !selectedRecord) setSelectedId(null);
-  }, [selectedId, selectedRecord]);
+    if (selectedId !== null && !rows.some(({ id }) => id === selectedId)) {
+      setSelectedId(null);
+    }
+  }, [rows, selectedId]);
   const flow = module.flow;
   const hasActiveFilters = query.trim().length > 0 || statusFilter !== "all";
 

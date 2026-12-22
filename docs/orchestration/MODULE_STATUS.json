@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-22T04:29:04.790Z",
+  "updated_at": "2026-12-22T04:34:08.280Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -342,20 +342,19 @@
       "name": "Acompanhamentos e SLA",
       "status": "PLANNED",
       "code_state": "synthetic_status_filter_reconciles_when_option_removed",
-      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions. Latest: when refreshed records remove the selected status option, filter resets to All and visible records return; 6/6 focused, Biome, TypeScript, diff-check and CI #236 all four jobs PASS. Session-only; no API, persistence, SLA calculation or approved transition.",
+      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions. Latest: when refreshed records remove the selected status option, filter resets to All and visible records return; 6/6 focused, Biome, TypeScript, diff-check and CI #236 all four jobs PASS. Session-only; no API, persistence, SLA calculation or approved transition. M10 now derives the open detail from the filtered rows, so refreshed synthetic data cannot leave a hidden record selected. Focused Vitest 7/7; Biome and diff-check PASS; no API/persistence; SLA rules remain blocked.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m10",
         "source": "src/app/prototype/module-screens/m10.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M10 focused Vitest 7/7; Biome and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "interaction_verified_at": "2026-12-22T04:34:08.280Z",
+        "interaction_scope": "detalhe ligado às linhas filtradas após atualização sintética; sem API, persistência ou cálculo de SLA",
         "latest_interaction_candidate": {
-          "observed_at": "2026-12-17T11:38:11Z",
-          "change": "reconcile controlled status filter when the selected option disappears from refreshed synthetic records",
-          "verification": "M10 6/6; Biome; TypeScript; diff-check; CI #236 SUCCESS",
-          "scope": "synthetic UI only; no SLA or business transition rules"
+          "observed_at": "2026-12-22T04:34:08.280Z",
+          "change": "Detalhe aberto acompanha apenas registros ainda visíveis após atualização dos dados e filtros.",
+          "verification": "M10 focused Vitest 7/7; Biome e diff-check PASS; SLA e transições institucionais continuam bloqueados."
         }
       }
     },

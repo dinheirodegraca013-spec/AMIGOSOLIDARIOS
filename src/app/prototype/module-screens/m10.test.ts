@@ -91,6 +91,47 @@ describe("protótipo M10 — seleção de acompanhamentos", () => {
     );
   });
 
+  it("fecha detalhes quando a atualização tira o registro da busca atual", () => {
+    const selected = m10.records[0];
+    if (!selected) throw new Error("Registro sintético não encontrado");
+    const search = container.querySelector<HTMLInputElement>("#m10-search");
+    if (!search) throw new Error("Campo de pesquisa não encontrado");
+    act(() => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(search, "SOL-EXEMPLO-01");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    openFirstRecord();
+    expect(container.textContent).toContain(
+      "Detalhes do exemplo SOL-EXEMPLO-01",
+    );
+
+    act(() =>
+      root.render(
+        createElement(M10PrototypeScreen, {
+          module: {
+            ...m10,
+            records: [
+              {
+                ...selected,
+                values: {
+                  ...selected.values,
+                  requestReference: "SOL-EXEMPLO-03",
+                },
+              },
+              ...m10.records.slice(1),
+            ],
+          },
+        }),
+      ),
+    );
+    expect(container.querySelector("#m10-record-detail")).toBeNull();
+  });
+
   it("limpa a pesquisa e a situação em um único controle", () => {
     const input = container.querySelector<HTMLInputElement>("#m10-search");
     const filter =
