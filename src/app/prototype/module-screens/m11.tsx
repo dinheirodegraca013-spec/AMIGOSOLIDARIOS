@@ -97,6 +97,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [weekStart, setWeekStart] = useState(() =>
     getMonday(new Date(2026, 11, 14)),
   );
+  const [range, setRange] = useState<"day" | "week" | "month">("week");
   const [layout, setLayout] = useState<"calendar" | "list">("calendar");
   const [serviceFilter, setServiceFilter] = useState("all");
   const [unitFilter, setUnitFilter] = useState("all");
@@ -127,23 +128,53 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     [serviceFilter, unitFilter, professionalFilter],
   );
-  const weekDays = useMemo(
-    () =>
-      Array.from({ length: 7 }, (_, index) => {
-        const date = new Date(weekStart);
-        date.setDate(weekStart.getDate() + index);
-        return date;
-      }),
-    [weekStart],
-  );
-  const visibleEvents = filteredEvents.filter((event) =>
-    weekDays.some((day) => dateKey(day) === event.date),
+  const rangeStart = new Date(weekStart);
+  const rangeEnd = new Date(weekStart);
+  if (range === "day") rangeEnd.setDate(rangeStart.getDate() + 1);
+  if (range === "week") rangeEnd.setDate(rangeStart.getDate() + 7);
+  if (range === "month") {
+    rangeStart.setDate(1);
+    rangeEnd.setFullYear(
+      rangeStart.getFullYear(),
+      rangeStart.getMonth() + 1,
+      1,
+    );
+  }
+  const weekDays = useMemo(() => {
+    const count =
+      range === "day"
+        ? 1
+        : range === "month"
+          ? new Date(
+              weekStart.getFullYear(),
+              weekStart.getMonth() + 1,
+              0,
+            ).getDate()
+          : 7;
+    const start =
+      range === "month"
+        ? new Date(weekStart.getFullYear(), weekStart.getMonth(), 1)
+        : new Date(weekStart);
+    return Array.from({ length: count }, (_, index) => {
+      const date = new Date(start);
+      date.setDate(start.getDate() + index);
+      return date;
+    });
+  }, [range, weekStart]);
+  const visibleEvents = filteredEvents.filter(
+    (event) =>
+      dateKey(rangeStart) <= event.date && event.date < dateKey(rangeEnd),
   );
 
-  function moveWeek(amount: number) {
+  function moveRange(amount: number) {
     setWeekStart((current) => {
       const next = new Date(current);
-      next.setDate(next.getDate() + amount * 7);
+      if (range === "day") next.setDate(next.getDate() + amount);
+      else if (range === "week") next.setDate(next.getDate() + amount * 7);
+      else {
+        next.setDate(1);
+        next.setMonth(next.getMonth() + amount);
+      }
       return next;
     });
     setSelectedEvent(null);
@@ -255,38 +286,74 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
           <div>
             <h2 className="text-lg font-semibold">Agenda demonstrativa</h2>
             <p aria-live="polite" className="mt-1 text-sm text-slate-600">
-              Semana {formatWeekRange(weekStart)} · {visibleEvents.length}{" "}
-              exemplos
+              {range === "day"
+                ? `Dia ${formatWeek(weekStart)}`
+                : range === "week"
+                  ? `Semana ${formatWeekRange(weekStart)}`
+                  : `Mês ${new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(weekStart)}`}{" "}
+              · {visibleEvents.length} exemplos
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-              onClick={() => moveWeek(-1)}
+              onClick={() => moveRange(-1)}
               type="button"
             >
-              Semana anterior
+              {range === "day"
+                ? "Dia anterior"
+                : range === "week"
+                  ? "Semana anterior"
+                  : "Mês anterior"}
             </button>
             <button
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
               onClick={() => {
-                setWeekStart(getMonday(new Date(2026, 11, 14)));
+                setWeekStart(new Date(2026, 11, 14));
                 setSelectedEvent(null);
                 setNotice("");
               }}
               type="button"
             >
-              Semana demonstrativa
+              {range === "week"
+                ? "Semana demonstrativa"
+                : "Período demonstrativo"}
             </button>
             <button
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-              onClick={() => moveWeek(1)}
+              onClick={() => moveRange(1)}
               type="button"
             >
-              Próxima semana
+              {range === "day"
+                ? "Próximo dia"
+                : range === "week"
+                  ? "Próxima semana"
+                  : "Próximo mês"}
             </button>
           </div>
         </div>
+
+        <fieldset
+          aria-label="Período demonstrativo"
+          className="flex gap-2 px-4 pt-3 sm:px-5"
+        >
+          {(["day", "week", "month"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={range === value}
+              onClick={() => {
+                if (value === "week") setWeekStart(getMonday(weekStart));
+                setRange(value);
+                setSelectedEvent(null);
+                setNotice("");
+              }}
+              className={`rounded-lg px-3 py-2 text-sm ${range === value ? "bg-emerald-800 text-white" : "border border-slate-300"}`}
+            >
+              {value === "day" ? "Dia" : value === "week" ? "Semana" : "Mês"}
+            </button>
+          ))}
+        </fieldset>
 
         <div className="flex gap-2 px-4 pt-4 sm:px-5">
           <button
@@ -309,18 +376,29 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
 
         {layout === "calendar" ? (
           <div className="grid grid-cols-1 gap-px bg-slate-200 p-px sm:grid-cols-2 lg:grid-cols-7">
-            {weekDays.map((day, index) => {
+            {range === "month" &&
+              Array.from(
+                { length: ((weekDays[0]?.getDay() ?? 0) + 6) % 7 },
+                (_, index) => `leading-${index}`,
+              ).map((blank) => (
+                <div
+                  aria-hidden="true"
+                  className="min-h-36 bg-white"
+                  key={blank}
+                />
+              ))}
+            {weekDays.map((day) => {
               const events = visibleEvents.filter(
                 (event) => event.date === dateKey(day),
               );
               return (
                 <section
-                  aria-label={`${weekdayLabels[index]} ${day.getDate()} de ${formatWeek(day)}`}
+                  aria-label={`${weekdayLabels[(day.getDay() + 6) % 7]} ${day.getDate()} de ${formatWeek(day)}`}
                   className="min-h-36 bg-white p-3"
                   key={dateKey(day)}
                 >
                   <h3 className="flex items-center justify-between text-sm font-semibold">
-                    <span>{weekdayLabels[index]}</span>
+                    <span>{weekdayLabels[(day.getDay() + 6) % 7]}</span>
                     <time dateTime={dateKey(day)}>{day.getDate()}</time>
                   </h3>
                   <div className="mt-3 space-y-2">
