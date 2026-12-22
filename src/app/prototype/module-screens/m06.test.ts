@@ -143,4 +143,27 @@ describe("protótipo M06 — fila local", () => {
         ?.value,
     ).toBe("Todos");
   });
+
+  it("filtra por setor demonstrativo e combina filtros", () => {
+    select("m06-department-filter", "Setor exemplo B");
+    expect(container.querySelectorAll("article")).toHaveLength(1);
+    expect(container.textContent).toContain("M06-DEMO-003");
+
+    select("m06-professional-filter", "STAFF-DEMO-002");
+    expect(container.querySelectorAll("article")).toHaveLength(0);
+    expect(container.textContent).toContain(
+      "Nenhum registro demonstrativo corresponde aos filtros.",
+    );
+
+    act(() =>
+      [...container.querySelectorAll("button")]
+        .find((button) => button.textContent?.trim() === "Limpar filtros")
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+    );
+    expect(container.querySelectorAll("article")).toHaveLength(3);
+    expect(
+      container.querySelector<HTMLSelectElement>("#m06-department-filter")
+        ?.value,
+    ).toBe("Todos");
+  });
 });

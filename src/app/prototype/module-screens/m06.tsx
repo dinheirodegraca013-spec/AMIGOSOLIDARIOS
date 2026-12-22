@@ -43,6 +43,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
   const [statusFilter, setStatusFilter] = useState("Todos");
   const [unitFilter, setUnitFilter] = useState("Todas");
+  const [departmentFilter, setDepartmentFilter] = useState("Todos");
   const [priorityFilter, setPriorityFilter] = useState("Todas");
   const [professionalFilter, setProfessionalFilter] = useState("Todos");
   const [query, setQuery] = useState("");
@@ -66,6 +67,14 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     ],
     [records],
   );
+  const departments = useMemo(
+    () => [
+      ...new Set(
+        records.map(({ values }) => values.department ?? "Setor não informado"),
+      ),
+    ],
+    [records],
+  );
   const professionals = useMemo(
     () => [...new Set(records.map(({ values }) => values.professional))],
     [records],
@@ -77,6 +86,9 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
         statusFilter === "Todos" ||
         getStatusGroup(values.status) === statusFilter;
       const unitMatches = unitFilter === "Todas" || values.unit === unitFilter;
+      const departmentMatches =
+        departmentFilter === "Todos" ||
+        (values.department ?? "Setor não informado") === departmentFilter;
       const priorityMatches =
         priorityFilter === "Todas" || values.priority === priorityFilter;
       const professionalMatches =
@@ -89,6 +101,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
       return (
         statusMatches &&
         unitMatches &&
+        departmentMatches &&
         priorityMatches &&
         professionalMatches &&
         textMatches
@@ -96,6 +109,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [
     priorityFilter,
+    departmentFilter,
     professionalFilter,
     query,
     records,
@@ -106,6 +120,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     query.trim() !== "" ||
     statusFilter !== "Todos" ||
     unitFilter !== "Todas" ||
+    departmentFilter !== "Todos" ||
     priorityFilter !== "Todas" ||
     professionalFilter !== "Todos";
 
@@ -134,6 +149,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     setQuery("");
     setStatusFilter("Todos");
     setUnitFilter("Todas");
+    setDepartmentFilter("Todos");
     setPriorityFilter("Todas");
     setProfessionalFilter("Todos");
   }
@@ -142,6 +158,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
     setQuery("");
     setStatusFilter("Todos");
     setUnitFilter("Todas");
+    setDepartmentFilter("Todos");
     setPriorityFilter("Todas");
     setProfessionalFilter("Todos");
     setNotice(
@@ -203,7 +220,7 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
         ))}
       </fieldset>
 
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <label className="text-sm font-medium" htmlFor="m06-search">
           Pesquisar demonstração
           <TextInput
@@ -214,6 +231,20 @@ export function M06PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="search"
             value={query}
           />
+        </label>
+        <label className="text-sm font-medium" htmlFor="m06-department-filter">
+          Setor demonstrativo
+          <Select
+            className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
+            id="m06-department-filter"
+            onChange={(event) => setDepartmentFilter(event.target.value)}
+            value={departmentFilter}
+          >
+            <option>Todos</option>
+            {departments.map((department) => (
+              <option key={department}>{department}</option>
+            ))}
+          </Select>
         </label>
         <label className="text-sm font-medium" htmlFor="m06-unit-filter">
           Unidade demonstrativa
