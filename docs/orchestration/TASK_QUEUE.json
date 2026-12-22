@@ -2125,6 +2125,23 @@
       "tests": "npm run test:e2e:prototype-keyboard PASS; node --check, Biome and git diff --check PASS; zero /api requests."
     },
     {
+      "id": "SIGS-M19-M20-BROWSER-DETAIL-RESET-001",
+      "module": "M19 assistance and M20 benefits",
+      "requirement": "prove synthetic search/filter/detail/reset interactions in a real browser",
+      "priority": "P2",
+      "owner": "m19_m20_browser_interactions",
+      "status": "TECHNICALLY_ACCEPTED",
+      "depends_on": [],
+      "files": [
+        "scripts/e2e/prototype-keyboard.mjs"
+      ],
+      "acceptance": "M19 search opens DEMO-01 detail, clearing filters restores three rows and closes stale detail; M20 search opens a synthetic detail and clearing filters closes it; zero /api requests",
+      "evidence": "Playwright smoke confirmed M19/M20 synthetic search, detail, clear and stale-selection cleanup; no API or operational benefits action.",
+      "commit": null,
+      "pr": "Draft PR #5",
+      "tests": "npm run test:e2e:prototype-keyboard PASS; Biome and diff-check PASS; zero /api calls."
+    },
+    {
       "id": "SIGS-M35-M36-BROWSER-DRAFT-E2E-001",
       "module": "M35 governance reports and M36 candidate curriculum",
       "requirement": "prove safe synthetic report search and local curriculum draft interactions in a real browser",
@@ -2590,6 +2607,32 @@
     "ci_run_number": null,
     "ci_state": "pending checkpoint publication",
     "head_before_increment": "b40fc32ee3100af236bfe35f899396857856e7bb",
+    "maturity_changed": false,
+    "hosted_database_writes": false,
+    "production_changed": false
+  },
+  "latest_increment_2026_12_22_m19_m20_browser_e2e": {
+    "observed_at": "2026-12-22T06:11:51Z",
+    "queue_count": 109,
+    "status_counts": {
+      "TECHNICALLY_ACCEPTED": 84,
+      "BLOCKED": 9,
+      "DONE": 14,
+      "INTEGRATION": 1,
+      "BACKLOG": 1
+    },
+    "ready_count": 0,
+    "technically_accepted": [
+      "SIGS-M19-M20-BROWSER-DETAIL-RESET-001"
+    ],
+    "scope": "M19/M20 synthetic search, detail and reset; stale detail closes; zero API requests",
+    "subagents_started": 1,
+    "peak_simultaneous": 1,
+    "productive_changes": 1,
+    "ci_run": null,
+    "ci_run_number": null,
+    "ci_state": "pending checkpoint publication",
+    "head_before_increment": "dab0ea5b1d65df45f5700507bbe2e39b06f16221",
     "maturity_changed": false,
     "hosted_database_writes": false,
     "production_changed": false

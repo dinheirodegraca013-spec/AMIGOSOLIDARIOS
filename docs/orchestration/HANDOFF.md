@@ -498,3 +498,9 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M35 browser E2E searches and clears a synthetic report, verifies expected row counts and that analysis generation remains disabled. M36 fills the education draft field, verifies the six-field local preview and clear/reset behavior.
 - Full Playwright smoke passed with zero `/api/` calls; Node syntax, Biome and diff-check passed. AI, upload, sharing, persistence and candidate approval remain disabled.
 - No maturity change. The M16/M17 checkpoint is published; this M35/M36 browser increment awaits publication.
+
+## Checkpoint — 2026-12-22 — M19/M20 browser interactions
+
+- M19 browser E2E searches `DEMO-01`, opens its synthetic detail, clears filters and verifies three rows return with stale detail closed. M20 filters synthetic records, opens detail and confirms clear filters closes it.
+- Full Playwright smoke passed; Biome and diff-check passed; zero `/api/` calls. No benefit or operational workflow was enabled.
+- No maturity change. This checkpoint awaits publication; the prior M35/M36 increment is already published.

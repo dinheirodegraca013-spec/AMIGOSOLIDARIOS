@@ -332,6 +332,30 @@ try {
   assert.equal(await page.locator("#m36-draft-education").inputValue(), "");
   assert.deepEqual(apiRequests, [], "M36 não deve chamar APIs");
 
+  await page.goto(`http://127.0.0.1:${port}/prototype/m19`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("#m19-search").fill("DEMO-01");
+  await page.getByRole("button", { name: "Ver detalhes de DEMO-01" }).click();
+  await page.getByRole("heading", { name: /Detalhes de DEMO-01/ }).waitFor();
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  assert.equal(await page.locator("tbody tr").count(), 3);
+  assert.equal(await page.locator("#m19-selected-details").count(), 0);
+  assert.deepEqual(apiRequests, [], "M19 não deve chamar APIs");
+
+  await page.goto(`http://127.0.0.1:${port}/prototype/m20`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("#m20-demo-search").fill("DEMO");
+  const m20FirstRow = page.locator("tbody tr").first();
+  await m20FirstRow.locator("button").click();
+  await page
+    .getByRole("heading", { name: "Detalhe do exemplo selecionado" })
+    .waitFor();
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
+  assert.equal(await page.locator("#m20-selected-title").count(), 0);
+  assert.deepEqual(apiRequests, [], "M20 não deve chamar APIs");
+
   await page.goto(`http://127.0.0.1:${port}/prototype/m04`, {
     waitUntil: "networkidle",
   });

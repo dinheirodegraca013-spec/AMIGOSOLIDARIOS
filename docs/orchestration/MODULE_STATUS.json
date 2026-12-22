@@ -522,15 +522,17 @@
       "name": "Assistência e núcleos familiares",
       "status": "PLANNED",
       "code_state": "explicit_grant_scope_test_only",
-      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only.",
+      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Browser E2E searches DEMO-01, opens its detail, clears filters, verifies three rows return and stale detail closes. No API; demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m19",
         "source": "src/app/prototype/module-screens/m19.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "static build and browser E2E search/detail/reset PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
         "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only."
+        "interaction_scope": "synthetic search/detail/reset; stale detail closes after filters clear; no API/persistence",
+        "browser_e2e": "PASS: search DEMO-01, open detail, clear filters; three rows restored and detail closed; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:11:51Z"
       },
       "evidence_history": [
         {
@@ -544,15 +546,17 @@
       "name": "Benefícios e cestas básicas",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned.",
+      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Browser E2E opens and clears a synthetic detail after filtering; zero API. Operational benefits remain planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m20",
         "source": "src/app/prototype/module-screens/m20.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "static build and browser E2E synthetic filter/detail/reset PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic filter/detail/reset; local memory only; no operational benefit workflow",
+        "browser_e2e": "PASS: filter synthetic records, open detail and clear filters; stale detail closes; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:11:51Z"
       }
     },
     {
