@@ -44,7 +44,17 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmissionAttempted(true);
-    if (!service || !status || !outcome) return;
+    if (!service || !status || !outcome) {
+      const firstMissingId = !service
+        ? "m09-service"
+        : !status
+          ? "m09-status"
+          : "m09-outcome";
+      event.currentTarget
+        .querySelector<HTMLSelectElement>(`#${firstMissingId}`)
+        ?.focus();
+      return;
+    }
 
     const id = `M09-demo-new-${nextId}`;
     setAllRecords((current) => [
