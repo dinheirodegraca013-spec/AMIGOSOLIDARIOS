@@ -145,7 +145,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !service ? true : undefined}
               aria-describedby={
                 submissionAttempted && !service
-                  ? "m09-required-fields-error"
+                  ? "m09-required-fields-error m09-service-error"
                   : undefined
               }
               onChange={(event) => setService(event.target.value)}
@@ -160,6 +160,11 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </option>
                 ))}
             </Select>
+            {submissionAttempted && !service && (
+              <span className="mt-1 block text-sm text-rose-800" id="m09-service-error">
+                Selecione o serviço.
+              </span>
+            )}
           </label>
           {module.fields
             .filter(
@@ -242,7 +247,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !status ? true : undefined}
               aria-describedby={
                 submissionAttempted && !status
-                  ? "m09-required-fields-error"
+                  ? "m09-required-fields-error m09-status-error"
                   : undefined
               }
               onChange={(event) => setStatus(event.target.value)}
@@ -257,6 +262,11 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </option>
                 ))}
             </Select>
+            {submissionAttempted && !status && (
+              <span className="mt-1 block text-sm text-rose-800" id="m09-status-error">
+                Selecione a situação.
+              </span>
+            )}
           </label>
           <label
             className="text-sm font-medium text-slate-800"
@@ -270,7 +280,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !outcome ? true : undefined}
               aria-describedby={
                 submissionAttempted && !outcome
-                  ? "m09-required-fields-error"
+                  ? "m09-required-fields-error m09-outcome-error"
                   : undefined
               }
               onChange={(event) => setOutcome(event.target.value)}
@@ -285,6 +295,11 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </option>
                 ))}
             </Select>
+            {submissionAttempted && !outcome && (
+              <span className="mt-1 block text-sm text-rose-800" id="m09-outcome-error">
+                Selecione o resultado.
+              </span>
+            )}
           </label>
           {requiredSubmissionInvalid && (
             <p
