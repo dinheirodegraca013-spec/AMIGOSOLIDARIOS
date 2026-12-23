@@ -241,7 +241,8 @@ try {
   const m08Dialog = page.getByRole("dialog");
   await m08Dialog.waitFor();
   await page.waitForFunction(
-    () => document.activeElement?.getAttribute("aria-label") === "Fechar detalhes",
+    () =>
+      document.activeElement?.getAttribute("aria-label") === "Fechar detalhes",
   );
   for (const key of ["Tab", "Shift+Tab"]) {
     await page.keyboard.press(key);
@@ -256,7 +257,8 @@ try {
   await page.keyboard.press("Escape");
   await m08Dialog.waitFor({ state: "detached" });
   await page.waitForFunction(
-    () => document.activeElement?.getAttribute("aria-label") ===
+    () =>
+      document.activeElement?.getAttribute("aria-label") ===
       "Abrir detalhes de ENC-DEMO-001",
   );
   await page.getByText("ENC-DEMO-001", { exact: false }).first().waitFor();
