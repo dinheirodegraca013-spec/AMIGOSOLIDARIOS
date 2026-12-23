@@ -233,12 +233,32 @@ try {
   await page.goto(`http://127.0.0.1:${port}/prototype/m08`, {
     waitUntil: "networkidle",
   });
-  await page
-    .getByRole("button", { name: "Abrir detalhes de ENC-DEMO-001" })
-    .click();
-  await page.getByRole("dialog").waitFor();
+  const m08Trigger = page.getByRole("button", {
+    name: "Abrir detalhes de ENC-DEMO-001",
+  });
+  await m08Trigger.focus();
+  await page.keyboard.press("Enter");
+  const m08Dialog = page.getByRole("dialog");
+  await m08Dialog.waitFor();
+  await page.waitForFunction(
+    () => document.activeElement?.getAttribute("aria-label") === "Fechar detalhes",
+  );
+  for (const key of ["Tab", "Shift+Tab"]) {
+    await page.keyboard.press(key);
+    assert.equal(
+      await m08Dialog.evaluate((dialog) =>
+        dialog.contains(document.activeElement),
+      ),
+      true,
+      `M08 deve manter foco no diálogo após ${key}`,
+    );
+  }
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog").waitFor({ state: "detached" });
+  await m08Dialog.waitFor({ state: "detached" });
+  await page.waitForFunction(
+    () => document.activeElement?.getAttribute("aria-label") ===
+      "Abrir detalhes de ENC-DEMO-001",
+  );
   await page.getByText("ENC-DEMO-001", { exact: false }).first().waitFor();
   assert.deepEqual(apiRequests, [], "M08 não deve chamar APIs");
 
