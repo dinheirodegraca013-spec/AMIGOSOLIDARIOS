@@ -44,10 +44,10 @@ try {
     .getByRole("button", { name: "Adicionar atendimento fictício" })
     .click();
   await page.locator("#m09-required-fields-error").waitFor();
-  for (const label of [
-    "Serviço fictício",
-    "Situação candidata",
-    "Resultado administrativo candidato",
+  for (const [label, id] of [
+    ["Serviço fictício", "m09-service"],
+    ["Situação candidata", "m09-status"],
+    ["Resultado administrativo candidato", "m09-outcome"],
   ]) {
     assert.equal(
       await page.getByLabel(label).getAttribute("aria-invalid"),
@@ -56,9 +56,10 @@ try {
     );
     assert.equal(
       await page.getByLabel(label).getAttribute("aria-describedby"),
-      "m09-required-fields-error",
+      `m09-required-fields-error ${id}-error`,
       `${label} precisa apontar para a mensagem de validação`,
     );
+    await page.locator(`#${id}-error`).waitFor({ state: "visible" });
   }
   await page.getByLabel("Serviço fictício").selectOption({ index: 1 });
   await page.getByLabel("Situação candidata").selectOption({ index: 1 });
