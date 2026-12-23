@@ -143,7 +143,9 @@ describe("protótipo M09 — registro local de atendimento", () => {
       expect(field?.getAttribute("aria-describedby")).toBe(
         `m09-required-fields-error ${id}-error`,
       );
-      expect(container.querySelector(`#${id}-error`)?.textContent?.trim()).toBeTruthy();
+      expect(
+        container.querySelector(`#${id}-error`)?.textContent?.trim(),
+      ).toBeTruthy();
     }
     expect(document.activeElement?.id).toBe("m09-service");
     expect(container.querySelector('[role="alert"]')?.id).toBe(
