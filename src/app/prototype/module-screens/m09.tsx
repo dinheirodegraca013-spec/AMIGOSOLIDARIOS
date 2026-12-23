@@ -161,7 +161,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
             </Select>
             {submissionAttempted && !service && (
-              <span className="mt-1 block text-sm text-rose-800" id="m09-service-error">
+              <span
+                className="mt-1 block text-sm text-rose-800"
+                id="m09-service-error"
+              >
                 Selecione o serviço.
               </span>
             )}
@@ -263,7 +266,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
             </Select>
             {submissionAttempted && !status && (
-              <span className="mt-1 block text-sm text-rose-800" id="m09-status-error">
+              <span
+                className="mt-1 block text-sm text-rose-800"
+                id="m09-status-error"
+              >
                 Selecione a situação.
               </span>
             )}
@@ -296,7 +302,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
                 ))}
             </Select>
             {submissionAttempted && !outcome && (
-              <span className="mt-1 block text-sm text-rose-800" id="m09-outcome-error">
+              <span
+                className="mt-1 block text-sm text-rose-800"
+                id="m09-outcome-error"
+              >
                 Selecione o resultado.
               </span>
             )}
