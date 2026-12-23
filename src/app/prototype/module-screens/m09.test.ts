@@ -144,6 +144,7 @@ describe("protótipo M09 — registro local de atendimento", () => {
         "m09-required-fields-error",
       );
     }
+    expect(document.activeElement?.id).toBe("m09-service");
     expect(container.querySelector('[role="alert"]')?.id).toBe(
       "m09-required-fields-error",
     );
