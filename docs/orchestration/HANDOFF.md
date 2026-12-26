@@ -504,3 +504,14 @@ Atualizado: 2026-12-14T13:46:14Z.
 - M19 browser E2E searches `DEMO-01`, opens its synthetic detail, clears filters and verifies three rows return with stale detail closed. M20 filters synthetic records, opens detail and confirms clear filters closes it.
 - Full Playwright smoke passed; Biome and diff-check passed; zero `/api/` calls. No benefit or operational workflow was enabled.
 - No maturity change. This checkpoint awaits publication; the prior M35/M36 increment is already published.
+
+## Revisão de preparação institucional — 2026-12-26
+
+- PR #5 permanece Draft. O solicitante autorizou publicar alterações locais na branch do PR #5, sem merge. Essa autorização não aprova acesso a dados reais ou aplicação de migrations hospedadas.
+- D-02 permanece pendente de decisão institucional sobre finalidade, necessidade por campo, base legal e retenção. Proposta para revisão: limitar a coleta ao conjunto mínimo documentado e manter os demais campos bloqueados.
+- D-03 permanece pendente de aprovação da matriz de papéis, operações e unidades. Proposta para revisão: negação por padrão, MFA/AAL2, RLS e auditoria, com acesso explícito por operação e unidade.
+- D-04 permanece pendente de autorização específica para reconciliar e aplicar o lote M01–M07 no DEV. O manifesto exclui M08 e o bundle não inclui dados de seed. Conferir alvo, manifesto e dry-run antes de qualquer aplicação. Production permanece fora do escopo.
+- Homologador titular e substituto ainda não designados. O aceite institucional depende da designação e do registro dos critérios pelo responsável.
+- CI #394 (commit e41b300, run 51399393568) passou nos quatro jobs, incluindo Auth/MFA/recovery em Supabase local isolado, migrations/pgTAP e acessibilidade automatizada das páginas públicas e protótipos.
+- Revisão de código dos componentes de botão e campos constatou foco visível, estados de erro e tamanhos mínimos definidos. A prévia Vercel exige autenticação; a revisão visual em navegador e com leitor de tela humano permanece pendente. Os testes automatizados não substituem essa revisão.
+- O ambiente desta sessão é Linux sem acesso ao WSL do computador do solicitante. Recursos do WSL não foram alterados. A validação local no CI não comprova o login no dispositivo do solicitante.
