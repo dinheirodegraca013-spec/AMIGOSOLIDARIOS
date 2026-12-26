@@ -515,3 +515,13 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #394 (commit e41b300, run 51399393568) passou nos quatro jobs, incluindo Auth/MFA/recovery em Supabase local isolado, migrations/pgTAP e acessibilidade automatizada das páginas públicas e protótipos.
 - Revisão de código dos componentes de botão e campos constatou foco visível, estados de erro e tamanhos mínimos definidos. A prévia Vercel exige autenticação; a revisão visual em navegador e com leitor de tela humano permanece pendente. Os testes automatizados não substituem essa revisão.
 - O ambiente desta sessão é Linux sem acesso ao WSL do computador do solicitante. Recursos do WSL não foram alterados. A validação local no CI não comprova o login no dispositivo do solicitante.
+
+## Deliberação institucional consolidada — 2026-12-26
+
+- Homologador institucional titular: vereador Santiago Ângelo, responsável institucional pelo projeto Amigos Solidários. Responsável técnico pela execução: Guilherme Cabanas.
+- D-02 aprovado no escopo mínimo: coletar somente os campos necessários e documentados, com finalidade definida, retenção revisada e campos adicionais bloqueados até nova aprovação.
+- D-03 aprovado no escopo mínimo: negação por padrão, MFA/AAL2, RLS, auditoria e permissões explícitas por papel, operação e unidade. Beneficiários não recebem acesso ao sistema.
+- D-04 aprovado para preparação e aplicação controlada somente no Supabase DEV: conferir o alvo, validar o manifesto, executar dry-run e aplicar exclusivamente o lote M01–M07. M08, seeds com dados reais e Production permanecem excluídos.
+- O WSL deve ser executado no computador local do responsável, com recursos Docker/Supabase disponibilizados apenas para a validação local do login autenticado. Esta sessão não altera o WSL do dispositivo.
+- A revisão visual final e o leitor de tela ficam registrados como validação de aceite. O CI automatizado já aprovou a acessibilidade, mas a revisão humana depende do acesso autenticado à prévia.
+- O push está autorizado para a branch do PR #5. O PR permanece Draft e sem merge.
