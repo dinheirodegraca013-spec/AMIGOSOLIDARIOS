@@ -132,24 +132,24 @@ describe("protótipo M09 — registro local de atendimento", () => {
       );
     });
 
-    expect(container.textContent).toContain(
-      "Selecione o serviço, a situação e o resultado para continuar.",
-    );
+    expect(container.textContent).toContain("Preencha os campos obrigatórios:");
     expect(container.textContent).toContain("2 exemplo(s) visível(is)");
     for (const id of ["m09-service", "m09-status", "m09-outcome"]) {
       const field = container.querySelector<HTMLSelectElement>(`#${id}`);
       expect(field?.getAttribute("aria-required")).toBe("true");
       expect(field?.getAttribute("aria-invalid")).toBe("true");
-      expect(field?.getAttribute("aria-describedby")).toBe(
-        `m09-required-fields-error ${id}-error`,
-      );
-      expect(
-        container.querySelector(`#${id}-error`)?.textContent?.trim(),
-      ).toBeTruthy();
+      expect(field?.getAttribute("aria-describedby")).toBe(`${id}-error`);
+      expect(container.querySelector(`#${id}-error`)).not.toBeNull();
     }
     expect(document.activeElement?.id).toBe("m09-service");
     expect(container.querySelector('[role="alert"]')?.id).toBe(
       "m09-required-fields-error",
+    );
+    expect(container.querySelector("table caption")?.textContent).toContain(
+      "Exemplos sintéticos",
+    );
+    expect(container.querySelectorAll('table th[scope="col"]')).toHaveLength(
+      m09.columns.length + 1,
     );
   });
 
