@@ -21,8 +21,16 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
     Record<string, string>
   >({});
   const [nextId, setNextId] = useState(1);
-  const requiredSubmissionInvalid =
-    submissionAttempted && !(service && status && outcome);
+  const requiredFields = [
+    { id: "m09-service", value: service, message: "Selecione o serviço." },
+    { id: "m09-status", value: status, message: "Selecione a situação." },
+    {
+      id: "m09-outcome",
+      value: outcome,
+      message: "Selecione o resultado.",
+    },
+  ];
+  const missingFields = requiredFields.filter((field) => !field.value);
 
   const records = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -44,14 +52,10 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
   function addDemoRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmissionAttempted(true);
-    if (!service || !status || !outcome) {
-      const firstMissingId = !service
-        ? "m09-service"
-        : !status
-          ? "m09-status"
-          : "m09-outcome";
+    if (missingFields.length > 0) {
+      setNotice("");
       event.currentTarget
-        .querySelector<HTMLSelectElement>(`#${firstMissingId}`)
+        .querySelector<HTMLElement>(`#${missingFields[0].id}`)
         ?.focus();
       return;
     }
@@ -145,7 +149,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !service ? true : undefined}
               aria-describedby={
                 submissionAttempted && !service
-                  ? "m09-required-fields-error m09-service-error"
+                  ? "m09-service-error"
                   : undefined
               }
               onChange={(event) => setService(event.target.value)}
@@ -250,7 +254,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !status ? true : undefined}
               aria-describedby={
                 submissionAttempted && !status
-                  ? "m09-required-fields-error m09-status-error"
+                  ? "m09-status-error"
                   : undefined
               }
               onChange={(event) => setStatus(event.target.value)}
@@ -286,7 +290,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-invalid={submissionAttempted && !outcome ? true : undefined}
               aria-describedby={
                 submissionAttempted && !outcome
-                  ? "m09-required-fields-error m09-outcome-error"
+                  ? "m09-outcome-error"
                   : undefined
               }
               onChange={(event) => setOutcome(event.target.value)}
@@ -310,14 +314,21 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               </span>
             )}
           </label>
-          {requiredSubmissionInvalid && (
-            <p
+          {submissionAttempted && missingFields.length > 0 && (
+            <div
               className="text-sm font-medium text-rose-800 md:col-span-2"
               id="m09-required-fields-error"
               role="alert"
             >
-              Selecione o serviço, a situação e o resultado para continuar.
-            </p>
+              <p>Preencha os campos obrigatórios:</p>
+              <ul className="list-disc pl-5">
+                {missingFields.map((field) => (
+                  <li id={`${field.id}-error`} key={field.id}>
+                    {field.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <label
             className="text-sm font-medium text-slate-800"
@@ -416,14 +427,23 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
 
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
+            <caption className="sr-only">
+              Exemplos sintéticos de atendimentos e seus detalhes
+            </caption>
             <thead className="bg-slate-50 text-xs uppercase text-slate-600">
               <tr>
                 {module.columns.map((column) => (
-                  <th className="px-4 py-3 font-semibold" key={column.id}>
+                  <th
+                    className="px-4 py-3 font-semibold"
+                    key={column.id}
+                    scope="col"
+                  >
                     {column.label}
                   </th>
                 ))}
-                <th className="px-4 py-3 font-semibold">Detalhes</th>
+                <th className="px-4 py-3 font-semibold" scope="col">
+                  Detalhes
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
