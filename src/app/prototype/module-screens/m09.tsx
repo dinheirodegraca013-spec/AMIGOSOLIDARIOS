@@ -253,9 +253,7 @@ export function M09PrototypeScreen({ module }: { module: PrototypeModule }) {
               aria-required="true"
               aria-invalid={submissionAttempted && !status ? true : undefined}
               aria-describedby={
-                submissionAttempted && !status
-                  ? "m09-status-error"
-                  : undefined
+                submissionAttempted && !status ? "m09-status-error" : undefined
               }
               onChange={(event) => setStatus(event.target.value)}
               value={status}
