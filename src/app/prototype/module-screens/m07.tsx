@@ -229,6 +229,22 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={search}
               />
             </label>
+            <div className="border-b border-slate-100 px-5 pb-3">
+              <Button
+                aria-label="Limpar filtros das solicitações fictícias"
+                className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                onClick={() => {
+                  setSearch("");
+                  setStatusFilter("all");
+                  setSelectedId(records[0]?.id ?? null);
+                  setNotice("Filtros limpos nos exemplos desta sessão.");
+                }}
+                type="button"
+                variant="custom"
+              >
+                Limpar filtros
+              </Button>
+            </div>
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
