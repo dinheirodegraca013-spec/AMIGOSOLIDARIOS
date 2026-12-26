@@ -56,7 +56,7 @@ try {
     );
     assert.equal(
       await page.getByLabel(label).getAttribute("aria-describedby"),
-      `m09-required-fields-error ${id}-error`,
+      `${id}-error`,
       `${label} precisa apontar para a mensagem de validação`,
     );
     await page.locator(`#${id}-error`).waitFor({ state: "visible" });
