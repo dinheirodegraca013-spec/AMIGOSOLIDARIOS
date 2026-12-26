@@ -1,7 +1,9 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type DemoStockItem = {
   id: string;
@@ -72,6 +74,8 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [movementType, setMovementType] = useState("");
   const [quantity, setQuantity] = useState("");
   const [movementPreview, setMovementPreview] = useState("");
+  const movementHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const [focusMovementHeading, setFocusMovementHeading] = useState(false);
   const [physicalCounts, setPhysicalCounts] = useState<Record<string, string>>(
     {},
   );
@@ -94,6 +98,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [category, query]);
 
+  useEffect(() => {
+    if (tab === "movimentos" && focusMovementHeading) {
+      movementHeadingRef.current?.focus();
+      setFocusMovementHeading(false);
+    }
+  }, [focusMovementHeading, tab]);
+
   const totalAvailable = demoStock.reduce(
     (sum, item) => sum + Math.max(item.physical - item.reserved, 0),
     0,
@@ -102,9 +113,15 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
   function handleMovementPreview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const item = selectedItem;
-    if (!item || !movementType || !quantity || Number(quantity) <= 0) {
+    if (
+      !item ||
+      !movementType ||
+      !quantity ||
+      !Number.isInteger(Number(quantity)) ||
+      Number(quantity) <= 0
+    ) {
       setMovementPreview(
-        "Selecione um item, o tipo e uma quantidade de exemplo maior que zero.",
+        "Selecione um item e um tipo, e informe uma quantidade inteira maior que zero.",
       );
       return;
     }
@@ -131,9 +148,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2 className="mt-1 text-2xl font-semibold" id="m21-title">
+          <h1 className="mt-1 text-2xl font-semibold" id="m21-title">
             {module.name}
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
             Consulte o catálogo e experimente filtros, detalhes e uma prévia de
             movimentação. Esta demonstração não realiza transações.
@@ -143,13 +160,14 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
           <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700">
             Implementação parcial · demonstração
           </span>
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
             onClick={resetDemo}
             type="button"
           >
             Reiniciar demonstração
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -198,7 +216,8 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
             ["inventario", "Contagem física"],
           ] as const
         ).map(([value, label]) => (
-          <button
+          <Button
+            variant="custom"
             aria-current={tab === value ? "page" : undefined}
             className={`rounded-lg px-4 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${tab === value ? "bg-emerald-800 text-white" : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
             key={value}
@@ -206,7 +225,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -220,9 +239,10 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Pesquisar item fictício
               </label>
-              <input
+              <TextInput
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                className="text-sm"
+                fieldSize="small"
                 id="m21-search"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Nome, código de demonstração, local ou lote"
@@ -237,8 +257,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Categoria de exemplo
               </label>
-              <select
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              <Select
+                className="text-sm"
+                fieldSize="small"
                 id="m21-category"
                 onChange={(event) => setCategory(event.target.value)}
                 value={category}
@@ -248,7 +269,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {value}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -281,9 +302,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <th className="px-4 py-3" scope="col">
                     Lote / validade
                   </th>
-                  <th className="px-4 py-3" scope="col">
-                    <span className="sr-only">Detalhes</span>
-                  </th>
+                  <th aria-label="Detalhes" className="px-4 py-3" scope="col" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -314,17 +333,20 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <button
+                      <Button
+                        variant="custom"
+                        aria-label={`Ver prévia de ${item.name}`}
                         className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                         onClick={() => {
                           setSelectedItem(item);
                           setTab("movimentos");
                           setMovementPreview("");
+                          setFocusMovementHeading(true);
                         }}
                         type="button"
                       >
                         Ver prévia
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -354,7 +376,11 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
             onSubmit={handleMovementPreview}
           >
             <div>
-              <h3 className="font-semibold text-slate-900">
+              <h3
+                className="font-semibold text-slate-900"
+                ref={movementHeadingRef}
+                tabIndex={-1}
+              >
                 Montar prévia, sem confirmar
               </h3>
               <p className="mt-1 text-sm leading-6 text-slate-600">
@@ -369,8 +395,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Item fictício
               </label>
-              <select
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              <Select
+                className="text-sm"
+                fieldSize="small"
                 id="m21-item-select"
                 onChange={(event) => {
                   setSelectedItem(
@@ -389,7 +416,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {item.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label
@@ -398,8 +425,9 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Tipo indicativo
               </label>
-              <select
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              <Select
+                className="text-sm"
+                fieldSize="small"
                 id="m21-movement-type"
                 onChange={(event) => {
                   setMovementType(event.target.value);
@@ -415,7 +443,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {type}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label
@@ -424,11 +452,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Quantidade fictícia
               </label>
-              <input
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              <TextInput
+                className="text-sm"
+                fieldSize="small"
                 id="m21-quantity"
                 inputMode="numeric"
                 min="1"
+                step="1"
                 onChange={(event) => {
                   setQuantity(event.target.value);
                   setMovementPreview("");
@@ -437,12 +467,13 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={quantity}
               />
             </div>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
               type="submit"
             >
               Gerar prévia local
-            </button>
+            </Button>
             {movementPreview && (
               <p
                 aria-live="polite"
@@ -509,11 +540,16 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <span>Saldo fictício: {item.physical}</span>
-                  <label className="flex items-center gap-2">
+                  <label
+                    className="flex items-center gap-2"
+                    htmlFor={`m21-count-${item.id}`}
+                  >
                     <span>Contagem de exemplo:</span>
-                    <input
+                    <TextInput
                       aria-label={`Contagem fictícia — ${item.name}`}
-                      className="w-20 rounded-md border border-slate-300 px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                      className="rounded-md px-2 py-1"
+                      fieldSize="small"
+                      id={`m21-count-${item.id}`}
                       inputMode="numeric"
                       min="0"
                       onChange={(event) =>
@@ -522,6 +558,7 @@ export function M21PrototypeScreen({ module }: { module: PrototypeModule }) {
                           [item.id]: event.target.value,
                         }))
                       }
+                      style={{ width: "5rem" }}
                       type="number"
                       value={physicalCounts[item.id] ?? String(item.physical)}
                     />

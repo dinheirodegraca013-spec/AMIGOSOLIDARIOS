@@ -113,4 +113,67 @@ describe("workspace demonstrativo M07", () => {
     expect(m07.records[0]?.values.status).toBe(originalStatus);
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("limpa busca, estado e seleção com o controle de limpar filtros", () => {
+    const filter = getStatusFilter();
+    const search = getSearchInput();
+
+    act(() => {
+      filter.value = m07.records[1]?.values.status ?? "";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "demo-m07-0002");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const clear = [...container.querySelectorAll("button")].find(
+      (button) =>
+        button.getAttribute("aria-label") ===
+        "Limpar filtros das solicitações fictícias",
+    );
+    if (!clear) throw new Error("Clear filters button not found");
+
+    act(() => clear.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+
+    expect(getStatusFilter().value).toBe("all");
+    expect(getSearchInput().value).toBe("");
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(
+      m07.records.length,
+    );
+    expect(container.textContent).toContain(
+      "Filtros limpos nos exemplos desta sessão.",
+    );
+  });
+
+  it("limpa o detalhe quando a simulação tira o item do filtro atual", () => {
+    const currentStatus = m07.records[0]?.values.status;
+    if (!currentStatus) throw new Error("Expected synthetic status not found");
+
+    const filter = getStatusFilter();
+    act(() => {
+      filter.value = currentStatus;
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+
+    act(() =>
+      getAdvanceButton().dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      ),
+    );
+
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(1);
+    expect(container.querySelector("tbody")?.textContent).toContain(
+      "Não há exemplos neste estado.",
+    );
+    expect(
+      container.querySelector("#m07-detail-title")?.parentElement?.textContent,
+    ).toContain("Selecione um protocolo demonstrativo");
+    expect(
+      container.querySelector('[aria-live="polite"]')?.textContent,
+    ).toContain("somente nesta sessão");
+  });
 });

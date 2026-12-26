@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type DemoEvent = {
   id: string;
@@ -97,12 +99,21 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [weekStart, setWeekStart] = useState(() =>
     getMonday(new Date(2026, 11, 14)),
   );
+  const [range, setRange] = useState<"day" | "week" | "month">("week");
   const [layout, setLayout] = useState<"calendar" | "list">("calendar");
   const [serviceFilter, setServiceFilter] = useState("all");
   const [unitFilter, setUnitFilter] = useState("all");
   const [professionalFilter, setProfessionalFilter] = useState("all");
   const [selectedEvent, setSelectedEvent] = useState<DemoEvent | null>(null);
   const [notice, setNotice] = useState("");
+  const [proposalEventId, setProposalEventId] = useState("");
+  const [proposal, setProposal] = useState<DemoEvent | null>(null);
+  const [proposalModality, setProposalModality] = useState("");
+  const [proposalResource, setProposalResource] = useState("");
+  const [proposalStatus, setProposalStatus] = useState("");
+  const modalityField = module.fields.find((field) => field.id === "modality");
+  const resourceField = module.fields.find((field) => field.id === "resource");
+  const statusField = module.fields.find((field) => field.id === "status");
 
   const services = useMemo(
     () => [...new Set(demoEvents.map((event) => event.service))],
@@ -127,23 +138,53 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
       ),
     [serviceFilter, unitFilter, professionalFilter],
   );
-  const weekDays = useMemo(
-    () =>
-      Array.from({ length: 7 }, (_, index) => {
-        const date = new Date(weekStart);
-        date.setDate(weekStart.getDate() + index);
-        return date;
-      }),
-    [weekStart],
-  );
-  const visibleEvents = filteredEvents.filter((event) =>
-    weekDays.some((day) => dateKey(day) === event.date),
+  const rangeStart = new Date(weekStart);
+  const rangeEnd = new Date(weekStart);
+  if (range === "day") rangeEnd.setDate(rangeStart.getDate() + 1);
+  if (range === "week") rangeEnd.setDate(rangeStart.getDate() + 7);
+  if (range === "month") {
+    rangeStart.setDate(1);
+    rangeEnd.setFullYear(
+      rangeStart.getFullYear(),
+      rangeStart.getMonth() + 1,
+      1,
+    );
+  }
+  const weekDays = useMemo(() => {
+    const count =
+      range === "day"
+        ? 1
+        : range === "month"
+          ? new Date(
+              weekStart.getFullYear(),
+              weekStart.getMonth() + 1,
+              0,
+            ).getDate()
+          : 7;
+    const start =
+      range === "month"
+        ? new Date(weekStart.getFullYear(), weekStart.getMonth(), 1)
+        : new Date(weekStart);
+    return Array.from({ length: count }, (_, index) => {
+      const date = new Date(start);
+      date.setDate(start.getDate() + index);
+      return date;
+    });
+  }, [range, weekStart]);
+  const visibleEvents = filteredEvents.filter(
+    (event) =>
+      dateKey(rangeStart) <= event.date && event.date < dateKey(rangeEnd),
   );
 
-  function moveWeek(amount: number) {
+  function moveRange(amount: number) {
     setWeekStart((current) => {
       const next = new Date(current);
-      next.setDate(next.getDate() + amount * 7);
+      if (range === "day") next.setDate(next.getDate() + amount);
+      else if (range === "week") next.setDate(next.getDate() + amount * 7);
+      else {
+        next.setDate(1);
+        next.setMonth(next.getMonth() + amount);
+      }
       return next;
     });
     setSelectedEvent(null);
@@ -181,8 +222,8 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
       >
         <label className="text-sm font-medium" htmlFor="m11-service-filter">
           Serviço
-          <select
-            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+          <Select
+            className="mt-1 font-normal"
             id="m11-service-filter"
             onChange={(event) => {
               setServiceFilter(event.target.value);
@@ -197,12 +238,12 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {service}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="text-sm font-medium" htmlFor="m11-unit-filter">
           Unidade
-          <select
-            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+          <Select
+            className="mt-1 font-normal"
             id="m11-unit-filter"
             onChange={(event) => {
               setUnitFilter(event.target.value);
@@ -217,7 +258,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {unit}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </section>
 
@@ -230,8 +271,8 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
           htmlFor="m11-professional-filter"
         >
           Profissional fictício
-          <select
-            className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+          <Select
+            className="mt-1 font-normal"
             id="m11-professional-filter"
             onChange={(event) => {
               setProfessionalFilter(event.target.value);
@@ -246,7 +287,7 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {professional}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </section>
 
@@ -255,77 +296,131 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
           <div>
             <h2 className="text-lg font-semibold">Agenda demonstrativa</h2>
             <p aria-live="polite" className="mt-1 text-sm text-slate-600">
-              Semana {formatWeekRange(weekStart)} · {visibleEvents.length}{" "}
-              exemplos
+              {range === "day"
+                ? `Dia ${formatWeek(weekStart)}`
+                : range === "week"
+                  ? `Semana ${formatWeekRange(weekStart)}`
+                  : `Mês ${new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(weekStart)}`}{" "}
+              · {visibleEvents.length} exemplos
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-              onClick={() => moveWeek(-1)}
+              onClick={() => moveRange(-1)}
               type="button"
             >
-              Semana anterior
-            </button>
-            <button
+              {range === "day"
+                ? "Dia anterior"
+                : range === "week"
+                  ? "Semana anterior"
+                  : "Mês anterior"}
+            </Button>
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
               onClick={() => {
-                setWeekStart(getMonday(new Date(2026, 11, 14)));
+                setWeekStart(new Date(2026, 11, 14));
                 setSelectedEvent(null);
                 setNotice("");
               }}
               type="button"
             >
-              Semana demonstrativa
-            </button>
-            <button
+              {range === "week"
+                ? "Semana demonstrativa"
+                : "Período demonstrativo"}
+            </Button>
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-              onClick={() => moveWeek(1)}
+              onClick={() => moveRange(1)}
               type="button"
             >
-              Próxima semana
-            </button>
+              {range === "day"
+                ? "Próximo dia"
+                : range === "week"
+                  ? "Próxima semana"
+                  : "Próximo mês"}
+            </Button>
           </div>
         </div>
 
+        <fieldset
+          aria-label="Período demonstrativo"
+          className="flex gap-2 px-4 pt-3 sm:px-5"
+        >
+          {(["day", "week", "month"] as const).map((value) => (
+            <Button
+              variant="custom"
+              key={value}
+              type="button"
+              aria-pressed={range === value}
+              onClick={() => {
+                if (value === "week") setWeekStart(getMonday(weekStart));
+                setRange(value);
+                setSelectedEvent(null);
+                setNotice("");
+              }}
+              className={`rounded-lg px-3 py-2 text-sm ${range === value ? "bg-emerald-800 text-white" : "border border-slate-300"}`}
+            >
+              {value === "day" ? "Dia" : value === "week" ? "Semana" : "Mês"}
+            </Button>
+          ))}
+        </fieldset>
+
         <div className="flex gap-2 px-4 pt-4 sm:px-5">
-          <button
+          <Button
+            variant="custom"
             aria-pressed={layout === "calendar"}
             className={`rounded-lg px-3 py-2 text-sm font-medium ${layout === "calendar" ? "bg-emerald-800 text-white" : "border border-slate-300 hover:bg-slate-50"}`}
             onClick={() => setLayout("calendar")}
             type="button"
           >
             Calendário
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="custom"
             aria-pressed={layout === "list"}
             className={`rounded-lg px-3 py-2 text-sm font-medium ${layout === "list" ? "bg-emerald-800 text-white" : "border border-slate-300 hover:bg-slate-50"}`}
             onClick={() => setLayout("list")}
             type="button"
           >
             Lista
-          </button>
+          </Button>
         </div>
 
         {layout === "calendar" ? (
           <div className="grid grid-cols-1 gap-px bg-slate-200 p-px sm:grid-cols-2 lg:grid-cols-7">
-            {weekDays.map((day, index) => {
+            {range === "month" &&
+              Array.from(
+                { length: ((weekDays[0]?.getDay() ?? 0) + 6) % 7 },
+                (_, index) => `leading-${index}`,
+              ).map((blank) => (
+                <div
+                  aria-hidden="true"
+                  className="min-h-36 bg-white"
+                  key={blank}
+                />
+              ))}
+            {weekDays.map((day) => {
               const events = visibleEvents.filter(
                 (event) => event.date === dateKey(day),
               );
               return (
                 <section
-                  aria-label={`${weekdayLabels[index]} ${day.getDate()} de ${formatWeek(day)}`}
+                  aria-label={`${weekdayLabels[(day.getDay() + 6) % 7]} ${day.getDate()} de ${formatWeek(day)}`}
                   className="min-h-36 bg-white p-3"
                   key={dateKey(day)}
                 >
                   <h3 className="flex items-center justify-between text-sm font-semibold">
-                    <span>{weekdayLabels[index]}</span>
+                    <span>{weekdayLabels[(day.getDay() + 6) % 7]}</span>
                     <time dateTime={dateKey(day)}>{day.getDate()}</time>
                   </h3>
                   <div className="mt-3 space-y-2">
                     {events.map((event) => (
-                      <button
+                      <Button
+                        variant="custom"
                         aria-label={`${event.time}, ${event.service}, ${event.status}. Ver detalhes demonstrativos`}
                         className="block w-full rounded-lg border border-emerald-200 bg-emerald-50 p-2 text-left text-xs text-emerald-950 hover:border-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                         key={event.id}
@@ -337,10 +432,10 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                         <span className="mt-1 block text-emerald-800">
                           {event.status}
                         </span>
-                      </button>
+                      </Button>
                     ))}
                     {events.length === 0 && (
-                      <p className="text-xs text-slate-400">Sem exemplos</p>
+                      <p className="text-xs text-slate-600">Sem exemplos</p>
                     )}
                   </div>
                 </section>
@@ -376,13 +471,14 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
                     <td className="px-3 py-3">{event.professional}</td>
                     <td className="px-3 py-3">{event.status}</td>
                     <td className="px-3 py-3">
-                      <button
+                      <Button
+                        variant="custom"
                         className="font-medium text-emerald-800 underline-offset-2 hover:underline"
                         onClick={() => showEvent(event)}
                         type="button"
                       >
                         Ver exemplo
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -446,6 +542,155 @@ export function M11PrototypeScreen({ module }: { module: PrototypeModule }) {
           {notice}
         </p>
       )}
+
+      <section
+        aria-labelledby="m11-proposal-title"
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+      >
+        <h2 className="font-semibold" id="m11-proposal-title">
+          Prévia de proposta fictícia
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Escolha uma faixa de demonstração para revisar os dados. Isto não
+          consulta disponibilidade nem cria ou confirma um agendamento.
+        </p>
+        <form
+          className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const selected = demoEvents.find(
+              (item) => item.id === proposalEventId,
+            );
+            if (!selected) return;
+            setProposal(selected);
+          }}
+        >
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m11-proposal-event"
+          >
+            Faixa sintética
+            <Select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              id="m11-proposal-event"
+              onChange={(event) => setProposalEventId(event.target.value)}
+              required
+              value={proposalEventId}
+            >
+              <option value="">Selecione um exemplo</option>
+              {demoEvents.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.date} · {item.time} · {item.service}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m11-proposal-modality"
+          >
+            {modalityField?.label}
+            <Select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              id="m11-proposal-modality"
+              onChange={(event) => setProposalModality(event.target.value)}
+              value={proposalModality}
+            >
+              <option value="">Não informado</option>
+              {modalityField?.options?.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m11-proposal-resource"
+          >
+            {resourceField?.label}
+            <TextInput
+              autoComplete="off"
+              className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              id="m11-proposal-resource"
+              onChange={(event) => setProposalResource(event.target.value)}
+              placeholder={resourceField?.placeholder}
+              value={proposalResource}
+            />
+          </label>
+          <label
+            className="text-sm font-medium text-slate-800"
+            htmlFor="m11-proposal-status"
+          >
+            {statusField?.label}
+            <Select
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              id="m11-proposal-status"
+              onChange={(event) => setProposalStatus(event.target.value)}
+              value={proposalStatus}
+            >
+              <option value="">Não informado</option>
+              {statusField?.options?.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <div className="flex flex-wrap items-end gap-2">
+            <Button size="small" type="submit">
+              Gerar prévia
+            </Button>
+            {proposal && (
+              <Button
+                onClick={() => {
+                  setProposal(null);
+                  setProposalEventId("");
+                  setProposalModality("");
+                  setProposalResource("");
+                  setProposalStatus("");
+                }}
+                size="small"
+                type="button"
+                variant="secondary"
+              >
+                Limpar prévia
+              </Button>
+            )}
+          </div>
+        </form>
+        {proposal && (
+          <div
+            aria-live="polite"
+            className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950"
+            role="status"
+          >
+            <p className="font-semibold">Proposta fictícia em memória</p>
+            <p className="mt-1">
+              {proposal.date} · {proposal.time} · {proposal.service} ·{" "}
+              {proposal.unit} · {proposal.professional}
+            </p>
+            <dl className="mt-3 grid gap-2 sm:grid-cols-3">
+              <div>
+                <dt className="font-medium">{modalityField?.label}</dt>
+                <dd>{proposalModality || "Não informado"}</dd>
+              </div>
+              <div>
+                <dt className="font-medium">{resourceField?.label}</dt>
+                <dd>{proposalResource || "Não informado"}</dd>
+              </div>
+              <div>
+                <dt className="font-medium">{statusField?.label}</dt>
+                <dd>{proposalStatus || "Não informado"}</dd>
+              </div>
+            </dl>
+            <p className="mt-2">
+              Nenhuma vaga foi reservada. Disponibilidade, conflitos, fuso e
+              permissões continuam sem validação institucional.
+            </p>
+          </div>
+        )}
+      </section>
 
       <aside className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
         <h2 className="font-semibold">Regras ainda não homologadas</h2>

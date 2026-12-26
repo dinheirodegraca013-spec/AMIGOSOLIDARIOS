@@ -49,11 +49,11 @@ beforeEach(() => {
   vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_ID", approvedUserId);
   vi.stubEnv(
     "NEXT_PUBLIC_SUPABASE_URL",
-    "https://ephujmowttoqckmlizpm.supabase.co",
+    "https://sigs-preview.supabase.invalid",
   );
   vi.stubEnv(
     "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-    "ephujmowttoqckmlizpm.supabase.co",
+    "sigs-preview.supabase.invalid",
   );
   vi.stubEnv(
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",

@@ -84,3 +84,75 @@ A auditoria item a item dos 11 itens que estavam `BLOCKED` está em `docs/orches
 
 O teste novo de paginação M06 passou 10/10 pgTAP localmente, foi publicado no checkpoint `b45a95e` e passou no CI #259 / run `50525732662` (4/4 jobs); tarefa `DONE`. A viabilidade do E2E de browser M03→M05 foi verificada e marcada `BLOCKED`: RLS é forçada, não há policies/grants para os papéis API e as RPCs M05 não têm EXECUTE para esses papéis. Nenhum acesso foi aberto. A fila `READY` permanece em zero porque não há outra tarefa identificada que esteja simultaneamente sem gate, sem duplicação e pronta para execução; não foi criado trabalho artificial. A maturidade global não muda: todos os módulos continuam em 35% e sem aceite hospedado.
 
+
+## Evidência incremental de frontend — 2026-12-21
+
+- `npm run test:e2e:prototype-keyboard`: PASS com Turbopack e CSS real; percorreu M01–M37 em viewport 375 px, confirmou HTTP 200, exatamente um `main h1`, aviso explícito de demonstração, nomes acessíveis nos controles e ausência de overflow; nenhuma requisição `/api/` ou erro de página. O fluxo de teclado M24 também passou.
+- `npm run build`: PASS (Next.js/Turbopack; gerou 69 páginas estáticas). `npm run typecheck`: PASS. `npm run lint`: PASS (340 arquivos). `npm test`: PASS (134 arquivos/1.391 testes Vitest e 43 testes Node). `git diff --check`: PASS.
+- A hierarquia de títulos foi corrigida em M03, M04, M06, M08, M18–M22, M25, M30, M32 e M34 (13 módulos). M03 agora também contém uma versão em cartões para telas estreitas. Em M01, M19 e M21, rótulos visualmente ocultos em cabeçalhos de tabela foram substituídos por `aria-label`; o CSS real revelou que posicionamento absoluto desses rótulos causava overflow fora da tabela rolável.
+- Para a execução local em worktree com junction, o runner define `SIGS_E2E_TURBOPACK_ROOT` à raiz comum de worktrees. A configuração padrão continua usando `process.cwd()`; nenhum ajuste de Production ou hospedado foi feito. A maturidade por módulo permanece em 35%: responsividade, presença de rota e semântica não comprovam todos os critérios funcionais nem aceite técnico.
+
+## Atualização de evidência frontend — 2026-12-22
+
+- Checkpoint de código do PR #5 (draft): branch `codex/sigs-pr4-ui-integration-20261221`, commit `8bf54711a32190376158a22c1aae5aac622c466f`. CI #336 / run `50992688236` passou nos quatro jobs. A revisão da matriz confirmou 37 linhas: M01–M35 no escopo 2.1 e M36–M37 como candidatos 2.2.
+- A matriz detalhada está em `FRONTEND_COMPLETION_MATRIX.csv`. Evidência de smoke em 37/37 rotas cobre resposta HTTP, aviso de demonstração, título principal, nomes acessíveis e overflow a 375 px. Interações E2E específicas estão presentes em 26/37 (M01–M24, M35–M36); isso não prova o mesmo comportamento nos outros módulos.
+- No worktree `codex/sigs-fe-matrix-20261222`, `scripts/e2e/prototype-m03-m05.mjs` cobre a criação de rascunho sintético em M03 e de protocolo local em M05; `scripts/e2e/prototype-m09-m12.mjs` submete atendimento sintético em M09 e verifica o gate clínico bloqueado em M12; `scripts/e2e/prototype-m13-m15.mjs` cobre seleção de F06, filtro de modalidade e busca/limpeza; `scripts/e2e/prototype-m21-m23.mjs` cobre estados vazios em M21/M22 e navegação acessível para Planejamento de turmas em M23. Os quatro comandos E2E e `npm run lint` passaram; o script observou zero chamadas `/api/` e zero erros de página. Este novo teste ainda aguarda CI do próximo checkpoint.
+- A suíte registrada no checkpoint anterior permanece: 1.417 testes Vitest e 43 Node aprovados. Os números e limitações estão em `FRONTEND_COMPLETION_STATUS_2026-12-22.md` e em `PROGRESS_METRICS.json` sob `frontend_verification_2026_12_22`.
+- Os 37 módulos da matriz são telas demonstrativas sem API/persistência operacional comprovada; portanto, o smoke de frontend não altera a maturidade funcional global nem demonstra integração hospedada, regras de negócio validadas ou aceite técnico. Percentual total de frontend permanece não calculado por falta de denominador completo de critérios de aceite.
+
+- CI #338 / run `50996659446` executou o E2E M13–M15 com sucesso, mas o job de aplicação falhou no lint porque `package.json` e `prototype-m13-m15.mjs` continham um CR isolado ao fim do arquivo, introduzido no checkpoint de conteúdo. Normalizei os arquivos para UTF-8/LF no worktree e `npm run lint` passou localmente; o CI do commit corretivo ainda está pendente.
+
+- CI #339 / run 50997938963 aprovou os jobs de migrations/pgTAP, histórico DEV e Gitleaks; o job de aplicação falhou apenas no Biome por CR isolado no fim de package.json, prototype-m03-m05.mjs e prototype-m13-m15.mjs. O conector de publicação preservou um CR extra mesmo após normalização local; o próximo checkpoint envia os bytes UTF-8 exatos para remover a causa. CI do checkpoint seguinte permanece pendente.
+
+
+## Incremento de cobertura E2E — 2026-12-22
+
+- O runner scripts/e2e/prototype-m25-m27.mjs cobre filtro de período/escopo sintéticos em M25, estado vazio de busca em M26 e busca/detalhe em M27. Passou localmente; nenhuma chamada /api/ ou erro de página foi observado.
+- Cobertura E2E específica: 29/37 módulos (78,4%). Isso não altera a maturidade geral de 35% nem prova integração operacional/persistência.
+- CI #340 / run 50999913036 passou nos quatro jobs para o checkpoint 665d6bc4d988c6e7f2866185761ad280bff71d05. O runner M25–M27 ainda não estava nesse commit e aguarda CI no próximo checkpoint.
+- Tentativas paralelas adicionais para M28–M30 e M31–M37 não produziram scripts aprovados nesta execução; nenhuma evidência foi contada.
+
+
+## Incremento E2E M28–M30 — 2026-12-22
+
+- scripts/e2e/prototype-m28-m30.mjs valida busca vazia sintética em M28, metadados fictícios em M29 e filtro de categoria em M30. Passou localmente sem chamadas /api/ nem erros de página.
+- Cobertura de módulos com cenário E2E específico: 32/37 (86,5%). Isso não representa percentual de conclusão do frontend ou maturidade geral.
+- CI #342 passou nos quatro jobs para o checkpoint anterior. O runner M28–M30 aguarda CI no próximo checkpoint.
+
+
+## Incremento E2E M31–M34 e M37 — 2026-12-22
+
+- scripts/e2e/prototype-m31-m34-m37.mjs passou localmente para filtro M31, prévia local M32, prévia/histórico de sessão M33 e estados vazios M34/M37. Sem chamadas /api/ e sem erros de página.
+- Cobertura de ao menos um cenário Playwright específico por módulo: 37/37 (100%). Essa métrica não representa conclusão frontend: não comprova todos os critérios, interações, acessibilidade integral, API/persistência operacional ou aceite técnico.
+- CI #343 passou nos quatro jobs e executou ambos os runners novos.
+
+- CI #343 / run 51004819559 passou nos quatro jobs; M28–M30 e M31–M34/M37 E2E passaram no job de aplicação/DB. Typecheck, builds Preview/Production, migrações/pgTAP, Auth/MFA, corridas de sessão e Gitleaks também passaram. PR #5 continua draft e sem merge.
+
+### Evidência local posterior — M23 e M28
+
+- `scripts/e2e/prototype-m21-m23.mjs` agora valida um item sintético M21 e sua prévia de movimentação, uma proposta M22 e seus detalhes locais, além da prévia M23 com seis critérios pendentes e o aviso de que nenhuma turma é registrada. Passou localmente sem chamadas `/api/` ou erros de página.
+- `scripts/e2e/prototype-m28-m30.mjs` agora verifica limpeza da busca, filtro por despesas e abertura dos detalhes sintéticos, além dos fluxos M29/M30 já existentes. Passou localmente sem chamadas `/api/` ou erros de página.
+- Em M21, M22 e M28, os botões repetidos passaram a expor nomes acessíveis que identificam item, proposta ou área. Testes focados: 15/15; Biome e `git diff --check` passaram.
+- Em M21, abrir a prévia pelo item transfere o foco para o título da nova seção; o teste focal confirma a mudança. O E2E M21–M23 também verifica o foco no navegador.
+- CI #347, run 51011796110, passou nos quatro jobs para o checkpoint `47dec3908d5e83097ba5d9e8eeaa577f1682c168`.
+- Isso amplia evidência de interação e acessibilidade, mas não muda a maturidade dos módulos nem declara aceite do frontend completo.
+
+Checkpoint seguinte: M14 E2E passou a conferir o conjunto real de cartões (3 inicial, 1 Domiciliar, 2 Presencial); M23 passou a identificar ações de revisão/fechamento por curso e a cobrir abrir/fechar a revisão no navegador. Vitest focal M21/M22/M23/M28 22/22, Biome, diff-check e runners M13–M15/M21–M23 passaram. PR #5 checkpoint `b3ff4c5ca940a7d020650deac6563932db5d58c1`; CI #349 passou 4/4. A maturidade funcional permanece inalterada.
+
+**Responsividade:** ampliei o smoke de todos os módulos para 375 × 812, 768 × 1024 e 1440 × 900. As 111 combinações de módulo e viewport passaram sem overflow localmente e no CI #350 (4/4 jobs); o teste de teclado e os checks de rota, aviso demonstrativo e nomes acessíveis também passaram nas três larguras. Isso é cobertura responsiva em três larguras, não garantia para todos os dispositivos ou navegadores.
+
+Também acrescentei uma verificação de foco por teclado em 375px: dois alvos sucessivos por módulo, 74/74 focados com nome acessível e `:focus-visible`; teste local passou. É um smoke de foco e não comprova comportamento de todos os controles nem conformidade WCAG completa.
+
+
+### Varredura automatizada de acessibilidade — 22/12/2026
+
+- axe-core validou 40 URLs: `/`, `/update-password`, `/prototype` e M01–M37. A linha de base tinha 15 violações graves (14 de contraste e uma de estrutura de lista); a varredura final encontrou zero nas regras WCAG 2.0/2.1 A/AA configuradas.
+- Suíte local: 1.423 testes Vitest e 43 testes Node aprovados; typecheck, Biome, `git diff --check`, build e smoke E2E M01–M37 em 375/768/1440 px aprovados.
+- Evidência limitada às URLs e regras automatizadas listadas. Não altera maturidade, integração ou aceite funcional; Production e Supabase hospedado não foram modificados.
+
+
+### Migração compartilhada de botões — 22/12/2026
+
+- A primitiva reutilizável foi aplicada aos botões de cadastro, pesquisa e edição de beneficiários, logout, cadastro de setor e cadastro de serviço.
+- Variantes mantêm o tamanho e estados visuais existentes; ações continuam com `type`, `disabled` e comportamento originais.
+- Evidência local: 97 testes em oito arquivos, typecheck, Biome e diff-check aprovados. CI deste checkpoint verifica a integração remota; sem mudança de maturidade funcional.

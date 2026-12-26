@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [documentType, setDocumentType] = useState("all");
@@ -48,10 +50,12 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
     [documentType, module.records, query, status],
   );
   const selectedRecord = records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-    setNotice("");
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) {
+      setSelectedId(null);
+      setNotice("");
+    }
+  }, [selectedId, selectedRecord]);
 
   return (
     <section aria-labelledby="m29-title" className="space-y-6">
@@ -79,14 +83,15 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
             metadados candidatos.
           </p>
         </div>
-        <button
+        <Button
+          variant="custom"
           aria-describedby="m29-upload-help"
-          className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500"
+          className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700"
           disabled
           type="button"
         >
           Enviar arquivo — desativado
-        </button>
+        </Button>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -115,10 +120,14 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
           consulta arquivos nem dados pessoais.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="block text-sm font-medium text-slate-800">
+          <label
+            className="block text-sm font-medium text-slate-800"
+            htmlFor="m29-query"
+          >
             Buscar metadados fictícios
-            <input
+            <TextInput
               aria-label="Buscar metadados fictícios"
+              id="m29-query"
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -130,9 +139,13 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
               value={query}
             />
           </label>
-          <label className="block text-sm font-medium text-slate-800">
+          <label
+            className="block text-sm font-medium text-slate-800"
+            htmlFor="m29-document-type"
+          >
             Tipo documental fictício
-            <select
+            <Select
+              id="m29-document-type"
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               onChange={(event) => {
                 setDocumentType(event.target.value);
@@ -147,11 +160,15 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {type}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <label className="block text-sm font-medium text-slate-800">
+          <label
+            className="block text-sm font-medium text-slate-800"
+            htmlFor="m29-status"
+          >
             Estado demonstrativo
-            <select
+            <Select
+              id="m29-status"
               className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               onChange={(event) => {
                 setStatus(event.target.value);
@@ -166,7 +183,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {item}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -177,7 +194,8 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             {records.length} de {module.records.length} exemplos fictícios
           </p>
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             onClick={() => {
               setDocumentType("all");
@@ -189,7 +207,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             Limpar busca e filtros
-          </button>
+          </Button>
         </div>
       </section>
 
@@ -234,7 +252,8 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
                       ))}
                   </dl>
                 </div>
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={selectedId === record.id}
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                   onClick={() => {
@@ -250,7 +269,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {selectedId === record.id
                     ? "Fechar metadados"
                     : "Ver metadados"}
-                </button>
+                </Button>
               </div>
             </li>
           ))}
@@ -281,7 +300,7 @@ export function M29PrototypeScreen({ module }: { module: PrototypeModule }) {
         </aside>
       )}
 
-      <p id="m29-upload-help" className="text-xs text-slate-500">
+      <p id="m29-upload-help" className="text-xs text-slate-600">
         Upload, Storage, exposição, retenção e descarte dependem de homologação
         institucional e do gate 14B; nenhum arquivo real deve ser inserido aqui.
       </p>

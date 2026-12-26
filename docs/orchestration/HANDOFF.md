@@ -456,3 +456,72 @@ Atualizado: 2026-12-14T13:46:14Z.
 - CI #284 covered app, isolated Supabase migrations/pgTAP/Auth/MFA/races, local DEV migration-history preflight and Gitleaks. Browser M05 AAL2 test confirmed 403 and zero writes; task moved to TECHNICALLY_ACCEPTED.
 - Read-only Supabase inventory: project ephujmowttoqckmlizpm healthy; migration history still 5 entries. No hosted database writes, Production changes or global maturity increase.
 - D-02/D-03/D-04 remain open; M01-M11 operational journey remains blocked. No subagents remain active; resource telemetry unavailable.
+
+## Checkpoint — 2026-12-22 — M18 draft editing
+
+- M18 now lets staff reopen, edit, cancel and save a synthetic vehicle draft locally. Original examples remain unchanged; duplicate identifiers are rejected. No API, hosted persistence or operational access was added.
+- Verification reported by delegated validator: Vitest 134 files / 1415 tests, Biome and `git diff --check` PASS. Independent static review PASS.
+- Queue: 102 tasks, 77 technically accepted, 14 DONE, 9 BLOCKED, 1 INTEGRATION, 1 BACKLOG, 0 READY. One M01–M05 delegation was rejected by the platform usage limit; the remaining independent validations completed.
+- Maturity unchanged; no hosted database or Production changes. Continue by identifying a concrete local task not covered by existing criteria rather than promoting blocked integration work.
+
+## Checkpoint — 2026-12-22 — M18 browser validation
+
+- Browser smoke now exercises M18 synthetic draft creation, edit prefill, cancellation and save; it asserts no API requests. The first test attempts exposed invalid/ambiguous Playwright selectors, which were corrected; final smoke passed across M01–M37 and M24 keyboard checks.
+- `node --check`, Biome for the E2E script and `git diff --check` PASS. CI #327 for the previous M18 implementation checkpoint passed all jobs.
+- M03 contract follow-up independently confirmed 24/24 focused tests and Biome/diff-check PASS; no code change was needed.
+- Maturity remains unchanged. No hosted database, Production, permissions or real data changed.
+
+## Checkpoint — 2026-12-22 — M35/M36 frontend increment
+
+- M35 gained a focused navigation test across governance sections; its report search and disabled-generation behavior were already tested. M35 remains synthetic with AI disconnected: 3/3 focused, Biome and diff-check PASS.
+- M36 gained a local synthetic draft preview for the six candidate curriculum fields and a clear action. No submit, upload, persistence, API or employer sharing; the module remains proposed/unapproved. Focused 5/5, Biome, TypeScript and diff-check PASS.
+- Three subagents started in parallel: M35, M36 and M37 delivered scoped UI/test changes. M37 now verifies the synthetic F08 equipment detail and confirms no reservation, delivery or return action is exposed; D00-28 still blocks inventory, reservation, loan, return, maintenance and disposal operations.
+- Combined local verification: M35/M36/M37 focused tests 14/14; Biome, TypeScript and diff-check PASS.
+- CI #329 passed for checkpoint `7a93364` (M35/M36). Their changes are published on the draft PR; the M37 test and its queue/status evidence remain local for the next checkpoint. Maturity unchanged; no Production, hosted database or permission changes.
+
+## Checkpoint — 2026-12-22 — M06 browser smoke
+
+- Playwright smoke now advances synthetic entry `M06-DEMO-001` to local “Chamado (simulação local)” and resets it to `Aguardando`; no `/api/` requests.
+- Local verification: `npm run test:e2e:prototype-keyboard`, `node --check scripts/e2e/prototype-keyboard.mjs`, Biome and `git diff --check` PASS. No entry creation is claimed.
+- Entry creation remains gated by beneficiary/department/service association criteria and catalogs under D00-09/15. Maturity unchanged; no real access, persistence or Production change.
+- M37 checkpoint `ee03b74` passed CI #330 in all four jobs. The M06 smoke change awaits checkpoint publication.
+
+## Checkpoint — 2026-12-22 — M16/M17 browser forms
+
+- Playwright smoke now covers M16: preview and clear synthetic team draft; M17: reject a non-synthetic reference and normalize/preview a valid synthetic reference. Zero `/api/` requests.
+- No operational rules changed: M16 does not assign teams; M17 does not dispatch trips, query GPS or persist data.
+- Local smoke, `node --check`, Biome and `git diff --check` passed. No maturity change.
+- M06 checkpoint `0687afa` passed CI #331 in all four jobs; M16/M17 await a new checkpoint.
+
+## Checkpoint — 2026-12-22 — M35/M36 browser interactions
+
+- M35 browser E2E searches and clears a synthetic report, verifies expected row counts and that analysis generation remains disabled. M36 fills the education draft field, verifies the six-field local preview and clear/reset behavior.
+- Full Playwright smoke passed with zero `/api/` calls; Node syntax, Biome and diff-check passed. AI, upload, sharing, persistence and candidate approval remain disabled.
+- No maturity change. The M16/M17 checkpoint is published; this M35/M36 browser increment awaits publication.
+
+## Checkpoint — 2026-12-22 — M19/M20 browser interactions
+
+- M19 browser E2E searches `DEMO-01`, opens its synthetic detail, clears filters and verifies three rows return with stale detail closed. M20 filters synthetic records, opens detail and confirms clear filters closes it.
+- Full Playwright smoke passed; Biome and diff-check passed; zero `/api/` calls. No benefit or operational workflow was enabled.
+- No maturity change. This checkpoint awaits publication; the prior M35/M36 increment is already published.
+
+## Revisão de preparação institucional — 2026-12-26
+
+- PR #5 permanece Draft. O solicitante autorizou publicar alterações locais na branch do PR #5, sem merge. Essa autorização não aprova acesso a dados reais ou aplicação de migrations hospedadas.
+- D-02 permanece pendente de decisão institucional sobre finalidade, necessidade por campo, base legal e retenção. Proposta para revisão: limitar a coleta ao conjunto mínimo documentado e manter os demais campos bloqueados.
+- D-03 permanece pendente de aprovação da matriz de papéis, operações e unidades. Proposta para revisão: negação por padrão, MFA/AAL2, RLS e auditoria, com acesso explícito por operação e unidade.
+- D-04 permanece pendente de autorização específica para reconciliar e aplicar o lote M01–M07 no DEV. O manifesto exclui M08 e o bundle não inclui dados de seed. Conferir alvo, manifesto e dry-run antes de qualquer aplicação. Production permanece fora do escopo.
+- Homologador titular e substituto ainda não designados. O aceite institucional depende da designação e do registro dos critérios pelo responsável.
+- CI #394 (commit e41b300, run 51399393568) passou nos quatro jobs, incluindo Auth/MFA/recovery em Supabase local isolado, migrations/pgTAP e acessibilidade automatizada das páginas públicas e protótipos.
+- Revisão de código dos componentes de botão e campos constatou foco visível, estados de erro e tamanhos mínimos definidos. A prévia Vercel exige autenticação; a revisão visual em navegador e com leitor de tela humano permanece pendente. Os testes automatizados não substituem essa revisão.
+- O ambiente desta sessão é Linux sem acesso ao WSL do computador do solicitante. Recursos do WSL não foram alterados. A validação local no CI não comprova o login no dispositivo do solicitante.
+
+## Deliberação institucional consolidada — 2026-12-26
+
+- Homologador institucional titular: vereador Santiago Ângelo, responsável institucional pelo projeto Amigos Solidários. Responsável técnico pela execução: Guilherme Cabanas.
+- D-02 aprovado no escopo mínimo: coletar somente os campos necessários e documentados, com finalidade definida, retenção revisada e campos adicionais bloqueados até nova aprovação.
+- D-03 aprovado no escopo mínimo: negação por padrão, MFA/AAL2, RLS, auditoria e permissões explícitas por papel, operação e unidade. Beneficiários não recebem acesso ao sistema.
+- D-04 aprovado para preparação e aplicação controlada somente no Supabase DEV: conferir o alvo, validar o manifesto, executar dry-run e aplicar exclusivamente o lote M01–M07. M08, seeds com dados reais e Production permanecem excluídos.
+- O WSL deve ser executado no computador local do responsável, com recursos Docker/Supabase disponibilizados apenas para a validação local do login autenticado. Esta sessão não altera o WSL do dispositivo.
+- A revisão visual final e o leitor de tela ficam registrados como validação de aceite. O CI automatizado já aprovou a acessibilidade, mas a revisão humana depende do acesso autenticado à prévia.
+- O push está autorizado para a branch do PR #5. O PR permanece Draft e sem merge.

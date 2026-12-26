@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:52:53Z",
+  "updated_at": "2026-12-21T06:32:30Z",
   "verified": {
     "active_subagents": 0,
     "root_active": true,
@@ -1609,5 +1609,32 @@
       "peak_including_orchestrator": 3
     },
     "next": "publish LF-only fix, rerun CI"
+  },
+  "latest_execution_2026_12_21_0632": {
+    "observed_at": "2026-12-21T06:32:30Z",
+    "branch": "codex/sigs-pr4-ui-integration-20261221",
+    "code_head": "70d5eea32e60d055ca7f9bcbbc80ca1fd885a644",
+    "governance_head": "55b2a6dd731d6606f99e415796e467e33ca81245",
+    "ci": {
+      "run": 50743261980,
+      "number": 296,
+      "state": "SUCCESS"
+    },
+    "completed_code_deliveries": [
+      "SIGS-M05-AAL2-WRITE-DENIAL-001",
+      "SIGS-DEV-PRODUCTION-TARGET-GUARD-001"
+    ],
+    "module_maturity_changed": false,
+    "subagents": {
+      "distinct_started": 6,
+      "completed": 6,
+      "active": 0,
+      "peak_simultaneous_observed": 3,
+      "peak_including_orchestrator": 4
+    },
+    "usage_telemetry": "limites de cinco horas/semanal indisponíveis; sem estimativa",
+    "blocker": "conexão Supabase lista somente ephujmowttoqckmlizpm, identificado como Production; aguardando ID de projeto DEV separado",
+    "production_changed": false,
+    "hosted_database_writes": false
   }
 }

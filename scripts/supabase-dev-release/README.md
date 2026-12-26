@@ -17,9 +17,12 @@ The script copies the allowlisted migrations with their original 14-digit versio
 Only after confirming the DEV target and receiving the required approval for hosted migrations, link the isolated bundle and inspect its migration history and plan:
 
 ```powershell
-supabase --workdir C:\temp\sigs-dev-preflight link --project-ref <approved-dev-project-ref>
+$env:SIGS_APPROVED_DEV_PROJECT_REF = "<approved-dev-project-ref>"
+node scripts/supabase-dev-release/verify-dev-target.mjs --project-ref $env:SIGS_APPROVED_DEV_PROJECT_REF
+if ($LASTEXITCODE -ne 0) { throw "DEV target verification failed; do not link or apply migrations." }
+supabase --workdir C:\temp\sigs-dev-preflight link --project-ref $env:SIGS_APPROVED_DEV_PROJECT_REF
 supabase --workdir C:\temp\sigs-dev-preflight migration list --linked
 supabase --workdir C:\temp\sigs-dev-preflight db push --dry-run --include-all --linked
 ```
 
-The generated instructions intentionally use `--dry-run`. Do not remove it or add seed/role flags during preflight. Inspect the full proposed migration list and resolve any history or schema drift before considering a separately authorized apply.
+Set the environment variable only after written approval and read-only confirmation that the project is the authorized DEV target. The verifier rejects the known Production project and any ref that differs from the approved variable; it does not itself grant authorization or classify unknown project refs. The generated instructions intentionally use `--dry-run`. Do not remove it or add seed/role flags during preflight. Inspect the full proposed migration list and resolve any history or schema drift before considering a separately authorized apply.

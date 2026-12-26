@@ -2,15 +2,36 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
-type View = "overview" | "requests" | "journey" | "limits";
+type View = "overview" | "requests" | "journey" | "limits" | "draft";
 
 const views: { id: View; label: string }[] = [
   { id: "overview", label: "Visão geral" },
   { id: "requests", label: "Solicitações demonstrativas" },
   { id: "journey", label: "Etapas do serviço" },
   { id: "limits", label: "Escopo e limites" },
+  { id: "draft", label: "Rascunho curricular (proposta)" },
 ];
+
+const emptyDraft = {
+  education: "",
+  training: "",
+  interest: "",
+  experience: "",
+  availability: "",
+  courses: "",
+};
+
+const draftFields = [
+  { id: "education", label: "Escolaridade" },
+  { id: "training", label: "Formação" },
+  { id: "interest", label: "Área de interesse" },
+  { id: "experience", label: "Experiência" },
+  { id: "availability", label: "Disponibilidade" },
+  { id: "courses", label: "Cursos" },
+] as const;
 
 const sampleRequests = [
   {
@@ -91,6 +112,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
     null,
   );
+  const [draft, setDraft] = useState(emptyDraft);
 
   const filteredRequests = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -104,6 +126,39 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
   const selectedRequest = filteredRequests.find(
     (request) => request.id === selectedRequestId,
   );
+
+  function exportSyntheticExamples() {
+    const rows = [
+      ["Referência demonstrativa", "Área fictícia", "Situação", "Etapa"],
+      ...filteredRequests.map((request) => [
+        request.id,
+        request.area,
+        request.status,
+        request.stage,
+      ]),
+    ];
+    const csv = rows
+      .map((row) =>
+        row.map((value) => `"${value.replaceAll('"', '""')}"`).join(","),
+      )
+      .join("\r\n");
+    const objectUrl = URL.createObjectURL(
+      new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "sigs-m36-exemplos-sinteticos.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1_000);
+    const count = filteredRequests.length;
+    const exportedLabel =
+      count === 1
+        ? "exemplo sintético exportado"
+        : "exemplos sintéticos exportados";
+    setNotice(
+      `${count} ${exportedLabel} neste dispositivo. Nenhum dado real foi incluído.`,
+    );
+  }
 
   return (
     <section className="space-y-6" aria-labelledby="m36-title">
@@ -148,14 +203,15 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
           </article>
         ))}
       </div>
-      <p className="-mt-3 text-xs text-slate-500">
+      <p className="-mt-3 text-xs text-slate-600">
         Indicadores estáticos de demonstração; não representam dados ou
         resultados da instituição.
       </p>
 
       <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M36">
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             key={item.id}
             type="button"
             aria-pressed={view === item.id}
@@ -170,7 +226,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             }`}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -225,22 +281,24 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             </dl>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button
+              <Button
+                variant="custom"
                 type="button"
                 disabled
                 aria-describedby="m36-action-limit"
                 className="cursor-not-allowed rounded-lg bg-slate-200 px-3 py-2 text-sm font-medium text-slate-500"
               >
                 Anexar currículo (desativado)
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 type="button"
                 disabled
                 aria-describedby="m36-action-limit"
                 className="cursor-not-allowed rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-500"
               >
                 Compartilhar com empresa (desativado)
-              </button>
+              </Button>
             </div>
             <p id="m36-action-limit" className="mt-3 text-xs text-slate-500">
               Ações indisponíveis até aprovação institucional e implementação
@@ -277,12 +335,21 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-1 text-sm text-slate-600">
                 Linhas construídas para demonstração; não representam pessoas.
               </p>
+              <Button
+                variant="custom"
+                className="mt-3 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                onClick={exportSyntheticExamples}
+                type="button"
+              >
+                Exportar exemplos CSV
+              </Button>
             </div>
-            <label className="w-full sm:max-w-xs">
+            <label className="w-full sm:max-w-xs" htmlFor="m36-request-search">
               <span className="sr-only">
                 Filtrar solicitações demonstrativas
               </span>
-              <input
+              <TextInput
+                id="m36-request-search"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
                 type="search"
                 value={query}
@@ -294,7 +361,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               />
             </label>
             {query && (
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 onClick={() => {
                   setQuery("");
@@ -303,7 +371,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar busca
-              </button>
+              </Button>
             )}
           </div>
           <div className="overflow-x-auto">
@@ -331,14 +399,15 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {filteredRequests.map((request) => (
                   <tr key={request.id}>
                     <td className="px-4 py-3 font-mono text-xs">
-                      <button
+                      <Button
+                        variant="custom"
                         aria-pressed={selectedRequestId === request.id}
                         className="rounded font-mono text-xs text-emerald-800 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                         onClick={() => setSelectedRequestId(request.id)}
                         type="button"
                       >
                         {request.id}
-                      </button>
+                      </Button>
                     </td>
                     <td className="px-4 py-3">{request.area}</td>
                     <td className="px-4 py-3">{request.status}</td>
@@ -415,7 +484,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
               </li>
             ))}
           </ol>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() =>
               setNotice("Fluxo apenas visual; nenhuma etapa foi gravada.")
@@ -423,7 +493,83 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             Pré-visualizar sequência
-          </button>
+          </Button>
+        </article>
+      ) : view === "draft" ? (
+        <article className="rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="font-semibold">Rascunho curricular fictício</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            Campos complementares propostos para M36. Use somente exemplos
+            fictícios. Este rascunho existe apenas na memória desta tela; sair
+            ou recarregar o apaga.
+          </p>
+          <form
+            className="mt-5 space-y-4"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <fieldset>
+              <legend className="sr-only">
+                Campos propostos do rascunho curricular fictício
+              </legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {draftFields.map((field) => (
+                  <div key={field.id}>
+                    <label
+                      htmlFor={`m36-draft-${field.id}`}
+                      className="mb-1 block text-sm font-medium text-slate-800"
+                    >
+                      {field.label} — exemplo fictício
+                    </label>
+                    <TextInput
+                      id={`m36-draft-${field.id}`}
+                      value={draft[field.id]}
+                      onChange={(event) =>
+                        setDraft((current) => ({
+                          ...current,
+                          [field.id]: event.target.value,
+                        }))
+                      }
+                      autoComplete="off"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+                    />
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+            <Button
+              variant="custom"
+              type="button"
+              onClick={() => setDraft(emptyDraft)}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              Limpar rascunho fictício
+            </Button>
+          </form>
+          <section
+            className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4"
+            aria-labelledby="m36-draft-preview-title"
+            aria-live="polite"
+          >
+            <h3 id="m36-draft-preview-title" className="font-medium">
+              Prévia local — proposta não aprovada
+            </h3>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+              {draftFields.map((field) => (
+                <div key={field.id}>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {field.label}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-800">
+                    {draft[field.id] || "Não preenchido"}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <p className="mt-3 text-xs text-slate-600">
+            Sem upload, salvamento, API, compartilhamento com empresas ou
+            candidatura operacional.
+          </p>
         </article>
       ) : (
         <article className="rounded-xl border border-slate-200 bg-white p-5">
@@ -445,7 +591,8 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             M36 permanece proposto. Nenhuma decisão ou operação institucional é
             presumida por esta tela.
           </div>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() =>
               setNotice(
@@ -455,7 +602,7 @@ export function M36PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="mt-4 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             Ver ações indisponíveis
-          </button>
+          </Button>
         </article>
       )}
     </section>

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 import {
   type AuthorizedUnit,
   type BeneficiaryIdentity,
@@ -61,6 +63,8 @@ export function BeneficiariesClient() {
   const [activeSearchMode, setActiveSearchMode] =
     useState<BeneficiarySearchMode>("name");
   const [searchNotice, setSearchNotice] = useState("");
+  const [searchCompleted, setSearchCompleted] = useState(false);
+  const searchRequestId = useRef(0);
   const listRequestId = useRef(0);
   const createSavingRef = useRef(false);
   const editSavingRef = useRef(false);
@@ -72,7 +76,7 @@ export function BeneficiariesClient() {
       append = false,
       query = "",
       mode: BeneficiarySearchMode = "name",
-    ) => {
+    ): Promise<boolean> => {
       const requestId = ++listRequestId.current;
       setListState("loading");
       if (!append) {
@@ -94,7 +98,7 @@ export function BeneficiariesClient() {
             setEditingId(null);
             setListState("denied");
           }
-          return;
+          return false;
         }
         if (!response.ok) {
           if (requestId === listRequestId.current) {
@@ -102,7 +106,7 @@ export function BeneficiariesClient() {
             setEditingId(null);
             setListState("unavailable");
           }
-          return;
+          return false;
         }
         const parsed = parseBeneficiaryList(await readJson(response));
         if (!parsed) {
@@ -111,9 +115,9 @@ export function BeneficiariesClient() {
             setEditingId(null);
             setListState("unavailable");
           }
-          return;
+          return false;
         }
-        if (requestId !== listRequestId.current) return;
+        if (requestId !== listRequestId.current) return false;
         setPeople((current) =>
           append
             ? [
@@ -128,12 +132,14 @@ export function BeneficiariesClient() {
         setNextPage(parsed.nextPage);
         setCanUpdate(parsed.canUpdate);
         setListState("ready");
+        return true;
       } catch {
         if (requestId === listRequestId.current) {
           setCanUpdate(false);
           setEditingId(null);
           setListState("unavailable");
         }
+        return false;
       }
     },
     [],
@@ -187,9 +193,11 @@ export function BeneficiariesClient() {
 
   async function changeUnit(nextUnitId: string) {
     if (!units.some((unit) => unit.id === nextUnitId)) return;
+    searchRequestId.current += 1;
     setUnitId(nextUnitId);
     setSearchInput("");
     setActiveSearch("");
+    setSearchCompleted(false);
     setSearchMode("name");
     setActiveSearchMode("name");
     setSearchNotice("");
@@ -325,21 +333,27 @@ export function BeneficiariesClient() {
     setActiveSearch(query);
     setActiveSearchMode(searchMode);
     setSearchNotice("");
-    await loadPeople(unitId, 1, false, query, searchMode);
+    setSearchCompleted(false);
+    const requestId = ++searchRequestId.current;
+    const loaded = await loadPeople(unitId, 1, false, query, searchMode);
+    if (requestId === searchRequestId.current) setSearchCompleted(loaded);
   }
 
   async function clearSearch() {
     if (!unitId || unitState !== "ready") return;
+    searchRequestId.current += 1;
     setSearchInput("");
     setActiveSearch("");
     setActiveSearchMode("name");
     setSearchNotice("");
+    setSearchCompleted(false);
     await loadPeople(unitId, 1, false, "", "name");
   }
 
   async function createBeneficiary(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
+      !searchCompleted ||
       !units.some((unit) => unit.id === unitId) ||
       unitState !== "ready" ||
       listState !== "ready" ||
@@ -380,13 +394,20 @@ export function BeneficiariesClient() {
         );
         return;
       }
-      setCreatedBeneficiaryId(
-        parseCreatedBeneficiaryId(await readJson(response)) ?? "",
-      );
+      const createdId = parseCreatedBeneficiaryId(await readJson(response));
+      if (!createdId) {
+        setNotice(
+          "Não foi possível confirmar o cadastro. Seus dados foram mantidos; tente novamente.",
+        );
+        return;
+      }
+      setCreatedBeneficiaryId(createdId);
+      searchRequestId.current += 1;
       setFullName("");
       setSocialName("");
       setSearchInput("");
       setActiveSearch("");
+      setSearchCompleted(false);
       setSearchMode("name");
       setActiveSearchMode("name");
       setNotice("Cadastro enviado.");
@@ -445,10 +466,19 @@ export function BeneficiariesClient() {
             <h2 className="text-xl font-semibold text-slate-950">
               Novo cadastro
             </h2>
-            <label className="mt-5 block text-sm font-medium text-slate-800">
+            <p className="mt-3 text-sm text-slate-700" role="status">
+              {searchCompleted
+                ? "Pesquisa concluída. Confira os resultados antes de criar um novo cadastro."
+                : "Pesquise a identidade central antes de iniciar um novo cadastro."}
+            </p>
+            <label
+              className="mt-5 block text-sm font-medium text-slate-800"
+              htmlFor="beneficiary-unit"
+            >
               Unidade autorizada
-              <select
-                className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+              <Select
+                id="beneficiary-unit"
+                className="mt-2"
                 value={unitId}
                 onChange={(event) => void changeUnit(event.target.value)}
                 disabled={unitState !== "ready" || saving || editSaving}
@@ -458,39 +488,46 @@ export function BeneficiariesClient() {
                     {unit.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <form className="mt-5 space-y-4" onSubmit={createBeneficiary}>
-              <label className="block text-sm font-medium text-slate-800">
+              <label
+                className="block text-sm font-medium text-slate-800"
+                htmlFor="beneficiary-create-full-name"
+              >
                 Nome completo
-                <input
-                  className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                <TextInput
+                  className="mt-2"
+                  id="beneficiary-create-full-name"
                   autoComplete="name"
                   maxLength={200}
                   required
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
-                  disabled={listState !== "ready" || saving}
+                  disabled={listState !== "ready" || saving || !searchCompleted}
                 />
               </label>
-              <label className="block text-sm font-medium text-slate-800">
+              <label
+                className="block text-sm font-medium text-slate-800"
+                htmlFor="beneficiary-create-social-name"
+              >
                 Nome social{" "}
                 <span className="font-normal text-slate-600">(opcional)</span>
-                <input
-                  className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                <TextInput
+                  className="mt-2"
+                  id="beneficiary-create-social-name"
                   maxLength={200}
                   value={socialName}
                   onChange={(event) => setSocialName(event.target.value)}
-                  disabled={listState !== "ready" || saving}
+                  disabled={listState !== "ready" || saving || !searchCompleted}
                 />
               </label>
-              <button
-                className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              <Button
                 type="submit"
-                disabled={listState !== "ready" || saving}
+                disabled={listState !== "ready" || saving || !searchCompleted}
               >
                 {saving ? "Salvando…" : "Cadastrar"}
-              </button>
+              </Button>
               <p role="status" aria-live="polite">
                 {notice}
               </p>
@@ -515,20 +552,26 @@ export function BeneficiariesClient() {
               aria-label="Pesquisar beneficiários"
               onSubmit={submitSearch}
             >
-              <label className="block text-sm font-medium text-slate-800 sm:w-48">
+              <label
+                className="block text-sm font-medium text-slate-800 sm:w-48"
+                htmlFor="beneficiary-search-mode"
+              >
                 Buscar por
-                <select
+                <Select
+                  id="beneficiary-search-mode"
                   aria-label="Buscar beneficiário por"
-                  className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+                  className="mt-2"
                   value={searchMode}
                   onChange={(event) => {
                     const nextMode = event.target
                       .value as BeneficiarySearchMode;
+                    searchRequestId.current += 1;
                     setSearchMode(nextMode);
                     setSearchInput("");
                     setActiveSearch("");
                     setActiveSearchMode("name");
                     setSearchNotice("");
+                    setSearchCompleted(false);
                     if (unitState === "ready")
                       void loadPeople(unitId, 1, false, "", "name");
                   }}
@@ -536,14 +579,18 @@ export function BeneficiariesClient() {
                 >
                   <option value="name">Nome</option>
                   <option value="id">Número interno</option>
-                </select>
+                </Select>
               </label>
-              <label className="min-w-0 flex-1 text-sm font-medium text-slate-800">
+              <label
+                className="min-w-0 flex-1 text-sm font-medium text-slate-800"
+                htmlFor="beneficiary-search-query"
+              >
                 {searchMode === "id"
                   ? "Pesquisar por número interno"
                   : "Pesquisar por nome"}
-                <input
-                  className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                <TextInput
+                  id="beneficiary-search-query"
+                  className="mt-2"
                   type="search"
                   inputMode={searchMode === "id" ? "text" : undefined}
                   placeholder={
@@ -556,23 +603,26 @@ export function BeneficiariesClient() {
                       ? "Número interno do beneficiário"
                       : "Nome do beneficiário"
                   }
+                  aria-invalid={searchNotice ? true : undefined}
+                  aria-describedby={
+                    searchNotice ? "beneficiary-search-notice" : undefined
+                  }
                   value={searchInput}
                   onChange={(event) => {
                     setSearchInput(event.target.value);
+                    searchRequestId.current += 1;
+                    setSearchCompleted(false);
                     setSearchNotice("");
                   }}
                   disabled={listState === "loading" || listState === "denied"}
                 />
               </label>
               <div className="flex items-end gap-2">
-                <button
-                  className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
-                  type="submit"
-                  disabled={listState !== "ready"}
-                >
+                <Button type="submit" disabled={listState !== "ready"}>
                   Pesquisar
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="custom"
                   className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 enabled:hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                   type="button"
                   onClick={() => void clearSearch()}
@@ -581,10 +631,11 @@ export function BeneficiariesClient() {
                   }
                 >
                   Limpar pesquisa
-                </button>
+                </Button>
               </div>
             </form>
             <p
+              id="beneficiary-search-notice"
               role="status"
               aria-live="polite"
               className="mt-2 text-sm text-slate-700"
@@ -619,10 +670,14 @@ export function BeneficiariesClient() {
                         aria-label={`Editar ${person.fullName}`}
                         onSubmit={updateBeneficiary}
                       >
-                        <label className="block text-sm font-medium text-slate-800">
+                        <label
+                          className="block text-sm font-medium text-slate-800"
+                          htmlFor={`beneficiary-edit-full-name-${person.id}`}
+                        >
                           Nome completo
-                          <input
-                            className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                          <TextInput
+                            className="mt-2"
+                            id={`beneficiary-edit-full-name-${person.id}`}
                             autoComplete="name"
                             required
                             value={editFullName}
@@ -632,14 +687,18 @@ export function BeneficiariesClient() {
                             disabled={editSaving || !canUpdate}
                           />
                         </label>
-                        <label className="block text-sm font-medium text-slate-800">
+                        <label
+                          className="block text-sm font-medium text-slate-800"
+                          htmlFor={`beneficiary-edit-social-name-${person.id}`}
+                        >
                           Nome social
                           <span className="font-normal text-slate-600">
                             {" "}
                             (opcional)
                           </span>
-                          <input
-                            className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3"
+                          <TextInput
+                            className="mt-2"
+                            id={`beneficiary-edit-social-name-${person.id}`}
                             value={editSocialName}
                             onChange={(event) =>
                               setEditSocialName(event.target.value)
@@ -648,17 +707,17 @@ export function BeneficiariesClient() {
                           />
                         </label>
                         <div className="flex flex-wrap gap-2">
-                          <button
-                            className="min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white enabled:hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                          <Button
                             type="submit"
                             disabled={editSaving || !canUpdate}
                           >
                             {editSaving
                               ? "Salvando alterações…"
                               : "Salvar alterações"}
-                          </button>
+                          </Button>
                           {editConflict ? (
-                            <button
+                            <Button
+                              variant="custom"
                               className="min-h-11 rounded-lg border border-amber-700 px-4 py-2 font-medium text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                               type="button"
                               onClick={async () => {
@@ -676,16 +735,17 @@ export function BeneficiariesClient() {
                               disabled={editSaving}
                             >
                               Atualizar lista
-                            </button>
+                            </Button>
                           ) : null}
-                          <button
+                          <Button
+                            variant="custom"
                             className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                             type="button"
                             onClick={cancelEdit}
                             disabled={editSaving}
                           >
                             Cancelar
-                          </button>
+                          </Button>
                         </div>
                         {editConflict ? (
                           <p
@@ -709,13 +769,14 @@ export function BeneficiariesClient() {
                           </p>
                         ) : null}
                         {canUpdate ? (
-                          <button
+                          <Button
+                            variant="custom"
                             className="mt-3 min-h-10 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                             type="button"
                             onClick={() => beginEdit(person)}
                           >
                             Editar {person.fullName}
-                          </button>
+                          </Button>
                         ) : null}
                         <Link
                           className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
@@ -733,13 +794,14 @@ export function BeneficiariesClient() {
               </ul>
             )}
             {listState === "ready" && nextPage !== null ? (
-              <button
+              <Button
+                variant="custom"
                 className="mt-4 min-h-11 rounded-lg border border-emerald-800 px-4 py-2 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                 type="button"
                 onClick={() => void loadMore()}
               >
                 Carregar mais
-              </button>
+              </Button>
             ) : null}
           </section>
         </div>

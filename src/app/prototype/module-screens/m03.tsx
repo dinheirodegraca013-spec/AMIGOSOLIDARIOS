@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type DemoBeneficiary = {
   reference: string;
@@ -47,6 +49,9 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
   );
   const [selectedService, setSelectedService] = useState(demoServices[0]);
   const [notice, setNotice] = useState("");
+  const [newReference, setNewReference] = useState("");
+  const [formError, setFormError] = useState("");
+  const [formOpen, setFormOpen] = useState(false);
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -93,6 +98,36 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
     );
   }
 
+  function addDemoBeneficiary(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const reference = newReference.trim().toLocaleUpperCase("pt-BR");
+    if (!/^FICTÍCIO-\d{3}$/.test(reference)) {
+      setFormError("Use uma referência no formato FICTÍCIO-004.");
+      return;
+    }
+    if (records.some((record) => record.reference === reference)) {
+      setFormError("Esta referência fictícia já existe nesta demonstração.");
+      return;
+    }
+    setRecords((current) => [
+      ...current,
+      {
+        reference,
+        status: "Novo rascunho demonstrativo",
+        requests: "Nenhuma solicitação vinculada",
+        version: "rascunho local — não salvo",
+      },
+    ]);
+    setSelectedReference(reference);
+    setQuery("");
+    setFormError("");
+    setNewReference("");
+    setFormOpen(false);
+    setNotice(
+      `Ficha ${reference} criada somente nesta tela. Ela desaparecerá ao sair; nada foi enviado ou salvo.`,
+    );
+  }
+
   return (
     <section className="space-y-6" aria-labelledby="m03-title">
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -106,23 +141,37 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2 id="m03-title" className="mt-1 text-2xl font-semibold">
+          <h1 id="m03-title" className="mt-1 text-2xl font-semibold">
             CRM Social — cadastro central
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">
             {module.description} Pesquise a referência fictícia antes de iniciar
             uma solicitação e reutilize o cadastro central.
           </p>
         </div>
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex min-w-0 max-w-full flex-wrap items-end gap-2">
+          <Button
+            variant="custom"
+            type="button"
+            onClick={() => {
+              setFormOpen((open) => !open);
+              setFormError("");
+            }}
+            aria-expanded={formOpen}
+            aria-controls={formOpen ? "m03-create-form" : undefined}
+            className="rounded-lg border border-emerald-800 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            {formOpen ? "Cancelar novo rascunho" : "Novo rascunho fictício"}
+          </Button>
           <label
             className="text-sm font-medium text-slate-800"
             htmlFor="m03-request-service"
           >
             Serviço fictício
-            <select
+            <Select
               id="m03-request-service"
-              className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              fieldSize="default"
+              className="mt-1 max-w-full text-sm"
               value={selectedService}
               onChange={(event) => setSelectedService(event.target.value)}
             >
@@ -131,18 +180,74 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {service}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={addDemoRequest}
             disabled={!selectedReference}
             className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             Vincular serviço demonstrativo
-          </button>
+          </Button>
         </div>
       </header>
+
+      {formOpen && (
+        <form
+          id="m03-create-form"
+          onSubmit={addDemoBeneficiary}
+          className="space-y-3 rounded-2xl border border-emerald-200 bg-white p-5"
+          aria-labelledby="m03-create-title"
+        >
+          <h2 id="m03-create-title" className="font-semibold text-slate-900">
+            Criar ficha demonstrativa
+          </h2>
+          <p className="text-sm text-slate-600">
+            Informe apenas uma referência sintética. Não use nomes, documentos,
+            contatos ou outros dados pessoais.
+          </p>
+          <label
+            htmlFor="m03-new-reference"
+            className="block text-sm font-medium text-slate-800"
+          >
+            Referência fictícia
+          </label>
+          <TextInput
+            id="m03-new-reference"
+            value={newReference}
+            onChange={(event) => {
+              setNewReference(event.target.value);
+              setFormError("");
+            }}
+            placeholder="FICTÍCIO-004"
+            autoComplete="off"
+            pattern="FICTÍCIO-[0-9]{3}"
+            maxLength={12}
+            required
+            aria-invalid={formError ? true : undefined}
+            aria-describedby={formError ? "m03-create-error" : undefined}
+            className="max-w-sm text-sm"
+          />
+          {formError && (
+            <p
+              id="m03-create-error"
+              role="alert"
+              className="text-sm text-red-700"
+            >
+              {formError}
+            </p>
+          )}
+          <Button
+            type="submit"
+            size="small"
+            className="py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            Criar rascunho nesta tela
+          </Button>
+        </form>
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <label
@@ -155,7 +260,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           Pesquise somente pela referência, serviço ou situação fictícia.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <input
+          <TextInput
             id="m03-demo-search"
             type="search"
             value={query}
@@ -166,9 +271,11 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             }}
             placeholder="Ex.: FICTÍCIO-001 ou Psicologia"
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            fieldSize="small"
+            className="min-w-0 flex-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           />
-          <button
+          <Button
+            variant="custom"
             type="button"
             onClick={() => {
               setQuery("");
@@ -178,7 +285,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
           >
             Limpar busca
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -208,72 +315,123 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
           </p>
         </div>
         {filteredRecords.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Referência fictícia
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Situação
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Solicitações vinculadas
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Versão
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Ação
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredRecords.map((record) => (
-                  <tr
-                    key={record.reference}
-                    className={
-                      selectedReference === record.reference
-                        ? "bg-emerald-50/70"
-                        : undefined
-                    }
-                  >
-                    <td className="px-5 py-4 font-medium text-slate-900">
-                      {record.reference}
-                    </td>
-                    <td className="px-5 py-4 text-slate-700">
-                      {record.status}
-                    </td>
-                    <td className="px-5 py-4 text-slate-700">
-                      {record.requests}
-                    </td>
-                    <td className="px-5 py-4 text-slate-600">
-                      {record.version}
-                    </td>
-                    <td className="px-5 py-4">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedReference(record.reference);
-                          setNotice(
-                            "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
-                          );
-                        }}
-                        className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-                        aria-pressed={selectedReference === record.reference}
-                        aria-label={`Selecionar cadastro ${record.reference}`}
-                      >
-                        {selectedReference === record.reference
-                          ? "Cadastro selecionado"
-                          : "Selecionar cadastro"}
-                      </button>
-                    </td>
+          <>
+            <div className="hidden min-w-0 max-w-full overflow-x-auto sm:block">
+              <table className="w-full table-fixed text-left text-sm">
+                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Referência fictícia
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Situação
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Solicitações vinculadas
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Versão
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold">
+                      Ação
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredRecords.map((record) => (
+                    <tr
+                      key={record.reference}
+                      className={
+                        selectedReference === record.reference
+                          ? "bg-emerald-50/70"
+                          : undefined
+                      }
+                    >
+                      <td className="px-5 py-4 font-medium text-slate-900">
+                        {record.reference}
+                      </td>
+                      <td className="px-5 py-4 text-slate-700">
+                        {record.status}
+                      </td>
+                      <td className="px-5 py-4 text-slate-700">
+                        {record.requests}
+                      </td>
+                      <td className="px-5 py-4 text-slate-600">
+                        {record.version}
+                      </td>
+                      <td className="px-5 py-4">
+                        <Button
+                          variant="custom"
+                          type="button"
+                          onClick={() => {
+                            setSelectedReference(record.reference);
+                            setNotice(
+                              "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
+                            );
+                          }}
+                          className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                          aria-pressed={selectedReference === record.reference}
+                          aria-label={`Selecionar cadastro ${record.reference}`}
+                        >
+                          {selectedReference === record.reference
+                            ? "Cadastro selecionado"
+                            : "Selecionar cadastro"}
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="divide-y divide-slate-100 sm:hidden">
+              {filteredRecords.map((record) => (
+                <li className="space-y-2 p-4" key={record.reference}>
+                  <p className="font-semibold text-slate-900">
+                    {record.reference}
+                  </p>
+                  <dl className="grid gap-2 text-sm">
+                    <div>
+                      <dt className="text-slate-500">Situação</dt>
+                      <dd className="break-words text-slate-800">
+                        {record.status}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-500">
+                        Solicitações vinculadas
+                      </dt>
+                      <dd className="break-words text-slate-800">
+                        {record.requests}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-500">Versão</dt>
+                      <dd className="break-words text-slate-800">
+                        {record.version}
+                      </dd>
+                    </div>
+                  </dl>
+                  <Button
+                    variant="custom"
+                    type="button"
+                    onClick={() => {
+                      setSelectedReference(record.reference);
+                      setNotice(
+                        "Detalhes demonstrativos selecionados. O sistema real deverá validar escopo e autorização no servidor.",
+                      );
+                    }}
+                    className="font-medium text-emerald-800 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                    aria-pressed={selectedReference === record.reference}
+                    aria-label={`Selecionar cadastro ${record.reference}`}
+                  >
+                    {selectedReference === record.reference
+                      ? "Cadastro selecionado"
+                      : "Selecionar cadastro"}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <div className="px-5 py-12 text-center" role="status">
             <p className="font-medium text-slate-800">
@@ -297,7 +455,7 @@ export function M03PrototypeScreen({ module }: { module: PrototypeModule }) {
         )}
       </div>
 
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-600">
         Ao solicitar outro serviço no sistema real, a identidade central deverá
         ser reutilizada. Atualizações cadastrais exigem autorização,
         versionamento e trilha de auditoria sem duplicar valores pessoais.

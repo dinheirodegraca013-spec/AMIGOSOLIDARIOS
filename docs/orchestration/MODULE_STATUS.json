@@ -11,7 +11,7 @@
       },
       {
         "id": "M02",
-        "state": "Catalog UI ignores stale department responses; draft dialog now traps keyboard focus, closes on Escape and restores focus (Vitest 6/6). Candidate UI only; hosted persistence unverified. Whitespace-only draft labels now receive a field-level validation message and focus (included in combined 25/25 focused suite)."
+        "state": "Catalog UI handles stale department responses and dialog focus; local synthetic drafts can be created and edited with prefilled values and whitespace validation. M02 focused Vitest 9/9, Biome, typecheck and diff-check PASS; candidate UI only, no hosted persistence."
       },
       {
         "id": "M03",
@@ -23,7 +23,7 @@
       },
       {
         "id": "M05",
-        "state": "Visit/event write triggers enforce AAL2, active unit assignment and approved reception.manage permission (pgTAP 28/28 in CI #186); UI now clears cached visits/cursor after 401/403. RLS/grants remain closed; hosted persistence unverified."
+        "state": "Visit/event write triggers enforce AAL2, active unit assignment and approved reception.manage permission (pgTAP 28/28 in CI #186); UI now clears cached visits/cursor after 401/403. RLS/grants remain closed; hosted persistence unverified. Public PostgREST wrappers for check-in/check-out delegate to the private AAL2/assignment/permission-guarded functions, use an empty search_path, and remain non-executable to all API roles; CI #289 passed 6 new pgTAP assertions. Hosted grants/persistence remain closed and unverified."
       },
       {
         "id": "M06",
@@ -47,7 +47,7 @@
       },
       {
         "id": "M11",
-        "state": "Synthetic schedule filters/week reset clear selected detail and stale aria-live notice; focused test 4/4 and full CI #201 passed. Demonstration only; no booking/API/persistence."
+        "state": "Synthetic agenda now has day/week/month views, period navigation and Monday-aligned monthly layout; M11 focused suite 7/7 and browser E2E at 375px passed at commit 651099ec; no overflow or API calls. Demonstration only; no booking/API/persistence; no acceptance or clinical rules inferred."
       },
       {
         "id": "M14",
@@ -70,7 +70,7 @@
       "scope": "local synthetic UI only; no API or persistence enabled"
     }
   },
-  "updated_at": "2026-12-19T23:14:24Z",
+  "updated_at": "2026-12-22T05:28:54Z",
   "count": 37,
   "status_values": [
     "PLANNED",
@@ -109,42 +109,56 @@
       "name": "Fundação, autenticação e segurança",
       "status": "IN_PROGRESS",
       "code_state": "auth_mfa_recovery_and_assignment_race_ci_verified_candidate",
-      "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only.",
+      "evidence": "M01 invalid synthetic unit-code submission now has focused coverage: accessible format error and no extra unit row; M01 test 4/4, Biome and diff-check PASS. Demo only; no API/persistence. Browser E2E now rejects an invalid synthetic unit code without adding a row, then accepts a valid synthetic code into a local draft; no API calls.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m01",
         "source": "src/app/prototype/module-screens/m01.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
-        "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes dangling aria-controls. Demo only."
+        "verification": "M01 focused Vitest 4/4; browser E2E invalid/valid local unit drafts PASS; Node syntax, Biome and diff-check PASS; prototype only; no API/persistence",
+        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T04:51:06.675Z",
+        "interaction_scope": "unidade sintética: rejeitar código malformado e criar rascunho local com código válido; sem API/persistência"
       },
       "evidence_history": [
         {
           "observed_at": "2026-12-17T07:49:51Z",
           "evidence": "M01 focused accessibility test included in 26/26 wave; collapsible detail no longer exposes a dangling aria-controls reference. Demo only; no operational capability added."
+        },
+        {
+          "observed_at": "2026-12-22T04:21:25.299Z",
+          "evidence": "M01 invalid synthetic unit-code submission now has focused coverage: accessible format error and no extra unit row; M01 test 4/4, Biome and diff-check PASS. Demo only; no API/persistence."
         }
-      ]
+      ],
+      "latest_interaction_candidate": {
+        "observed_at": "2026-12-22T04:51:06.675Z",
+        "change": "E2E prova mensagem acessível para código inválido sem criar unidade e criação local para código válido.",
+        "verification": "M01 focused Vitest 4/4; E2E navegador; sem API; Node syntax, Biome, diff-check PASS."
+      }
     },
     {
       "id": "M02",
       "name": "Configurações operacionais",
       "status": "IN_PROGRESS",
       "code_state": "partial_candidate_input_validation_tested",
-      "evidence": "Catalog UI ignores stale department responses after selection changes; 15 focused tests; M02 remains candidate and hosted persistence unverified.",
+      "evidence": "Catalog UI ignores stale department responses after selection changes; local synthetic drafts can be created and edited with prefilled values and whitespace validation; 9 focused tests; M02 remains candidate and hosted persistence unverified. Browser E2E creates a synthetic local draft, reopens it with values prefilled, edits it and confirms no API call; combined M01–M37 smoke passes at 375px.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m02",
         "source": "src/app/prototype/module-screens/m02.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M02 focused Vitest 9/9; browser E2E create/edit local draft PASS; Biome, Node syntax, typecheck and diff-check PASS; no API/persistence",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:47:34.679Z",
+        "interaction_scope": "demonstração sintética; criar/editar rascunho local apenas em memória; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-22T04:47:34.679Z",
+          "change": "edição local de rascunho M02, com valores atuais preenchidos; apenas registros explicitamente locais podem ser editados; validação de nome",
+          "verification": "M02 9/9 focused and browser E2E create→edit→prefilled values; no API requests; full M01–M37 smoke at 375px; Biome, Node syntax and diff-check PASS; prototype only."
+        }
       },
       "latest_interaction_candidate": {
-        "observed_at": "2026-12-17T07:20:00Z",
-        "change": "Tabs operam por ArrowLeft/ArrowRight com foco circular; somente a aba ativa entra na ordem de tabulação; aviso anterior é limpo.",
-        "verification": "Vitest 5/5, Biome nos dois arquivos, typecheck e diff-check PASS; protótipo sintético, sem persistência."
+        "observed_at": "2026-12-22T04:47:34.679Z",
+        "change": "E2E confirma criação e edição de rascunho local M02, com formulário reaberto preenchido; sem persistência.",
+        "verification": "Vitest 9/9; E2E browser PASS; Biome/typecheck/Node syntax/diff-check PASS; sem API."
       }
     },
     {
@@ -223,7 +237,7 @@
       "name": "Filas de atendimento",
       "status": "IN_PROGRESS",
       "code_state": "queue_deep_link_fail_closed_manual_selection_and_m07_request_handoff",
-      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed.",
+      "evidence": "Stable cursor pagination for queue; CI #170 and #172 isolated migrations/pgTAP passed; hosted RPC grants remain closed. Browser E2E now advances one synthetic queue entry and resets it to Aguardando, with no API calls. Creating a queue entry remains unavailable because beneficiary/service association criteria and catalog access depend on D00-09/15.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m06",
@@ -231,7 +245,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic local queue transition and reset; no API or persistence; create entry remains gated by D00-09/15",
+        "browser_e2e": "PASS: advance M06-DEMO-001 to simulated called state, reset to Aguardando, zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:44:55Z"
       }
     },
     {
@@ -239,15 +255,15 @@
       "name": "Solicitações e protocolos",
       "status": "IN_PROGRESS",
       "code_state": "closed_request_candidate_event_serialization_two_session_race_ci_206",
-      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval. Actual request form-field preview passed focused verification and CI #235; UI remains a candidate and grants/RLS and hosted operational persistence remain closed.",
+      "evidence": "Request/event triggers repeat AAL2, unit assignment and approved permission checks, lock authorization rows FOR SHARE and the request FOR UPDATE for the initial event. CI #205 passed pgTAP 21/21; CI #206 passed two-session race with exactly one immutable event. API grants/RLS stay closed; hosted operational journey remains 0/1 pending institutional approval. Actual request form-field preview passed focused verification and CI #235; UI remains a candidate and grants/RLS and hosted operational persistence remain closed. M07 local status simulation now clears the open detail when a new status no longer matches the active filter; the live message remains visible. Focused Vitest 4/4; Biome and diff-check PASS; no API/persistence. Playwright browser E2E now verifies the M07 filtered synthetic status advance closes the stale detail and retains the aria-live notice; the complete prototype smoke also passes at 375px with no API requests.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m07",
         "source": "src/app/prototype/module-screens/m07.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M07 focused Vitest 4/4; browser E2E status/filter/detail/aria-live PASS; Biome, Node syntax and diff-check PASS; prototype only; no API/persistence",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:38:10.231Z",
+        "interaction_scope": "simulação sintética de estado; detalhe obsoleto limpo ao sair do filtro; aviso aria-live permanece visível; sem API/persistência"
       },
       "latest_verified_candidate": {
         "frontend": "Internal M07 page dynamically previews allowed F01–F08 fields and marks the server-generated date; it does not prefill beneficiary data. Candidate form remains gated.",
@@ -262,6 +278,14 @@
         "change": "Cobertura da leitura do detalhe fail-closed; inválidos retornam 400 antes de autorização e IDs válidos não leem/exibem detalhe sem acesso.",
         "verification": "Vitest 4/4, Biome, typecheck e diff-check PASS; rota e permissões inalteradas."
       },
+      "latest_request_read_candidate": {
+        "observed_at": "2026-12-21",
+        "change": "metadata-only list and status-history UI/API candidate with strict unit/RBAC/AAL2 checks",
+        "verification": "Four focused Vitest files 49/49; TypeScript and diff-check PASS. CI #50732733956 passed all checks: application, isolated DB suite (39 files/814 assertions including M07 pgTAP), 57-migration local mixed-history preflight with M08 excluded, secret scan, and Vercel previews.",
+        "maturity": "local candidate only; no Data API execute grant, DEV migration, hosted persistence, or institutional acceptance",
+        "no_hosted_database_change": true,
+        "no_production_change": true
+      },
       "latest_request_form_preview": {
         "observed_at": "2026-12-17T11:38:11Z",
         "change": "actual M07 request page renders selected-form safe field preview",
@@ -269,6 +293,11 @@
         "maturity": "candidate UI only; no operational grant or persistence",
         "no_permission_change": true,
         "no_hosted_database_change": true
+      },
+      "latest_interaction_candidate": {
+        "observed_at": "2026-12-22T04:38:10.231Z",
+        "change": "Ao avançar estado simulado fora do filtro ativo, o detalhe obsoleto é limpo e a mensagem acessível permanece visível.",
+        "verification": "M07 4/4 focused; browser E2E filter→advance synthetic state→stale detail closes→aria-live notice remains; full M01–M37 prototype smoke at 375px, Biome, Node syntax and diff-check PASS; no API/persistence."
       }
     },
     {
@@ -297,8 +326,8 @@
       "id": "M09",
       "name": "Atendimentos e resultados",
       "status": "PLANNED",
-      "code_state": "candidate_create_dto_not_integrated; synthetic_detail_selection_clears_on_filter_change",
-      "evidence": "Administrative create candidate contract is strict (12/12 contract tests) and remains unwired from API/persistence pending approved M09 model and transitions. Recent synthetic UI fix clears detail selection when search/status changes; focused 4/4, Biome, TypeScript, diff-check and CI #239 SUCCESS. No business state or clinical data changed.",
+      "code_state": "candidate_create_dto_not_integrated; validates_strict_utc_attendance_order; synthetic_detail_selection_clears_on_filter_change",
+      "evidence": "Administrative create candidate contract remains unwired from API/persistence pending approved M09 model and transitions. It now rejects malformed/non-UTC timestamps and requires endedAt > startedAt when both are provided (13/13 focused tests; TypeScript, Biome, diff-check PASS). No business state or clinical data changed.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m09",
@@ -320,20 +349,19 @@
       "name": "Acompanhamentos e SLA",
       "status": "PLANNED",
       "code_state": "synthetic_status_filter_reconciles_when_option_removed",
-      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions. Latest: when refreshed records remove the selected status option, filter resets to All and visible records return; 6/6 focused, Biome, TypeScript, diff-check and CI #236 all four jobs PASS. Session-only; no API, persistence, SLA calculation or approved transition.",
+      "evidence": "M10 focused tests 5/5 reported PASS; Biome/typecheck/diff-check PASS. Session-only; no API, persistence, SLA calculation, or approved state transitions. Latest: when refreshed records remove the selected status option, filter resets to All and visible records return; 6/6 focused, Biome, TypeScript, diff-check and CI #236 all four jobs PASS. Session-only; no API, persistence, SLA calculation or approved transition. M10 now derives the open detail from the filtered rows, so refreshed synthetic data cannot leave a hidden record selected. Focused Vitest 7/7; Biome and diff-check PASS; no API/persistence; SLA rules remain blocked. Browser E2E opens M10 detail and searches for another synthetic request; detail closes when the selected row leaves the visible filter. Full M01–M37 prototype smoke passes at 375px with no API calls.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m10",
         "source": "src/app/prototype/module-screens/m10.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M10 focused Vitest 7/7; browser E2E detail/filter PASS; Biome, Node syntax and diff-check PASS; prototype only; no API/persistence; no SLA calculation",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "interaction_verified_at": "2026-12-22T04:43:39.364Z",
+        "interaction_scope": "detalhe ligado às linhas filtradas após atualização sintética; sem API, persistência ou cálculo de SLA",
         "latest_interaction_candidate": {
-          "observed_at": "2026-12-17T11:38:11Z",
-          "change": "reconcile controlled status filter when the selected option disappears from refreshed synthetic records",
-          "verification": "M10 6/6; Biome; TypeScript; diff-check; CI #236 SUCCESS",
-          "scope": "synthetic UI only; no SLA or business transition rules"
+          "observed_at": "2026-12-22T04:43:39.364Z",
+          "change": "O painel M10 fecha quando busca remove da lista o registro selecionado.",
+          "verification": "M10 Vitest 7/7 e E2E de navegador; smoke M01–M37 375px; nenhuma API; Biome, Node syntax e diff-check PASS; cálculos/regras de SLA continuam bloqueados."
         }
       }
     },
@@ -347,10 +375,15 @@
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m11",
         "source": "src/app/prototype/module-screens/m11.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "M11 focused Vitest 7/7; Biome, Node syntax and diff-check PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_verified_at": "2026-12-22T04:05:56Z",
+        "interaction_scope": "demonstração com dados sintéticos, estado em memória; dia/semana/mês; browser E2E a 375px; não operacional",
+        "latest_interaction_candidate": {
+          "observed_at": "2026-12-22T04:05:56Z",
+          "change": "visualização sintética por dia, semana e mês; navegação por período, alinhamento mensal de segunda-feira e semana alinhada ao trocar do mês",
+          "verification": "M11 focused Vitest 7/7; E2E at 375px verifies Dia→Mês→Próximo mês→Semana, no overflow/API; CI #317 passed; sem reserva ou persistência"
+        }
       }
     },
     {
@@ -427,7 +460,7 @@
       "name": "Equipes externas",
       "status": "PLANNED",
       "code_state": "synthetic_detail_clears_when_team_disappears",
-      "evidence": "M16 focused tests 4/4 reported PASS; selected detail closes when its team disappears from current records. Demo only; no API/persistence.",
+      "evidence": "M16 focused tests 4/4 reported PASS; selected detail closes when its team disappears from current records. Browser E2E previews and clears a synthetic team draft with no API request. Demo only; no API/persistence.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m16",
@@ -435,7 +468,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic team detail, draft preview and clear; no API or persistence",
+        "browser_e2e": "PASS: preview synthetic team and clear preview; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:58:25Z"
       }
     },
     {
@@ -443,7 +478,7 @@
       "name": "Motoristas",
       "status": "PLANNED",
       "code_state": "synthetic_filters_plus_empty_state_reset",
-      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Demo only; no API/persistence or operational approval.",
+      "evidence": "M17 empty-state action clears search and status filters; 4 focused tests. Browser E2E rejects a non-synthetic reference, accepts a normalized synthetic reference, and makes no API request. Demo only; no API/persistence or operational approval.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m17",
@@ -451,7 +486,9 @@
         "verification": "static build PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-17T06:15:53Z",
-        "interaction_scope": "demonstração sintética; filtros controlados em memória e ação de limpeza; não operacional"
+        "interaction_scope": "synthetic filters and local trip draft preview; no API or persistence",
+        "browser_e2e": "PASS: invalid reference rejected; valid synthetic reference normalized and previewed; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T05:58:25Z"
       }
     },
     {
@@ -459,20 +496,24 @@
       "name": "Frota e logística",
       "status": "PLANNED",
       "code_state": "candidate_vehicle_identity_parser_not_integrated",
-      "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only.",
+      "evidence": "M18 synthetic vehicle draft can be reopened, edited, cancelled and saved locally. Independent review confirmed original examples remain unchanged and duplicate validation excludes the edited draft itself. Vitest 134 files/1415 tests; browser smoke verifies M18 create/edit/cancel/save with zero API requests; Node syntax, Biome and diff-check PASS. CI #327 and #328 SUCCESS. Demo only; no API, persistence or homologation.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m18",
         "source": "src/app/prototype/module-screens/m18.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
-        "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "aria-controls destination remains mounted and hidden while collapsed; focused test included in 26/26 wave. Demo only."
+        "verification": "Vitest 134 files/1415 tests PASS; browser smoke M18 create/edit/cancel/save PASS with zero API requests; Node syntax, Biome, diff-check, CI #327 and #328 PASS; prototype only; no API/persistence; not homologated",
+        "interaction_review": "LOCAL_DRAFT_EDIT_BROWSER_E2E_PASS",
+        "interaction_verified_at": "2026-12-22T05:09:53Z",
+        "interaction_scope": "synthetic local vehicle draft create/reopen/edit/cancel/save and duplicate validation; examples unchanged; no API/persistence"
       },
       "evidence_history": [
         {
           "observed_at": "2026-12-17T07:49:51Z",
           "evidence": "aria-controls destination remains mounted and hidden while collapsed; focused accessibility test included in 26/26 wave. Demo only."
+        },
+        {
+          "observed_at": "2026-12-22",
+          "evidence": "Local synthetic vehicle draft reopen/edit/cancel/save validated. Full Vitest 134 files/1415 tests; browser smoke M18 E2E with zero API requests; Node syntax, Biome and diff-check PASS; independent review and CI #327 PASS. No API/persistence and no maturity change."
         }
       ]
     },
@@ -481,15 +522,17 @@
       "name": "Assistência e núcleos familiares",
       "status": "PLANNED",
       "code_state": "explicit_grant_scope_test_only",
-      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only.",
+      "evidence": "Details button references its panel only while expanded; focused test included in 26/26 wave. Browser E2E searches DEMO-01, opens its detail, clears filters, verifies three rows return and stale detail closes. No API; demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m19",
         "source": "src/app/prototype/module-screens/m19.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "static build and browser E2E search/detail/reset PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_ACCESSIBILITY_TEST_PASS",
         "interaction_verified_at": "2026-12-17T07:49:51Z",
-        "interaction_scope": "Details button references its panel only while expanded; focused test included in 26/26 wave. Demo only."
+        "interaction_scope": "synthetic search/detail/reset; stale detail closes after filters clear; no API/persistence",
+        "browser_e2e": "PASS: search DEMO-01, open detail, clear filters; three rows restored and detail closed; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:11:51Z"
       },
       "evidence_history": [
         {
@@ -503,15 +546,17 @@
       "name": "Benefícios e cestas básicas",
       "status": "PLANNED",
       "code_state": "not_verified",
-      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Operational benefits remain planned.",
+      "evidence": "Synthetic detail clears when filtered out; 3 focused tests. Browser E2E opens and clears a synthetic detail after filtering; zero API. Operational benefits remain planned.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m20",
         "source": "src/app/prototype/module-screens/m20.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
+        "verification": "static build and browser E2E synthetic filter/detail/reset PASS; prototype only; no API/persistence; not homologated",
         "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
         "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "interaction_scope": "synthetic filter/detail/reset; local memory only; no operational benefit workflow",
+        "browser_e2e": "PASS: filter synthetic records, open detail and clear filters; stale detail closes; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:11:51Z"
       }
     },
     {
@@ -748,16 +793,18 @@
       "id": "M35",
       "name": "Inteligência artificial gerencial",
       "status": "PLANNED",
-      "code_state": "not_verified",
-      "evidence": "sem aceite verificado neste checkpoint",
+      "code_state": "governance_navigation_verified_ai_disabled",
+      "evidence": "M35 governance sections navigation has focused coverage (3/3). Browser E2E filters/clears a synthetic report example and confirms generation remains disabled; zero API calls. AI and data sources remain disconnected; UI demo only.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m35",
         "source": "src/app/prototype/module-screens/m35.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "verification": "M35 focused 3/3; browser E2E search/clear and disabled-generation PASS; Biome and diff-check PASS; prototype only; AI/API disabled; no persistence; not homologated",
+        "interaction_review": "GOVERNANCE_NAVIGATION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T05:23:31Z",
+        "interaction_scope": "local navigation and synthetic report search/clear; generation disabled; no AI, API, source connection or persistent data",
+        "browser_e2e": "PASS: search returns one synthetic report; clear restores three; generate action disabled; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:04:59Z"
       }
     },
     {
@@ -765,15 +812,17 @@
       "name": "Currículos e empregabilidade",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "proposta; implementação integral não iniciada",
+      "evidence": "M36 remains a proposed, unapproved module. Isolated local draft preview covers six candidate fields with clear action; browser E2E verifies edit and clear, with no submit/API/storage/upload/sharing; focused tests 5/5.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m36",
         "source": "src/app/prototype/module-screens/m36.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional"
+        "verification": "M36 focused 5/5; browser E2E preview/clear PASS; Biome, TypeScript and diff-check PASS; prototype only; no API/persistence; proposal not approved",
+        "interaction_review": "LOCAL_CANDIDATE_DRAFT_PREVIEW_PASS",
+        "interaction_verified_at": "2026-12-22T05:23:31Z",
+        "interaction_scope": "six proposed curriculum fields; synthetic-only local preview and clear; no submit, upload, storage, API or sharing",
+        "browser_e2e": "PASS: fill education draft, preview, clear; all six fields reset; zero /api requests",
+        "browser_e2e_verified_at": "2026-12-22T06:04:59Z"
       }
     },
     {
@@ -781,15 +830,15 @@
       "name": "Equipamentos hospitalares e assistivos",
       "status": "SPECIFIED",
       "code_state": "proposal_not_approved",
-      "evidence": "Proposta M37 não aprovada; implementação funcional integral não iniciada. Incremento seguro de acessibilidade: aria-controls exposto somente na linha selecionada enquanto o painel existe; teste 5/5, Biome, TypeScript, diff-check e CI #237 SUCCESS.",
+      "evidence": "Proposta M37 não aprovada. A cobertura agora confirma que o detalhe sintético F08 mostra o equipamento solicitado e não oferece reserva, entrega ou devolução; suíte focal 6/6, Biome e diff-check PASS. D00-28 segue bloqueando operações de inventário.",
       "frontend_prototype": {
         "state": "DEDICATED_INTERACTIVE_DEMO_BUILT",
         "route": "/prototype/m37",
         "source": "src/app/prototype/module-screens/m37.tsx",
-        "verification": "static build PASS; prototype only; no API/persistence; not homologated",
-        "interaction_review": "FOCUSED_INTERACTION_TEST_PASS",
-        "interaction_verified_at": "2026-12-15T04:51:14Z",
-        "interaction_scope": "demonstração com dados sintéticos, estado em memória; não operacional",
+        "verification": "M37 focused 6/6; Biome and diff-check PASS; prototype only; no API/persistence; proposal not approved",
+        "interaction_review": "F08_SYNTHETIC_DETAIL_NO_OPERATION_TEST_PASS",
+        "interaction_verified_at": "2026-12-22T05:28:54Z",
+        "interaction_scope": "F08 synthetic request detail shows fictitious equipment; no reservation, delivery or return; inventory operations remain blocked",
         "latest_interaction_candidate": {
           "observed_at": "2026-12-17T11:38:11Z",
           "change": "remove stale aria-controls relations and bind the selected row to its existing detail panel",

@@ -124,6 +124,28 @@ function parsePayload(value: unknown): Payload | null {
     canManage: value.canManage,
   };
 }
+function parseCreatedQueueEntryId(
+  status: number,
+  value: unknown,
+): string | null {
+  if (status !== 201 || !object(value) || value.ok !== true) return null;
+  return typeof value.id === "string" && uuidPattern.test(value.id)
+    ? value.id.toLowerCase()
+    : null;
+}
+function isQueueTransitionConfirmed(status: number, value: unknown): boolean {
+  return (
+    status === 200 &&
+    object(value) &&
+    value.ok === true &&
+    typeof value.passageId === "string" &&
+    uuidPattern.test(value.passageId) &&
+    typeof value.nextPassageId === "string" &&
+    uuidPattern.test(value.nextPassageId) &&
+    Number.isSafeInteger(value.version) &&
+    (value.version as number) > 0
+  );
+}
 async function readQueue(
   unitId: string,
   departmentId: string,
@@ -618,6 +640,14 @@ export function QueueBoard({
         setNotice("Não foi possível registrar a ação.");
         return;
       }
+      const transition = await response.json().catch(() => null);
+      if (!isQueueTransitionConfirmed(response.status, transition)) {
+        setNotice(
+          "Não foi possível confirmar a ação. Revise o estado atual da fila.",
+        );
+        await refresh();
+        return;
+      }
       setTransferFor(null);
       setDestinationServiceId("");
       setNotice("Ação registrada.");
@@ -667,6 +697,16 @@ export function QueueBoard({
       }
       if (!response.ok) {
         setNotice("Não foi possível criar a entrada.");
+        return;
+      }
+      const createdId = parseCreatedQueueEntryId(
+        response.status,
+        await response.json().catch(() => null),
+      );
+      if (!createdId) {
+        setNotice(
+          "Não foi possível confirmar a entrada. Os dados foram mantidos.",
+        );
         return;
       }
       setSelectedBeneficiary("");

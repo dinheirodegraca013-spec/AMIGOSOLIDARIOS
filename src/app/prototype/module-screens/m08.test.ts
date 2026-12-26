@@ -184,4 +184,30 @@ describe("protótipo M08 — filtro e detalhe", () => {
     expect(container.textContent).toContain("ENC-DEMO-001");
     expect(container.textContent).toContain("ENC-DEMO-002");
   });
+
+  it("pré-visualiza apenas registro sintético existente e permite limpar", () => {
+    const select =
+      container.querySelector<HTMLSelectElement>("#m08-draft-record");
+    if (!select) throw new Error("Seletor de exemplo não encontrado");
+    act(() => {
+      select.value = "M08-demo-internal";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const form = select.closest("form");
+    if (!form) throw new Error("Formulário de prévia não encontrado");
+    act(() =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(container.textContent).toContain("Prévia local sintética");
+    expect(container.textContent).toContain("ENC-DEMO-001");
+    expect(container.textContent).toContain("não persistido");
+    const clear = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Limpar rascunho",
+    );
+    if (!clear) throw new Error("Botão Limpar rascunho não encontrado");
+    act(() => clear.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    expect(container.textContent).not.toContain("Prévia local sintética");
+  });
 });

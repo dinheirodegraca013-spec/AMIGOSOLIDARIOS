@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "../../../../../components/ui/button";
 
 type ServiceStatus = "active" | "inactive";
 type Service = {
@@ -565,13 +566,14 @@ export function ServicesCatalog({ unitId }: { unitId: string }) {
                 <option value="inactive">Inativo</option>
               </select>
             </label>
-            <button
-              className="min-h-11 rounded-lg bg-emerald-800 px-4 font-medium text-white disabled:opacity-60"
+            <Button
+              size="compact"
+              className="font-medium"
               type="submit"
               disabled={saving || !name.trim() || !status}
             >
               {saving ? "Salvando…" : "Cadastrar serviço"}
-            </button>
+            </Button>
           </form>
         </section>
       ) : null}

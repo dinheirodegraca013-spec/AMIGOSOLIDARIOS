@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPrototypeModule, prototypeModules } from "@/lib/prototype/modules";
+import { connection } from "next/server";
+import { getPrototypeModule } from "@/lib/prototype/modules";
 import { M05ReceptionDemo } from "../m05-reception-demo";
 import { prototypeScreenByModule } from "../module-screens";
 import { PrototypeModuleView } from "../prototype-module-view";
 
-export function generateStaticParams() {
-  return prototypeModules.map(({ id }) => ({ moduleId: id.toLowerCase() }));
-}
+export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -30,6 +29,7 @@ export default async function PrototypeModulePage({
 }: {
   params: Promise<{ moduleId: string }>;
 }) {
+  await connection();
   const { moduleId } = await params;
   const module = getPrototypeModule(moduleId);
   if (!module) notFound();

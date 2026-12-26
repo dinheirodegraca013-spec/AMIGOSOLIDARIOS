@@ -1161,6 +1161,21 @@ function isAllowedDefinitionOrTest(path: string): boolean {
         "src/app/workspace/units/[unitId]/contact-channels/page.tsx",
       ).replaceAll("\\", "/") ||
     sourcePath ===
+      resolve("src/app/workspace/units/[unitId]/reception/page.tsx").replaceAll(
+        "\\",
+        "/",
+      ) ||
+    sourcePath ===
+      resolve("src/app/workspace/units/[unitId]/requests/page.tsx").replaceAll(
+        "\\",
+        "/",
+      ) ||
+    sourcePath ===
+      resolve("src/app/workspace/units/[unitId]/referrals/page.tsx").replaceAll(
+        "\\",
+        "/",
+      ) ||
+    sourcePath ===
       resolve("src/app/workspace/units/[unitId]/queue/page.tsx").replaceAll(
         "\\",
         "/",

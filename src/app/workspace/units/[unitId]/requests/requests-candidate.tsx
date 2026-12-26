@@ -13,10 +13,29 @@ import {
 import {
   isValidUnitId,
   isValidUuid,
+  parseRequestHistoryResponse,
   parseRequestsCreateResponse,
   parseRequestsReadResponse,
+  type RequestHistoryState,
   type RequestsReadState,
 } from "./contract";
+
+type HistoryState = RequestHistoryState | { type: "loading" };
+
+const statusLabels: Record<string, string> = {
+  open: "Aberta",
+  triage: "Em triagem",
+  analysis: "Em análise",
+  awaiting_documentation: "Aguardando documentação",
+  awaiting_availability: "Aguardando disponibilidade",
+  awaiting_third_parties: "Aguardando terceiros",
+  in_progress: "Em execução",
+  partially_fulfilled: "Parcialmente atendida",
+  resolved: "Resolvida",
+  denied: "Indeferida",
+  cancelled: "Cancelada",
+  reopened: "Reaberta",
+};
 
 export function getPreviewFields(
   formId: ReceptionFormId,
@@ -50,6 +69,9 @@ export function RequestsCandidate({
   const [equipmentRequested, setEquipmentRequested] = useState("");
   const [submissionMessage, setSubmissionMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [historyById, setHistoryById] = useState<Record<string, HistoryState>>(
+    {},
+  );
 
   useEffect(() => {
     if (activeUnitId.current === unitId) return;
@@ -62,16 +84,21 @@ export function RequestsCandidate({
     setEquipmentRequested("");
     setSubmissionMessage("");
     setSubmitting(false);
+    setHistoryById({});
   }, [initialBeneficiaryId, unitId]);
 
   useEffect(() => {
     const controller = new AbortController();
     if (!isValidUnitId(unitId)) {
-      setState("unavailable");
+      setState({ type: "unavailable" });
       return () => controller.abort();
     }
 
-    void fetch(`/api/units/${unitId}/requests`, {
+    const query = new URLSearchParams({ page: "1", pageSize: "25" });
+    if (initialBeneficiaryId && isValidUuid(initialBeneficiaryId))
+      query.set("beneficiaryId", initialBeneficiaryId.toLowerCase());
+
+    void fetch(`/api/units/${unitId}/requests?${query.toString()}`, {
       credentials: "same-origin",
       cache: "no-store",
       signal: controller.signal,
@@ -87,18 +114,22 @@ export function RequestsCandidate({
         setState(parseRequestsReadResponse(response.status, body));
       })
       .catch(() => {
-        if (!controller.signal.aborted) setState("unavailable");
+        if (!controller.signal.aborted) setState({ type: "unavailable" });
       });
 
     return () => controller.abort();
-  }, [unitId]);
+  }, [initialBeneficiaryId, unitId]);
 
   const message =
     state === "loading"
       ? "Consultando disponibilidade do módulo…"
-      : state === "blocked"
-        ? "A consulta da lista permanece bloqueada até a homologação institucional. O envio valida permissões próprias no servidor e no banco; nenhum histórico foi exibido."
-        : "Não foi possível validar o acesso ao módulo. Nenhuma solicitação ou protocolo foi exibido.";
+      : state.type === "blocked"
+        ? "A consulta foi negada pelas permissões atuais. Nenhum histórico foi exibido."
+        : state.type === "ready"
+          ? state.requests.length === 0
+            ? "Nenhuma solicitação encontrada neste escopo."
+            : `${state.requests.length} solicitação(ões) carregada(s) no escopo autorizado.`
+          : "Não foi possível validar o acesso ao módulo. Nenhuma solicitação ou protocolo foi exibido.";
   const selectedForm = receptionFormDefinitions.find(
     (form) => form.id === selectedFormId,
   );
@@ -145,6 +176,26 @@ export function RequestsCandidate({
             ? "O envio foi negado pelas permissões atuais. Nenhuma solicitação foi criada."
             : "Não foi possível confirmar o envio. Consulte o acesso antes de tentar novamente.",
       );
+      if (result.type === "created") {
+        setHistoryById({});
+        try {
+          const query = new URLSearchParams({ page: "1", pageSize: "25" });
+          if (isValidUuid(beneficiaryId.trim()))
+            query.set("beneficiaryId", beneficiaryId.trim().toLowerCase());
+          const refreshed = await fetch(
+            `/api/units/${unitId}/requests?${query.toString()}`,
+            { credentials: "same-origin", cache: "no-store" },
+          );
+          const refreshedBody: unknown = await refreshed.json();
+          if (submittedGeneration === unitGeneration.current)
+            setState(
+              parseRequestsReadResponse(refreshed.status, refreshedBody),
+            );
+        } catch {
+          if (submittedGeneration === unitGeneration.current)
+            setState({ type: "unavailable" });
+        }
+      }
     } catch {
       if (submittedGeneration !== unitGeneration.current) return;
       setSubmissionMessage(
@@ -156,12 +207,132 @@ export function RequestsCandidate({
     }
   }
 
+  async function showRequestHistory(requestId: string) {
+    const current = historyById[requestId];
+    if (current?.type === "ready" || current?.type === "loading") return;
+    const generation = unitGeneration.current;
+    setHistoryById((history) => ({
+      ...history,
+      [requestId]: { type: "loading" },
+    }));
+    try {
+      const response = await fetch(
+        `/api/units/${unitId}/requests/${requestId}`,
+        { credentials: "same-origin", cache: "no-store" },
+      );
+      let body: unknown;
+      try {
+        body = await response.json();
+      } catch {
+        body = null;
+      }
+      if (generation !== unitGeneration.current) return;
+      const result = parseRequestHistoryResponse(
+        response.status,
+        body,
+        requestId,
+      );
+      setHistoryById((history) => ({ ...history, [requestId]: result }));
+    } catch {
+      if (generation !== unitGeneration.current) return;
+      setHistoryById((history) => ({
+        ...history,
+        [requestId]: { type: "unavailable" },
+      }));
+    }
+  }
+
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-6">
       <h1 className="text-2xl font-semibold">Solicitações e protocolos</h1>
       <p role="status" aria-live="polite">
         {message}
       </p>
+      {state !== "loading" && state.type === "ready" && (
+        <section
+          aria-labelledby="request-history-heading"
+          className="space-y-3"
+        >
+          <h2 className="text-lg font-medium" id="request-history-heading">
+            Histórico de solicitações
+          </h2>
+          {state.requests.length === 0 ? (
+            <p>Nenhuma solicitação registrada neste escopo.</p>
+          ) : (
+            <ul className="space-y-2">
+              {state.requests.map((request) => {
+                const history = historyById[request.id];
+                return (
+                  <li
+                    className="rounded border border-slate-200 p-3"
+                    key={request.id}
+                  >
+                    <p className="font-medium">Protocolo {request.id}</p>
+                    <p>
+                      Formulário {request.formId} ·{" "}
+                      {statusLabels[request.status]}
+                    </p>
+                    <time dateTime={request.createdAt}>
+                      {new Date(request.createdAt).toLocaleString("pt-BR")}
+                    </time>
+                    <button
+                      aria-controls={`request-history-${request.id}`}
+                      aria-expanded={history?.type === "ready"}
+                      className="ml-3 rounded border px-2 py-1"
+                      onClick={() => void showRequestHistory(request.id)}
+                      type="button"
+                    >
+                      {history?.type === "ready"
+                        ? "Histórico carregado"
+                        : "Ver histórico"}
+                    </button>
+                    {history?.type === "loading" && (
+                      <p role="status">Carregando histórico…</p>
+                    )}
+                    {history?.type === "blocked" && (
+                      <p role="status">A leitura do histórico foi negada.</p>
+                    )}
+                    {history?.type === "not_found" && (
+                      <p role="status">
+                        Protocolo não encontrado neste escopo.
+                      </p>
+                    )}
+                    {history?.type === "unavailable" && (
+                      <p role="status">
+                        Não foi possível carregar o histórico.
+                      </p>
+                    )}
+                    {history?.type === "ready" && (
+                      <ol
+                        className="mt-2 space-y-1"
+                        id={`request-history-${request.id}`}
+                      >
+                        {history.events.map((event) => (
+                          <li
+                            key={`${event.type}-${event.occurredAt}-${event.previousStatus ?? "none"}-${event.nextStatus ?? "none"}`}
+                          >
+                            <time dateTime={event.occurredAt}>
+                              {new Date(event.occurredAt).toLocaleString(
+                                "pt-BR",
+                              )}
+                            </time>
+                            {" — "}
+                            {event.type === "created"
+                              ? "Solicitação criada"
+                              : event.type === "status_changed"
+                                ? `Status: ${event.previousStatus ? statusLabels[event.previousStatus] : "—"} → ${event.nextStatus ? statusLabels[event.nextStatus] : "—"}`
+                                : "Evento administrativo registrado"}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
       {invalidBeneficiaryLink && (
         <p className="text-sm text-amber-800" role="status">
           Link de beneficiário inválido. Revise a seleção manualmente.

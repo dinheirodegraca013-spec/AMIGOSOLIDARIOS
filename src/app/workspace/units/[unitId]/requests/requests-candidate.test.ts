@@ -3,6 +3,7 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import UnitRequestsPage from "./page";
 import { getPreviewFields, RequestsCandidate } from "./requests-candidate";
 
@@ -212,7 +213,7 @@ describe("M07 candidate screen", () => {
     if (!beneficiary || !equipment) throw new Error("Required fields missing");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/units/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/requests",
+      "/api/units/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/requests?page=1&pageSize=25",
       expect.objectContaining({ cache: "no-store" }),
     );
 
@@ -276,7 +277,7 @@ describe("M07 candidate screen", () => {
     ).toBe("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/units/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/requests",
+      "/api/units/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/requests?page=1&pageSize=25&beneficiaryId=bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
       expect.objectContaining({
         cache: "no-store",
         credentials: "same-origin",
@@ -323,7 +324,7 @@ describe("M07 candidate screen", () => {
         ?.value,
     ).toBe("");
     expect(container.textContent).toContain(
-      "A consulta da lista permanece bloqueada",
+      "A consulta foi negada pelas permissões atuais",
     );
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -334,7 +335,7 @@ describe("M07 candidate screen", () => {
     });
 
     expect(container.textContent).toContain(
-      "A consulta da lista permanece bloqueada",
+      "A consulta foi negada pelas permissões atuais",
     );
     expect(container.textContent).not.toContain(
       "Não foi possível validar o acesso ao módulo",
@@ -397,7 +398,72 @@ describe("M07 candidate screen", () => {
 
     expect(container.textContent).not.toContain("Solicitação registrada");
     expect(container.querySelector('[role="status"]')?.textContent).toBe(
-      "A consulta da lista permanece bloqueada até a homologação institucional. O envio valida permissões próprias no servidor e no banco; nenhum histórico foi exibido.",
+      "A consulta foi negada pelas permissões atuais. Nenhum histórico foi exibido.",
+    );
+  });
+
+  it("renders scoped request metadata and loads status-only history", async () => {
+    const requestId = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    const request = {
+      id: requestId,
+      status: "open",
+      formId: "F01",
+      formVersion: 1,
+      createdAt: "2026-12-21T04:00:00.000Z",
+    };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation((input) => {
+        const url = String(input);
+        if (url.endsWith(`/requests/${requestId}`))
+          return Promise.resolve(
+            Response.json({
+              ok: true,
+              request,
+              events: [
+                {
+                  type: "created",
+                  previousStatus: null,
+                  nextStatus: "open",
+                  occurredAt: request.createdAt,
+                },
+              ],
+            }),
+          );
+        return Promise.resolve(
+          Response.json({
+            ok: true,
+            page: 1,
+            pageSize: 25,
+            requests: [request],
+          }),
+        );
+      });
+    await act(async () => {
+      root.render(
+        createElement(RequestsCandidate, {
+          unitId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          initialBeneficiaryId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.textContent).toContain(`Protocolo ${requestId}`);
+    expect(container.textContent).toContain("Formulário F01 · Aberta");
+    const historyButton = container.querySelector<HTMLButtonElement>(
+      `button[aria-controls="request-history-${requestId}"]`,
+    );
+    if (!historyButton) throw new Error("Request history control missing");
+    await act(async () => {
+      historyButton.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(container.textContent).toContain("Solicitação criada");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+      `/api/units/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/requests/${requestId}`,
     );
   });
 

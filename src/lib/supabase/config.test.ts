@@ -169,9 +169,16 @@ describe("readSupabasePublicConfig", () => {
       NEXT_PUBLIC_SUPABASE_URL: `https://${developmentHost}`,
     };
 
-    expect(
-      readSupabasePublicConfig(requesterDevelopmentEnvironment, "preview").url,
-    ).toBe(`https://${developmentHost}`);
+    expect(() =>
+      readSupabasePublicConfig(requesterDevelopmentEnvironment, "preview"),
+    ).toThrow(
+      "O projeto Supabase Production não pode ser usado em desenvolvimento",
+    );
+    expect(() =>
+      readSupabasePublicConfig(requesterDevelopmentEnvironment, "development"),
+    ).toThrow(
+      "O projeto Supabase Production não pode ser usado em desenvolvimento",
+    );
     expect(() =>
       readSupabasePublicConfig(requesterDevelopmentEnvironment, "production"),
     ).toThrow("Projeto Supabase de produção ainda não confirmado");
@@ -268,7 +275,7 @@ describe("readSupabasePublicConfig", () => {
     ).toThrow("URL do Supabase não corresponde ao projeto de desenvolvimento");
   });
 
-  it("TC459 allows the requester-confirmed project only through the development allowlist", () => {
+  it("TC459 blocks the known Production project from development clients", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("VERCEL_ENV", "development");
     vi.stubEnv(
@@ -282,7 +289,9 @@ describe("readSupabasePublicConfig", () => {
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", syntheticPublishableKey);
 
-    expect(() => createSupabaseBrowserClient("development")).not.toThrow();
+    expect(() => createSupabaseBrowserClient("development")).toThrow(
+      "O projeto Supabase Production não pode ser usado em desenvolvimento",
+    );
   });
 
   it("TC453 fails clearly when either required variable is missing", () => {

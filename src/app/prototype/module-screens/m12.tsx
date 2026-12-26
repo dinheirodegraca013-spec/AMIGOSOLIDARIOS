@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
 
 type View = "overview" | "medicine" | "nursing" | "acceptance";
 
@@ -91,7 +92,8 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
         role="tablist"
       >
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             aria-controls="m12-tabpanel"
             aria-selected={view === item.id}
             className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium ${view === item.id ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}
@@ -127,7 +129,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -180,7 +182,8 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
               </p>
             </div>
           </div>
-          <button
+          <Button
+            variant="custom"
             className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             onClick={() =>
               setNotice(
@@ -190,7 +193,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             Verificar estado demonstrativo
-          </button>
+          </Button>
         </div>
       ) : view === "acceptance" ? (
         <div
@@ -214,7 +217,8 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
               </li>
             ))}
           </ol>
-          <button
+          <Button
+            variant="custom"
             className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             onClick={() =>
               setNotice(
@@ -224,7 +228,7 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             Revisar checklist
-          </button>
+          </Button>
         </div>
       ) : (
         <div
@@ -262,20 +266,21 @@ export function M12PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Bloqueado
                   </span>
                 </div>
-                <button
+                <Button
+                  variant="custom"
                   className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100"
                   onClick={() => showClinicalArea(area.id)}
                   type="button"
                 >
                   Ver gate de {area.label.toLowerCase()}
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Maturidade: candidata. A implementação clínica exige protocolos
         aprovados, profissionais habilitados e vinculados, permissões
         específicas, segregação, auditoria e homologação institucional. A

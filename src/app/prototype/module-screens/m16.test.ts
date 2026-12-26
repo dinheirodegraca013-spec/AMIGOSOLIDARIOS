@@ -209,4 +209,32 @@ describe("protótipo M16 — seleção consistente ao filtrar", () => {
       "Detalhes do exemplo selecionado",
     );
   });
+
+  it("pré-visualiza rascunho local com campos sintéticos candidatos", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const submit = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Pré-visualizar rascunho",
+    );
+    if (!submit) throw new Error("Ação de prévia não encontrada");
+
+    const form = submit.closest("form");
+    if (!form) throw new Error("Formulário de rascunho não encontrado");
+    act(() => form.dispatchEvent(new Event("submit", { bubbles: true })));
+
+    expect(container.textContent).toContain(
+      "Prévia local criada. Nenhuma equipe foi cadastrada.",
+    );
+    expect(container.textContent).toContain("Equipe fictícia A");
+    expect(container.textContent).toContain("Integrante fictício A");
+    expect(container.textContent).toContain("Papel candidato A");
+    expect(container.textContent).toContain("Turno candidato A");
+    expect(container.textContent).toContain("Habilitação candidata A");
+    expect(container.textContent).toContain("Unidade fictícia A");
+    expect(container.textContent).toContain("Disponibilidade candidata A");
+    expect(container.textContent).toContain("Designação candidata A");
+    expect(container.textContent).toContain(
+      "Nada será validado, designado ou salvo.",
+    );
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

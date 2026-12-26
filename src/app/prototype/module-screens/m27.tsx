@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 function filterAssets(
   records: PrototypeModule["records"],
@@ -66,7 +68,8 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
               Consulte a proposta de cadastro sem inserir dados.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             aria-expanded={showFieldCatalog}
             aria-controls="m27-field-catalog"
             className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
@@ -74,7 +77,7 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {showFieldCatalog ? "Ocultar campos" : "Consultar campos"}
-          </button>
+          </Button>
         </div>
         {showFieldCatalog ? (
           <ul
@@ -121,7 +124,7 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Filtrar exemplos
             </label>
-            <input
+            <TextInput
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               id="m27-asset-filter"
               type="search"
@@ -142,7 +145,8 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
               placeholder="Descrição, classe ou condição"
             />
             {query && (
-              <button
+              <Button
+                variant="custom"
                 className="mt-2 rounded-md px-2 py-1 text-sm font-medium text-emerald-900 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 onClick={() => {
                   setQuery("");
@@ -151,7 +155,7 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar busca
-              </button>
+              </Button>
             )}
             <p className="mt-1 text-xs text-slate-500" id="m27-filter-help">
               Busca somente nos exemplos desta tela; não consulta o inventário.
@@ -183,7 +187,8 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
                     Demonstração
                   </span>
                 </div>
-                <button
+                <Button
+                  variant="custom"
                   aria-expanded={selectedAssetId === asset.id}
                   className="mt-3 rounded-md text-sm font-medium text-emerald-900 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                   onClick={() =>
@@ -196,7 +201,7 @@ export function M27PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {selectedAssetId === asset.id
                     ? "Fechar ficha demonstrativa"
                     : "Ver ficha demonstrativa"}
-                </button>
+                </Button>
                 {selectedAssetId === asset.id ? (
                   <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
                     Ficha visual de exemplo. Nenhuma alteração ou movimentação é

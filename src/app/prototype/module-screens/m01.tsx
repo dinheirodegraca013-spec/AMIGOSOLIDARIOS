@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 import type { PrototypeModule } from "../../../lib/prototype/types";
 
 type M01Tab = "organization" | "accounts" | "roles" | "security";
@@ -146,10 +148,22 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
     "Vínculo ativo — exemplo",
   );
   const [lifecycleNotice, setLifecycleNotice] = useState("");
+  const [unitDrafts, setUnitDrafts] = useState<DemoRow[]>([]);
+  const [unitFormOpen, setUnitFormOpen] = useState(false);
+  const [unitName, setUnitName] = useState("");
+  const [unitCode, setUnitCode] = useState("");
+  const [unitFormError, setUnitFormError] = useState("");
+  const unitNameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (unitFormOpen) unitNameRef.current?.focus();
+  }, [unitFormOpen]);
 
   const visibleRows = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-    const rows = demoRows[activeTab].map((row) => {
+    const rows = [
+      ...demoRows[activeTab],
+      ...(activeTab === "organization" ? unitDrafts : []),
+    ].map((row) => {
       if (row.id === "unit-a") {
         return {
           ...row,
@@ -177,7 +191,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
         .toLocaleLowerCase("pt-BR")
         .includes(normalizedQuery),
     );
-  }, [activeTab, query, unitAStatus, unitALinkStatus]);
+  }, [activeTab, query, unitAStatus, unitALinkStatus, unitDrafts]);
   const expandedRow = visibleRows.find((row) => row.id === expandedId);
 
   function selectTab(tab: M01Tab) {
@@ -208,6 +222,39 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
     setUnitALinkStatus("Novo vínculo — simulação local");
     setLifecycleNotice(
       "Simulação local: vínculo novo criado no exemplo. Isso não cria conta nem concede permissões.",
+    );
+  }
+
+  function addUnitDraft(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const name = unitName.trim();
+    const code = unitCode.trim().toLocaleUpperCase("pt-BR");
+    if (!name || !/^DEMO-[A-Z0-9-]{2,12}$/.test(code)) {
+      setUnitFormError("Informe um nome e um código no formato DEMO-NORTE-01.");
+      return;
+    }
+    if (
+      demoRows.organization.some((row) => row.scope === code) ||
+      unitDrafts.some((row) => row.scope === code)
+    ) {
+      setUnitFormError("Esse código sintético já existe nesta demonstração.");
+      return;
+    }
+    const draft: DemoRow = {
+      id: `unit-draft-${code.toLowerCase()}`,
+      title: name,
+      scope: code,
+      status: "Rascunho local — não cadastrado",
+      detail:
+        "Rascunho sintético temporário. Nada foi cadastrado ou persistido institucionalmente.",
+    };
+    setUnitDrafts((current) => [...current, draft]);
+    setUnitName("");
+    setUnitCode("");
+    setUnitFormError("");
+    setUnitFormOpen(false);
+    setLifecycleNotice(
+      `Rascunho de unidade ${code} criado nesta tela. Nada foi cadastrado ou persistido institucionalmente.`,
     );
   }
 
@@ -258,7 +305,8 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
         <div className="border-b border-slate-200 p-4">
           <nav aria-label="Seções M01" className="flex gap-2 overflow-x-auto">
             {tabs.map((tab) => (
-              <button
+              <Button
+                variant="custom"
                 aria-pressed={activeTab === tab.id}
                 className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${activeTab === tab.id ? "bg-emerald-800 text-white" : "border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
                 key={tab.id}
@@ -266,7 +314,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 {tab.label}
-              </button>
+              </Button>
             ))}
           </nav>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
@@ -283,8 +331,8 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
               htmlFor="m01-search"
             >
               Filtrar exemplos
-              <input
-                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              <TextInput
+                className="mt-1 font-normal"
                 id="m01-search"
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -295,8 +343,100 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={query}
               />
             </label>
+            {activeTab === "organization" && (
+              <Button
+                variant="custom"
+                type="button"
+                aria-expanded={unitFormOpen}
+                aria-controls={unitFormOpen ? "m01-unit-form" : undefined}
+                onClick={() => {
+                  setUnitFormOpen((open) => !open);
+                  setUnitFormError("");
+                }}
+                className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-800"
+              >
+                {unitFormOpen
+                  ? "Cancelar rascunho"
+                  : "Nova unidade demonstrativa"}
+              </Button>
+            )}
           </div>
         </div>
+
+        {activeTab === "organization" && unitFormOpen && (
+          <form
+            id="m01-unit-form"
+            onSubmit={addUnitDraft}
+            className="space-y-3 border-b border-slate-200 bg-emerald-50/40 p-4"
+            aria-labelledby="m01-unit-form-title"
+          >
+            <h3 id="m01-unit-form-title" className="font-semibold">
+              Rascunho de unidade
+            </h3>
+            <p className="text-sm text-slate-600">
+              Estado temporário nesta tela; nenhum cadastro institucional será
+              criado ou persistido.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-sm font-medium" htmlFor="m01-unit-name">
+                Nome da unidade
+                <TextInput
+                  ref={unitNameRef}
+                  id="m01-unit-name"
+                  required
+                  maxLength={80}
+                  value={unitName}
+                  onChange={(event) => {
+                    setUnitName(event.target.value);
+                    setUnitFormError("");
+                  }}
+                  aria-invalid={unitFormError ? true : undefined}
+                  aria-describedby={
+                    unitFormError ? "m01-unit-form-error" : undefined
+                  }
+                  fieldSize="small"
+                  className="mt-1"
+                />
+              </label>
+              <label className="text-sm font-medium" htmlFor="m01-unit-code">
+                Código sintético
+                <TextInput
+                  id="m01-unit-code"
+                  required
+                  pattern="DEMO-[A-Z0-9-]{2,12}"
+                  placeholder="DEMO-NORTE-01"
+                  value={unitCode}
+                  onChange={(event) => {
+                    setUnitCode(event.target.value);
+                    setUnitFormError("");
+                  }}
+                  aria-invalid={unitFormError ? true : undefined}
+                  aria-describedby={
+                    unitFormError ? "m01-unit-form-error" : undefined
+                  }
+                  fieldSize="small"
+                  className="mt-1"
+                />
+              </label>
+            </div>
+            {unitFormError && (
+              <p
+                id="m01-unit-form-error"
+                role="alert"
+                className="text-sm text-red-700"
+              >
+                {unitFormError}
+              </p>
+            )}
+            <Button
+              variant="custom"
+              type="submit"
+              className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white"
+            >
+              Criar rascunho local
+            </Button>
+          </form>
+        )}
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -311,9 +451,11 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                 <th className="px-5 py-3 font-semibold" scope="col">
                   Situação
                 </th>
-                <th className="px-5 py-3 font-semibold" scope="col">
-                  <span className="sr-only">Detalhes</span>
-                </th>
+                <th
+                  aria-label="Detalhes"
+                  className="px-5 py-3 font-semibold"
+                  scope="col"
+                />
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -332,7 +474,8 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                     </span>
                   </td>
                   <td className="px-5 py-4 text-right">
-                    <button
+                    <Button
+                      variant="custom"
                       aria-expanded={expandedId === row.id}
                       aria-controls={
                         expandedId === row.id
@@ -347,7 +490,7 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                       type="button"
                     >
                       {expandedId === row.id ? "Ocultar" : "Detalhes"}
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -373,7 +516,8 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
             <p className="text-sm text-slate-700">{expandedRow.detail}</p>
             {activeTab === "organization" && expandedId === "unit-a" && (
               <div className="mt-4 flex flex-wrap gap-2">
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                   onClick={simulateUnitLifecycle}
                   type="button"
@@ -381,16 +525,17 @@ export function M01PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {unitAStatus.startsWith("Ativa")
                     ? "Simular inativação"
                     : "Simular reativação"}
-                </button>
+                </Button>
                 {unitAStatus.startsWith("Ativa") &&
                   unitALinkStatus.startsWith("Encerrado") && (
-                    <button
+                    <Button
+                      variant="custom"
                       className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                       onClick={simulateNewLink}
                       type="button"
                     >
                       Simular novo vínculo
-                    </button>
+                    </Button>
                   )}
               </div>
             )}

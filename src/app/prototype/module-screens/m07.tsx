@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 const candidateStatuses = [
   "Recebida (estado candidato)",
@@ -91,6 +93,9 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
           : record,
       ),
     );
+    if (statusFilter !== "all" && nextStatus !== statusFilter) {
+      setSelectedId(null);
+    }
     setNotice(
       "Estado candidato avançado somente nesta sessão. Nenhuma solicitação real foi atualizada.",
     );
@@ -156,7 +161,8 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
             </div>
             <label className="text-sm font-medium" htmlFor="m07-status-filter">
               Filtrar exemplos por estado
-              <select
+              <Select
+                fieldSize="small"
                 className="mt-1 block min-w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m07-status-filter"
                 onChange={(event) => {
@@ -184,16 +190,21 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {status}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
           </div>
 
           <div className="overflow-x-auto">
-            <label className="block border-b border-slate-100 px-5 py-3 text-sm font-medium text-slate-700">
+            <label
+              className="block border-b border-slate-100 px-5 py-3 text-sm font-medium text-slate-700"
+              htmlFor="m07-search"
+            >
               Buscar por protocolo ou nome fictício
-              <input
+              <TextInput
+                fieldSize="small"
                 aria-label="Buscar solicitação por protocolo ou nome fictício"
                 className="mt-1 block min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal sm:max-w-md"
+                id="m07-search"
                 onChange={(event) => {
                   const nextSearch = event.target.value;
                   const query = nextSearch.trim().toLocaleLowerCase("pt-BR");
@@ -218,6 +229,22 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                 value={search}
               />
             </label>
+            <div className="border-b border-slate-100 px-5 pb-3">
+              <Button
+                aria-label="Limpar filtros das solicitações fictícias"
+                className="rounded-lg border border-slate-400 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                onClick={() => {
+                  setSearch("");
+                  setStatusFilter("all");
+                  setSelectedId(records[0]?.id ?? null);
+                  setNotice("Filtros limpos nos exemplos desta sessão.");
+                }}
+                type="button"
+                variant="custom"
+              >
+                Limpar filtros
+              </Button>
+            </div>
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
@@ -239,7 +266,8 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {columns.map((column, index) => (
                       <td className="px-4 py-4" key={column.id}>
                         {index === 0 ? (
-                          <button
+                          <Button
+                            variant="custom"
                             aria-pressed={selectedId === record.id}
                             className="font-semibold text-emerald-800 underline-offset-2 hover:underline"
                             onClick={() => {
@@ -248,7 +276,7 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                             type="button"
                           >
                             {record.values[column.id] ?? "DEMO-M07"}
-                          </button>
+                          </Button>
                         ) : (
                           (record.values[column.id] ?? "—")
                         )}
@@ -308,7 +336,8 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                 e encaminhamentos dependem de aprovação institucional. Esta
                 sequência serve somente para demonstrar a interface.
               </p>
-              <button
+              <Button
+                variant="custom"
                 className="mt-4 w-full rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={
                   selectedStatusIndex < 0 ||
@@ -318,19 +347,19 @@ export function M07PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Avançar estado candidato (simulação local)
-              </button>
-              {notice && (
-                <p
-                  aria-live="polite"
-                  className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
-                >
-                  {notice}
-                </p>
-              )}
+              </Button>
             </>
           ) : (
             <p className="mt-4 text-sm text-slate-600">
               Selecione um protocolo demonstrativo para abrir seu detalhe.
+            </p>
+          )}
+          {notice && (
+            <p
+              aria-live="polite"
+              className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+            >
+              {notice}
             </p>
           )}
         </aside>

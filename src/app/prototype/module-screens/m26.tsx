@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
@@ -26,9 +28,9 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
     });
   }, [module.records, query, statusFilter]);
   const selectedRecord = module.records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) setSelectedId(null);
+  }, [selectedId, selectedRecord]);
 
   return (
     <main className="space-y-6" aria-labelledby="m26-title">
@@ -97,7 +99,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Buscar exemplos
               </label>
-              <input
+              <TextInput
                 id="m26-search"
                 type="search"
                 value={query}
@@ -117,7 +119,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Filtrar etapa
               </label>
-              <select
+              <Select
                 id="m26-status-filter"
                 value={statusFilter}
                 onChange={(event) => {
@@ -132,7 +134,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {status}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
         </div>
@@ -143,7 +145,8 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
             tela
           </p>
           {(query || statusFilter !== "Todas as etapas") && (
-            <button
+            <Button
+              variant="custom"
               type="button"
               onClick={() => {
                 setQuery("");
@@ -153,7 +156,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
               className="rounded-md px-3 py-1.5 text-sm font-medium text-emerald-900 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             >
               Limpar filtros
-            </button>
+            </Button>
           )}
         </div>
 
@@ -190,7 +193,8 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
                       </td>
                     ))}
                     <td className="px-5 py-4">
-                      <button
+                      <Button
+                        variant="custom"
                         type="button"
                         aria-pressed={selectedId === record.id}
                         onClick={() =>
@@ -201,7 +205,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
                         className="rounded-md border border-emerald-800 px-3 py-1.5 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                       >
                         Ver exemplo
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -213,7 +217,8 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
             <p className="font-medium text-slate-800">
               Nenhum exemplo corresponde aos filtros.
             </p>
-            <button
+            <Button
+              variant="custom"
               type="button"
               onClick={() => {
                 setQuery("");
@@ -222,7 +227,7 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
               className="mt-2 rounded-md px-3 py-2 text-sm font-medium text-emerald-900 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             >
               Limpar filtros
-            </button>
+            </Button>
           </div>
         )}
       </section>
@@ -241,13 +246,14 @@ export function M26PrototypeScreen({ module }: { module: PrototypeModule }) {
                 A seleção é local e desaparece ao sair da página.
               </p>
             </div>
-            <button
+            <Button
+              variant="custom"
               type="button"
               onClick={() => setSelectedId(null)}
               className="rounded-md border border-slate-400 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             >
               Fechar detalhes
-            </button>
+            </Button>
           </div>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             {module.columns.map((column) => (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "../../../../../components/ui/button";
 
 type Department = {
   id: string;
@@ -389,13 +390,13 @@ export function DepartmentsCatalog({ unitId }: { unitId: string }) {
                     disabled={saving}
                   />
                 </label>
-                <button
-                  className="mt-6 min-h-11 rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white disabled:opacity-60"
+                <Button
+                  className="mt-6 font-medium"
                   type="submit"
                   disabled={saving || !name.trim()}
                 >
                   {saving ? "Salvando…" : "Cadastrar setor"}
-                </button>
+                </Button>
               </form>
             </section>
           ) : null}

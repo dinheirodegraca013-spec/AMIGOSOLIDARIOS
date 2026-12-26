@@ -19,7 +19,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
@@ -29,7 +29,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_EMAIL", "login@example.org");
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -64,12 +64,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_ID", undefined);
     vi.stubGlobal(
@@ -103,7 +103,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
@@ -113,7 +113,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_EMAIL", "login@example.org");
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
     const fetchMock = vi
@@ -132,7 +132,7 @@ describe("GET /api/ready", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://ephujmowttoqckmlizpm.supabase.co/auth/v1/health",
+      "https://ready-check.supabase.invalid/auth/v1/health",
       expect.objectContaining({
         method: "GET",
         headers: { apikey: publishableKey },
@@ -143,7 +143,7 @@ describe("GET /api/ready", () => {
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
-      "https://ephujmowttoqckmlizpm.supabase.co/rest/v1/__sigs_readiness_probe?select=id&limit=0",
+      "https://ready-check.supabase.invalid/rest/v1/__sigs_readiness_probe?select=id&limit=0",
       expect.objectContaining({
         method: "GET",
         headers: {
@@ -156,7 +156,7 @@ describe("GET /api/ready", () => {
     );
     expect(fetchMock).toHaveBeenNthCalledWith(
       3,
-      "https://ephujmowttoqckmlizpm.supabase.co/auth/v1/settings",
+      "https://ready-check.supabase.invalid/auth/v1/settings",
       expect.objectContaining({
         method: "GET",
         headers: { apikey: publishableKey },
@@ -189,12 +189,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_ID", undefined);
     vi.stubGlobal(
@@ -231,12 +231,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubEnv(
       "SIGS_DEV_AUTH_TEST_USER_ID",
@@ -270,7 +270,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
@@ -280,7 +280,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_EMAIL", "login@example.org");
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -305,7 +305,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
@@ -315,7 +315,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("SIGS_DEV_AUTH_TEST_USER_EMAIL", "login@example.org");
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -338,12 +338,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -373,12 +373,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -407,12 +407,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     vi.stubGlobal(
       "fetch",
@@ -438,12 +438,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_DEVELOPMENT_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
     const timeoutSignal = AbortSignal.abort(
       new DOMException("The operation timed out", "TimeoutError"),
@@ -459,7 +459,7 @@ describe("GET /api/ready", () => {
 
     expect(timeoutSpy).toHaveBeenCalledWith(8_000);
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://ephujmowttoqckmlizpm.supabase.co/auth/v1/health",
+      "https://ready-check.supabase.invalid/auth/v1/health",
       expect.objectContaining({ signal: timeoutSignal }),
     );
     expect(response.status).toBe(503);
@@ -483,7 +483,7 @@ describe("GET /api/ready", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_PRODUCTION_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
 
     const response = await GET();
@@ -536,12 +536,12 @@ describe("GET /api/ready", () => {
     vi.stubEnv("VERCEL_ENV", "");
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_URL",
-      "https://ephujmowttoqckmlizpm.supabase.co",
+      "https://ready-check.supabase.invalid",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SIGS_SUPABASE_PRODUCTION_HOST",
-      "ephujmowttoqckmlizpm.supabase.co",
+      "ready-check.supabase.invalid",
     );
 
     const response = await GET();

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type AvailabilityFilter = "all" | "available" | "maintenance" | "unavailable";
 
@@ -22,15 +24,78 @@ const filterOptions: ReadonlyArray<{
   { value: "unavailable", label: "Outros estados — exemplo" },
 ];
 
+type DraftInput = {
+  id: string;
+  label: string;
+  value: string;
+  setValue: (value: string) => void;
+  numeric?: boolean;
+};
+
 export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<AvailabilityFilter>("all");
   const [selectedId, setSelectedId] = useState(module.records[0]?.id ?? "");
   const [showFlow, setShowFlow] = useState(false);
+  const [draftIdentifier, setDraftIdentifier] = useState("");
+  const [draftMake, setDraftMake] = useState("Marca fictícia A");
+  const [draftModel, setDraftModel] = useState("Modelo demonstrativo");
+  const [draftYear, setDraftYear] = useState("2024");
+  const [draftCategory, setDraftCategory] = useState("Categoria exemplo A");
+  const [draftCapacity, setDraftCapacity] = useState("4");
+  const [draftOdometer, setDraftOdometer] = useState("1200");
+  const [draftAvailability, setDraftAvailability] = useState("Não calculada");
+  const [draftConservation, setDraftConservation] = useState("Não avaliado");
+  const [draftError, setDraftError] = useState("");
+  const [editingDraftId, setEditingDraftId] = useState<string | null>(null);
+  const [localDrafts, setLocalDrafts] = useState<PrototypeModule["records"]>(
+    [],
+  );
+  const draftInputs: DraftInput[] = [
+    {
+      id: "m18-draft-make",
+      label: "Marca fictícia",
+      value: draftMake,
+      setValue: setDraftMake,
+    },
+    {
+      id: "m18-draft-model",
+      label: "Modelo demonstrativo",
+      value: draftModel,
+      setValue: setDraftModel,
+    },
+    {
+      id: "m18-draft-year",
+      label: "Ano de exemplo",
+      value: draftYear,
+      setValue: setDraftYear,
+      numeric: true,
+    },
+    {
+      id: "m18-draft-category",
+      label: "Categoria candidata",
+      value: draftCategory,
+      setValue: setDraftCategory,
+    },
+    {
+      id: "m18-draft-capacity",
+      label: "Capacidade de exemplo",
+      value: draftCapacity,
+      setValue: setDraftCapacity,
+      numeric: true,
+    },
+    {
+      id: "m18-draft-odometer",
+      label: "Hodômetro fictício",
+      value: draftOdometer,
+      setValue: setDraftOdometer,
+      numeric: true,
+    },
+  ];
 
   const vehicles = useMemo(
     () =>
-      module.records.map((record) => ({
+      [...module.records, ...localDrafts].map((record) => ({
         ...record,
         vehicle: record.values.vehicle ?? "Veículo demonstrativo",
         category: record.values.category ?? "Categoria não definida",
@@ -38,8 +103,10 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
         conservation: record.values.conservation ?? "Não avaliado — exemplo",
         operation: record.values.operation ?? "Nenhuma operação ativa",
         odometer: record.values.odometer ?? "Sem leitura",
+        year: record.values.year,
+        capacity: record.values.capacity,
       })),
-    [module.records],
+    [localDrafts, module.records],
   );
 
   const visibleVehicles = useMemo(() => {
@@ -76,15 +143,83 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
     setFilter("all");
   }
 
+  function addLocalDraft(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalized = draftIdentifier.trim().toUpperCase();
+    if (!/^VEICULO-DEMO-[A-Z0-9]{2,8}$/.test(normalized)) {
+      setDraftError("Use um identificador sintético, como VEICULO-DEMO-03.");
+      return;
+    }
+    if (
+      [...module.records, ...localDrafts].some(
+        (record) =>
+          record.id !== editingDraftId &&
+          record.values.vehicle?.split(" · ")[0] === normalized,
+      )
+    ) {
+      setDraftError("Esse identificador de demonstração já está na lista.");
+      return;
+    }
+    const values = {
+      vehicle: `${normalized} · ${draftMake.trim()} ${draftModel.trim()}`,
+      make: draftMake.trim(),
+      model: draftModel.trim(),
+      category: `${draftCategory.trim()} — exemplo não homologado`,
+      availability: `${draftAvailability} — rascunho local`,
+      conservation: `${draftConservation} — rascunho local`,
+      operation: "Nenhuma operação",
+      odometer: `${draftOdometer || "Sem leitura"} — valor fictício`,
+      year: draftYear || "Não informado",
+      capacity: draftCapacity || "Não informada",
+    };
+    const id = editingDraftId ?? `M18-local-${localDrafts.length + 1}`;
+    setLocalDrafts((current) =>
+      editingDraftId
+        ? current.map((record) =>
+            record.id === editingDraftId ? { ...record, values } : record,
+          )
+        : [...current, { id, values }],
+    );
+    setSelectedId(id);
+    setDraftIdentifier("");
+    setDraftError("");
+    setEditingDraftId(null);
+  }
+
+  function editLocalDraft(id: string) {
+    const record = localDrafts.find((draft) => draft.id === id);
+    if (!record) return;
+    const [identifier] = (record.values.vehicle ?? "").split(" · ");
+    setDraftIdentifier(identifier ?? "");
+    setDraftMake(record.values.make ?? "");
+    setDraftModel(record.values.model ?? "");
+    setDraftCategory(
+      (record.values.category ?? "").replace(/ — exemplo não homologado$/, ""),
+    );
+    setDraftAvailability(
+      (record.values.availability ?? "").replace(/ — rascunho local$/, ""),
+    );
+    setDraftConservation(
+      (record.values.conservation ?? "").replace(/ — rascunho local$/, ""),
+    );
+    setDraftOdometer(
+      (record.values.odometer ?? "").replace(/ — valor fictício$/, ""),
+    );
+    setDraftYear(record.values.year ?? "");
+    setDraftCapacity(record.values.capacity ?? "");
+    setEditingDraftId(id);
+    setDraftError("");
+  }
+
   return (
     <section aria-labelledby="m18-prototype-title" className="space-y-6">
       <header>
         <p className="text-sm font-semibold text-emerald-800">
           {module.group} · {module.id}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold" id="m18-prototype-title">
+        <h1 className="mt-1 text-2xl font-semibold" id="m18-prototype-title">
           {module.name}
-        </h2>
+        </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           Explore estados de disponibilidade e conservação em veículos de
           demonstração. Critérios, transições e bloqueios permanecem candidatos
@@ -104,6 +239,144 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
         </p>
       </div>
 
+      <form
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+        onSubmit={addLocalDraft}
+        aria-labelledby="m18-draft-heading"
+      >
+        <h2 id="m18-draft-heading" className="font-semibold">
+          Rascunho de veículo fictício
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-slate-600">
+          Só adiciona um exemplo temporário a esta tela. Não salva, não reserva
+          e não representa cadastro ou disponibilidade institucional.
+        </p>
+        <p className="mt-1 text-xs text-slate-500">
+          Seguro, licenciamento e documentação não são coletados; permanecem
+          pendentes de definição e homologação.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label
+              htmlFor="m18-draft-identifier"
+              className="mb-1 block text-sm font-medium text-slate-800"
+            >
+              Identificador sintético obrigatório
+            </label>
+            <TextInput
+              id="m18-draft-identifier"
+              value={draftIdentifier}
+              onChange={(event) => {
+                setDraftIdentifier(event.target.value);
+                setDraftError("");
+              }}
+              aria-invalid={draftError ? true : undefined}
+              aria-describedby={
+                draftError ? "m18-draft-error" : "m18-draft-help"
+              }
+              autoComplete="off"
+              placeholder="VEICULO-DEMO-03"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+            />
+            <p id="m18-draft-help" className="mt-1 text-xs text-slate-500">
+              Formato aceito: VEICULO-DEMO- seguido de 2 a 8 letras ou números.
+            </p>
+          </div>
+          {draftInputs.map(({ id, label, value, setValue, numeric }) => (
+            <div key={id}>
+              <label
+                htmlFor={id}
+                className="mb-1 block text-sm font-medium text-slate-800"
+              >
+                {label}
+              </label>
+              <TextInput
+                id={id}
+                value={value as string}
+                onChange={(event) => setValue(event.target.value)}
+                inputMode={numeric ? "numeric" : undefined}
+                autoComplete="off"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+              />
+            </div>
+          ))}
+          <div>
+            <label
+              htmlFor="m18-draft-availability"
+              className="mb-1 block text-sm font-medium text-slate-800"
+            >
+              Estado ilustrativo
+            </label>
+            <Select
+              id="m18-draft-availability"
+              value={draftAvailability}
+              onChange={(event) => setDraftAvailability(event.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            >
+              <option>Não calculada</option>
+              <option>Exemplo: disponível</option>
+              <option>Exemplo: em manutenção</option>
+              <option>Exemplo: indisponível</option>
+            </Select>
+          </div>
+          <div>
+            <label
+              htmlFor="m18-draft-conservation"
+              className="mb-1 block text-sm font-medium text-slate-800"
+            >
+              Conservação ilustrativa
+            </label>
+            <Select
+              id="m18-draft-conservation"
+              value={draftConservation}
+              onChange={(event) => setDraftConservation(event.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            >
+              <option>Não avaliado</option>
+              <option>Exemplo: requer vistoria</option>
+              <option>Exemplo: requer manutenção</option>
+            </Select>
+          </div>
+        </div>
+        <Button
+          variant="custom"
+          type="submit"
+          className="mt-4 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+        >
+          {editingDraftId ? "Salvar edição local" : "Adicionar exemplo local"}
+        </Button>
+        {editingDraftId && (
+          <Button
+            variant="custom"
+            type="button"
+            onClick={() => {
+              setEditingDraftId(null);
+              setDraftIdentifier("");
+              setDraftMake("Marca fictícia A");
+              setDraftModel("Modelo demonstrativo");
+              setDraftYear("2024");
+              setDraftCategory("Categoria exemplo A");
+              setDraftCapacity("4");
+              setDraftOdometer("1200");
+              setDraftAvailability("Não calculada");
+              setDraftConservation("Não avaliado");
+              setDraftError("");
+            }}
+          >
+            Cancelar edição
+          </Button>
+        )}
+        {draftError && (
+          <p
+            id="m18-draft-error"
+            role="alert"
+            className="mt-3 text-sm text-red-800"
+          >
+            {draftError}
+          </p>
+        )}
+      </form>
+
       <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
         <div>
           <label
@@ -112,8 +385,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Filtrar disponibilidade
           </label>
-          <select
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+          <Select
+            className="w-full text-sm"
             id="m18-availability-filter"
             onChange={(event) =>
               setFilter(event.target.value as AvailabilityFilter)
@@ -125,7 +398,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label
@@ -134,9 +407,9 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Pesquisar veículos fictícios
           </label>
-          <input
+          <TextInput
             autoComplete="off"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
+            className="w-full text-sm"
             id="m18-vehicle-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Ex.: manutenção ou vistoria"
@@ -144,13 +417,14 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             value={query}
           />
         </div>
-        <button
+        <Button
+          variant="custom"
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
           onClick={clearFilters}
           type="button"
         >
           Limpar filtros
-        </button>
+        </Button>
       </div>
 
       <section aria-labelledby="m18-demo-summary" className="space-y-3">
@@ -179,7 +453,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               ],
             ] as const
           ).map(([value, label, count]) => (
-            <button
+            <Button
+              variant="custom"
               aria-pressed={filter === value}
               className={`rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${filter === value ? "border-emerald-700 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-400"}`}
               key={value}
@@ -191,10 +466,10 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {count}
               </span>
               <span className="sr-only">Filtrar exemplos por {label}</span>
-            </button>
+            </Button>
           ))}
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-600">
           Contagens dos registros fictícios deste protótipo; não representam a
           frota institucional.
         </p>
@@ -213,7 +488,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             const isSelected = vehicle.id === selectedId;
             return (
               <li key={vehicle.id}>
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={isSelected}
                   className={`h-full w-full rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 ${isSelected ? "border-emerald-700 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-400"}`}
                   onClick={() => setSelectedId(vehicle.id)}
@@ -225,6 +501,15 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <span className="mt-2 block font-semibold text-slate-900">
                     {vehicle.vehicle}
                   </span>
+                  {localDrafts.some((draft) => draft.id === vehicle.id) && (
+                    <Button
+                      variant="custom"
+                      type="button"
+                      onClick={() => editLocalDraft(vehicle.id)}
+                    >
+                      Editar rascunho local
+                    </Button>
+                  )}
                   <span className="mt-3 block text-sm text-slate-700">
                     Disponibilidade: {vehicle.availability}
                   </span>
@@ -239,7 +524,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
                       ? "Selecionado para visualizar detalhes"
                       : "Selecionar para visualizar detalhes"}
                   </span>
-                </button>
+                </Button>
               </li>
             );
           })}
@@ -266,6 +551,28 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               <dd className="mt-1 font-medium">{selectedVehicle.operation}</dd>
             </div>
             <div>
+              <dt className="text-slate-500">Categoria</dt>
+              <dd className="mt-1 font-medium">{selectedVehicle.category}</dd>
+            </div>
+            {selectedVehicle.year && (
+              <div>
+                <dt className="text-slate-500">Ano de exemplo</dt>
+                <dd className="mt-1 font-medium">{selectedVehicle.year}</dd>
+              </div>
+            )}
+            {selectedVehicle.capacity && (
+              <div>
+                <dt className="text-slate-500">Capacidade de exemplo</dt>
+                <dd className="mt-1 font-medium">{selectedVehicle.capacity}</dd>
+              </div>
+            )}
+            <div>
+              <dt className="text-slate-500">Disponibilidade ilustrativa</dt>
+              <dd className="mt-1 font-medium">
+                {selectedVehicle.availability}
+              </dd>
+            </div>
+            <div>
               <dt className="text-slate-500">Estado de conservação</dt>
               <dd className="mt-1 font-medium">
                 {selectedVehicle.conservation}
@@ -289,7 +596,8 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
               Rotas e GPS não fazem parte desta demonstração.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             aria-expanded={showFlow}
             aria-controls="m18-proposed-flow"
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"
@@ -297,7 +605,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {showFlow ? "Ocultar etapas" : "Ver etapas propostas"}
-          </button>
+          </Button>
         </div>
         <ol
           className="mt-4 space-y-3"
@@ -321,7 +629,7 @@ export function M18PrototypeScreen({ module }: { module: PrototypeModule }) {
         </ol>
       </div>
 
-      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <p className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         Nenhum dado operacional é consultado ou gravado. Disponibilidade,
         conservação, motoristas, reservas, checklists, rotas, abastecimento e
         manutenção aguardam definição e homologação institucional.

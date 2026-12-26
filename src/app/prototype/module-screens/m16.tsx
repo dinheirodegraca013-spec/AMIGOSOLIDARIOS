@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type M16View = "teams" | "assignments" | "occurrences" | "gates";
 
@@ -17,6 +19,17 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [teamDraft, setTeamDraft] = useState({
+    team: "Equipe fictícia A",
+    member: "Integrante fictício A",
+    role: "Papel candidato A",
+    shift: "Turno candidato A",
+    qualification: "Habilitação candidata A",
+    unit: "Unidade fictícia A",
+    availability: "Disponibilidade candidata A",
+    assignment: "Designação candidata A",
+  });
+  const [showTeamDraft, setShowTeamDraft] = useState(false);
 
   const records = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -29,9 +42,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
   }, [module.records, query]);
 
   const selectedRecord = records.find(({ id }) => id === selectedId);
-  if (selectedId !== null && !selectedRecord) {
-    setSelectedId(null);
-  }
+  useEffect(() => {
+    if (selectedId !== null && !selectedRecord) setSelectedId(null);
+  }, [selectedId, selectedRecord]);
 
   return (
     <section className="space-y-6" aria-labelledby="m16-title">
@@ -76,7 +89,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
 
       <nav className="flex flex-wrap gap-2" aria-label="Seções do módulo M16">
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             key={item.id}
             type="button"
             aria-pressed={view === item.id}
@@ -92,7 +106,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }`}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -103,6 +117,144 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {notice}
         </p>
+      )}
+
+      {view === "teams" && (
+        <section
+          aria-labelledby="m16-team-draft-title"
+          className="rounded-xl border border-slate-200 bg-white p-5"
+        >
+          <div>
+            <h2 id="m16-team-draft-title" className="font-semibold">
+              Rascunho local de equipe
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Campos e opções são exemplos candidatos, sem regras de aceite.
+              Nada será validado, designado ou salvo.
+            </p>
+          </div>
+          <form
+            className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setShowTeamDraft(true);
+              setNotice("Prévia local criada. Nenhuma equipe foi cadastrada.");
+            }}
+          >
+            {(
+              [
+                ["team", "Equipe", ["Equipe fictícia A", "Equipe fictícia B"]],
+                [
+                  "member",
+                  "Integrante",
+                  ["Integrante fictício A", "Integrante fictício B"],
+                ],
+                ["role", "Papel", ["Papel candidato A", "Papel candidato B"]],
+                ["shift", "Turno", ["Turno candidato A", "Turno candidato B"]],
+                [
+                  "qualification",
+                  "Habilitação",
+                  ["Habilitação candidata A", "Habilitação candidata B"],
+                ],
+                [
+                  "unit",
+                  "Unidade",
+                  ["Unidade fictícia A", "Unidade fictícia B"],
+                ],
+                [
+                  "availability",
+                  "Disponibilidade",
+                  [
+                    "Disponibilidade candidata A",
+                    "Disponibilidade candidata B",
+                  ],
+                ],
+                [
+                  "assignment",
+                  "Designação",
+                  ["Designação candidata A", "Designação candidata B"],
+                ],
+              ] as const
+            ).map(([field, label, options]) => (
+              <div key={field}>
+                <label
+                  className="mb-1 block text-sm font-medium text-slate-800"
+                  htmlFor={`m16-draft-${field}`}
+                >
+                  {label} · candidata
+                </label>
+                <Select
+                  className="w-full text-sm"
+                  id={`m16-draft-${field}`}
+                  value={teamDraft[field]}
+                  onChange={(event) => {
+                    setTeamDraft((current) => ({
+                      ...current,
+                      [field]: event.target.value,
+                    }));
+                    setShowTeamDraft(false);
+                    setNotice("");
+                  }}
+                >
+                  {options.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            ))}
+            <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-3">
+              <Button
+                variant="custom"
+                className="min-h-10 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                type="submit"
+              >
+                Pré-visualizar rascunho
+              </Button>
+              <Button
+                variant="custom"
+                className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                onClick={() => {
+                  setShowTeamDraft(false);
+                  setNotice("");
+                }}
+                type="button"
+              >
+                Limpar prévia
+              </Button>
+            </div>
+          </form>
+          {showTeamDraft && (
+            <dl
+              className="mt-4 grid gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 sm:grid-cols-2 lg:grid-cols-4"
+              aria-label="Prévia local de equipe sintética"
+            >
+              {Object.entries(teamDraft).map(([field, value]) => (
+                <div key={field}>
+                  <dt className="text-xs font-semibold uppercase text-slate-600">
+                    {field === "team"
+                      ? "Equipe"
+                      : field === "member"
+                        ? "Integrante"
+                        : field === "role"
+                          ? "Papel"
+                          : field === "shift"
+                            ? "Turno"
+                            : field === "qualification"
+                              ? "Habilitação"
+                              : field === "unit"
+                                ? "Unidade"
+                                : field === "availability"
+                                  ? "Disponibilidade"
+                                  : "Designação"}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-900">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
       )}
 
       {view === "teams" || view === "assignments" ? (
@@ -122,9 +274,9 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
               <label className="sr-only" htmlFor="m16-example-filter">
                 Filtrar equipes e atividades de exemplo
               </label>
-              <input
+              <TextInput
                 id="m16-example-filter"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full text-sm"
                 type="search"
                 value={query}
                 onChange={(event) => {
@@ -148,7 +300,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                 placeholder="Filtrar exemplos"
               />
               {query && (
-                <button
+                <Button
+                  variant="custom"
                   className="mt-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
                   onClick={() => {
                     setQuery("");
@@ -157,7 +310,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   Limpar busca
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -197,7 +350,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                         </td>
                       ))}
                       <td className="px-4 py-3 align-top">
-                        <button
+                        <Button
+                          variant="custom"
                           type="button"
                           className="rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                           aria-expanded={expanded}
@@ -214,7 +368,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
                           }
                         >
                           {expanded ? "Fechar" : "Ver exemplo"}
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   );
@@ -249,7 +403,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             atividade precisam ser definidos antes de qualquer registro real.
             Esta demonstração não oferece formulário de ocorrência.
           </p>
-          <button
+          <Button
+            variant="custom"
             type="button"
             className="mt-4 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700"
             onClick={() =>
@@ -259,7 +414,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }
           >
             Ver aviso do fluxo
-          </button>
+          </Button>
         </article>
       ) : (
         <article className="rounded-xl border border-slate-200 bg-white p-5">
@@ -293,7 +448,8 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
               </div>
             ))}
           </dl>
-          <button
+          <Button
+            variant="custom"
             type="button"
             className="mt-4 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-medium text-emerald-900"
             onClick={() =>
@@ -303,7 +459,7 @@ export function M16PrototypeScreen({ module }: { module: PrototypeModule }) {
             }
           >
             Confirmar visualização
-          </button>
+          </Button>
         </aside>
       )}
 

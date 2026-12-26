@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { TextInput } from "../../../components/ui/fields";
 
 export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [activeScreen, setActiveScreen] = useState(
@@ -100,7 +102,8 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">Áreas demonstrativas</legend>
           {module.screens.map((screen) => (
-            <button
+            <Button
+              variant="custom"
               aria-pressed={currentScreen === screen}
               className={`rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${
                 currentScreen === screen
@@ -115,7 +118,7 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               {screen}
-            </button>
+            </Button>
           ))}
         </fieldset>
 
@@ -127,7 +130,7 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
             >
               Filtrar áreas demonstrativas
             </label>
-            <input
+            <TextInput
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               id="m28-demo-filter"
               type="search"
@@ -151,7 +154,8 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             {visibleRecords.length} áreas demonstrativas visíveis
           </p>
-          <button
+          <Button
+            variant="custom"
             className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!query && currentScreen === module.screens[0]}
             onClick={() => {
@@ -162,7 +166,7 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             Limpar filtros
-          </button>
+          </Button>
         </div>
 
         <section
@@ -184,9 +188,11 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
               <p className="mt-1 text-sm text-slate-700">
                 {record.values.status}
               </p>
-              <button
+              <Button
+                variant="custom"
                 aria-expanded={expandedRecordId === record.id}
                 aria-controls={`m28-details-${record.id}`}
+                aria-label={`${expandedRecordId === record.id ? "Ocultar" : "Ver"} controles de ${record.values.type}`}
                 className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 onClick={() =>
                   setExpandedRecordId((current) =>
@@ -198,7 +204,7 @@ export function M28PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {expandedRecordId === record.id
                   ? "Ocultar controles"
                   : "Ver controles deste exemplo"}
-              </button>
+              </Button>
               <dl
                 hidden={expandedRecordId !== record.id}
                 className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm"

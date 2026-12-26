@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 type DemoEvent = {
   id: string;
@@ -156,18 +158,20 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               espaços, equipes ou recursos institucionais.
             </p>
           </div>
-          <button
+          <Button
+            variant="custom"
             className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             onClick={addSyntheticDraft}
             type="button"
           >
             Adicionar exemplo fictício
-          </button>
+          </Button>
         </div>
 
         <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant="custom"
               aria-label="Mês anterior"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
               disabled={monthOffset <= -12}
@@ -175,14 +179,15 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               ←
-            </button>
+            </Button>
             <h3
               aria-live="polite"
               className="min-w-40 text-center font-semibold capitalize"
             >
               {monthLabel}
             </h3>
-            <button
+            <Button
+              variant="custom"
               aria-label="Próximo mês"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
               disabled={monthOffset >= 12}
@@ -190,7 +195,7 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               type="button"
             >
               →
-            </button>
+            </Button>
           </div>
 
           <div className="flex flex-wrap items-end gap-3">
@@ -201,8 +206,9 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               >
                 Filtrar etapa demonstrativa
               </label>
-              <select
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
+              <Select
+                className="w-auto text-sm focus-visible:ring-emerald-800"
+                fieldSize="small"
                 id="m24-stage-filter"
                 onChange={(event) => {
                   const nextStage = event.target.value;
@@ -223,10 +229,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {stage}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             {(stageFilter !== "all" || selectedDate) && (
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
                 onClick={() => {
                   setStageFilter("all");
@@ -236,12 +243,13 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar filtros
-              </button>
+              </Button>
             )}
             <fieldset className="flex rounded-lg border border-slate-300 p-1">
               <legend className="sr-only">Modo de visualização</legend>
               {(["calendar", "list"] as const).map((view) => (
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={mode === view}
                   className={`rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800 ${mode === view ? "bg-emerald-800 text-white" : "text-slate-700 hover:bg-slate-100"}`}
                   key={view}
@@ -249,7 +257,7 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                   type="button"
                 >
                   {view === "calendar" ? "Calendário" : "Lista"}
-                </button>
+                </Button>
               ))}
             </fieldset>
           </div>
@@ -284,8 +292,9 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                 return (
                   <li className="min-h-24 min-w-0" key={key}>
                     {day ? (
-                      <button
-                        aria-label={`${day} de ${monthLabel}, ${dayEvents.length} exemplo(s) fictício(s)`}
+                      <Button
+                        variant="custom"
+                        aria-label={`${day} de ${monthLabel}, ${dayEvents.length} ${dayEvents.length === 1 ? "exemplo fictício" : "exemplos fictícios"}`}
                         aria-pressed={activeDay}
                         className={`h-full min-h-24 w-full rounded-lg border p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800 ${activeDay ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                         onClick={() => {
@@ -310,7 +319,7 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                             </span>
                           )}
                         </span>
-                      </button>
+                      </Button>
                     ) : (
                       <span
                         aria-hidden="true"
@@ -322,8 +331,11 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
               })}
             </ol>
             <p aria-live="polite" className="mt-3 text-sm text-slate-600">
-              {filteredEvents.length} exemplo(s) fictício(s) visíveis em{" "}
-              {monthLabel}
+              {filteredEvents.length}{" "}
+              {filteredEvents.length === 1
+                ? "exemplo fictício visível"
+                : "exemplos fictícios visíveis"}{" "}
+              em {monthLabel}
               {selectedDate ? " na data selecionada" : ""}.
             </p>
           </div>
@@ -331,7 +343,8 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
           <div className="mt-5 space-y-3">
             {filteredEvents.length ? (
               filteredEvents.map((event) => (
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={selectedEvent?.id === event.id}
                   className={`w-full rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800 ${selectedEvent?.id === event.id ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                   key={event.id}
@@ -350,7 +363,7 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <span className="mt-1 block text-xs text-slate-500">
                     {event.status}
                   </span>
-                </button>
+                </Button>
               ))
             ) : (
               <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600">
@@ -375,13 +388,14 @@ export function M24PrototypeScreen({ module }: { module: PrototypeModule }) {
                 Somente visualização; nenhum evento foi agendado.
               </p>
             </div>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
               onClick={() => setSelectedEvent(null)}
               type="button"
             >
               Fechar detalhes
-            </button>
+            </Button>
           </div>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[

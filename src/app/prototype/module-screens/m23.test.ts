@@ -31,6 +31,17 @@ function clickButton(label: string) {
 }
 
 describe("protótipo M23 — cursos demonstrativos", () => {
+  it("preserva ids, rótulos e tipos dos filtros compartilhados", () => {
+    expect(container.querySelector<HTMLInputElement>("#m23-search")?.type).toBe(
+      "search",
+    );
+    expect(
+      container.querySelector<HTMLSelectElement>("#m23-area"),
+    ).not.toBeNull();
+    expect(container.querySelector('label[for="m23-search"]')).not.toBeNull();
+    expect(container.querySelector('label[for="m23-area"]')).not.toBeNull();
+  });
+
   it("expõe abas acessíveis e navega por teclado entre elas", () => {
     const tablist = container.querySelector('[role="tablist"]');
     const catalogTab = container.querySelector<HTMLButtonElement>(
@@ -114,7 +125,7 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       search.dispatchEvent(new Event("input", { bubbles: true }));
     });
 
-    expect(container.textContent).toContain("1 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain("1 exemplo de catálogo visível");
     expect(container.textContent).toContain(
       "Preparação profissional — exemplo fictício",
     );
@@ -125,6 +136,12 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     clickButton("Revisar proposta");
     expect(container.textContent).toContain("Revisão da proposta:");
     expect(container.textContent).toContain("não cria ou publica um curso");
+    const proposalButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Fechar detalhes",
+    );
+    expect(proposalButton?.getAttribute("aria-label")).toBe(
+      "Fechar detalhes de Preparação profissional — exemplo fictício",
+    );
   });
 
   it("oferece limpar a pesquisa e restaura os exemplos do catálogo", () => {
@@ -139,7 +156,7 @@ describe("protótipo M23 — cursos demonstrativos", () => {
       setValue?.call(search, "Preparação profissional");
       search.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    expect(container.textContent).toContain("1 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain("1 exemplo de catálogo visível");
 
     clickButton("Limpar pesquisa");
 
@@ -200,5 +217,24 @@ describe("protótipo M23 — cursos demonstrativos", () => {
     clickButton("Catálogo demonstrativo");
 
     expect(container.textContent).not.toContain("Revisão da proposta:");
+  });
+
+  it("anuncia corretamente o estado sem resultados", () => {
+    const search = container.querySelector<HTMLInputElement>("#m23-search");
+    if (!search) throw new Error("Pesquisa do catálogo não encontrada");
+
+    act(() => {
+      const setValue = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setValue?.call(search, "curso inexistente");
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    expect(container.textContent).toContain("0 exemplos de catálogo visíveis");
+    expect(container.textContent).toContain(
+      "Nenhum exemplo corresponde à pesquisa",
+    );
   });
 });

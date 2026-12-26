@@ -115,4 +115,74 @@ describe("protótipo M01 — ciclo de vínculo da unidade", () => {
     expect(container.textContent).toContain("Novo vínculo — simulação local");
     expect(container.textContent).toContain("nenhum registro institucional");
   });
+
+  it("validates synthetic unit code and duplicate before local draft creation", () => {
+    const openFormButton = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Nova unidade demonstrativa",
+    );
+    expect(openFormButton?.hasAttribute("aria-controls")).toBe(false);
+    clickButton("Nova unidade demonstrativa");
+    expect(openFormButton?.getAttribute("aria-controls")).toBe("m01-unit-form");
+    expect(document.getElementById("m01-unit-form")).not.toBeNull();
+    const setInput = (input: HTMLInputElement, value: string) => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      setter?.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const name = container.querySelector<HTMLInputElement>("#m01-unit-name");
+    const code = container.querySelector<HTMLInputElement>("#m01-unit-code");
+    const form = container.querySelector<HTMLFormElement>("#m01-unit-form");
+    if (!name || !code || !form) throw new Error("Unit form missing");
+    expect(
+      container.querySelector('label[for="m01-unit-name"]')?.textContent,
+    ).toContain("Nome da unidade");
+    expect(name.className).toContain("focus-visible:ring-2");
+    expect(code.className).toContain("focus-visible:ring-2");
+    expect(name.required).toBe(true);
+    expect(code.pattern).toBe("DEMO-[A-Z0-9-]{2,12}");
+    act(() => {
+      setInput(name, "Unidade sintética");
+      setInput(code, "código inválido");
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "formato DEMO-NORTE-01",
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(3);
+
+    act(() => {
+      setInput(code, "DEMO-NORTE-01");
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.textContent).toContain("Unidade sintética");
+    expect(container.textContent).toContain("não cadastrado");
+
+    clickButton("Nova unidade demonstrativa");
+    const duplicateName =
+      container.querySelector<HTMLInputElement>("#m01-unit-name");
+    const duplicateCode =
+      container.querySelector<HTMLInputElement>("#m01-unit-code");
+    const duplicateForm =
+      container.querySelector<HTMLFormElement>("#m01-unit-form");
+    if (!duplicateName || !duplicateCode || !duplicateForm)
+      throw new Error("Unit form missing");
+    act(() => {
+      setInput(duplicateName, "Outra unidade");
+      setInput(duplicateCode, "DEMO-NORTE-01");
+      duplicateForm.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "já existe",
+    );
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(4);
+  });
 });

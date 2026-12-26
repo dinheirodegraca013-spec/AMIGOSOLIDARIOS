@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 type View = "painel" | "escala" | "deslocamentos" | "abastecimento";
 
@@ -26,6 +28,18 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [step, setStep] = useState(0);
   const [message, setMessage] = useState("");
   const [selectedRecordId, setSelectedRecordId] = useState<string | null>(null);
+  const [draftReference, setDraftReference] = useState("");
+  const [draftDriver, setDraftDriver] = useState("MOTORISTA-DEMO-01");
+  const [draftVehicle, setDraftVehicle] = useState("VEICULO-DEMO-01");
+  const [draftOrigin, setDraftOrigin] = useState("Unidade fictícia A");
+  const [draftDestination, setDraftDestination] = useState(
+    "Local demonstrativo A",
+  );
+  const [draftPurpose, setDraftPurpose] = useState(
+    "Finalidade não homologada A",
+  );
+  const [draftError, setDraftError] = useState("");
+  const [draftPreview, setDraftPreview] = useState(false);
 
   const records = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("pt-BR");
@@ -55,6 +69,19 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
     setMessage(
       `${action}: somente demonstração local. Nenhuma viagem, abastecimento ou operação real foi registrada.`,
     );
+  }
+
+  function previewTrip(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const reference = draftReference.trim().toUpperCase();
+    if (!/^ATIVIDADE-DEMO-[A-Z0-9]{2,8}$/.test(reference)) {
+      setDraftError("Use uma referência sintética, como ATIVIDADE-DEMO-03.");
+      setDraftPreview(false);
+      return;
+    }
+    setDraftReference(reference);
+    setDraftError("");
+    setDraftPreview(true);
   }
 
   const columns = module.columns;
@@ -120,7 +147,8 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="flex flex-wrap gap-2"
       >
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             aria-pressed={view === item.id}
             className={`rounded-lg border px-4 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${view === item.id ? "border-emerald-800 bg-emerald-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
             key={item.id}
@@ -131,7 +159,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -143,6 +171,181 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
         >
           {message}
         </p>
+      )}
+
+      {view === "deslocamentos" && (
+        <section
+          aria-labelledby="m17-draft-title"
+          className="rounded-2xl border border-slate-200 bg-white p-5"
+        >
+          <h2 id="m17-draft-title" className="font-semibold">
+            Prévia local de deslocamento
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Rascunho sintético: não agenda, despacha, registra viagem, consulta
+            GPS nem persiste dados.
+          </p>
+          <form
+            className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            onSubmit={previewTrip}
+          >
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-reference"
+            >
+              Referência sintética
+              <TextInput
+                id="m17-draft-reference"
+                value={draftReference}
+                onChange={(event) => {
+                  setDraftReference(event.target.value);
+                  setDraftError("");
+                }}
+                aria-invalid={draftError ? true : undefined}
+                aria-describedby={
+                  draftError ? "m17-draft-error" : "m17-draft-help"
+                }
+                autoComplete="off"
+                placeholder="ATIVIDADE-DEMO-03"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              />
+              <span
+                id="m17-draft-help"
+                className="mt-1 block text-xs font-normal text-slate-500"
+              >
+                Motorista e veículo: referências DEMO fixas. Origem/destino:
+                locais fictícios.
+              </span>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-driver"
+            >
+              Motorista
+              <Select
+                id="m17-draft-driver"
+                className="mt-1 w-full"
+                value={draftDriver}
+                onChange={(event) => setDraftDriver(event.target.value)}
+              >
+                <option>MOTORISTA-DEMO-01</option>
+                <option>MOTORISTA-DEMO-02</option>
+              </Select>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-vehicle"
+            >
+              Veículo
+              <Select
+                id="m17-draft-vehicle"
+                className="mt-1 w-full"
+                value={draftVehicle}
+                onChange={(event) => setDraftVehicle(event.target.value)}
+              >
+                <option>VEICULO-DEMO-01</option>
+                <option>VEICULO-DEMO-02</option>
+              </Select>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-origin"
+            >
+              Origem fictícia
+              <Select
+                id="m17-draft-origin"
+                className="mt-1 w-full"
+                value={draftOrigin}
+                onChange={(event) => setDraftOrigin(event.target.value)}
+              >
+                <option>Unidade fictícia A</option>
+                <option>Unidade fictícia B</option>
+              </Select>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-destination"
+            >
+              Destino fictício
+              <Select
+                id="m17-draft-destination"
+                className="mt-1 w-full"
+                value={draftDestination}
+                onChange={(event) => setDraftDestination(event.target.value)}
+              >
+                <option>Local demonstrativo A</option>
+                <option>Local demonstrativo B</option>
+              </Select>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-purpose"
+            >
+              Finalidade candidata
+              <Select
+                id="m17-draft-purpose"
+                className="mt-1 w-full"
+                value={draftPurpose}
+                onChange={(event) => setDraftPurpose(event.target.value)}
+              >
+                <option>Finalidade não homologada A</option>
+                <option>Finalidade não homologada B</option>
+              </Select>
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-schedule"
+            >
+              Horários ilustrativos
+              <TextInput
+                id="m17-draft-schedule"
+                className="mt-1 w-full"
+                value="Saída 08:00 · chegada 08:25 · retorno 09:10 (exemplo)"
+                readOnly
+              />
+            </label>
+            <label
+              className="text-sm font-medium text-slate-700"
+              htmlFor="m17-draft-odometer"
+            >
+              Odômetro fictício
+              <TextInput
+                id="m17-draft-odometer"
+                className="mt-1 w-full"
+                value="100 → 108 km (exemplo)"
+                readOnly
+              />
+            </label>
+            <div className="flex items-end">
+              <Button
+                variant="custom"
+                type="submit"
+                className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white"
+              >
+                Pré-visualizar rascunho
+              </Button>
+            </div>
+          </form>
+          {draftError && (
+            <p
+              id="m17-draft-error"
+              role="alert"
+              className="mt-3 text-sm text-red-800"
+            >
+              {draftError}
+            </p>
+          )}
+          {draftPreview && (
+            <p
+              role="status"
+              className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950"
+            >
+              Prévia de {draftReference}: {draftDriver}, {draftVehicle}, de{" "}
+              {draftOrigin} para {draftDestination}; {draftPurpose}. Sem viagem
+              real ou operação registrada.
+            </p>
+          )}
+        </section>
       )}
 
       {view === "painel" && (
@@ -173,7 +376,8 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
               ))}
             </ol>
             <div className="mt-4 flex flex-wrap gap-2">
-              <button
+              <Button
+                variant="custom"
                 className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={step === demoSteps.length - 1}
                 onClick={() =>
@@ -184,14 +388,15 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Avançar demonstração
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="custom"
                 className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
                 onClick={() => setStep(0)}
                 type="button"
               >
                 Reiniciar
-              </button>
+              </Button>
             </div>
           </article>
           <aside className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -205,13 +410,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                 Minimização de dados e retenção de registros operacionais.
               </li>
             </ul>
-            <button
+            <Button
+              variant="custom"
               className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               onClick={() => announceDemo("Consulta de bloqueios")}
               type="button"
             >
               Revisar bloqueios
-            </button>
+            </Button>
           </aside>
         </div>
       )}
@@ -231,10 +437,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <label className="text-sm font-medium text-slate-700">
+              <label
+                className="text-sm font-medium text-slate-700"
+                htmlFor="m17-record-search"
+              >
                 <span className="sr-only">Pesquisar exemplos</span>
-                <input
-                  className="w-56 rounded-lg border border-slate-300 px-3 py-2"
+                <TextInput
+                  id="m17-record-search"
+                  className="w-full max-w-56"
                   onChange={(event) => {
                     setSearch(event.target.value);
                     setSelectedRecordId(null);
@@ -244,10 +454,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                   value={search}
                 />
               </label>
-              <label className="text-sm font-medium text-slate-700">
+              <label
+                className="text-sm font-medium text-slate-700"
+                htmlFor="m17-status-filter"
+              >
                 <span className="sr-only">Filtrar exemplos</span>
-                <select
-                  className="rounded-lg border border-slate-300 px-3 py-2"
+                <Select
+                  id="m17-status-filter"
+                  className=""
                   onChange={(event) => {
                     setStatusFilter(event.target.value);
                     setSelectedRecordId(null);
@@ -257,7 +471,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                   <option value="todos">Todos os exemplos</option>
                   <option value="com-exemplo">Com dados demonstrativos</option>
                   <option value="sem-horarios">Sem horário ou leitura</option>
-                </select>
+                </Select>
               </label>
             </div>
           </div>
@@ -265,13 +479,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
             <div className="m-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               Conferência visual somente. Não há valores, comprovantes ou
               lançamentos reais nesta demonstração.
-              <button
+              <Button
+                variant="custom"
                 className="ml-3 underline underline-offset-2"
                 onClick={() => announceDemo("Conferência de abastecimento")}
                 type="button"
               >
                 Exibir aviso
-              </button>
+              </Button>
             </div>
           )}
           <div className="overflow-x-auto">
@@ -304,7 +519,8 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                       </td>
                     ))}
                     <td className="px-5 py-4">
-                      <button
+                      <Button
+                        variant="custom"
                         aria-controls="m17-record-detail"
                         aria-expanded={selectedRecordId === record.id}
                         className="rounded-md text-sm font-medium text-emerald-800 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
@@ -319,7 +535,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                         {selectedRecordId === record.id
                           ? "Fechar detalhes"
                           : "Ver detalhes"}
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -332,7 +548,8 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                       <span className="block">
                         Nenhum exemplo corresponde aos filtros.
                       </span>
-                      <button
+                      <Button
+                        variant="custom"
                         className="mt-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                         onClick={() => {
                           setSearch("");
@@ -343,7 +560,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                         type="button"
                       >
                         Limpar filtros
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 )}
@@ -369,13 +586,14 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
                     de viagem ou abastecimento.
                   </p>
                 </div>
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                   onClick={() => setSelectedRecordId(null)}
                   type="button"
                 >
                   Fechar
-                </button>
+                </Button>
               </div>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {columns.map((column) => (
@@ -398,7 +616,8 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
             <p aria-live="polite" className="text-xs text-slate-500">
               {records.length} exemplos visíveis · dados apenas demonstrativos
             </p>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               onClick={() =>
                 announceDemo(
@@ -412,7 +631,7 @@ export function M17PrototypeScreen({ module }: { module: PrototypeModule }) {
               {view === "abastecimento"
                 ? "Novo abastecimento (desativado)"
                 : "Novo deslocamento (desativado)"}
-            </button>
+            </Button>
           </div>
         </section>
       )}

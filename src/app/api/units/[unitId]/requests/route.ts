@@ -14,13 +14,90 @@ import {
 
 export async function GET(request: NextRequest, context: RouteContext) {
   const { unitId: raw } = await context.params;
-  if (!validUuid(raw) || request.nextUrl.searchParams.size !== 0)
+  const params = request.nextUrl.searchParams;
+  const allowedKeys = new Set(["page", "pageSize", "beneficiaryId"]);
+  if (
+    !validUuid(raw) ||
+    [...params.keys()].some((key) => !allowedKeys.has(key)) ||
+    ["page", "pageSize", "beneficiaryId"].some(
+      (key) => params.getAll(key).length > 1,
+    )
+  )
+    return authResponse(400, { ok: false });
+  const pageValue = params.get("page");
+  const pageSizeValue = params.get("pageSize");
+  const beneficiaryId = params.get("beneficiaryId");
+  const page = pageValue === null ? 1 : Number(pageValue);
+  const pageSize = pageSizeValue === null ? 25 : Number(pageSizeValue);
+  if (
+    !Number.isSafeInteger(page) ||
+    page < 1 ||
+    page > 1000 ||
+    !Number.isSafeInteger(pageSize) ||
+    pageSize < 1 ||
+    pageSize > 50 ||
+    (beneficiaryId !== null && !validUuid(beneficiaryId))
+  )
     return authResponse(400, { ok: false });
   const checked = await authorizeRequests(request, raw.toLowerCase(), "read");
   if ("denied" in checked) return checked.denied;
-  // No database read path is enabled in this candidate; API permissions,
-  // policies and grants remain intentionally absent pending homologation.
-  return authResponse(403, { ok: false }, checked.response);
+  try {
+    const { data, error } = await checked.client.rpc("sigs_requests_list", {
+      p_unit_id: raw.toLowerCase(),
+      p_beneficiary_id: beneficiaryId?.toLowerCase() ?? null,
+      p_request_id: null,
+      p_page: page,
+      p_page_size: pageSize,
+    });
+    if (error) return dbFailure(error, checked.response);
+    if (!Array.isArray(data))
+      return authResponse(503, { ok: false }, checked.response);
+    const requests = data.map((value) => {
+      if (typeof value !== "object" || value === null || Array.isArray(value))
+        return null;
+      const row = value as Record<string, unknown>;
+      if (
+        !validUuid(row.id) ||
+        typeof row.status !== "string" ||
+        ![
+          "open",
+          "triage",
+          "analysis",
+          "awaiting_documentation",
+          "awaiting_availability",
+          "awaiting_third_parties",
+          "in_progress",
+          "partially_fulfilled",
+          "resolved",
+          "denied",
+          "cancelled",
+          "reopened",
+        ].includes(row.status) ||
+        typeof row.form_id !== "string" ||
+        !/^F0[1-8]$/.test(row.form_id) ||
+        row.form_version !== 1 ||
+        typeof row.created_at !== "string" ||
+        !Number.isFinite(Date.parse(row.created_at))
+      )
+        return null;
+      return {
+        id: row.id.toLowerCase(),
+        status: row.status,
+        formId: row.form_id,
+        formVersion: 1,
+        createdAt: row.created_at,
+      };
+    });
+    if (requests.some((row) => row === null))
+      return authResponse(503, { ok: false }, checked.response);
+    return authResponse(
+      200,
+      { ok: true, page, pageSize, requests },
+      checked.response,
+    );
+  } catch {
+    return authResponse(503, { ok: false }, checked.response);
+  }
 }
 
 type RequestInput = {

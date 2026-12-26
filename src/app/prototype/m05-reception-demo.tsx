@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Button } from "../../components/ui/button";
+import { Select, TextInput } from "../../components/ui/fields";
 
 const people = [
   {
@@ -274,8 +276,8 @@ export function M05ReceptionDemo() {
           >
             Buscar exemplo por nome, referência interna ou telefone fictício
           </label>
-          <input
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+          <TextInput
+            className="mt-1"
             id="m05-search"
             onChange={(event) => {
               setQuery(event.target.value);
@@ -295,7 +297,8 @@ export function M05ReceptionDemo() {
           <ul className="mt-3 space-y-2" aria-label="Resultados demonstrativos">
             {filteredPeople.map((person) => (
               <li key={person.id}>
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={personId === person.id}
                   className={`w-full rounded-xl border p-3 text-left ${personId === person.id ? "border-emerald-700 bg-emerald-50" : "border-slate-200 hover:bg-slate-50"}`}
                   onClick={() => {
@@ -313,7 +316,7 @@ export function M05ReceptionDemo() {
                   <span className="mt-1 block text-xs text-slate-500">
                     {person.id} · {person.phone}
                   </span>
-                </button>
+                </Button>
               </li>
             ))}
             {filteredPeople.length === 0 && (
@@ -352,7 +355,8 @@ export function M05ReceptionDemo() {
             <>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {forms.map((form) => (
-                  <button
+                  <Button
+                    variant="custom"
                     aria-pressed={formId === form.id}
                     className={`rounded-xl border p-3 text-left text-sm ${formId === form.id ? "border-emerald-700 bg-emerald-50 text-emerald-950" : "border-slate-200 hover:bg-slate-50"}`}
                     key={form.id}
@@ -368,7 +372,7 @@ export function M05ReceptionDemo() {
                       {form.id}
                     </span>
                     <span className="mt-1 block font-medium">{form.name}</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
               {selectedForm && (
@@ -398,8 +402,8 @@ export function M05ReceptionDemo() {
                     htmlFor="m05-indication"
                   >
                     Indicação · categoria fictícia
-                    <select
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                    <Select
+                      className="mt-1 font-normal"
                       id="m05-indication"
                       onChange={(event) => setIndication(event.target.value)}
                       value={indication}
@@ -412,7 +416,7 @@ export function M05ReceptionDemo() {
                       <option>Instituição — exemplo fictício</option>
                       <option>Profissional — exemplo fictício</option>
                       <option>Sem indicação — exemplo fictício</option>
-                    </select>
+                    </Select>
                   </label>
                   {isRestricted && (
                     <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
@@ -433,8 +437,8 @@ export function M05ReceptionDemo() {
                       htmlFor="m05-equipment"
                     >
                       Equipamento solicitado · exemplo
-                      <select
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                      <Select
+                        className="mt-1 font-normal"
                         id="m05-equipment"
                         onChange={(event) => setEquipment(event.target.value)}
                         required
@@ -446,10 +450,11 @@ export function M05ReceptionDemo() {
                         {equipmentOptions.map((option) => (
                           <option key={option}>{option}</option>
                         ))}
-                      </select>
+                      </Select>
                     </label>
                   )}
-                  <button
+                  <Button
+                    variant="custom"
                     className="rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={
                       !selectedPerson || (formId === "F08" && !equipment)
@@ -457,7 +462,7 @@ export function M05ReceptionDemo() {
                     type="submit"
                   >
                     Gerar protocolo demonstrativo
-                  </button>
+                  </Button>
                 </form>
               )}
             </>
@@ -490,20 +495,22 @@ export function M05ReceptionDemo() {
             <legend className="sr-only">
               Filtrar solicitações por beneficiário
             </legend>
-            <button
+            <Button
+              variant="custom"
               aria-pressed={requestPersonFilter === "all"}
               className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === "all" ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
               onClick={() => setRequestPersonFilter("all")}
               type="button"
             >
               Todas as pessoas ({requests.length})
-            </button>
+            </Button>
             {people.map((person) => {
               const count = requests.filter(
                 (request) => request.personId === person.id,
               ).length;
               return (
-                <button
+                <Button
+                  variant="custom"
                   aria-pressed={requestPersonFilter === person.id}
                   className={`rounded-full border px-3 py-1.5 text-sm ${requestPersonFilter === person.id ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 text-slate-700"}`}
                   key={person.id}
@@ -511,7 +518,7 @@ export function M05ReceptionDemo() {
                   type="button"
                 >
                   {person.name} ({count})
-                </button>
+                </Button>
               );
             })}
           </fieldset>

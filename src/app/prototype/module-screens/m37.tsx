@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 function statusOf(record: PrototypeModule["records"][number]) {
   return record.values.status ?? "Estado demonstrativo não definido";
@@ -112,7 +114,7 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
           <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
             <label className="text-sm font-medium" htmlFor="m37-search">
               Buscar item
-              <input
+              <TextInput
                 autoComplete="off"
                 className="mt-1 block w-full min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m37-search"
@@ -126,7 +128,8 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
               />
             </label>
             {(query || statusFilter !== "all") && (
-              <button
+              <Button
+                variant="custom"
                 className="min-h-10 self-end rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                 onClick={() => {
                   setQuery("");
@@ -136,11 +139,11 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 Limpar filtros
-              </button>
+              </Button>
             )}
             <label className="text-sm font-medium" htmlFor="m37-status-filter">
               Filtrar por estado demonstrativo
-              <select
+              <Select
                 className="mt-1 block w-full min-w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m37-status-filter"
                 onChange={(event) => {
@@ -155,7 +158,7 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {status}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
           </div>
         </div>
@@ -181,7 +184,8 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                   {module.columns.map((column) => (
                     <td className="px-4 py-4" key={column.id}>
                       {column.id === "record" ? (
-                        <button
+                        <Button
+                          variant="custom"
                           aria-controls={
                             selectedRecordId === record.id
                               ? "m37-selected-record"
@@ -197,7 +201,7 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                           type="button"
                         >
                           {record.values[column.id] ?? "Abrir exemplo"}
-                        </button>
+                        </Button>
                       ) : column.id === "item" || column.id === "equipment" ? (
                         itemOf(record)
                       ) : (
@@ -238,13 +242,14 @@ export function M37PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {itemOf(record)} · {statusOf(record)}
                   </p>
                 </div>
-                <button
+                <Button
+                  variant="custom"
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
                   onClick={() => setSelectedRecordId(null)}
                   type="button"
                 >
                   Fechar detalhes
-                </button>
+                </Button>
               </div>
               <p className="mt-3 text-sm text-slate-600">
                 Nenhuma movimentação ou disponibilidade real foi consultada.

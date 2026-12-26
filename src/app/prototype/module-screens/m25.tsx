@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 type Scope = "all" | "unit-a" | "unit-b";
 type Period = "current" | "previous";
@@ -55,7 +57,7 @@ function MetricCard({
       <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-950">
         {value}
       </p>
-      <p className="mt-1 text-xs leading-5 text-slate-500">{detail}</p>
+      <p className="mt-1 text-xs leading-5 text-slate-600">{detail}</p>
     </article>
   );
 }
@@ -161,21 +163,22 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
           <p className="text-sm font-semibold text-emerald-800">
             {module.group} · {module.id}
           </p>
-          <h2 className="mt-1 text-2xl font-semibold" id="m25-title">
+          <h1 className="mt-1 text-2xl font-semibold" id="m25-title">
             {module.name}
-          </h2>
+          </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
             Visão agregada demonstrativa de vínculos funcionais, lotação,
             jornada e pendências de homologação.
           </p>
         </div>
-        <button
+        <Button
+          variant="custom"
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           onClick={resetFilters}
           type="button"
         >
           Limpar filtros
-        </button>
+        </Button>
       </header>
 
       <div
@@ -198,7 +201,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Escopo demonstrativo
           </label>
-          <select
+          <Select
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m25-scope"
             onChange={(event) => setScope(event.target.value as Scope)}
@@ -209,7 +212,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {option.label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div>
           <label
@@ -218,7 +221,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             Período demonstrativo
           </label>
-          <select
+          <Select
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
             id="m25-period"
             onChange={(event) => setPeriod(event.target.value as Period)}
@@ -226,7 +229,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
           >
             <option value="current">Período fictício atual</option>
             <option value="previous">Período fictício anterior</option>
-          </select>
+          </Select>
         </div>
         <p aria-live="polite" className="text-sm text-slate-600">
           {scope === "all"
@@ -240,7 +243,8 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
         className="flex flex-wrap gap-2"
       >
         {views.map((item) => (
-          <button
+          <Button
+            variant="custom"
             aria-current={view === item.id ? "page" : undefined}
             className={`rounded-lg border px-4 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${view === item.id ? "border-emerald-800 bg-emerald-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}
             key={item.id}
@@ -251,7 +255,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
             type="button"
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </nav>
 
@@ -423,7 +427,7 @@ export function M25PrototypeScreen({ module }: { module: PrototypeModule }) {
         </section>
       )}
 
-      <footer className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
+      <footer className="border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
         {module.notice ??
           "Protótipo sem backend ou persistência. Todos os números são fictícios e agregados."}
         <span className="mt-1 block">

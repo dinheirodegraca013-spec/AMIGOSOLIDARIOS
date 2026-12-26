@@ -56,6 +56,9 @@ describe("protótipo M28 — controles financeiros informativos", () => {
       'button[aria-controls="m28-details-M28-demo-receitas"]',
     );
     expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle?.getAttribute("aria-label")).toBe(
+      "Ver controles de Recebimento — exemplo sem valor",
+    );
     expect(toggle?.getAttribute("aria-controls")).toBeTruthy();
     expect(
       container
@@ -64,6 +67,9 @@ describe("protótipo M28 — controles financeiros informativos", () => {
     ).toBe(true);
     clickButton("Ver controles deste exemplo");
     expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+    expect(toggle?.getAttribute("aria-label")).toBe(
+      "Ocultar controles de Recebimento — exemplo sem valor",
+    );
     expect(
       container
         .querySelector("#m28-details-M28-demo-receitas")

@@ -31,7 +31,8 @@ function clickButton(label: string) {
 }
 
 function setStatusFilter(value: string) {
-  const select = container.querySelector<HTMLSelectElement>("select");
+  const select =
+    container.querySelector<HTMLSelectElement>("#m17-status-filter");
   if (!select) throw new Error("Status filter not found");
   act(() => {
     select.value = value;
@@ -51,6 +52,34 @@ function setSearch(value: string) {
     )?.set;
     setter?.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+function submitDraft(reference: string) {
+  clickButton("Deslocamentos");
+  const input = container.querySelector<HTMLInputElement>(
+    "#m17-draft-reference",
+  );
+  if (!input) throw new Error("Draft reference input not found");
+  act(() => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    setter?.call(input, reference);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  clickButton("Pré-visualizar rascunho");
+}
+
+function selectDraftValue(label: string, value: string) {
+  const select = [
+    ...container.querySelectorAll<HTMLSelectElement>("select"),
+  ].find((candidate) => candidate.parentElement?.textContent?.includes(label));
+  if (!select) throw new Error(`Draft select not found: ${label}`);
+  act(() => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
   });
 }
 
@@ -104,5 +133,35 @@ describe("M17 local demonstration", () => {
 
     expect(container.textContent).toContain("ATIVIDADE-DEMO-01");
     expect(container.textContent).toContain("Filtros da demonstração limpos.");
+  });
+
+  it("rejects a reference that is not synthetic", () => {
+    submitDraft("ATIVIDADE-REAL-123");
+
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "Use uma referência sintética",
+    );
+    expect(container.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("previews selected synthetic values locally without calling fetch", () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    submitDraft("ATIVIDADE-DEMO-03");
+    selectDraftValue("Motorista", "MOTORISTA-DEMO-02");
+    selectDraftValue("Veículo", "VEICULO-DEMO-02");
+    selectDraftValue("Origem fictícia", "Unidade fictícia B");
+    selectDraftValue("Destino fictício", "Local demonstrativo B");
+    selectDraftValue("Finalidade candidata", "Finalidade não homologada B");
+    clickButton("Pré-visualizar rascunho");
+
+    const preview = container.querySelector('[role="status"]');
+    expect(preview?.textContent).toContain("ATIVIDADE-DEMO-03");
+    expect(preview?.textContent).toContain("MOTORISTA-DEMO-02");
+    expect(preview?.textContent).toContain("VEICULO-DEMO-02");
+    expect(preview?.textContent).toContain("Unidade fictícia B");
+    expect(preview?.textContent).toContain("Local demonstrativo B");
+    expect(preview?.textContent).toContain("Finalidade não homologada B");
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

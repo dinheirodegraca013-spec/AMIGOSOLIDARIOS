@@ -2,12 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select, TextInput } from "../../../components/ui/fields";
 
 export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
   const [query, setQuery] = useState("");
   const [destinationFilter, setDestinationFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [draftPreview, setDraftPreview] = useState<PrototypeRecord | null>(
+    null,
+  );
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -127,9 +132,9 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
         <p className="text-sm font-semibold text-emerald-800">
           {module.group} · {module.id}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold" id="m08-title">
+        <h1 className="mt-1 text-2xl font-semibold" id="m08-title">
           Encaminhamentos e acompanhamento demonstrativos
-        </h2>
+        </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           {module.description}
         </p>
@@ -163,7 +168,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
       <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(12rem,1fr)_minmax(12rem,1fr)_minmax(12rem,1fr)_auto] md:items-end">
         <label className="text-sm font-medium" htmlFor="m08-search">
           Pesquisar exemplos
-          <input
+          <TextInput
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
             id="m08-search"
             onChange={(event) => setQuery(event.target.value)}
@@ -174,7 +179,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
         </label>
         <label className="text-sm font-medium" htmlFor="m08-destination">
           Tipo de destino
-          <select
+          <Select
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
             id="m08-destination"
             onChange={(event) => setDestinationFilter(event.target.value)}
@@ -183,11 +188,11 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
             <option value="all">Todos</option>
             <option value="internal">Interno</option>
             <option value="external">Externo</option>
-          </select>
+          </Select>
         </label>
         <label className="text-sm font-medium" htmlFor="m08-status">
           Etapa demonstrativa
-          <select
+          <Select
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
             id="m08-status"
             onChange={(event) => setStatusFilter(event.target.value)}
@@ -199,9 +204,10 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                 {status}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
-        <button
+        <Button
+          variant="custom"
           className="min-h-10 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={
             !query && destinationFilter === "all" && statusFilter === "all"
@@ -216,7 +222,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
           type="button"
         >
           Limpar filtros
-        </button>
+        </Button>
       </div>
 
       <p
@@ -256,7 +262,8 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                   </td>
                 ))}
                 <td className="px-4 py-3 align-top">
-                  <button
+                  <Button
+                    variant="custom"
                     aria-label={`Abrir detalhes de ${record.values.protocol ?? record.id}`}
                     className="rounded-lg border border-emerald-800 px-3 py-2 font-medium text-emerald-900 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                     onClick={(event) =>
@@ -265,7 +272,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                     type="button"
                   >
                     Abrir detalhes
-                  </button>
+                  </Button>
                 </td>
               </tr>
             ))}
@@ -281,6 +288,80 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
             )}
           </tbody>
         </table>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 className="font-semibold">Rascunho sintético de encaminhamento</h3>
+        <p className="mt-1 text-sm text-slate-600">
+          Prévia somente local; não é enviado nem persistido e não confirma que
+          o cuidado foi recebido.
+        </p>
+        <form
+          className="mt-3 grid gap-3 sm:grid-cols-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            setDraftPreview(
+              module.records.find(({ id }) => id === data.get("record")) ??
+                null,
+            );
+          }}
+        >
+          <label className="text-sm font-medium" htmlFor="m08-draft-record">
+            Exemplo sintético
+            <Select
+              className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+              id="m08-draft-record"
+              name="record"
+              required
+              defaultValue=""
+            >
+              <option disabled value="">
+                Selecione um exemplo
+              </option>
+              {module.records.map((record) => (
+                <option key={record.id} value={record.id}>
+                  {record.values.protocol ?? record.id}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <div className="flex gap-2">
+            <Button
+              type="submit"
+              variant="custom"
+              className="rounded-lg border px-3 py-2"
+            >
+              Pré-visualizar
+            </Button>
+            <Button
+              type="button"
+              variant="custom"
+              className="rounded-lg border px-3 py-2"
+              onClick={() => setDraftPreview(null)}
+            >
+              Limpar rascunho
+            </Button>
+          </div>
+        </form>
+        {draftPreview && (
+          <div
+            aria-live="polite"
+            className="mt-3 rounded-lg bg-slate-50 p-3 text-sm"
+          >
+            <p className="font-semibold">Prévia local sintética</p>
+            <p>Exemplo: {draftPreview.values.protocol ?? draftPreview.id}</p>
+            <p>
+              Destino:{" "}
+              {draftPreview.values.externalDestination ??
+                draftPreview.values.internalDestination ??
+                "—"}
+            </p>
+            <p>
+              Não enviado, não persistido e sem confirmação de cuidado recebido.
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -317,7 +398,8 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                   compartilhamento.
                 </p>
               </div>
-              <button
+              <Button
+                variant="custom"
                 aria-label="Fechar detalhes"
                 className="rounded-lg px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"
                 onClick={() => setSelectedId(null)}
@@ -325,7 +407,7 @@ export function M08PrototypeScreen({ module }: { module: PrototypeModule }) {
                 type="button"
               >
                 ×
-              </button>
+              </Button>
             </div>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
               {module.columns.map((column) => (

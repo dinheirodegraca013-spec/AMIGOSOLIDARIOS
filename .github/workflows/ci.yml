@@ -55,6 +55,75 @@ jobs:
         env:
           VERCEL_ENV: production
 
+      - name: Install Chromium for production browser E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify prototype keyboard interaction against production build
+        run: npm run test:e2e:prototype-keyboard
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M03/M05 and M06 filters in production
+        run: npm run test:e2e:prototype-m03-m05
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M09/M12 prototype interactions in production
+        run: npm run test:e2e:prototype-m09-m12
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M13–M15 prototype interactions in production
+        run: npm run test:e2e:prototype-m13-m15
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M16–M18 prototype interactions in production
+        run: npm run test:e2e:prototype-m16-m18
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M19–M20 prototype interactions in production
+        run: npm run test:e2e:prototype-m19-m20
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M21–M23 prototype interactions in production
+        run: npm run test:e2e:prototype-m21-m23
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M25–M27 prototype interactions in production
+        run: npm run test:e2e:prototype-m25-m27
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M28–M30 prototype interactions in production
+        run: npm run test:e2e:prototype-m28-m30
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify M31–M37 prototype interactions in production
+        run: npm run test:e2e:prototype-m31-m34-m37
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
+      - name: Verify accessibility on public and prototype pages in production
+        run: npm run test:e2e:prototype-accessibility
+        env:
+          SIGS_E2E_USE_EXISTING_BUILD: "1"
+          VERCEL_ENV: production
+
       - name: Verify production HTTP security headers and CSP nonces
         run: node scripts/ci/verify-csp-http.mjs
 
@@ -163,9 +232,6 @@ jobs:
 
       - name: Install Chromium for local browser E2E
         run: npx playwright install --with-deps chromium
-
-      - name: Verify M24 prototype keyboard interaction
-        run: npm run test:e2e:prototype-keyboard
 
       - name: Set up Supabase CLI 3.5.0
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
@@ -431,9 +497,9 @@ jobs:
           );
           const migrationDir = path.join(bundleDir, "supabase", "migrations");
           const copied = fs.readdirSync(migrationDir).filter((name) => name.endsWith(".sql")).sort();
-          assert.equal(manifest.included.length, 56);
-          assert.equal(manifest.copied.length, 56);
-          assert.equal(copied.length, 56);
+          assert.equal(manifest.included.length, 58);
+          assert.equal(manifest.copied.length, 58);
+          assert.equal(copied.length, 58);
           assert.deepEqual(copied, [...manifest.included].sort());
           assert.ok(
             manifest.excluded.some((entry) => entry.filename === "20261214120000_m08_referrals_candidate.sql"),
@@ -441,7 +507,7 @@ jobs:
           assert.ok(!copied.includes("20261214120000_m08_referrals_candidate.sql"));
           assert.equal(manifest.database_operation_performed, false);
           assert.ok(fs.existsSync(path.join(bundleDir, "supabase", "seed.sql")));
-          console.log("Verified 56 versioned migrations; M08 excluded; no seed data.");
+          console.log("Verified 58 versioned migrations; M08 excluded; no seed data.");
           NODE
 
       - name: Verify mixed-history fixture builder
@@ -531,7 +597,7 @@ jobs:
             const versions = [...line.matchAll(/\b\d{14}\b/g)].map((match) => match[0]);
             return versions.length >= 2 ? [[versions[0], versions[1]]] : [];
           });
-          assert.equal(rows.length, 56, `Expected 56 migration history rows, found ${rows.length}.`);
+          assert.equal(rows.length, 58, `Expected 58 migration history rows, found ${rows.length}.`);
           assert.ok(rows.every(([local, applied]) => local === applied), "Local migrations and applied history differ.");
           console.log(`Verified ${rows.length} matching local migration history entries.`);
           NODE
@@ -545,4 +611,3 @@ jobs:
           if [[ -d "$bundle_dir/supabase" ]]; then
             supabase --workdir "$bundle_dir" stop --no-backup >/dev/null 2>&1 || true
           fi
-

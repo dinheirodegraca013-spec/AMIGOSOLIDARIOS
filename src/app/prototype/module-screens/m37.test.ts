@@ -64,10 +64,17 @@ describe("protótipo M37 — consulta de itens fictícios", () => {
     expect(exampleButton?.getAttribute("aria-expanded")).toBe("true");
 
     expect(container.textContent).toContain("Detalhes do exemplo selecionado");
+    expect(container.textContent).toContain("Cadeira de rodas (item fictício)");
     expect(container.textContent).toContain("Nenhuma movimentação");
     expect(container.textContent).toContain(
       "Validar critérios e alçada após homologação",
     );
+    expect(
+      [...container.querySelectorAll<HTMLButtonElement>("button")].some(
+        (button) =>
+          /reservar|entregar|devolver/i.test(button.textContent ?? ""),
+      ),
+    ).toBe(false);
 
     const closeButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.trim() === "Fechar detalhes",

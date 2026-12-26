@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { PrototypeModule, PrototypeRecord } from "@/lib/prototype/types";
+import { Button } from "../../../components/ui/button";
+import { Select } from "../../../components/ui/fields";
 
 function countFrom(record: PrototypeRecord) {
   const match = record.values.count?.match(/\d+/);
@@ -128,7 +130,7 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
               htmlFor="m31-category-filter"
             >
               Categoria
-              <select
+              <Select
                 className="mt-1 block min-w-52 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m31-category-filter"
                 onChange={(event) => setCategoryFilter(event.target.value)}
@@ -140,11 +142,11 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {category}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <label className="text-sm font-medium" htmlFor="m31-period-filter">
               Período
-              <select
+              <Select
                 className="mt-1 block min-w-48 rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
                 id="m31-period-filter"
                 onChange={(event) => setPeriodFilter(event.target.value)}
@@ -156,16 +158,17 @@ export function M31PrototypeScreen({ module }: { module: PrototypeModule }) {
                     {period}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
-            <button
+            <Button
+              variant="custom"
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!hasFilters}
               onClick={resetFilters}
               type="button"
             >
               Limpar filtros
-            </button>
+            </Button>
           </div>
         </div>
 

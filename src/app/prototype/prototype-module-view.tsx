@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import type { PrototypeModule } from "@/lib/prototype/types";
+import { Select, TextArea, TextInput } from "../../components/ui/fields";
 
 export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
   const [screen, setScreen] = useState(module.screens[0] ?? "Visão geral");
@@ -319,7 +320,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
             <label className="sr-only" htmlFor="prototype-search">
               Pesquisar demonstrações
             </label>
-            <input
+            <TextInput
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm sm:max-w-xs"
               id="prototype-search"
               onChange={(event) => setSearch(event.target.value)}
@@ -412,7 +413,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
                       </span>
                     )}
                     {field.kind === "textarea" ? (
-                      <textarea
+                      <TextArea
                         className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                         id={field.id}
                         name={field.id}
@@ -420,7 +421,7 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
                         placeholder={field.placeholder}
                       />
                     ) : field.kind === "select" ? (
-                      <select
+                      <Select
                         className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                         id={field.id}
                         name={field.id}
@@ -438,9 +439,9 @@ export function PrototypeModuleView({ module }: { module: PrototypeModule }) {
                         {(field.options ?? []).map((option) => (
                           <option key={option}>{option}</option>
                         ))}
-                      </select>
+                      </Select>
                     ) : (
-                      <input
+                      <TextInput
                         className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                         id={field.id}
                         name={field.id}

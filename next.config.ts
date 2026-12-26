@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    root: process.env.SIGS_E2E_TURBOPACK_ROOT ?? process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
